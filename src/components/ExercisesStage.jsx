@@ -1,8 +1,42 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import {
+  AlertCircle,
+  Award,
+  BookOpen,
+  Check,
+  ChevronDown,
+  Lightbulb,
+  RotateCcw,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import SpotlightCard from './reactbits/SpotlightCard';
+import ScrollReveal from './reactbits/ScrollReveal';
+import CountUp from './reactbits/CountUp';
+import Magnet from './reactbits/Magnet';
 import { extractOptTag, getMastery, normalizeChoice } from '../utils/storage';
 
-const html = (str) => ({ __html: str || '' });
+import { chemHtml as html, useKatexReady } from '../utils/katex';
+
+function evaluateSubAnswer(sub, picked) {
+  const isMulti = Array.isArray(sub.answer);
+  if (isMulti) {
+    if (!picked || typeof picked !== 'object' || !picked.locked) {
+      return { locked: false, isCorrect: false, selectedList: Array.isArray(picked?.selected) ? picked.selected : [] };
+    }
+    const pArr = [...(picked.selected || [])].map(normalizeChoice).sort().join(',');
+    const aArr = [...sub.answer].map(normalizeChoice).sort().join(',');
+    return { locked: true, isCorrect: pArr === aArr, selectedList: picked.selected || [] };
+  }
+  if (picked === undefined || picked === null) {
+    return { locked: false, isCorrect: false, selectedVal: null };
+  }
+  return {
+    locked: true,
+    isCorrect: normalizeChoice(picked) === normalizeChoice(sub.answer),
+    selectedVal: picked,
+  };
+}
 
 function ExerciseCard({
   chapter,
@@ -11,9 +45,11 @@ function ExerciseCard({
   onSetMastery,
   onBackToSection,
   onSubChoice,
+  onCommitMulti,
   onFillToggle,
   onDraftChange,
 }) {
+  useKatexReady();
   const [openPrereq, setOpenPrereq] = useState(false);
   const [openH1, setOpenH1] = useState(false);
   const [openH2, setOpenH2] = useState(false);
@@ -28,8 +64,8 @@ function ExerciseCard({
     <SpotlightCard
       as="article"
       id={`ex-card-${ex.id}`}
-      className={`ex-card st-${st}`}
-      spotlightColor="rgba(35, 77, 123, 0.06)"
+      className={`ex-card glass-card glass-card-hover st-${st}`}
+      spotlightColor="rgba(129, 140, 248, 0.14)"
     >
       <div className="ex-head">
         <div className="ex-title-group">
@@ -51,7 +87,12 @@ function ExerciseCard({
               </button>
             );
           })}
-          {ex.errata && <span className="meta-chip is-errata">含教材勘误提示</span>}
+          {ex.errata && (
+            <span className="meta-chip is-errata">
+              <AlertCircle size={13} strokeWidth={2.2} />
+              <span>含教材勘误提示</span>
+            </span>
+          )}
         </div>
 
         <div className="mastery-group" role="group" aria-label="掌握程度标记">
@@ -79,10 +120,19 @@ function ExerciseCard({
           className={`prereq-toggle ${openPrereq ? 'is-open' : ''}`}
           onClick={() => setOpenPrereq((v) => !v)}
         >
-          查看本题涉及的概念与公式批注
+          <BookOpen size={14} strokeWidth={2} />
+          <span>查看本题涉及的概念与公式批注</span>
+          <ChevronDown
+            size={14}
+            strokeWidth={2}
+            style={{
+              transform: openPrereq ? 'rotate(180deg)' : 'none',
+              transition: 'transform 200ms ease',
+            }}
+          />
         </button>
         {openPrereq && (
-          <div className="prereq-panel">
+          <div className="prereq-panel quiz-explain-slide">
             <div>
               <strong>涉及概念：</strong>
               <span dangerouslySetInnerHTML={html((ex.concepts || []).join('，') || '见关联目录')} />
@@ -104,75 +154,120 @@ function ExerciseCard({
         <div className="subitems-list">
           {ex.subItems.map((sub, idx) => {
             const key = `${ex.id}_${idx}`;
-            const picked = state.subAnswers?.[key];
+            const rawPicked = state.subAnswers?.[key];
             const opts = sub.options || (ex.type === 'tf_group' ? ['+', '-'] : []);
             const isMulti = Array.isArray(sub.answer);
-            const answered = picked !== undefined;
-            let isCorrect = false;
-            if (answered) {
-              if (isMulti) {
-                const pArr = Array.isArray(picked)
-                  ? [...picked].map(normalizeChoice).sort().join(',')
-                  : '';
-                const aArr = [...sub.answer].map(normalizeChoice).sort().join(',');
-                isCorrect = pArr === aArr;
-              } else {
-                isCorrect = normalizeChoice(picked) === normalizeChoice(sub.answer);
-              }
-            }
+            const evalRes = evaluateSubAnswer(sub, rawPicked);
+            const { locked, isCorrect } = evalRes;
 
             return (
               <div className="subitem-box" key={idx}>
                 <div className="subitem-text">
-                  <strong>{sub.sub}</strong>{' '}
-                  <span dangerouslySetInnerHTML={html(sub.text)} />
+                  <strong>{sub.sub}</strong> <span dangerouslySetInnerHTML={html(sub.text)} />
                   {isMulti && (
-                    <span style={{ fontSize: 12, color: 'var(--accent-red)' }}>
-                      （多选，点选后核对）
+                    <span style={{ fontSize: 12, color: '#f9a8d4', marginLeft: 6 }}>
+                      （多选：勾完后点击确认锁定）
                     </span>
                   )}
                 </div>
+
                 <div className="subitem-controls">
                   {opts.map((opt, oIdx) => {
                     const optKey = extractOptTag(opt);
                     let cls = '';
-                    if (answered) {
+                    let icon = null;
+
+                    if (locked) {
                       if (isMulti) {
-                        const pList = Array.isArray(picked) ? picked : [];
                         const inAns = sub.answer.some(
                           (a) => normalizeChoice(a) === normalizeChoice(optKey)
                         );
-                        const inPick = pList.some(
+                        const inPick = evalRes.selectedList.some(
                           (p) => normalizeChoice(p) === normalizeChoice(optKey)
                         );
-                        if (inAns) cls = 'is-correct';
-                        else if (inPick) cls = 'is-wrong';
+                        if (inAns) {
+                          cls = `quiz-opt-correct ${isCorrect ? 'is-animate-ok' : ''}`;
+                          icon = (
+                            <span className="quiz-opt-icon" aria-hidden="true">
+                              <Check size={14} strokeWidth={2.6} />
+                            </span>
+                          );
+                        } else if (inPick) {
+                          cls = 'quiz-opt-wrong';
+                          icon = (
+                            <span className="quiz-opt-icon" aria-hidden="true">
+                              <X size={14} strokeWidth={2.6} />
+                            </span>
+                          );
+                        } else {
+                          cls = 'quiz-opt-locked-dim';
+                        }
                       } else {
                         const matchAns = normalizeChoice(sub.answer) === normalizeChoice(optKey);
-                        const matchPick = normalizeChoice(picked) === normalizeChoice(optKey);
-                        if (matchAns) cls = 'is-correct';
-                        else if (matchPick) cls = 'is-wrong';
+                        const matchPick =
+                          normalizeChoice(evalRes.selectedVal) === normalizeChoice(optKey);
+                        if (matchAns) {
+                          cls = `quiz-opt-correct ${isCorrect ? 'is-animate-ok' : ''}`;
+                          icon = (
+                            <span className="quiz-opt-icon" aria-hidden="true">
+                              <Check size={14} strokeWidth={2.6} />
+                            </span>
+                          );
+                        } else if (matchPick) {
+                          cls = 'quiz-opt-wrong';
+                          icon = (
+                            <span className="quiz-opt-icon" aria-hidden="true">
+                              <X size={14} strokeWidth={2.6} />
+                            </span>
+                          );
+                        } else {
+                          cls = 'quiz-opt-locked-dim';
+                        }
                       }
+                    } else if (
+                      isMulti &&
+                      evalRes.selectedList.some((p) => normalizeChoice(p) === normalizeChoice(optKey))
+                    ) {
+                      cls = 'is-picked-pending';
                     }
+
                     const displayLabel =
                       ex.type === 'tf_group' ? (opt === '+' ? '+ 正确' : '- 错误') : opt;
+
                     return (
                       <button
                         key={oIdx}
                         type="button"
+                        disabled={locked}
                         className={`choice-btn ${cls}`}
                         onClick={() => onSubChoice(key, optKey, isMulti)}
-                        dangerouslySetInnerHTML={html(displayLabel)}
-                      />
+                      >
+                        <span dangerouslySetInnerHTML={html(displayLabel)} />
+                        {icon}
+                      </button>
                     );
                   })}
+
+                  {isMulti && !locked && (
+                    <button
+                      type="button"
+                      className="btn-primary"
+                      style={{ minHeight: 38, padding: '0 14px', fontSize: 13 }}
+                      disabled={evalRes.selectedList.length === 0}
+                      onClick={() => onCommitMulti(key)}
+                    >
+                      <Check size={14} strokeWidth={2.4} />
+                      <span>确认提交</span>
+                    </button>
+                  )}
                 </div>
-                {answered && (
-                  <div className={`subitem-explain ${isCorrect ? '' : 'is-wrong'}`}>
+
+                {locked && (
+                  <div className={`subitem-explain quiz-explain-slide ${isCorrect ? '' : 'is-wrong'}`}>
                     <strong>
                       {isCorrect
-                        ? '回答正确'
-                        : `参考答案：${isMulti ? sub.answer.join('、') : sub.answer}`}
+                        ? '答对了'
+                        : `答错了 · 正确答案：${isMulti ? sub.answer.join('、') : sub.answer}`}
                     </strong>
                     ：<span dangerouslySetInnerHTML={html(sub.explain)} />
                   </div>
@@ -201,7 +296,7 @@ function ExerciseCard({
                   </button>
                 </div>
                 {open && (
-                  <div className="subitem-explain">
+                  <div className="subitem-explain quiz-explain-slide">
                     <strong>参考答案：</strong>
                     <span dangerouslySetInnerHTML={html(sub.answer)} />
                     <br />
@@ -234,7 +329,8 @@ function ExerciseCard({
             className={`btn-hint ${openH1 ? 'is-open' : ''}`}
             onClick={() => setOpenH1((v) => !v)}
           >
-            提示 1：考点与公式
+            <Lightbulb size={14} strokeWidth={2} />
+            <span>提示 1：考点与公式</span>
           </button>
         )}
         {hint2 && (
@@ -243,7 +339,8 @@ function ExerciseCard({
             className={`btn-hint ${openH2 ? 'is-open' : ''}`}
             onClick={() => setOpenH2((v) => !v)}
           >
-            提示 2：列式思路
+            <Lightbulb size={14} strokeWidth={2} />
+            <span>提示 2：列式思路</span>
           </button>
         )}
         <button
@@ -251,25 +348,26 @@ function ExerciseCard({
           className={`btn-solution ${openSol ? 'is-open' : ''}`}
           onClick={() => setOpenSol((v) => !v)}
         >
-          {openSol ? '收起完整分步解析与答案' : '展开完整分步解析与答案'}
+          <Sparkles size={14} strokeWidth={2} />
+          <span>{openSol ? '收起完整分步解析与答案' : '展开完整分步解析与答案'}</span>
         </button>
       </div>
 
       {hint1 && openH1 && (
-        <div className="hint-box">
+        <div className="hint-box quiz-explain-slide">
           <strong>提示 1：</strong>
           <span dangerouslySetInnerHTML={html(hint1)} />
         </div>
       )}
       {hint2 && openH2 && (
-        <div className="hint-box">
+        <div className="hint-box quiz-explain-slide">
           <strong>提示 2：</strong>
           <span dangerouslySetInnerHTML={html(hint2)} />
         </div>
       )}
 
       {openSol && (
-        <div className="solution-box">
+        <div className="solution-box quiz-explain-slide">
           <h3>完整分步解析</h3>
           <ol className="sol-steps">
             {(ex.solutionSteps || []).map((s, idx) => (
@@ -305,12 +403,41 @@ export default function ExercisesStage({
   onSetFilterSection,
   onSetSearchQuery,
   onResetFilters,
+  onResetChapterObjectiveAnswers,
   onSetMastery,
   onBackToSection,
   onSubChoice,
+  onCommitMulti,
   onFillToggle,
   onDraftChange,
 }) {
+  // Compute real-time objective quiz score & progress across the chapter
+  const quizStats = useMemo(() => {
+    let total = 0;
+    let answered = 0;
+    let correct = 0;
+    let wrong = 0;
+    const wrongExIds = new Set();
+
+    chapter.exercises.forEach((ex) => {
+      if (ex.subItems && (ex.type === 'tf_group' || ex.type === 'mcq_group')) {
+        ex.subItems.forEach((sub, idx) => {
+          total += 1;
+          const res = evaluateSubAnswer(sub, state.subAnswers?.[`${ex.id}_${idx}`]);
+          if (res.locked) {
+            answered += 1;
+            if (res.isCorrect) correct += 1;
+            else {
+              wrong += 1;
+              wrongExIds.add(ex.id);
+            }
+          }
+        });
+      }
+    });
+    return { total, answered, correct, wrong, wrongExIds };
+  }, [chapter, state.subAnswers]);
+
   const counts = {
     all: chapter.exercises.length,
     unstarted: 0,
@@ -318,6 +445,7 @@ export default function ExercisesStage({
     familiar: 0,
     mastered: 0,
     errata: 0,
+    wrongQuiz: quizStats.wrongExIds.size,
   };
   chapter.exercises.forEach((e) => {
     counts[getMastery(state, e.id)]++;
@@ -328,6 +456,8 @@ export default function ExercisesStage({
     const st = getMastery(state, e.id);
     if (state.filterStatus === 'errata') {
       if (!e.errata) return false;
+    } else if (state.filterStatus === 'wrongQuiz') {
+      if (!quizStats.wrongExIds.has(e.id)) return false;
     } else if (state.filterStatus !== 'all' && st !== state.filterStatus) {
       return false;
     }
@@ -344,9 +474,91 @@ export default function ExercisesStage({
     return true;
   });
 
+  const ratio = quizStats.total ? quizStats.answered / quizStats.total : 0;
+  const pct = quizStats.total ? Math.round((quizStats.correct / quizStats.total) * 100) : 0;
+  const allQuizDone = quizStats.total > 0 && quizStats.answered >= quizStats.total;
+
   return (
-    <>
-      <div className="filter-bar">
+    <div className="rb-page-enter" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      {quizStats.total > 0 && (
+        <div className="quiz-score-bar glass-card">
+          <div className="quiz-score-metrics">
+            <div className="quiz-metric">
+              <span>本章客观题进度</span>
+              <strong>
+                <CountUp to={quizStats.answered} /> / {quizStats.total}
+              </strong>
+            </div>
+            <div className="quiz-metric is-ok">
+              <span>答对</span>
+              <strong>
+                <CountUp to={quizStats.correct} />
+              </strong>
+            </div>
+            <div className="quiz-metric is-err">
+              <span>答错</span>
+              <strong>
+                <CountUp to={quizStats.wrong} />
+              </strong>
+            </div>
+            <div className="quiz-metric">
+              <span>当前得分</span>
+              <strong>
+                <CountUp to={pct} />%
+              </strong>
+            </div>
+          </div>
+          <div className="quiz-track-wrap">
+            <div className="quiz-track">
+              <div className="quiz-fill" style={{ transform: `scaleX(${ratio})` }} />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {allQuizDone && (
+        <div className="quiz-summary-card glass-card">
+          <div className="quiz-summary-left">
+            <div className="quiz-trophy-badge" aria-hidden="true">
+              <Award size={22} strokeWidth={2} />
+            </div>
+            <div>
+              <div className="quiz-summary-title">
+                本章客观题全部完成 · 总分 {quizStats.correct} / {quizStats.total}（{pct}%）
+              </div>
+              <div className="quiz-summary-sub">
+                {quizStats.wrong > 0
+                  ? `共有 ${quizStats.wrong} 道小题答错，可直接进入错题回顾集中复盘。`
+                  : '全部小题一次全对，掌握非常扎实！'}
+              </div>
+            </div>
+          </div>
+          <div className="quiz-summary-actions">
+            {quizStats.wrong > 0 && (
+              <Magnet strength={0.16}>
+                <button
+                  type="button"
+                  className="btn-primary"
+                  onClick={() => onSetFilterStatus('wrongQuiz')}
+                >
+                  <AlertCircle size={15} strokeWidth={2.2} />
+                  <span>进入错题回顾 ({quizStats.wrongExIds.size} 题)</span>
+                </button>
+              </Magnet>
+            )}
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => onResetChapterObjectiveAnswers(chapter)}
+            >
+              <RotateCcw size={14} strokeWidth={2} />
+              <span>重置本章客观题</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      <div className="filter-bar glass-card">
         <div className="filter-pills">
           <button
             type="button"
@@ -383,6 +595,15 @@ export default function ExercisesStage({
           >
             已吃透 ({counts.mastered})
           </button>
+          {counts.wrongQuiz > 0 && (
+            <button
+              type="button"
+              className={`filter-pill ${state.filterStatus === 'wrongQuiz' ? 'is-active' : ''}`}
+              onClick={() => onSetFilterStatus('wrongQuiz')}
+            >
+              错题回顾 ({counts.wrongQuiz})
+            </button>
+          )}
           {counts.errata > 0 && (
             <button
               type="button"
@@ -420,18 +641,20 @@ export default function ExercisesStage({
 
       {filtered.length > 0 ? (
         <div className="exercise-list">
-          {filtered.map((ex) => (
-            <ExerciseCard
-              key={ex.id}
-              chapter={chapter}
-              ex={ex}
-              state={state}
-              onSetMastery={onSetMastery}
-              onBackToSection={onBackToSection}
-              onSubChoice={onSubChoice}
-              onFillToggle={onFillToggle}
-              onDraftChange={onDraftChange}
-            />
+          {filtered.map((ex, idx) => (
+            <ScrollReveal key={ex.id} delay={Math.min(idx, 5) * 40}>
+              <ExerciseCard
+                chapter={chapter}
+                ex={ex}
+                state={state}
+                onSetMastery={onSetMastery}
+                onBackToSection={onBackToSection}
+                onSubChoice={onSubChoice}
+                onCommitMulti={onCommitMulti}
+                onFillToggle={onFillToggle}
+                onDraftChange={onDraftChange}
+              />
+            </ScrollReveal>
           ))}
         </div>
       ) : (
@@ -442,6 +665,6 @@ export default function ExercisesStage({
           </button>
         </div>
       )}
-    </>
+    </div>
   );
 }

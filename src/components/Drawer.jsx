@@ -1,8 +1,10 @@
 import { useState } from 'react';
+import { Download, Trash2, Upload, X } from 'lucide-react';
 
-const html = (str) => ({ __html: str || '' });
+import { chemHtml as html, ChemText, useKatexReady } from '../utils/katex';
 
 export default function Drawer({ mode, chapter, state, onClose, onImportState, onResetAll }) {
+  useKatexReady();
   const [backupMsg, setBackupMsg] = useState({ text: '', isErr: false });
 
   const isOpen = mode === 'appendix' || mode === 'backup';
@@ -49,8 +51,9 @@ export default function Drawer({ mode, chapter, state, onClose, onImportState, o
       <aside className={`drawer-panel ${isOpen ? 'is-open' : ''}`} aria-label="辅助抽屉">
         <div className="drawer-head">
           <h2 style={{ fontSize: 18 }}>{title}</h2>
-          <button type="button" className="icon-btn" onClick={onClose}>
-            关闭
+          <button type="button" className="icon-btn" onClick={onClose} aria-label="关闭抽屉">
+            <X size={16} strokeWidth={2} />
+            <span>关闭</span>
           </button>
         </div>
         <div className="drawer-body">
@@ -58,7 +61,7 @@ export default function Drawer({ mode, chapter, state, onClose, onImportState, o
             <>
               <p style={{ fontSize: 14, color: 'var(--ink-2)', marginBottom: 12 }}>
                 以下数据核对自《普通化学（第七版）》书末附录 3 至 8（P360 至 P368），专供{' '}
-                <strong>{chapter.title}</strong> 做题查表使用。
+                <strong style={{ color: 'var(--ink-1)' }}>{chapter.title}</strong> 做题查表使用。
               </p>
               {(chapter.appendixRefs || []).length > 0 ? (
                 <table className="appendix-table">
@@ -72,7 +75,7 @@ export default function Drawer({ mode, chapter, state, onClose, onImportState, o
                     {chapter.appendixRefs.map((r, i) => (
                       <tr key={i}>
                         <td>
-                          <strong dangerouslySetInnerHTML={html(r.name)} />
+                          <strong style={{ color: 'var(--ink-1)' }} dangerouslySetInnerHTML={html(r.name)} />
                         </td>
                         <td
                           style={{ fontFamily: 'var(--font-mono)' }}
@@ -84,30 +87,29 @@ export default function Drawer({ mode, chapter, state, onClose, onImportState, o
                 </table>
               ) : (
                 <p style={{ fontSize: 14, color: 'var(--ink-3)' }}>
-                  本章主要考察结构规律与定性推理，基本常数 R = 8.3145 J·mol<sup>−1</sup>·K
-                  <sup>−1</sup>，F = 96485 C·mol<sup>−1</sup>。
+                  <ChemText text="本章主要考察结构规律与定性推理，基本常数 $R = 8.3145\ \mathrm{J\cdot mol^{-1}\cdot K^{-1}}$，$F = 96485\ \mathrm{C\cdot mol^{-1}}$。" />
                 </p>
               )}
               <div
                 style={{
                   marginTop: 16,
-                  padding: 12,
-                  borderRadius: 6,
-                  background: 'var(--bg-note)',
+                  padding: 14,
+                  borderRadius: 14,
+                  background: 'var(--glass-formula)',
+                  border: '1px solid var(--border-indigo)',
                   fontSize: 13,
                   color: 'var(--ink-2)',
                 }}
               >
-                <strong>常用基本常数（附录 2）：</strong>
+                <strong style={{ color: 'var(--ink-1)' }}>常用基本常数（附录 2）：</strong>
                 <br />
-                R = 8.3145 J·mol<sup>−1</sup>·K<sup>−1</sup>
+                <ChemText text="$R = 8.3145\ \mathrm{J\cdot mol^{-1}\cdot K^{-1}}$" />
                 <br />
-                F = 96485 C·mol<sup>−1</sup>
+                <ChemText text="$F = 96485\ \mathrm{C\cdot mol^{-1}}$" />
                 <br />
-                RT ln 10 / F (298.15 K) = 0.05916 V
+                <ChemText text="$\dfrac{RT\ln 10}{F}\ (298.15\ \mathrm{K}) = 0.05916\ \mathrm{V}$" />
                 <br />
-                标准态：p<sup>⊖</sup> = 100 kPa，c<sup>⊖</sup> = 1 mol·dm<sup>−3</sup>，T =
-                298.15 K
+                <ChemText text="标准态：$p^{\ominus} = 100\ \mathrm{kPa}$，$c^{\ominus} = 1\ \mathrm{mol\cdot dm^{-3}}$，$T = 298.15\ \mathrm{K}$" />
               </div>
             </>
           )}
@@ -120,10 +122,12 @@ export default function Drawer({ mode, chapter, state, onClose, onImportState, o
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 <button type="button" className="btn-primary" onClick={handleExport}>
-                  导出学习记录 JSON 文件
+                  <Download size={15} strokeWidth={2} />
+                  <span>导出学习记录 JSON 文件</span>
                 </button>
                 <label className="btn-secondary" style={{ justifyContent: 'center', cursor: 'pointer' }}>
-                  导入已有 JSON 备份文件
+                  <Upload size={15} strokeWidth={2} />
+                  <span>导入已有 JSON 备份文件</span>
                   <input
                     type="file"
                     accept=".json"
@@ -131,14 +135,15 @@ export default function Drawer({ mode, chapter, state, onClose, onImportState, o
                     onChange={handleImport}
                   />
                 </label>
-                <hr style={{ border: 'none', borderTop: '1px solid var(--line-1)', margin: '8px 0' }} />
+                <hr style={{ border: 'none', borderTop: '1px solid var(--border-subtle)', margin: '8px 0' }} />
                 <button
                   type="button"
                   className="btn-secondary"
-                  style={{ color: 'var(--accent-red)', borderColor: 'var(--line-red)' }}
+                  style={{ color: 'var(--err-text)', borderColor: 'var(--err-border)' }}
                   onClick={handleReset}
                 >
-                  清空全部本地学习记录
+                  <Trash2 size={15} strokeWidth={2} />
+                  <span>清空全部本地学习记录</span>
                 </button>
               </div>
               {backupMsg.text && (
@@ -146,7 +151,7 @@ export default function Drawer({ mode, chapter, state, onClose, onImportState, o
                   style={{
                     marginTop: 12,
                     fontSize: 13,
-                    color: backupMsg.isErr ? 'var(--accent-red)' : 'var(--accent-jade)',
+                    color: backupMsg.isErr ? 'var(--err-text)' : 'var(--ok-text)',
                   }}
                 >
                   {backupMsg.text}

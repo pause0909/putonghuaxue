@@ -1,4 +1,18 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  AlertCircle,
+  ArrowRight,
+  Atom,
+  BookOpen,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  FlaskConical,
+  GraduationCap,
+  Layers,
+  Play,
+  Target,
+} from 'lucide-react';
 import courseData from './data/courseData.json';
 import {
   STORAGE_KEY,
@@ -6,55 +20,122 @@ import {
   getMastery,
   isExampleDone,
   loadInitialState,
+  normalizeChoice,
 } from './utils/storage';
-import AmbientBackdrop from './components/reactbits/AmbientBackdrop';
+import AuroraBackground from './components/reactbits/AuroraBackground';
 import BlurText from './components/reactbits/BlurText';
-import ClickSpark from './components/reactbits/ClickSpark';
+import GradientText from './components/reactbits/GradientText';
 import SpotlightCard from './components/reactbits/SpotlightCard';
+import CountUp from './components/reactbits/CountUp';
+import ScrollReveal from './components/reactbits/ScrollReveal';
+import Magnet from './components/reactbits/Magnet';
+import TopNav from './components/TopNav';
 import Mol3DLab from './components/mol3d/Mol3DLab';
 import TocStage from './components/TocStage';
 import ExamplesStage from './components/ExamplesStage';
 import ExercisesStage from './components/ExercisesStage';
+import QuizMode from './components/QuizMode';
+import WrongBookView from './components/WrongBookView';
 import Drawer from './components/Drawer';
+import { ChemText } from './utils/katex';
 
 export default function App() {
   const [state, setState] = useState(() => loadInitialState(courseData));
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
-  const [drawerMode, setDrawerMode] = useState(null); // null | 'appendix' | 'backup'
+  // Layered navigation: 'home' | 'chapter' | 'mol3d' | 'quiz' | 'wrongbook'
+  const [view, setView] = useState('home');
+  const [historyStack, setHistoryStack] = useState([]);
+  // Single-open accordion memory per chapter: { [chapterId]: secId | '__examples__' | null }
+  const [expandedByChapter, setExpandedByChapter] = useState({});
+  // Inner tab per section when expanded: 'notes' | 'exercises'
+  const [sectionTab, setSectionTab] = useState('notes');
+  const [quizInit, setQuizInit] = useState({ chapterId: null, mode: 'objective' });
+  const [drawerMode, setDrawerMode] = useState(null);
   const [highlightedSecId, setHighlightedSecId] = useState(null);
+
+  const scrollMemoryRef = useRef({});
 
   const chapter = useMemo(
     () => courseData.find((c) => c.id === state.chapterId) || courseData[0],
     [state.chapterId]
   );
 
-  // Persist to localStorage (same key as legacy page)
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
-      // ignore storage quota / private mode
+      // ignore
     }
   }, [state]);
 
-  // Sync URL hash
-  useEffect(() => {
-    const h =
-      `#${state.chapterId}/${state.stage}` +
-      (state.selectedExerciseId ? `/${state.selectedExerciseId}` : '');
-    if (window.location.hash !== h) {
-      window.history.replaceState(null, '', h);
-    }
-  }, [state.chapterId, state.stage, state.selectedExerciseId]);
+  const currentViewKey = view === 'chapter' ? `chapter:${state.chapterId}` : view;
 
-  const totals = useMemo(() => {
+  const navigateTo = (nextView, opts = {}) => {
+    scrollMemoryRef.current[currentViewKey] = window.scrollY;
+    setHistoryStack((prev) => [
+      ...prev,
+      { view, chapterId: state.chapterId, scrollY: window.scrollY },
+    ]);
+    if (opts.chapterId) {
+      setState((prev) => ({ ...prev, chapterId: opts.chapterId }));
+    }
+    if (opts.expandKey !== undefined && (opts.chapterId || state.chapterId)) {
+      const cid = opts.chapterId || state.chapterId;
+      setExpandedByChapter((prev) => ({ ...prev, [cid]: opts.expandKey }));
+    }
+    if (opts.secTab) setSectionTab(opts.secTab);
+    if (opts.quizInit) setQuizInit(opts.quizInit);
+    setView(nextView);
+
+    if (opts.scrollTargetId) {
+      setTimeout(() => {
+        const el = document.getElementById(opts.scrollTargetId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    } else {
+      requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }));
+    }
+  };
+
+  const navigateBack = () => {
+    scrollMemoryRef.current[currentViewKey] = window.scrollY;
+    setHistoryStack((prev) => {
+      if (prev.length === 0) {
+        setView('home');
+        const y = scrollMemoryRef.current.home || 0;
+        requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'auto' }));
+        return [];
+      }
+      const last = prev[prev.length - 1];
+      if (last.chapterId) {
+        setState((s) => ({ ...s, chapterId: last.chapterId }));
+      }
+      setView(last.view);
+      requestAnimationFrame(() =>
+        window.scrollTo({ top: last.scrollY ?? 0, behavior: 'auto' })
+      );
+      return prev.slice(0, -1);
+    });
+  };
+
+  const jumpHome = () => {
+    scrollMemoryRef.current[currentViewKey] = window.scrollY;
+    setHistoryStack([]);
+    setView('home');
+    const y = scrollMemoryRef.current.home || 0;
+    requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'auto' }));
+  };
+
+  // Compute global stats & wrong keys set
+  const { totals, wrongKeysSet, wrongBookCount } = useMemo(() => {
     let totalEx = 0;
     let totalMastered = 0;
     let totalToc = 0;
     let totalTocDone = 0;
     let totalWorked = 0;
     let totalWorkedDone = 0;
+    const wrongKeys = new Set();
+    const wrongExSet = new Set();
+
     courseData.forEach((c) => {
       totalEx += c.exercises.length;
       totalMastered += c.exercises.filter((e) => getMastery(state, e.id) === 'mastered').length;
@@ -62,64 +143,39 @@ export default function App() {
       totalTocDone += c.tocSections.filter((s) => state.tocDone?.[s.id]).length;
       totalWorked += c.workedExamples.length;
       totalWorkedDone += c.workedExamples.filter((e) => isExampleDone(state, e)).length;
+
+      c.exercises.forEach((ex) => {
+        if (getMastery(state, ex.id) === 'stuck') wrongExSet.add(ex.id);
+        if (ex.subItems && (ex.type === 'tf_group' || ex.type === 'mcq_group')) {
+          ex.subItems.forEach((sub, idx) => {
+            const key = `${ex.id}_${idx}`;
+            const picked = state.subAnswers?.[key];
+            if (picked === undefined || picked === null) return;
+            if (Array.isArray(sub.answer)) {
+              if (!picked.locked) return;
+              const pArr = [...(picked.selected || [])].map(normalizeChoice).sort().join(',');
+              const aArr = [...sub.answer].map(normalizeChoice).sort().join(',');
+              if (pArr !== aArr) {
+                wrongKeys.add(key);
+                wrongExSet.add(ex.id);
+              }
+            } else if (normalizeChoice(picked) !== normalizeChoice(sub.answer)) {
+              wrongKeys.add(key);
+              wrongExSet.add(ex.id);
+            }
+          });
+        }
+      });
     });
-    return { totalEx, totalMastered, totalToc, totalTocDone, totalWorked, totalWorkedDone };
+
+    return {
+      totals: { totalEx, totalMastered, totalToc, totalTocDone, totalWorked, totalWorkedDone },
+      wrongKeysSet: wrongKeys,
+      wrongBookCount: wrongExSet.size,
+    };
   }, [state]);
 
-  const chapterStats = useMemo(() => {
-    const tocDoneCount = chapter.tocSections.filter((s) => state.tocDone?.[s.id]).length;
-    const exDoneCount = chapter.workedExamples.filter((e) => isExampleDone(state, e)).length;
-    const masteredCount = chapter.exercises.filter(
-      (e) => getMastery(state, e.id) === 'mastered'
-    ).length;
-    const stuckCount = chapter.exercises.filter((e) => getMastery(state, e.id) === 'stuck').length;
-    return { tocDoneCount, exDoneCount, masteredCount, stuckCount };
-  }, [chapter, state]);
-
-  const handleToggleSidebar = () => {
-    if (window.innerWidth <= 960) {
-      setMobileSidebarOpen((v) => !v);
-    } else {
-      setSidebarCollapsed((v) => !v);
-    }
-  };
-
-  const scrollToElement = (id, highlightSec = null) => {
-    setTimeout(() => {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if (highlightSec) {
-        setHighlightedSecId(highlightSec);
-        setTimeout(() => setHighlightedSecId(null), 1600);
-      }
-    }, 60);
-  };
-
-  const handleJumpSection = (chId, secId) => {
-    setState((prev) => ({
-      ...prev,
-      chapterId: chId,
-      stage: 'toc',
-      selectedExerciseId: null,
-    }));
-    setMobileSidebarOpen(false);
-    scrollToElement(`sec-card-${secId}`, secId);
-  };
-
-  const handleJumpExercise = (chId, exId) => {
-    setState((prev) => ({
-      ...prev,
-      chapterId: chId,
-      stage: 'exercises',
-      filterStatus: 'all',
-      filterSection: 'all',
-      searchQuery: '',
-      selectedExerciseId: exId,
-    }));
-    setMobileSidebarOpen(false);
-    scrollToElement(`ex-card-${exId}`);
-  };
-
+  // Handlers shared with stage components
   const handleToggleToc = (secId) => {
     setState((prev) => ({
       ...prev,
@@ -137,18 +193,16 @@ export default function App() {
   const handlePickOption = (recKey, variant, sIdx, oIdx) => {
     setState((prev) => {
       const prevRec = prev.exampleProgress?.[recKey] || { unlocked: 0, solved: {}, picked: {} };
-      const picked = { ...prevRec.picked, [sIdx]: oIdx };
-      const solved = { ...prevRec.solved };
-      let unlocked = prevRec.unlocked || 0;
-      if (oIdx === variant.steps[sIdx].correctIndex) {
-        solved[sIdx] = true;
-        unlocked = Math.max(unlocked, sIdx + 1);
-      }
+      if (prevRec.picked?.[sIdx] !== undefined) return prev;
       return {
         ...prev,
         exampleProgress: {
           ...prev.exampleProgress,
-          [recKey]: { unlocked, solved, picked },
+          [recKey]: {
+            unlocked: Math.max(prevRec.unlocked || 0, sIdx + 1),
+            solved: { ...prevRec.solved, [sIdx]: true },
+            picked: { ...prevRec.picked, [sIdx]: oIdx },
+          },
         },
       };
     });
@@ -184,16 +238,44 @@ export default function App() {
     setState((prev) => {
       const nextSub = { ...prev.subAnswers };
       if (isMulti) {
-        const cur = Array.isArray(nextSub[key]) ? [...nextSub[key]] : [];
+        const curObj =
+          nextSub[key] && typeof nextSub[key] === 'object' && !Array.isArray(nextSub[key])
+            ? nextSub[key]
+            : { selected: [], locked: false };
+        if (curObj.locked) return prev;
+        const cur = [...(curObj.selected || [])];
         const i = cur.indexOf(val);
         if (i >= 0) cur.splice(i, 1);
         else cur.push(val);
-        if (cur.length) nextSub[key] = cur;
-        else delete nextSub[key];
+        nextSub[key] = { selected: cur, locked: false };
       } else {
+        if (nextSub[key] !== undefined) return prev;
         nextSub[key] = val;
       }
       return { ...prev, subAnswers: nextSub };
+    });
+  };
+
+  const handleCommitMulti = (key) => {
+    setState((prev) => {
+      const curObj = prev.subAnswers?.[key];
+      if (!curObj || curObj.locked || !(curObj.selected || []).length) return prev;
+      return {
+        ...prev,
+        subAnswers: { ...prev.subAnswers, [key]: { ...curObj, locked: true } },
+      };
+    });
+  };
+
+  const handleResetChapterObjectiveAnswers = (ch) => {
+    setState((prev) => {
+      const nextSub = { ...prev.subAnswers };
+      ch.exercises.forEach((ex) => {
+        if (ex.subItems && (ex.type === 'tf_group' || ex.type === 'mcq_group')) {
+          ex.subItems.forEach((_, idx) => delete nextSub[`${ex.id}_${idx}`]);
+        }
+      });
+      return { ...prev, subAnswers: nextSub, filterStatus: 'all' };
     });
   };
 
@@ -211,476 +293,609 @@ export default function App() {
     }));
   };
 
-  const chaptersToShow = state.sidebarAllChapters ? courseData : [chapter];
-  const totalRatio = totals.totalEx ? totals.totalMastered / totals.totalEx : 0;
+  const handleRecordQuizAnswer = (q, optKey) => {
+    if (q.kind === 'exercise') {
+      setState((prev) => ({
+        ...prev,
+        subAnswers: { ...prev.subAnswers, [q.id]: optKey },
+      }));
+    }
+  };
+
+  const handleSearchSelect = (item) => {
+    if (item.kind === 'section') {
+      navigateTo('chapter', {
+        chapterId: item.chId,
+        expandKey: item.secId,
+        secTab: 'notes',
+        scrollTargetId: `acc-${item.secId}`,
+      });
+      setHighlightedSecId(item.secId);
+      setTimeout(() => setHighlightedSecId(null), 1600);
+    } else if (item.kind === 'example') {
+      setState((prev) => ({
+        ...prev,
+        activeExampleIdx: { ...prev.activeExampleIdx, [item.chId]: item.exIdx },
+      }));
+      navigateTo('chapter', {
+        chapterId: item.chId,
+        expandKey: '__examples__',
+        scrollTargetId: 'acc-__examples__',
+      });
+    } else if (item.kind === 'exercise') {
+      navigateTo('chapter', {
+        chapterId: item.chId,
+        expandKey: item.secId,
+        secTab: 'exercises',
+        scrollTargetId: `ex-card-${item.exId}`,
+      });
+    }
+  };
+
+  const expandedKey = expandedByChapter[chapter.id] || null;
+  const activeExpandedSection =
+    view === 'chapter' && expandedKey && expandedKey !== '__examples__'
+      ? chapter.tocSections.find((s) => s.id === expandedKey)
+      : null;
+
+  // Build Breadcrumbs
+  const breadcrumbs = useMemo(() => {
+    const list = [{ label: '总览', onClick: view === 'home' ? null : jumpHome }];
+    if (view === 'chapter') {
+      list.push({
+        label: chapter.title,
+        onClick: expandedKey
+          ? () => setExpandedByChapter((prev) => ({ ...prev, [chapter.id]: null }))
+          : null,
+      });
+      if (expandedKey === '__examples__') {
+        list.push({ label: '典型母题带做' });
+      } else if (activeExpandedSection) {
+        list.push({ label: `${activeExpandedSection.code} ${activeExpandedSection.title}` });
+      }
+    } else if (view === 'mol3d') {
+      list.push({ label: '3D 分子实验室' });
+    } else if (view === 'quiz') {
+      list.push({ label: '一题一屏做题模式' });
+    } else if (view === 'wrongbook') {
+      list.push({ label: '错题本' });
+    }
+    return list;
+  }, [view, chapter, expandedKey, activeExpandedSection]);
+
+  const overallRatio = totals.totalEx ? totals.totalMastered / totals.totalEx : 0;
 
   return (
     <>
-      <AmbientBackdrop variant="paper" />
-      <ClickSpark sparkColor="#234D7B" className="pt-shell">
-        <header className="topbar">
-          <div className="topbar-inner">
-            <div className="brand-group">
-              <button
-                type="button"
-                className="icon-btn"
-                id="btnToggleSidebar"
-                aria-label="折叠或展开目录栏"
-                title="切换左侧批注目录"
-                onClick={handleToggleSidebar}
-              >
-                <svg
-                  aria-hidden="true"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                >
-                  <line x1="3" y1="6" x2="21" y2="6" />
-                  <line x1="3" y1="12" x2="21" y2="12" />
-                  <line x1="3" y1="18" x2="21" y2="18" />
-                </svg>
-                <span>目录</span>
-              </button>
-              <div className="brand-title">
-                <span>普通化学精讲手账</span>
-                <span className="brand-sub">浙大第七版（第 1 至 5 章全习题）</span>
-              </div>
-            </div>
+      <AuroraBackground theme="indigo" />
+      <div className="pt-shell">
+        <TopNav
+          courseData={courseData}
+          breadcrumbs={breadcrumbs}
+          canGoBack={view !== 'home'}
+          onGoBack={navigateBack}
+          onSelectResult={handleSearchSelect}
+          onOpenAppendix={() => setDrawerMode('appendix')}
+          onOpenBackup={() => setDrawerMode('backup')}
+        />
 
-            <nav className="chapter-tabs" id="chapterTabs" aria-label="章节切换">
-              {courseData.map((ch) => {
-                const mastered = ch.exercises.filter(
-                  (e) => getMastery(state, e.id) === 'mastered'
-                ).length;
-                const active = ch.id === state.chapterId;
-                const shortName = ch.title.replace(/^第\s*\d+\s*章\s*/, '');
-                return (
-                  <button
-                    key={ch.id}
-                    type="button"
-                    className={`ch-tab ${active ? 'is-active' : ''}`}
-                    onClick={() => {
-                      setState((prev) => ({
-                        ...prev,
-                        chapterId: ch.id,
-                        filterSection: 'all',
-                        selectedExerciseId: null,
-                      }));
-                      window.scrollTo({ top: 0, behavior: 'auto' });
-                    }}
-                  >
-                    <span>
-                      {ch.number} {shortName}
-                    </span>
-                    <span className="ch-count num-tab">
-                      {mastered}/{ch.exercises.length}
-                    </span>
-                  </button>
-                );
-              })}
-            </nav>
+        <main className="layered-main">
+          {/* ========== VIEW 1: HOME OVERVIEW (Clean Cards Only, No Text Wall) ========== */}
+          {view === 'home' && (
+            <div className="home-view rb-page-enter" key="view-home">
+              <section className="home-hero">
+                <div className="home-eyebrow">
+                  <FlaskConical size={14} strokeWidth={2} />
+                  <span>浙大《普通化学》第七版 · 第 1—5 章交互复习系统</span>
+                </div>
+                <h1 className="home-title">
+                  <BlurText text="普通化学" stepDelay={30} />{' '}
+                  <GradientText variant="indigo">
+                    <BlurText text="精讲手账" stepDelay={34} />
+                  </GradientText>
+                </h1>
+                <p className="home-subtitle">
+                  按章节逐节攻克核心概念、带做母题与全部 109 道课后原题，或随时切换沉浸刷题与 3D 空间构型。
+                </p>
 
-            <div className="topbar-actions">
-              <button
-                type="button"
-                className="icon-btn"
-                id="btnAppendix"
-                title="查看教材书末附录常数"
-                onClick={() => setDrawerMode('appendix')}
-              >
-                <svg
-                  aria-hidden="true"
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-                </svg>
-                <span>附录常数</span>
-              </button>
-              <button
-                type="button"
-                className="icon-btn"
-                id="btnBackup"
-                title="导出或导入本地学习进度"
-                onClick={() => setDrawerMode('backup')}
-              >
-                <svg
-                  aria-hidden="true"
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span>进度备份</span>
-              </button>
-            </div>
-          </div>
-        </header>
-
-        <Mol3DLab spotlightColor="rgba(35, 77, 123, 0.08)" />
-
-        <div className={`workbench ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`} id="workbench">
-          <aside
-            className={`sidebar ${mobileSidebarOpen ? 'mobile-open' : ''}`}
-            id="sidebar"
-            aria-label="总目录批注与题号导航"
-          >
-            <div className="sidebar-head">
-              <h2 id="sidebarTitle">
-                {state.sidebarAllChapters ? '前五章总目录全景' : `第 ${chapter.number} 章批注目录`}
-              </h2>
-              <button
-                type="button"
-                className="sidebar-scope-btn"
-                id="btnSidebarScope"
-                onClick={() =>
-                  setState((prev) => ({
-                    ...prev,
-                    sidebarAllChapters: !prev.sidebarAllChapters,
-                  }))
-                }
-              >
-                {state.sidebarAllChapters ? '只看本章目录' : '看全五章总目'}
-              </button>
-            </div>
-
-            <div className="toc-tree-list" id="tocTree">
-              {chaptersToShow.map((c) => (
-                <div key={c.id}>
-                  {state.sidebarAllChapters && (
-                    <div
-                      style={{
-                        fontFamily: 'var(--font-serif)',
-                        fontWeight: 700,
-                        fontSize: 13,
-                        color: 'var(--accent-indigo)',
-                        margin: '8px 0 4px',
-                      }}
-                    >
-                      {c.title}（习题 {c.exercisePageRange}）
+                <div className="home-stat-strip glass-card">
+                  <div className="home-stat-item">
+                    <span>总掌握进度</span>
+                    <strong>
+                      <CountUp to={totals.totalMastered} /> / {totals.totalEx} 题
+                    </strong>
+                  </div>
+                  <div className="home-stat-item">
+                    <span>批注目录</span>
+                    <strong>
+                      <CountUp to={totals.totalTocDone} /> / {totals.totalToc} 节
+                    </strong>
+                  </div>
+                  <div className="home-stat-item">
+                    <span>带做母题</span>
+                    <strong>
+                      <CountUp to={totals.totalWorkedDone} /> / {totals.totalWorked} 道
+                    </strong>
+                  </div>
+                  <div className="quiz-track-wrap">
+                    <div className="quiz-track">
+                      <div className="quiz-fill" style={{ transform: `scaleX(${overallRatio})` }} />
                     </div>
-                  )}
-                  {c.tocSections.map((sec) => {
-                    const done = Boolean(state.tocDone?.[sec.id]);
-                    const linked = sec.linkedExercises || [];
-                    const mCount = linked.filter(
-                      (id) => getMastery(state, id) === 'mastered'
+                  </div>
+                </div>
+              </section>
+
+              {/* Feature Entry Cards */}
+              <section className="home-section">
+                <div className="home-section-head">
+                  <h2>快捷功能入口</h2>
+                  <span>交互工具与专项训练</span>
+                </div>
+                <div className="entry-cards-grid">
+                  <ScrollReveal delay={0}>
+                    <SpotlightCard
+                      as="button"
+                      type="button"
+                      className="entry-card glass-card glass-card-hover"
+                      spotlightColor="rgba(129, 140, 248, 0.20)"
+                      onClick={() => navigateTo('mol3d')}
+                    >
+                      <div className="entry-card-top">
+                        <span className="mol3d-icon-badge" aria-hidden="true">
+                          <Atom size={20} strokeWidth={2} />
+                        </span>
+                        <ArrowRight size={17} strokeWidth={2} className="entry-arrow" />
+                      </div>
+                      <h3>3D 分子实验室</h3>
+                      <p>7 种 VSEPR 典型分子球棍模型，支持拖动旋转、缩放与杂化对照。</p>
+                    </SpotlightCard>
+                  </ScrollReveal>
+
+                  <ScrollReveal delay={60}>
+                    <SpotlightCard
+                      as="button"
+                      type="button"
+                      className="entry-card glass-card glass-card-hover"
+                      spotlightColor="rgba(236, 72, 153, 0.20)"
+                      onClick={() =>
+                        navigateTo('quiz', {
+                          quizInit: { chapterId: null, mode: 'objective' },
+                        })
+                      }
+                    >
+                      <div className="entry-card-top">
+                        <span className="mol3d-icon-badge" aria-hidden="true">
+                          <Target size={20} strokeWidth={2} />
+                        </span>
+                        <ArrowRight size={17} strokeWidth={2} className="entry-arrow" />
+                      </div>
+                      <h3>一题一屏刷题模式</h3>
+                      <p>自选章节与题量，即选即锁、红绿判分与解析滑出，顶部实时进度条。</p>
+                    </SpotlightCard>
+                  </ScrollReveal>
+
+                  <ScrollReveal delay={120}>
+                    <SpotlightCard
+                      as="button"
+                      type="button"
+                      className="entry-card glass-card glass-card-hover"
+                      spotlightColor="rgba(244, 63, 94, 0.20)"
+                      onClick={() => navigateTo('wrongbook')}
+                    >
+                      <div className="entry-card-top">
+                        <span
+                          className="mol3d-icon-badge"
+                          style={{
+                            background: 'linear-gradient(135deg, #e11d48 0%, #f43f5e 100%)',
+                          }}
+                          aria-hidden="true"
+                        >
+                          <AlertCircle size={20} strokeWidth={2} />
+                        </span>
+                        <span className="entry-count-badge num-tab">
+                          <CountUp to={wrongBookCount} /> 题
+                        </span>
+                      </div>
+                      <h3>错题本与卡壳题</h3>
+                      <p>自动收录答错与标卡壳题目，支持定位原节或一键开启错题复测。</p>
+                    </SpotlightCard>
+                  </ScrollReveal>
+                </div>
+              </section>
+
+              {/* Chapter Cards Grid */}
+              <section className="home-section">
+                <div className="home-section-head">
+                  <h2>教材章节总览</h2>
+                  <span>点击任意章节进入子目录</span>
+                </div>
+                <div className="chapter-cards-grid">
+                  {courseData.map((ch, idx) => {
+                    const conceptCount = ch.tocSections.reduce(
+                      (a, s) => a + (s.concepts?.length || 0),
+                      0
+                    );
+                    const mastered = ch.exercises.filter(
+                      (e) => getMastery(state, e.id) === 'mastered'
                     ).length;
+                    const ratio = ch.exercises.length ? mastered / ch.exercises.length : 0;
+                    const shortName = ch.title.replace(/^第\s*\d+\s*章\s*/, '');
+
                     return (
-                      <div key={sec.id} className={`toc-tree-item ${done ? 'is-done' : ''}`}>
-                        <div className="toc-tree-top">
-                          <button
-                            type="button"
-                            className="toc-tree-link"
-                            onClick={() => handleJumpSection(c.id, sec.id)}
-                          >
-                            {sec.code} {sec.title}
-                          </button>
-                          <button
-                            type="button"
-                            className={`toc-check-mini ${done ? 'is-done' : ''}`}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleToggleToc(sec.id);
-                            }}
-                          >
-                            {done ? '已懂' : '未标记'}
-                          </button>
-                        </div>
-                        {(sec.subsections || []).length > 0 && (
-                          <div className="toc-subs">
-                            {sec.subsections.map((sub) => (
-                              <div className="toc-sub-line" key={sub.code}>
-                                <span>
-                                  {sub.code} {sub.title}
-                                </span>
-                                <span className="num-tab">{sub.page}</span>
+                      <ScrollReveal key={ch.id} delay={idx * 45}>
+                        <SpotlightCard
+                          as="button"
+                          type="button"
+                          className="chapter-card glass-card glass-card-hover"
+                          spotlightColor="rgba(129, 140, 248, 0.18)"
+                          onClick={() => navigateTo('chapter', { chapterId: ch.id })}
+                        >
+                          <div className="chapter-card-top">
+                            <span className="chapter-num-pill num-tab">
+                              CHAPTER 0{ch.number}
+                            </span>
+                            <span className="chapter-page-pill num-tab">{ch.pageRange}</span>
+                          </div>
+
+                          <h3 className="chapter-card-title">{shortName}</h3>
+
+                          <div className="chapter-card-metrics">
+                            <span className="meta-chip">
+                              <Layers size={12} strokeWidth={2} />
+                              <span>
+                                {ch.tocSections.length} 节 · {conceptCount} 知识点
+                              </span>
+                            </span>
+                            <span className="meta-chip">
+                              <GraduationCap size={12} strokeWidth={2} />
+                              <span>
+                                {ch.workedExamples.length} 母题 · {ch.exercises.length} 习题
+                              </span>
+                            </span>
+                          </div>
+
+                          <div className="chapter-card-progress">
+                            <div className="chapter-prog-head">
+                              <span>掌握进度</span>
+                              <strong className="num-tab">
+                                {mastered} / {ch.exercises.length}（{Math.round(ratio * 100)}%）
+                              </strong>
+                            </div>
+                            <div className="quiz-track">
+                              <div className="quiz-fill" style={{ transform: `scaleX(${ratio})` }} />
+                            </div>
+                          </div>
+                        </SpotlightCard>
+                      </ScrollReveal>
+                    );
+                  })}
+                </div>
+              </section>
+            </div>
+          )}
+
+          {/* ========== VIEW 2: CHAPTER SUBDIRECTORY (Single-Open Accordion) ========== */}
+          {view === 'chapter' && (
+            <div className="layered-page rb-page-enter" key={`view-chapter-${chapter.id}`}>
+              <SpotlightCard
+                as="section"
+                className="chapter-hero-compact glass-card"
+                spotlightColor="rgba(236, 72, 153, 0.14)"
+              >
+                <div style={{ minWidth: 0 }}>
+                  <div className="home-eyebrow" style={{ marginBottom: 6 }}>
+                    <BookOpen size={13} strokeWidth={2} />
+                    <span>
+                      教材 {chapter.pageRange} · 课后习题 {chapter.exercisePageRange}（共{' '}
+                      {chapter.exercises.length} 题）
+                    </span>
+                  </div>
+                  <h1>
+                    <GradientText variant="indigo">
+                      <BlurText key={chapter.id} text={chapter.title} stepDelay={26} />
+                    </GradientText>
+                  </h1>
+                  <p style={{ marginTop: 6 }}>
+                    点击下方任意小节展开详细概念、公式与对应习题，同一时间仅展开一节以保持聚焦。
+                  </p>
+                </div>
+                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                  <Magnet strength={0.16}>
+                    <button
+                      type="button"
+                      className="btn-primary"
+                      onClick={() =>
+                        navigateTo('quiz', {
+                          quizInit: { chapterId: chapter.id, mode: 'objective' },
+                        })
+                      }
+                    >
+                      <Play size={15} strokeWidth={2.2} />
+                      <span>本章刷题</span>
+                    </button>
+                  </Magnet>
+                </div>
+              </SpotlightCard>
+
+              <div className="accordion-list">
+                {chapter.tocSections.map((sec, idx) => {
+                  const isOpen = expandedKey === sec.id;
+                  const done = Boolean(state.tocDone?.[sec.id]);
+                  const secExercises = chapter.exercises.filter(
+                    (e) => (e.sectionIds?.[0] || chapter.tocSections[0]?.id) === sec.id
+                  );
+                  const masteredCount = secExercises.filter(
+                    (e) => getMastery(state, e.id) === 'mastered'
+                  ).length;
+                  const miniChapter = { ...chapter, tocSections: [sec], exercises: secExercises };
+
+                  return (
+                    <ScrollReveal key={sec.id} delay={idx * 40}>
+                      <div
+                        id={`acc-${sec.id}`}
+                        className={`accordion-item glass-card ${isOpen ? 'is-open' : ''} ${
+                          highlightedSecId === sec.id ? 'is-highlighted' : ''
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          className="accordion-trigger"
+                          aria-expanded={isOpen}
+                          onClick={() =>
+                            setExpandedByChapter((prev) => ({
+                              ...prev,
+                              [chapter.id]: isOpen ? null : sec.id,
+                            }))
+                          }
+                        >
+                          <div className="acc-left">
+                            <span className={`acc-status-dot ${done ? 'is-done' : ''}`}>
+                              {done ? (
+                                <Check size={13} strokeWidth={2.8} />
+                              ) : (
+                                <span className="num-tab">{sec.code}</span>
+                              )}
+                            </span>
+                            <div className="acc-titles">
+                              <strong>
+                                {sec.code} <ChemText text={sec.title} />
+                              </strong>
+                              <small>
+                                {(sec.concepts || []).length} 核心概念 · {(sec.formulas || []).length}{' '}
+                                公式 · {secExercises.length} 道课后习题（已吃透 {masteredCount}/
+                                {secExercises.length}）
+                              </small>
+                            </div>
+                          </div>
+                          <div className="acc-right">
+                            <span className={`acc-badge ${done ? 'is-done' : ''}`}>
+                              {done ? '已吃透' : '未标记'}
+                            </span>
+                            <ChevronDown size={18} strokeWidth={2} className="acc-chevron" />
+                          </div>
+                        </button>
+
+                        {isOpen && (
+                          <div className="accordion-body rb-page-enter">
+                            <div className="acc-inner-tabs">
+                              <button
+                                type="button"
+                                className={`filter-pill ${sectionTab === 'notes' ? 'is-active' : ''}`}
+                                onClick={() => setSectionTab('notes')}
+                              >
+                                <BookOpen size={14} strokeWidth={2} />
+                                <span>概念与公式批注</span>
+                              </button>
+                              <button
+                                type="button"
+                                className={`filter-pill ${sectionTab === 'exercises' ? 'is-active' : ''}`}
+                                onClick={() => setSectionTab('exercises')}
+                              >
+                                <Target size={14} strokeWidth={2} />
+                                <span>本节习题与解析 ({secExercises.length})</span>
+                              </button>
+                            </div>
+
+                            {sectionTab === 'notes' ? (
+                              <TocStage
+                                chapter={miniChapter}
+                                state={state}
+                                highlightedSecId={highlightedSecId}
+                                onToggleToc={handleToggleToc}
+                                onJumpExercise={(cid, exId) => {
+                                  const targetEx = chapter.exercises.find((x) => x.id === exId);
+                                  const targetSec = targetEx?.sectionIds?.[0] || sec.id;
+                                  setExpandedByChapter((prev) => ({
+                                    ...prev,
+                                    [cid]: targetSec,
+                                  }));
+                                  setSectionTab('exercises');
+                                  setTimeout(() => {
+                                    const el = document.getElementById(`ex-card-${exId}`);
+                                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                  }, 80);
+                                }}
+                                onNextToExamples={() =>
+                                  setExpandedByChapter((prev) => ({
+                                    ...prev,
+                                    [chapter.id]: '__examples__',
+                                  }))
+                                }
+                              />
+                            ) : secExercises.length > 0 ? (
+                              <ExercisesStage
+                                chapter={miniChapter}
+                                state={state}
+                                onSetFilterStatus={(filterStatus) =>
+                                  setState((prev) => ({ ...prev, filterStatus }))
+                                }
+                                onSetFilterSection={() => {}}
+                                onSetSearchQuery={(searchQuery) =>
+                                  setState((prev) => ({ ...prev, searchQuery }))
+                                }
+                                onResetFilters={() =>
+                                  setState((prev) => ({
+                                    ...prev,
+                                    filterStatus: 'all',
+                                    filterSection: 'all',
+                                    searchQuery: '',
+                                  }))
+                                }
+                                onResetChapterObjectiveAnswers={handleResetChapterObjectiveAnswers}
+                                onSetMastery={handleSetMastery}
+                                onBackToSection={() => setSectionTab('notes')}
+                                onSubChoice={handleSubChoice}
+                                onCommitMulti={handleCommitMulti}
+                                onFillToggle={handleFillToggle}
+                                onDraftChange={handleDraftChange}
+                              />
+                            ) : (
+                              <div className="empty-state">
+                                本节侧重背景与定性理解，课后无单独归属习题。
                               </div>
-                            ))}
+                            )}
                           </div>
                         )}
-                        <div className="toc-tree-meta">
-                          <span>{sec.page}</span>
-                          <span className="num-tab">
-                            关联习题 {mCount}/{linked.length} 已吃透
-                          </span>
+                      </div>
+                    </ScrollReveal>
+                  );
+                })}
+
+                {/* Single-open Accordion Entry for Chapter Worked Examples */}
+                <ScrollReveal delay={chapter.tocSections.length * 40}>
+                  <div
+                    id="acc-__examples__"
+                    className={`accordion-item glass-card ${
+                      expandedKey === '__examples__' ? 'is-open' : ''
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      className="accordion-trigger"
+                      aria-expanded={expandedKey === '__examples__'}
+                      onClick={() =>
+                        setExpandedByChapter((prev) => ({
+                          ...prev,
+                          [chapter.id]:
+                            expandedKey === '__examples__' ? null : '__examples__',
+                        }))
+                      }
+                    >
+                      <div className="acc-left">
+                        <span className="acc-status-dot is-accent">
+                          <GraduationCap size={15} strokeWidth={2.2} />
+                        </span>
+                        <div className="acc-titles">
+                          <strong>本章典型母题带做与换数变式</strong>
+                          <small>
+                            {chapter.workedExamples.length} 道高频母题 · 含分步互动引导与通法复盘
+                          </small>
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
-              ))}
+                      <div className="acc-right">
+                        <span className="acc-badge">
+                          已完成 {chapter.workedExamples.filter((e) => isExampleDone(state, e)).length} /{' '}
+                          {chapter.workedExamples.length}
+                        </span>
+                        <ChevronDown size={18} strokeWidth={2} className="acc-chevron" />
+                      </div>
+                    </button>
+
+                    {expandedKey === '__examples__' && (
+                      <div className="accordion-body rb-page-enter">
+                        <ExamplesStage
+                          chapter={chapter}
+                          state={state}
+                          onSelectExample={(chId, i) =>
+                            setState((prev) => ({
+                              ...prev,
+                              activeExampleIdx: { ...prev.activeExampleIdx, [chId]: i },
+                            }))
+                          }
+                          onSelectVariant={(exId, i) =>
+                            setState((prev) => ({
+                              ...prev,
+                              activeVariantIdx: { ...prev.activeVariantIdx, [exId]: i },
+                            }))
+                          }
+                          onPickOption={handlePickOption}
+                          onUnlockAll={handleUnlockAllSteps}
+                          onResetVariant={handleResetVariant}
+                          onJumpExercise={(cid, exId) => {
+                            const targetEx = chapter.exercises.find((x) => x.id === exId);
+                            const targetSec = targetEx?.sectionIds?.[0] || chapter.tocSections[0]?.id;
+                            setExpandedByChapter((prev) => ({ ...prev, [cid]: targetSec }));
+                            setSectionTab('exercises');
+                            setTimeout(() => {
+                              const el = document.getElementById(`ex-card-${exId}`);
+                              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            }, 80);
+                          }}
+                        />
+                      </div>
+                    )}
+                  </div>
+                </ScrollReveal>
+              </div>
             </div>
+          )}
 
-            {!state.sidebarAllChapters && (
-              <div className="matrix-box" id="matrixBox">
-                <div className="matrix-head">
-                  <span>本章课后题号速跳</span>
-                  <span id="matrixSummary" className="num-tab">
-                    {chapterStats.masteredCount}/{chapter.exercises.length} 已吃透
-                  </span>
-                </div>
-                <div className="matrix-grid" id="matrixGrid">
-                  {chapter.exercises.map((ex) => {
-                    const st = getMastery(state, ex.id);
-                    const sel = state.selectedExerciseId === ex.id;
-                    return (
-                      <button
-                        key={ex.id}
-                        type="button"
-                        className={`q-cell st-${st} ${sel ? 'is-selected' : ''}`}
-                        title={`第 ${ex.num} 题 (${ex.page})`}
-                        onClick={() => handleJumpExercise(chapter.id, ex.id)}
-                      >
-                        {ex.num}
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="matrix-legend">
-                  <span className="legend-item">
-                    <span className="legend-swatch" />
-                    未开始
-                  </span>
-                  <span className="legend-item">
-                    <span className="legend-swatch st-stuck" />
-                    卡壳
-                  </span>
-                  <span className="legend-item">
-                    <span className="legend-swatch st-familiar" />
-                    基本会
-                  </span>
-                  <span className="legend-item">
-                    <span className="legend-swatch st-mastered" />
-                    已吃透
-                  </span>
-                </div>
-              </div>
-            )}
-          </aside>
+          {/* ========== VIEW 3: DEDICATED 3D MOLECULAR LAB ========== */}
+          {view === 'mol3d' && (
+            <div className="layered-page rb-page-enter" key="view-mol3d">
+              <Mol3DLab spotlightColor="rgba(129, 140, 248, 0.16)" />
+            </div>
+          )}
 
-          <main className="main-pane" id="mainPane">
-            <SpotlightCard
-              as="section"
-              className="chapter-banner"
-              spotlightColor="rgba(184, 59, 42, 0.07)"
-            >
-              <div className="banner-row">
-                <h1 className="banner-title">
-                  <BlurText key={chapter.id} text={chapter.title} stepDelay={28} />
-                </h1>
-                <span className="banner-pages">
-                  教材 {chapter.pageRange}（课后习题 {chapter.exercisePageRange}，共{' '}
-                  {chapter.exercises.length} 题）
-                </span>
-              </div>
-              <p
-                className="banner-overview"
-                dangerouslySetInnerHTML={{ __html: chapter.overview }}
-              />
-              <div className="banner-route">
-                <strong>通关路线：</strong>
-                <span dangerouslySetInnerHTML={{ __html: chapter.studyOrderHint }} />
-              </div>
-            </SpotlightCard>
+          {/* ========== VIEW 4: ONE-QUESTION-PER-SCREEN QUIZ MODE ========== */}
+          {view === 'quiz' && (
+            <QuizMode
+              key={`quiz-${quizInit.chapterId || 'all'}-${quizInit.mode}`}
+              courseData={courseData}
+              initialChapterId={quizInit.chapterId}
+              initialSourceMode={quizInit.mode}
+              wrongKeysSet={wrongKeysSet}
+              onRecordAnswer={handleRecordQuizAnswer}
+              onOpenWrongBook={() => navigateTo('wrongbook')}
+              onExit={jumpHome}
+            />
+          )}
 
-            <div className="stage-bar" role="tablist" aria-label="学习阶段切换">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={state.stage === 'toc'}
-                className={`stage-btn ${state.stage === 'toc' ? 'is-active' : ''}`}
-                onClick={() =>
-                  setState((prev) => ({ ...prev, stage: 'toc', selectedExerciseId: null }))
-                }
+          {/* ========== VIEW 5: WRONG BOOK ========== */}
+          {view === 'wrongbook' && (
+            <WrongBookView
+              courseData={courseData}
+              state={state}
+              onStartWrongQuiz={() =>
+                navigateTo('quiz', { quizInit: { chapterId: null, mode: 'wrong' } })
+              }
+              onJumpToExercise={(cid, secId, exId) =>
+                navigateTo('chapter', {
+                  chapterId: cid,
+                  expandKey: secId || courseData.find((c) => c.id === cid)?.tocSections[0]?.id,
+                  secTab: 'exercises',
+                  scrollTargetId: `ex-card-${exId}`,
+                })
+              }
+              onMarkMastered={(exId) => handleSetMastery(exId, 'mastered')}
+            />
+          )}
+
+          <div className="pt-footer-credit" style={{ marginTop: 32 }}>
+            <span>普通化学（第七版）前五章分层复习工作台 · 本地进度自动保存</span>
+            <span className="rb-credit">
+              UI 动效参考{' '}
+              <a
+                href="https://github.com/DavidHDev/react-bits"
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <span className="stage-step-label">阶段一（做题前先打底）</span>
-                <span className="stage-title">总目录概念与公式批注</span>
-                <span className="stage-stat num-tab">
-                  已吃透 {chapterStats.tocDoneCount} / {chapter.tocSections.length} 节
-                </span>
-              </button>
-
-              <button
-                type="button"
-                role="tab"
-                aria-selected={state.stage === 'examples'}
-                className={`stage-btn ${state.stage === 'examples' ? 'is-active' : ''}`}
-                onClick={() =>
-                  setState((prev) => ({ ...prev, stage: 'examples', selectedExerciseId: null }))
-                }
-              >
-                <span className="stage-step-label">阶段二（手把手带做几遍）</span>
-                <span className="stage-title">典型例题带做与变式复练</span>
-                <span className="stage-stat num-tab">
-                  已完成 {chapterStats.exDoneCount} / {chapter.workedExamples.length} 道母题
-                </span>
-              </button>
-
-              <button
-                type="button"
-                role="tab"
-                aria-selected={state.stage === 'exercises'}
-                className={`stage-btn ${state.stage === 'exercises' ? 'is-active' : ''}`}
-                onClick={() => setState((prev) => ({ ...prev, stage: 'exercises' }))}
-              >
-                <span className="stage-step-label">阶段三（教材原题全攻克）</span>
-                <span className="stage-title">本章全部课后习题实战</span>
-                <span className="stage-stat num-tab">
-                  已吃透 {chapterStats.masteredCount} / {chapter.exercises.length} 题
-                </span>
-              </button>
-            </div>
-
-            <div id="stageContent">
-              {state.stage === 'toc' && (
-                <TocStage
-                  chapter={chapter}
-                  state={state}
-                  highlightedSecId={highlightedSecId}
-                  onToggleToc={handleToggleToc}
-                  onJumpExercise={handleJumpExercise}
-                  onNextToExamples={() => {
-                    setState((prev) => ({ ...prev, stage: 'examples', selectedExerciseId: null }));
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                />
-              )}
-
-              {state.stage === 'examples' && (
-                <ExamplesStage
-                  chapter={chapter}
-                  state={state}
-                  onSelectExample={(chId, i) =>
-                    setState((prev) => ({
-                      ...prev,
-                      activeExampleIdx: { ...prev.activeExampleIdx, [chId]: i },
-                    }))
-                  }
-                  onSelectVariant={(exId, i) =>
-                    setState((prev) => ({
-                      ...prev,
-                      activeVariantIdx: { ...prev.activeVariantIdx, [exId]: i },
-                    }))
-                  }
-                  onPickOption={handlePickOption}
-                  onUnlockAll={handleUnlockAllSteps}
-                  onResetVariant={handleResetVariant}
-                  onJumpExercise={handleJumpExercise}
-                />
-              )}
-
-              {state.stage === 'exercises' && (
-                <ExercisesStage
-                  chapter={chapter}
-                  state={state}
-                  onSetFilterStatus={(filterStatus) =>
-                    setState((prev) => ({ ...prev, filterStatus }))
-                  }
-                  onSetFilterSection={(filterSection) =>
-                    setState((prev) => ({ ...prev, filterSection }))
-                  }
-                  onSetSearchQuery={(searchQuery) =>
-                    setState((prev) => ({ ...prev, searchQuery }))
-                  }
-                  onResetFilters={() =>
-                    setState((prev) => ({
-                      ...prev,
-                      filterStatus: 'all',
-                      filterSection: 'all',
-                      searchQuery: '',
-                    }))
-                  }
-                  onSetMastery={handleSetMastery}
-                  onBackToSection={(sid) => handleJumpSection(chapter.id, sid)}
-                  onSubChoice={handleSubChoice}
-                  onFillToggle={handleFillToggle}
-                  onDraftChange={handleDraftChange}
-                />
-              )}
-            </div>
-
-            <div className="pt-footer-credit">
-              <span>普通化学（第七版）前五章精讲手账 · 本地进度自动保存</span>
-              <span className="rb-credit">
-                UI 动效参考{' '}
-                <a
-                  href="https://github.com/DavidHDev/react-bits"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  React Bits
-                </a>{' '}
-                (MIT + Commons Clause, © David Haz)
-              </span>
-            </div>
-          </main>
-        </div>
-
-        <footer className="bottombar">
-          <div className="bottombar-inner">
-            <div className="progress-stats">
-              <div className="stat-pair">
-                <span>五章总吃透</span>
-                <strong id="statTotalMastered" className="num-tab">
-                  {totals.totalMastered} / {totals.totalEx}
-                </strong>
-                <div className="progress-track">
-                  <div
-                    className="progress-fill"
-                    id="totalProgressBar"
-                    style={{ transform: `scaleX(${totalRatio})` }}
-                  />
-                </div>
-              </div>
-              <div className="stat-pair">
-                <span>目录批注已懂</span>
-                <strong id="statTocDone" className="num-tab">
-                  {totals.totalTocDone} / {totals.totalToc}
-                </strong>
-              </div>
-              <div className="stat-pair">
-                <span>带做母题完成</span>
-                <strong id="statExDone" className="num-tab">
-                  {totals.totalWorkedDone} / {totals.totalWorked}
-                </strong>
-              </div>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <button
-                type="button"
-                className="btn-secondary bottombar-stuck-btn"
-                style={{ height: 32, fontSize: 13 }}
-                id="btnQuickStuck"
-                onClick={() => {
-                  setState((prev) => ({
-                    ...prev,
-                    stage: 'exercises',
-                    filterStatus: prev.filterStatus === 'stuck' ? 'all' : 'stuck',
-                  }));
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-              >
-                卡壳题 ({chapterStats.stuckCount})
-              </button>
-            </div>
+                React Bits
+              </a>{' '}
+              (MIT + Commons Clause, © David Haz)
+            </span>
           </div>
-        </footer>
+        </main>
 
         <Drawer
           mode={drawerMode}
@@ -690,7 +905,7 @@ export default function App() {
           onImportState={(parsed) => setState({ ...createDefaultState(courseData), ...parsed })}
           onResetAll={() => setState(createDefaultState(courseData))}
         />
-      </ClickSpark>
+      </div>
     </>
   );
 }
