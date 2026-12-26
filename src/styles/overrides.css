@@ -1,0 +1,201 @@
+/* Layering above AmbientBackdrop & mobile-first WeChat refinements */
+.pt-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.topbar {
+  background-color: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.chapter-banner,
+.toc-note-card,
+.ex-card {
+  scroll-margin-top: 88px;
+}
+
+@media (max-width: 1380px) {
+  .brand-sub {
+    display: none;
+  }
+  .ch-tab {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}
+
+.ch-tab,
+.stage-btn,
+.mol3d-mol-btn,
+.mol3d-ctrl-btn,
+.btn-primary,
+.btn-secondary {
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease,
+    box-shadow 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover,
+  .stage-btn:hover,
+  .mol3d-mol-btn:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.mol3d-specs {
+  margin-top: 12px;
+}
+
+.mol3d-desc,
+.mol3d-legend {
+  margin-top: 12px;
+}
+
+.pt-footer-credit {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-1);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* Mobile-first fixes for 390px / WeChat in-app browser */
+@media (max-width: 960px) {
+  :root {
+    --topbar-h: auto;
+  }
+
+  .topbar {
+    height: auto;
+    padding: 8px 0;
+  }
+
+  .topbar-inner {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    padding: 0 12px;
+  }
+
+  .brand-group {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .topbar-actions {
+    flex: 0 0 auto;
+    gap: 6px;
+  }
+
+  .topbar-actions .icon-btn {
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .chapter-tabs {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .chapter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ch-tab {
+    flex: 0 0 auto;
+    min-height: 38px;
+    white-space: nowrap;
+  }
+
+  .sidebar {
+    top: 104px;
+  }
+
+  .bottombar {
+    height: auto;
+    min-height: var(--bottombar-h);
+    padding: 8px 0 calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .bottombar-inner {
+    padding: 0 12px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .progress-stats {
+    gap: 10px;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .stat-pair {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .stat-pair .progress-track {
+    display: none;
+  }
+
+  .bottombar-stuck-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 36px;
+    padding: 0 12px !important;
+    font-size: 12px !important;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-hint,
+  .btn-solution,
+  .filter-pill,
+  .choice-btn,
+  .m-btn {
+    min-height: 38px;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand-title > span:first-child {
+    font-size: 15px;
+  }
+
+  .stat-pair:nth-child(3) {
+    display: none;
+  }
+
+  .main-pane {
+    padding: 14px 12px 96px;
+  }
+
+  .chapter-banner {
+    padding: 16px;
+  }
+
+  .banner-title {
+    font-size: 22px;
+  }
+
+  .toc-note-card,
+  .example-workspace,
+  .ex-card {
+    padding: 14px;
+  }
+}
