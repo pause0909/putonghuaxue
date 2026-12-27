@@ -4,25 +4,31 @@ import {
   Award,
   BookOpen,
   Check,
-  ChevronDown,
   Lightbulb,
   RotateCcw,
   Sparkles,
-  X,
 } from 'lucide-react';
-import SpotlightCard from './reactbits/SpotlightCard';
-import ScrollReveal from './reactbits/ScrollReveal';
-import CountUp from './reactbits/CountUp';
-import Magnet from './reactbits/Magnet';
+import {
+  ElasticSwitch,
+  ElasticTabs,
+  KeyPressButton,
+  Odometer,
+  QuizOption,
+  ShowMore,
+  TiltCard,
+} from './dawnui';
 import { extractOptTag, getMastery, normalizeChoice } from '../utils/storage';
-
 import { chemHtml as html, useKatexReady } from '../utils/katex';
 
 function evaluateSubAnswer(sub, picked) {
   const isMulti = Array.isArray(sub.answer);
   if (isMulti) {
     if (!picked || typeof picked !== 'object' || !picked.locked) {
-      return { locked: false, isCorrect: false, selectedList: Array.isArray(picked?.selected) ? picked.selected : [] };
+      return {
+        locked: false,
+        isCorrect: false,
+        selectedList: Array.isArray(picked?.selected) ? picked.selected : [],
+      };
     }
     const pArr = [...(picked.selected || [])].map(normalizeChoice).sort().join(',');
     const aArr = [...sub.answer].map(normalizeChoice).sort().join(',');
@@ -37,6 +43,13 @@ function evaluateSubAnswer(sub, picked) {
     selectedVal: picked,
   };
 }
+
+const MASTERY_TABS = [
+  { id: 'unstarted', label: '未开始' },
+  { id: 'stuck', label: '卡壳' },
+  { id: 'familiar', label: '基本会' },
+  { id: 'mastered', label: '已吃透' },
+];
 
 function ExerciseCard({
   chapter,
@@ -61,11 +74,12 @@ function ExerciseCard({
   const hint2 = ex.hints?.[1] || '';
 
   return (
-    <SpotlightCard
+    <TiltCard
       as="article"
       id={`ex-card-${ex.id}`}
-      className={`ex-card glass-card glass-card-hover st-${st}`}
-      spotlightColor="rgba(129, 140, 248, 0.14)"
+      tiltStrength={2}
+      className={`ex-card st-${st}`}
+      glareColor="rgba(129, 140, 248, 0.12)"
     >
       <div className="ex-head">
         <div className="ex-title-group">
@@ -95,57 +109,35 @@ function ExerciseCard({
           )}
         </div>
 
-        <div className="mastery-group" role="group" aria-label="掌握程度标记">
-          {[
-            ['unstarted', '未开始'],
-            ['stuck', '卡壳'],
-            ['familiar', '基本会'],
-            ['mastered', '已吃透'],
-          ].map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              className={`m-btn ${st === key ? 'is-active' : ''}`}
-              onClick={() => onSetMastery(ex.id, key)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        <ElasticTabs
+          tabs={MASTERY_TABS}
+          activeId={st}
+          onChange={(val) => onSetMastery(ex.id, val)}
+          ariaLabel="掌握程度标记"
+        />
       </div>
 
-      <div className="prereq-bar">
-        <button
-          type="button"
-          className={`prereq-toggle ${openPrereq ? 'is-open' : ''}`}
-          onClick={() => setOpenPrereq((v) => !v)}
+      <div style={{ marginBottom: 14 }}>
+        <ShowMore
+          isOpen={openPrereq}
+          onToggle={() => setOpenPrereq((v) => !v)}
+          icon={<BookOpen size={14} strokeWidth={2} style={{ color: 'var(--dawn-accent)' }} />}
+          label="查看本题涉及的概念与公式批注"
         >
-          <BookOpen size={14} strokeWidth={2} />
-          <span>查看本题涉及的概念与公式批注</span>
-          <ChevronDown
-            size={14}
-            strokeWidth={2}
-            style={{
-              transform: openPrereq ? 'rotate(180deg)' : 'none',
-              transition: 'transform 200ms ease',
-            }}
-          />
-        </button>
-        {openPrereq && (
-          <div className="prereq-panel quiz-explain-slide">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13.5, color: 'var(--ink-2)' }}>
             <div>
-              <strong>涉及概念：</strong>
+              <strong style={{ color: 'var(--ink-1)' }}>涉及概念：</strong>
               <span dangerouslySetInnerHTML={html((ex.concepts || []).join('，') || '见关联目录')} />
             </div>
             <div>
-              <strong>关键公式：</strong>
+              <strong style={{ color: 'var(--ink-1)' }}>关键公式：</strong>
               <span
                 style={{ fontFamily: 'var(--font-mono)' }}
                 dangerouslySetInnerHTML={html((ex.formulas || []).join('；') || '定性判断')}
               />
             </div>
           </div>
-        )}
+        </ShowMore>
       </div>
 
       <div className="ex-stem" dangerouslySetInnerHTML={html(ex.stem)} />
@@ -171,11 +163,10 @@ function ExerciseCard({
                   )}
                 </div>
 
-                <div className="subitem-controls">
+                <div className="subitem-controls" style={{ display: 'grid', gridTemplateColumns: ex.type === 'tf_group' ? 'repeat(2, minmax(120px, 1fr))' : 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
                   {opts.map((opt, oIdx) => {
                     const optKey = extractOptTag(opt);
-                    let cls = '';
-                    let icon = null;
+                    let optState = 'idle';
 
                     if (locked) {
                       if (isMulti) {
@@ -185,82 +176,58 @@ function ExerciseCard({
                         const inPick = evalRes.selectedList.some(
                           (p) => normalizeChoice(p) === normalizeChoice(optKey)
                         );
-                        if (inAns) {
-                          cls = `quiz-opt-correct ${isCorrect ? 'is-animate-ok' : ''}`;
-                          icon = (
-                            <span className="quiz-opt-icon" aria-hidden="true">
-                              <Check size={14} strokeWidth={2.6} />
-                            </span>
-                          );
-                        } else if (inPick) {
-                          cls = 'quiz-opt-wrong';
-                          icon = (
-                            <span className="quiz-opt-icon" aria-hidden="true">
-                              <X size={14} strokeWidth={2.6} />
-                            </span>
-                          );
-                        } else {
-                          cls = 'quiz-opt-locked-dim';
-                        }
+                        if (inAns) optState = 'correct';
+                        else if (inPick) optState = 'wrong';
+                        else optState = 'dim';
                       } else {
                         const matchAns = normalizeChoice(sub.answer) === normalizeChoice(optKey);
                         const matchPick =
                           normalizeChoice(evalRes.selectedVal) === normalizeChoice(optKey);
-                        if (matchAns) {
-                          cls = `quiz-opt-correct ${isCorrect ? 'is-animate-ok' : ''}`;
-                          icon = (
-                            <span className="quiz-opt-icon" aria-hidden="true">
-                              <Check size={14} strokeWidth={2.6} />
-                            </span>
-                          );
-                        } else if (matchPick) {
-                          cls = 'quiz-opt-wrong';
-                          icon = (
-                            <span className="quiz-opt-icon" aria-hidden="true">
-                              <X size={14} strokeWidth={2.6} />
-                            </span>
-                          );
-                        } else {
-                          cls = 'quiz-opt-locked-dim';
-                        }
+                        if (matchAns) optState = 'correct';
+                        else if (matchPick) optState = 'wrong';
+                        else optState = 'dim';
                       }
                     } else if (
                       isMulti &&
                       evalRes.selectedList.some((p) => normalizeChoice(p) === normalizeChoice(optKey))
                     ) {
-                      cls = 'is-picked-pending';
+                      optState = 'selected';
                     }
 
                     const displayLabel =
-                      ex.type === 'tf_group' ? (opt === '+' ? '+ 正确' : '- 错误') : opt;
+                      ex.type === 'tf_group' ? (opt === '+' ? '正确' : '错误') : opt;
+                    const badgeLetter =
+                      ex.type === 'tf_group' ? opt : String.fromCharCode(65 + oIdx);
 
                     return (
-                      <button
+                      <QuizOption
                         key={oIdx}
-                        type="button"
+                        letter={badgeLetter}
+                        state={optState}
+                        animateBounce={optState === 'correct' && isCorrect}
                         disabled={locked}
-                        className={`choice-btn ${cls}`}
                         onClick={() => onSubChoice(key, optKey, isMulti)}
                       >
                         <span dangerouslySetInnerHTML={html(displayLabel)} />
-                        {icon}
-                      </button>
+                      </QuizOption>
                     );
                   })}
+                </div>
 
-                  {isMulti && !locked && (
-                    <button
-                      type="button"
-                      className="btn-primary"
-                      style={{ minHeight: 38, padding: '0 14px', fontSize: 13 }}
+                {isMulti && !locked && (
+                  <div style={{ marginTop: 10 }}>
+                    <KeyPressButton
+                      variant="primary"
+                      weight="light"
+                      size="sm"
                       disabled={evalRes.selectedList.length === 0}
                       onClick={() => onCommitMulti(key)}
                     >
                       <Check size={14} strokeWidth={2.4} />
-                      <span>确认提交</span>
-                    </button>
-                  )}
-                </div>
+                      <span>确认提交并锁定答案</span>
+                    </KeyPressButton>
+                  </div>
+                )}
 
                 {locked && (
                   <div className={`subitem-explain quiz-explain-slide ${isCorrect ? '' : 'is-wrong'}`}>
@@ -283,26 +250,22 @@ function ExerciseCard({
             const open = Boolean(state.subAnswers?.[key]);
             return (
               <div className="subitem-box" key={idx}>
-                <div className="subitem-text">
+                <div className="subitem-text" style={{ marginBottom: 10 }}>
                   <strong>{sub.sub}</strong> <span dangerouslySetInnerHTML={html(sub.text)} />
                 </div>
-                <div className="subitem-controls">
-                  <button
-                    type="button"
-                    className={`btn-hint ${open ? 'is-open' : ''}`}
-                    onClick={() => onFillToggle(key)}
-                  >
-                    {open ? '收起本空答案' : '核对本空答案与解析'}
-                  </button>
-                </div>
-                {open && (
-                  <div className="subitem-explain quiz-explain-slide">
+                <ShowMore
+                  isOpen={open}
+                  onToggle={() => onFillToggle(key)}
+                  icon={<Sparkles size={14} strokeWidth={2} style={{ color: 'var(--dawn-accent)' }} />}
+                  label={open ? '收起本空答案与解析' : '核对本空答案与解析'}
+                >
+                  <div className="subitem-explain" style={{ marginTop: 0 }}>
                     <strong>参考答案：</strong>
                     <span dangerouslySetInnerHTML={html(sub.answer)} />
                     <br />
                     <span dangerouslySetInnerHTML={html(sub.explain)} />
                   </div>
-                )}
+                </ShowMore>
               </div>
             );
           })}
@@ -322,77 +285,66 @@ function ExerciseCard({
         </div>
       )}
 
-      <div className="disclosure-row">
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 14 }}>
         {hint1 && (
-          <button
-            type="button"
-            className={`btn-hint ${openH1 ? 'is-open' : ''}`}
-            onClick={() => setOpenH1((v) => !v)}
+          <ShowMore
+            isOpen={openH1}
+            onToggle={() => setOpenH1((v) => !v)}
+            icon={<Lightbulb size={14} strokeWidth={2} style={{ color: '#fbbf24' }} />}
+            label="提示 1：考点与公式"
           >
-            <Lightbulb size={14} strokeWidth={2} />
-            <span>提示 1：考点与公式</span>
-          </button>
+            <div style={{ fontSize: 13.5, color: 'var(--ink-2)', lineHeight: 1.7 }}>
+              <span dangerouslySetInnerHTML={html(hint1)} />
+            </div>
+          </ShowMore>
         )}
+
         {hint2 && (
-          <button
-            type="button"
-            className={`btn-hint ${openH2 ? 'is-open' : ''}`}
-            onClick={() => setOpenH2((v) => !v)}
+          <ShowMore
+            isOpen={openH2}
+            onToggle={() => setOpenH2((v) => !v)}
+            icon={<Lightbulb size={14} strokeWidth={2} style={{ color: '#fbbf24' }} />}
+            label="提示 2：列式思路"
           >
-            <Lightbulb size={14} strokeWidth={2} />
-            <span>提示 2：列式思路</span>
-          </button>
+            <div style={{ fontSize: 13.5, color: 'var(--ink-2)', lineHeight: 1.7 }}>
+              <span dangerouslySetInnerHTML={html(hint2)} />
+            </div>
+          </ShowMore>
         )}
-        <button
-          type="button"
-          className={`btn-solution ${openSol ? 'is-open' : ''}`}
-          onClick={() => setOpenSol((v) => !v)}
+
+        <ShowMore
+          isOpen={openSol}
+          onToggle={() => setOpenSol((v) => !v)}
+          icon={<Sparkles size={14} strokeWidth={2} style={{ color: 'var(--dawn-accent-2)' }} />}
+          label={openSol ? '收起完整分步解析与答案' : '展开完整分步解析与答案'}
         >
-          <Sparkles size={14} strokeWidth={2} />
-          <span>{openSol ? '收起完整分步解析与答案' : '展开完整分步解析与答案'}</span>
-        </button>
-      </div>
-
-      {hint1 && openH1 && (
-        <div className="hint-box quiz-explain-slide">
-          <strong>提示 1：</strong>
-          <span dangerouslySetInnerHTML={html(hint1)} />
-        </div>
-      )}
-      {hint2 && openH2 && (
-        <div className="hint-box quiz-explain-slide">
-          <strong>提示 2：</strong>
-          <span dangerouslySetInnerHTML={html(hint2)} />
-        </div>
-      )}
-
-      {openSol && (
-        <div className="solution-box quiz-explain-slide">
-          <h3>完整分步解析</h3>
-          <ol className="sol-steps">
-            {(ex.solutionSteps || []).map((s, idx) => (
-              <li key={idx} dangerouslySetInnerHTML={html(s)} />
-            ))}
-          </ol>
-          <div className="sol-final">
-            <strong>最终结果：</strong>
-            <span dangerouslySetInnerHTML={html(ex.finalAnswer)} />
+          <div className="solution-box" style={{ marginTop: 0 }}>
+            <h3>完整分步解析</h3>
+            <ol className="sol-steps">
+              {(ex.solutionSteps || []).map((s, idx) => (
+                <li key={idx} dangerouslySetInnerHTML={html(s)} />
+              ))}
+            </ol>
+            <div className="sol-final">
+              <strong>最终结果：</strong>
+              <span dangerouslySetInnerHTML={html(ex.finalAnswer)} />
+            </div>
+            {ex.bookAnswer && (
+              <div className="sol-book">
+                <strong>书末参考答案核对：</strong>
+                <span dangerouslySetInnerHTML={html(ex.bookAnswer)} />
+              </div>
+            )}
+            {ex.errata && (
+              <div className="errata-box">
+                <strong>教材原书勘误与避坑注记：</strong>
+                <span dangerouslySetInnerHTML={html(ex.errata)} />
+              </div>
+            )}
           </div>
-          {ex.bookAnswer && (
-            <div className="sol-book">
-              <strong>书末参考答案核对：</strong>
-              <span dangerouslySetInnerHTML={html(ex.bookAnswer)} />
-            </div>
-          )}
-          {ex.errata && (
-            <div className="errata-box">
-              <strong>教材原书勘误与避坑注记：</strong>
-              <span dangerouslySetInnerHTML={html(ex.errata)} />
-            </div>
-          )}
-        </div>
-      )}
-    </SpotlightCard>
+        </ShowMore>
+      </div>
+    </TiltCard>
   );
 }
 
@@ -411,7 +363,6 @@ export default function ExercisesStage({
   onFillToggle,
   onDraftChange,
 }) {
-  // Compute real-time objective quiz score & progress across the chapter
   const quizStats = useMemo(() => {
     let total = 0;
     let answered = 0;
@@ -452,6 +403,18 @@ export default function ExercisesStage({
     if (e.errata) counts.errata++;
   });
 
+  const filterTabs = useMemo(() => {
+    const arr = [
+      { id: 'all', label: `全部 (${counts.all})` },
+      { id: 'unstarted', label: `未开始 (${counts.unstarted})` },
+      { id: 'stuck', label: `卡壳 (${counts.stuck})` },
+      { id: 'familiar', label: `基本会 (${counts.familiar})` },
+      { id: 'mastered', label: `已吃透 (${counts.mastered})` },
+    ];
+    if (counts.errata > 0) arr.push({ id: 'errata', label: `含勘误 (${counts.errata})` });
+    return arr;
+  }, [counts.all, counts.unstarted, counts.stuck, counts.familiar, counts.mastered, counts.errata]);
+
   const filtered = chapter.exercises.filter((e) => {
     const st = getMastery(state, e.id);
     if (state.filterStatus === 'errata') {
@@ -484,27 +447,27 @@ export default function ExercisesStage({
         <div className="quiz-score-bar glass-card">
           <div className="quiz-score-metrics">
             <div className="quiz-metric">
-              <span>本章客观题进度</span>
+              <span>客观题进度</span>
               <strong>
-                <CountUp to={quizStats.answered} /> / {quizStats.total}
+                <Odometer value={quizStats.answered} /> / {quizStats.total}
               </strong>
             </div>
             <div className="quiz-metric is-ok">
               <span>答对</span>
               <strong>
-                <CountUp to={quizStats.correct} />
+                <Odometer value={quizStats.correct} />
               </strong>
             </div>
             <div className="quiz-metric is-err">
               <span>答错</span>
               <strong>
-                <CountUp to={quizStats.wrong} />
+                <Odometer value={quizStats.wrong} />
               </strong>
             </div>
             <div className="quiz-metric">
               <span>当前得分</span>
               <strong>
-                <CountUp to={pct} />%
+                <Odometer value={pct} suffix="%" />
               </strong>
             </div>
           </div>
@@ -524,115 +487,60 @@ export default function ExercisesStage({
             </div>
             <div>
               <div className="quiz-summary-title">
-                本章客观题全部完成 · 总分 {quizStats.correct} / {quizStats.total}（{pct}%）
+                本节客观题全部完成 · 总分 {quizStats.correct} / {quizStats.total}（{pct}%）
               </div>
               <div className="quiz-summary-sub">
                 {quizStats.wrong > 0
-                  ? `共有 ${quizStats.wrong} 道小题答错，可直接进入错题回顾集中复盘。`
+                  ? `共有 ${quizStats.wrong} 道小题答错，可直接打开「仅看错题」复盘。`
                   : '全部小题一次全对，掌握非常扎实！'}
               </div>
             </div>
           </div>
           <div className="quiz-summary-actions">
             {quizStats.wrong > 0 && (
-              <Magnet strength={0.16}>
-                <button
-                  type="button"
-                  className="btn-primary"
-                  onClick={() => onSetFilterStatus('wrongQuiz')}
-                >
-                  <AlertCircle size={15} strokeWidth={2.2} />
-                  <span>进入错题回顾 ({quizStats.wrongExIds.size} 题)</span>
-                </button>
-              </Magnet>
+              <KeyPressButton
+                variant="primary"
+                weight="light"
+                onClick={() => onSetFilterStatus('wrongQuiz')}
+              >
+                <AlertCircle size={15} strokeWidth={2.2} />
+                <span>进入错题回顾 ({quizStats.wrongExIds.size} 题)</span>
+              </KeyPressButton>
             )}
-            <button
-              type="button"
-              className="btn-secondary"
+            <KeyPressButton
+              variant="secondary"
+              weight="light"
               onClick={() => onResetChapterObjectiveAnswers(chapter)}
             >
               <RotateCcw size={14} strokeWidth={2} />
-              <span>重置本章客观题</span>
-            </button>
+              <span>重置客观题</span>
+            </KeyPressButton>
           </div>
         </div>
       )}
 
       <div className="filter-bar glass-card">
-        <div className="filter-pills">
-          <button
-            type="button"
-            className={`filter-pill ${state.filterStatus === 'all' ? 'is-active' : ''}`}
-            onClick={() => onSetFilterStatus('all')}
-          >
-            全部 ({counts.all})
-          </button>
-          <button
-            type="button"
-            className={`filter-pill ${state.filterStatus === 'unstarted' ? 'is-active' : ''}`}
-            onClick={() => onSetFilterStatus('unstarted')}
-          >
-            未开始 ({counts.unstarted})
-          </button>
-          <button
-            type="button"
-            className={`filter-pill ${state.filterStatus === 'stuck' ? 'is-active' : ''}`}
-            onClick={() => onSetFilterStatus('stuck')}
-          >
-            卡壳待复盘 ({counts.stuck})
-          </button>
-          <button
-            type="button"
-            className={`filter-pill ${state.filterStatus === 'familiar' ? 'is-active' : ''}`}
-            onClick={() => onSetFilterStatus('familiar')}
-          >
-            基本会了 ({counts.familiar})
-          </button>
-          <button
-            type="button"
-            className={`filter-pill ${state.filterStatus === 'mastered' ? 'is-active' : ''}`}
-            onClick={() => onSetFilterStatus('mastered')}
-          >
-            已吃透 ({counts.mastered})
-          </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', flex: '1 1 auto' }}>
+          <ElasticTabs
+            tabs={filterTabs}
+            activeId={state.filterStatus === 'wrongQuiz' ? 'all' : state.filterStatus}
+            onChange={onSetFilterStatus}
+            ariaLabel="按掌握状态筛选"
+          />
           {counts.wrongQuiz > 0 && (
-            <button
-              type="button"
-              className={`filter-pill ${state.filterStatus === 'wrongQuiz' ? 'is-active' : ''}`}
-              onClick={() => onSetFilterStatus('wrongQuiz')}
-            >
-              错题回顾 ({counts.wrongQuiz})
-            </button>
-          )}
-          {counts.errata > 0 && (
-            <button
-              type="button"
-              className={`filter-pill ${state.filterStatus === 'errata' ? 'is-active' : ''}`}
-              onClick={() => onSetFilterStatus('errata')}
-            >
-              含原书勘误 ({counts.errata})
-            </button>
+            <ElasticSwitch
+              checked={state.filterStatus === 'wrongQuiz'}
+              onChange={(on) => onSetFilterStatus(on ? 'wrongQuiz' : 'all')}
+              label={`仅看答错 (${counts.wrongQuiz})`}
+            />
           )}
         </div>
 
         <div className="filter-inputs">
-          <select
-            className="field-select"
-            aria-label="按目录小节筛选"
-            value={state.filterSection}
-            onChange={(e) => onSetFilterSection(e.target.value)}
-          >
-            <option value="all">全部目录小节</option>
-            {chapter.tocSections.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.code} {s.title}
-              </option>
-            ))}
-          </select>
           <input
             type="search"
             className="field-input"
-            placeholder="搜题号、概念或化学式"
+            placeholder="筛选本题组内题号或关键词"
             value={state.searchQuery}
             onChange={(e) => onSetSearchQuery(e.target.value)}
           />
@@ -641,28 +549,27 @@ export default function ExercisesStage({
 
       {filtered.length > 0 ? (
         <div className="exercise-list">
-          {filtered.map((ex, idx) => (
-            <ScrollReveal key={ex.id} delay={Math.min(idx, 5) * 40}>
-              <ExerciseCard
-                chapter={chapter}
-                ex={ex}
-                state={state}
-                onSetMastery={onSetMastery}
-                onBackToSection={onBackToSection}
-                onSubChoice={onSubChoice}
-                onCommitMulti={onCommitMulti}
-                onFillToggle={onFillToggle}
-                onDraftChange={onDraftChange}
-              />
-            </ScrollReveal>
+          {filtered.map((ex) => (
+            <ExerciseCard
+              key={ex.id}
+              chapter={chapter}
+              ex={ex}
+              state={state}
+              onSetMastery={onSetMastery}
+              onBackToSection={onBackToSection}
+              onSubChoice={onSubChoice}
+              onCommitMulti={onCommitMulti}
+              onFillToggle={onFillToggle}
+              onDraftChange={onDraftChange}
+            />
           ))}
         </div>
       ) : (
         <div className="empty-state">
           <p style={{ marginBottom: 12 }}>当前筛选条件下没有匹配的习题。</p>
-          <button type="button" className="btn-secondary" onClick={onResetFilters}>
-            重置筛选，显示本章全部 {chapter.exercises.length} 题
-          </button>
+          <KeyPressButton variant="secondary" weight="light" onClick={onResetFilters}>
+            重置筛选，显示全部 {chapter.exercises.length} 题
+          </KeyPressButton>
         </div>
       )}
     </div>

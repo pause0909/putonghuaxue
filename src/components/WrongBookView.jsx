@@ -1,9 +1,6 @@
 import { AlertCircle, ArrowRight, CheckCircle2, Play } from 'lucide-react';
-import SpotlightCard from './reactbits/SpotlightCard';
-import GradientText from './reactbits/GradientText';
-import Magnet from './reactbits/Magnet';
+import { FollowButton, KeyPressButton, TiltCard } from './dawnui';
 import { getMastery, normalizeChoice } from '../utils/storage';
-
 import { chemHtml as html, useKatexReady } from '../utils/katex';
 
 export default function WrongBookView({
@@ -42,29 +39,25 @@ export default function WrongBookView({
 
   return (
     <div className="layered-page rb-page-enter">
-      <div className="chapter-hero-compact glass-card">
+      <TiltCard className="chapter-hero-compact" tiltStrength={3}>
         <div>
-          <h1>
-            <GradientText variant="indigo">错题本与卡壳题复盘</GradientText>
-          </h1>
+          <h1 className="dawn-grad-title">错题本与卡壳题复盘</h1>
           <p>
             汇总你在刷题模式或章节习题中答错的小题，以及手动标记为「卡壳」的习题，共{' '}
             <strong>{wrongCards.length}</strong> 道题待攻克。
           </p>
         </div>
         {wrongCards.length > 0 && (
-          <Magnet strength={0.16}>
-            <button type="button" className="btn-primary" onClick={onStartWrongQuiz}>
-              <Play size={15} strokeWidth={2.2} />
-              <span>错题一题一屏复测</span>
-            </button>
-          </Magnet>
+          <KeyPressButton variant="primary" weight="light" onClick={onStartWrongQuiz}>
+            <Play size={15} strokeWidth={2.2} />
+            <span>错题一题一屏复测</span>
+          </KeyPressButton>
         )}
-      </div>
+      </TiltCard>
 
       {wrongCards.length === 0 ? (
         <div className="empty-state">
-          <CheckCircle2 size={32} strokeWidth={1.8} style={{ color: 'var(--ok-border)', marginBottom: 10 }} />
+          <CheckCircle2 size={32} strokeWidth={1.8} style={{ color: 'var(--dawn-ok)', marginBottom: 10 }} />
           <p style={{ fontSize: 15, color: 'var(--ink-1)', fontWeight: 700, marginBottom: 6 }}>
             目前没有错题或卡壳题
           </p>
@@ -73,10 +66,12 @@ export default function WrongBookView({
       ) : (
         <div className="exercise-list">
           {wrongCards.map(({ chapter, ex, isStuck, wrongSubs }) => (
-            <SpotlightCard
+            <TiltCard
               key={ex.id}
-              className="ex-card glass-card glass-card-hover st-stuck"
-              spotlightColor="rgba(244, 63, 94, 0.14)"
+              as="article"
+              className="ex-card st-stuck"
+              tiltStrength={3}
+              glareColor="rgba(244, 63, 94, 0.14)"
             >
               <div className="ex-head">
                 <div className="ex-title-group">
@@ -92,23 +87,23 @@ export default function WrongBookView({
                     <span className="meta-chip is-errata">答错 {wrongSubs.length} 小题</span>
                   )}
                 </div>
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                  <button
-                    type="button"
-                    className="btn-secondary"
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                  <KeyPressButton
+                    variant="secondary"
+                    weight="light"
+                    size="sm"
+                    style={{ marginBottom: 0 }}
                     onClick={() => onJumpToExercise(chapter.id, ex.sectionIds?.[0], ex.id)}
                   >
                     <span>定位到原章节</span>
                     <ArrowRight size={14} strokeWidth={2} />
-                  </button>
-                  <button
-                    type="button"
-                    className="btn-done-toggle"
+                  </KeyPressButton>
+                  <FollowButton
+                    active={false}
+                    offLabel="标为已吃透"
+                    onLabel="已吃透"
                     onClick={() => onMarkMastered(ex.id)}
-                  >
-                    <CheckCircle2 size={14} strokeWidth={2} />
-                    <span>标为已吃透</span>
-                  </button>
+                  />
                 </div>
               </div>
 
@@ -135,7 +130,7 @@ export default function WrongBookView({
                   ))}
                 </div>
               )}
-            </SpotlightCard>
+            </TiltCard>
           ))}
         </div>
       )}

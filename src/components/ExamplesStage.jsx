@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   ArrowRight,
   Award,
@@ -10,11 +10,17 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import SpotlightCard from './reactbits/SpotlightCard';
-import Magnet from './reactbits/Magnet';
-import CountUp from './reactbits/CountUp';
+import {
+  ElasticSwitch,
+  ElasticTabs,
+  KeyPressButton,
+  Odometer,
+  QuizOption,
+  StepProgress,
+  TiltCard,
+  UnderlineTabs,
+} from './dawnui';
 import { getMastery, isExampleDone, isExampleVariantDone } from '../utils/storage';
-
 import { chemHtml as html, useKatexReady } from '../utils/katex';
 
 export default function ExamplesStage({
@@ -49,76 +55,90 @@ export default function ExamplesStage({
     .filter((i) => i >= 0);
 
   const allDone = answeredCount >= totalSteps;
-  const ratio = totalSteps ? answeredCount / totalSteps : 0;
   const scorePct = totalSteps ? Math.round((correctCount / totalSteps) * 100) : 0;
   const nextVariantExists = vIdx + 1 < ex.variants.length;
 
+  const exampleTabs = useMemo(
+    () =>
+      chapter.workedExamples.map((item, i) => ({
+        id: String(i),
+        label: <span dangerouslySetInnerHTML={html(item.title)} />,
+        badge: isExampleDone(state, item) ? (
+          <Check size={13} strokeWidth={2.8} style={{ color: 'var(--dawn-ok-text)' }} />
+        ) : null,
+      })),
+    [chapter.workedExamples, state]
+  );
+
+  const variantTabs = useMemo(
+    () =>
+      ex.variants.map((v, i) => ({
+        id: String(i),
+        label: v.label,
+        badge: isExampleVariantDone(state, ex.id, i, v.steps.length) ? (
+          <Check size={13} strokeWidth={2.8} style={{ color: 'var(--dawn-ok)' }} />
+        ) : null,
+      })),
+    [ex, state]
+  );
+
+  const stepStatuses = variant.steps.map((st, idx) => {
+    const picked = rec.picked?.[idx];
+    if (picked !== undefined) return picked === st.correctIndex ? 'done' : 'wrong';
+    if (idx <= (rec.unlocked || 0)) return 'current';
+    return 'pending';
+  });
+
   return (
     <div className="rb-page-enter" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <div className="example-selector">
-        {chapter.workedExamples.map((item, i) => {
-          const done = isExampleDone(state, item);
-          return (
-            <button
-              key={item.id}
-              type="button"
-              className={`example-tab ${i === exIdx ? 'is-active' : ''}`}
-              onClick={() => {
-                setOnlyWrongSteps(false);
-                onSelectExample(chapter.id, i);
-              }}
-            >
-              <span dangerouslySetInnerHTML={html(item.title)} />
-              {done && (
-                <span className="example-done-mark">
-                  <Check size={12} strokeWidth={2.5} />
-                  <span>已练通</span>
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </div>
+      <ElasticTabs
+        tabs={exampleTabs}
+        activeId={String(exIdx)}
+        onChange={(id) => {
+          setOnlyWrongSteps(false);
+          onSelectExample(chapter.id, Number(id));
+        }}
+        ariaLabel="切换本章典型母题"
+      />
 
-      {/* Live progress & score bar for current worked example */}
+      {/* Live DawnUI Odometer & StepProgress bar */}
       <div className="quiz-score-bar glass-card">
         <div className="quiz-score-metrics">
           <div className="quiz-metric">
             <span>步骤进度</span>
             <strong>
-              <CountUp to={answeredCount} /> / {totalSteps}
+              <Odometer value={answeredCount} /> / {totalSteps}
             </strong>
           </div>
           <div className="quiz-metric is-ok">
             <span>答对</span>
             <strong>
-              <CountUp to={correctCount} />
+              <Odometer value={correctCount} />
             </strong>
           </div>
           <div className="quiz-metric is-err">
             <span>答错</span>
             <strong>
-              <CountUp to={wrongIndices.length} />
+              <Odometer value={wrongIndices.length} />
             </strong>
           </div>
           <div className="quiz-metric">
             <span>得分</span>
             <strong>
-              <CountUp to={scorePct} />%
+              <Odometer value={scorePct} suffix="%" />
             </strong>
           </div>
         </div>
-        <div className="quiz-track-wrap">
-          <div className="quiz-track">
-            <div className="quiz-fill" style={{ transform: `scaleX(${ratio})` }} />
-          </div>
+        <div className="quiz-track-wrap" style={{ minWidth: 200 }}>
+          <StepProgress statuses={stepStatuses} />
         </div>
       </div>
 
-      <SpotlightCard
+      <TiltCard
         as="section"
-        className="example-workspace glass-card"
-        spotlightColor="rgba(129, 140, 248, 0.14)"
+        className="example-workspace"
+        tiltStrength={2}
+        glareColor="rgba(129, 140, 248, 0.12)"
       >
         <div className="example-header">
           <div>
@@ -139,29 +159,28 @@ export default function ExamplesStage({
         </div>
 
         <div className="variant-toolbar">
-          <div className="variant-pills">
-            {ex.variants.map((v, i) => {
-              const vDone = isExampleVariantDone(state, ex.id, i, v.steps.length);
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  className={`variant-pill ${i === vIdx ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setOnlyWrongSteps(false);
-                    onSelectVariant(ex.id, i);
-                  }}
-                >
-                  <span>{v.label}</span>
-                  {vDone && <Check size={14} strokeWidth={2.5} />}
-                </button>
-              );
-            })}
-          </div>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              className="btn-secondary"
+          <UnderlineTabs
+            tabs={variantTabs}
+            activeId={String(vIdx)}
+            onChange={(id) => {
+              setOnlyWrongSteps(false);
+              onSelectVariant(ex.id, Number(id));
+            }}
+            ariaLabel="切换换数变式"
+          />
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+            {wrongIndices.length > 0 && (
+              <ElasticSwitch
+                checked={onlyWrongSteps}
+                onChange={setOnlyWrongSteps}
+                label={`仅看错步 (${wrongIndices.length})`}
+              />
+            )}
+            <KeyPressButton
+              variant="secondary"
+              weight="light"
+              size="sm"
+              style={{ marginBottom: 0 }}
               onClick={() => {
                 setOnlyWrongSteps(false);
                 onUnlockAll(recKey, variant);
@@ -169,45 +188,29 @@ export default function ExamplesStage({
             >
               <Eye size={14} strokeWidth={2} />
               <span>直接展开全步讲解</span>
-            </button>
-            <button
-              type="button"
-              className="btn-secondary"
+            </KeyPressButton>
+            <KeyPressButton
+              variant="ghost"
+              weight="light"
+              size="sm"
+              style={{ marginBottom: 0 }}
               onClick={() => {
                 setOnlyWrongSteps(false);
                 onResetVariant(recKey);
               }}
             >
               <RotateCcw size={14} strokeWidth={2} />
-              <span>清空重练一遍</span>
-            </button>
+              <span>清空重练</span>
+            </KeyPressButton>
           </div>
         </div>
 
         <div className="problem-box">
-          <div
-            style={{
-              fontSize: 12,
-              fontWeight: 700,
-              color: '#c4b5fd',
-              marginBottom: 8,
-            }}
-          >
+          <div style={{ fontSize: 12, fontWeight: 700, color: '#c4b5fd', marginBottom: 8 }}>
             例题题干（{variant.label}）
           </div>
           <div style={{ whiteSpace: 'pre-line' }} dangerouslySetInnerHTML={html(variant.problem)} />
         </div>
-
-        {onlyWrongSteps && (
-          <div style={{ marginBottom: 12, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-            <span style={{ fontSize: 13, color: 'var(--err-text)', fontWeight: 600 }}>
-              正在回顾本题答错的 {wrongIndices.length} 个步骤
-            </span>
-            <button type="button" className="btn-secondary" onClick={() => setOnlyWrongSteps(false)}>
-              显示全部步骤
-            </button>
-          </div>
-        )}
 
         <div className="guided-steps">
           {variant.steps.map((st, sIdx) => {
@@ -229,13 +232,13 @@ export default function ExamplesStage({
                   <span className="step-status-tag">
                     {isRight ? (
                       <>
-                        <CheckCircle2 size={14} strokeWidth={2.2} style={{ color: 'var(--ok-border)' }} />
-                        <span style={{ color: 'var(--ok-text)' }}>回答正确</span>
+                        <CheckCircle2 size={14} strokeWidth={2.2} style={{ color: 'var(--dawn-ok)' }} />
+                        <span style={{ color: 'var(--dawn-ok-text)' }}>回答正确</span>
                       </>
                     ) : isAnswered ? (
                       <>
-                        <X size={14} strokeWidth={2.4} style={{ color: 'var(--err-border)' }} />
-                        <span style={{ color: 'var(--err-text)' }}>已作答（待复盘）</span>
+                        <X size={14} strokeWidth={2.4} style={{ color: 'var(--dawn-err)' }} />
+                        <span style={{ color: 'var(--dawn-err-text)' }}>已作答（待复盘）</span>
                       </>
                     ) : unlocked ? (
                       <span>请先作答（选中即锁定）</span>
@@ -253,38 +256,23 @@ export default function ExamplesStage({
                     <div className="step-prompt" dangerouslySetInnerHTML={html(st.prompt)} />
                     <div className="step-options">
                       {st.options.map((opt, oIdx) => {
-                        let extraCls = '';
-                        let icon = null;
+                        let optState = 'idle';
                         if (isAnswered) {
-                          if (oIdx === st.correctIndex) {
-                            extraCls = `quiz-opt-correct ${isRight ? 'is-animate-ok' : ''}`;
-                            icon = (
-                              <span className="quiz-opt-icon" aria-hidden="true">
-                                <Check size={14} strokeWidth={2.6} />
-                              </span>
-                            );
-                          } else if (oIdx === pickedIdx) {
-                            extraCls = 'quiz-opt-wrong';
-                            icon = (
-                              <span className="quiz-opt-icon" aria-hidden="true">
-                                <X size={14} strokeWidth={2.6} />
-                              </span>
-                            );
-                          } else {
-                            extraCls = 'quiz-opt-locked-dim';
-                          }
+                          if (oIdx === st.correctIndex) optState = 'correct';
+                          else if (oIdx === pickedIdx) optState = 'wrong';
+                          else optState = 'dim';
                         }
                         return (
-                          <button
+                          <QuizOption
                             key={oIdx}
-                            type="button"
-                            className={`step-opt quiz-opt-state ${extraCls}`}
+                            letter={String.fromCharCode(65 + oIdx)}
+                            state={optState}
+                            animateBounce={optState === 'correct' && isRight}
                             disabled={isAnswered}
                             onClick={() => onPickOption(recKey, variant, sIdx, oIdx)}
                           >
                             <span dangerouslySetInnerHTML={html(opt)} />
-                            {icon}
-                          </button>
+                          </QuizOption>
                         );
                       })}
                     </div>
@@ -326,35 +314,22 @@ export default function ExamplesStage({
               </div>
             </div>
             <div className="quiz-summary-actions">
-              {wrongIndices.length > 0 && (
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  style={{ borderColor: 'var(--err-border)', color: 'var(--err-text)' }}
-                  onClick={() => setOnlyWrongSteps((v) => !v)}
-                >
-                  <X size={15} strokeWidth={2.2} />
-                  <span>{onlyWrongSteps ? '显示全部步骤' : `错题回顾 (${wrongIndices.length})`}</span>
-                </button>
-              )}
               {nextVariantExists && (
-                <Magnet strength={0.16}>
-                  <button
-                    type="button"
-                    className="btn-primary"
-                    onClick={() => {
-                      setOnlyWrongSteps(false);
-                      onSelectVariant(ex.id, vIdx + 1);
-                    }}
-                  >
-                    <span>换数变式再练一遍</span>
-                    <ArrowRight size={15} strokeWidth={2} />
-                  </button>
-                </Magnet>
+                <KeyPressButton
+                  variant="primary"
+                  weight="light"
+                  onClick={() => {
+                    setOnlyWrongSteps(false);
+                    onSelectVariant(ex.id, vIdx + 1);
+                  }}
+                >
+                  <span>换数变式再练一遍</span>
+                  <ArrowRight size={15} strokeWidth={2} />
+                </KeyPressButton>
               )}
-              <button
-                type="button"
-                className="btn-secondary"
+              <KeyPressButton
+                variant="secondary"
+                weight="light"
                 onClick={() => {
                   setOnlyWrongSteps(false);
                   onResetVariant(recKey);
@@ -362,10 +337,10 @@ export default function ExamplesStage({
               >
                 <RotateCcw size={14} strokeWidth={2} />
                 <span>重练一遍</span>
-              </button>
-              <button
-                type="button"
-                className="btn-secondary"
+              </KeyPressButton>
+              <KeyPressButton
+                variant="ghost"
+                weight="light"
                 onClick={() => {
                   const firstId = (ex.linkedExercises && ex.linkedExercises[0]) || chapter.exercises[0].id;
                   onJumpExercise(chapter.id, firstId);
@@ -373,7 +348,7 @@ export default function ExamplesStage({
               >
                 <span>去实战课后习题</span>
                 <ArrowRight size={14} strokeWidth={2} />
-              </button>
+              </KeyPressButton>
             </div>
           </div>
         )}
@@ -394,7 +369,7 @@ export default function ExamplesStage({
             );
           })}
         </div>
-      </SpotlightCard>
+      </TiltCard>
     </div>
   );
 }
