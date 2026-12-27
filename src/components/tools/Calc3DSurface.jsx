@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { RefreshCw, RotateCcw } from 'lucide-react';
 import { compileSurfaceFn } from './calcEngine';
+import {
+  claimActiveAnimation,
+  getMediaState,
+  releaseActiveAnimation,
+  subscribeMediaState,
+} from '../../utils/mediaCoordinator';
 
 /**
  * 强碱滴定一元弱酸精确 pH 计算（用于 3D 滴定曲面：V_NaOH ∈ [0, 50] mL, pKa ∈ [2, 9]）
@@ -266,6 +272,11 @@ export default function Calc3DSurface({
       ro.observe(stage);
 
       let inView = true;
+      let searchPaused = getMediaState().searchPaused;
+      const unsubMedia = subscribeMediaState((ms) => {
+        searchPaused = ms.searchPaused;
+      });
+      claimActiveAnimation('calc-3d-surface');
       const io = new IntersectionObserver(
         (entries) => {
           inView = entries[0]?.isIntersecting ?? true;
@@ -277,7 +288,7 @@ export default function Calc3DSurface({
       let rafId = 0;
       const animate = () => {
         rafId = requestAnimationFrame(animate);
-        if (!inView || document.hidden) return;
+        if (!inView || document.hidden || searchPaused) return;
         controls.update();
         renderer.render(scene, camera);
       };
@@ -299,6 +310,8 @@ export default function Calc3DSurface({
       setStatus('ready');
 
       cleanup = () => {
+        unsubMedia();
+        releaseActiveAnimation('calc-3d-surface');
         cancelAnimationFrame(rafId);
         ro.disconnect();
         io.disconnect();

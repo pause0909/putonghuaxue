@@ -31,10 +31,11 @@ export default function TocStage({
   onNextToExamples,
 }) {
   useKatexReady();
-  const [openAnimMap, setOpenAnimMap] = useState({});
+  const [openAnimId, setOpenAnimId] = useState(null);
 
+  // 同屏最多展开并运行 1 个概念动画，避免多动画叠加掉帧
   const toggleAnim = (conceptId) => {
-    setOpenAnimMap((prev) => ({ ...prev, [conceptId]: !prev[conceptId] }));
+    setOpenAnimId((prev) => (prev === conceptId ? null : conceptId));
   };
 
   return (
@@ -95,7 +96,7 @@ export default function TocStage({
                     {sec.concepts.map((c, idx) => {
                       const conceptId = `${sec.id}_c${idx}`;
                       const extra = getConceptExtra(conceptId);
-                      const animOpen = Boolean(openAnimMap[conceptId]);
+                      const animOpen = openAnimId === conceptId;
                       const isMastered = Boolean(state.conceptMastered?.[conceptId]);
                       const targetExId = extra?.exerciseId || linked[0] || null;
 

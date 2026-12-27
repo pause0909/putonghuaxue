@@ -14,9 +14,23 @@ import {
 } from 'lucide-react';
 import { APPENDIX_CATEGORIES, APPENDIX_ITEMS } from './appendixData';
 import { KeyPressButton, TiltCard } from '../dawnui';
+import VirtualList from '../VirtualList';
 import { ChemText } from '../../utils/katex';
 
 const CATEGORY_LABELS = Object.fromEntries(APPENDIX_CATEGORIES.map((c) => [c.id, c.label]));
+
+// 模块级预构建 Fuse.js 索引，整个会话只构建一次，避免每次输入或切页重建
+const PREBUILT_APPENDIX_FUSE = new Fuse(APPENDIX_ITEMS, {
+  includeScore: true,
+  threshold: 0.38,
+  ignoreLocation: true,
+  keys: [
+    { name: 'name', weight: 0.38 },
+    { name: 'plainFormula', weight: 0.34 },
+    { name: 'aliases', weight: 0.2 },
+    { name: 'note', weight: 0.08 },
+  ],
+});
 
 const DEMO_SCRIPT = [
   {
@@ -54,8 +68,13 @@ export default function AppendixSearchView({
   toolsState,
   onUpdateTools,
   onFillCalculator,
+  focusAppendixId = null,
+  onClearFocusAppendix,
 }) {
-  const [expandedId, setExpandedId] = useState(null);
+  const [expandedId, setExpandedId] = useState(focusAppendixId || null);
+  const [localQuery, setLocalQuery] = useState(toolsState.appendixQuery || '');
+  const [debouncedQuery, setDebouncedQuery] = useState(toolsState.appendixQuery || '');
+  const [searchMs, setSearchMs] = useState(null);
 
   // 演示模式状态
   const [demoActive, setDemoActive] = useState(false);
@@ -72,32 +91,60 @@ export default function AppendixSearchView({
   demoPausedRef.current = demoPaused;
   demoSpeedRef.current = demoSpeed;
 
-  const query = toolsState.appendixQuery || '';
   const category = toolsState.appendixCategory || 'all';
   const recentSearches = toolsState.recentSearches || [];
 
-  const fuse = useMemo(
-    () =>
-      new Fuse(APPENDIX_ITEMS, {
-        includeScore: true,
-        threshold: 0.38,
-        ignoreLocation: true,
-        keys: [
-          { name: 'name', weight: 0.38 },
-          { name: 'plainFormula', weight: 0.34 },
-          { name: 'aliases', weight: 0.2 },
-          { name: 'note', weight: 0.08 },
-        ],
-      }),
-    []
-  );
+  // 响应外部搜索跳转直达指定物质
+  useEffect(() => {
+    if (!focusAppendixId) return;
+    setExpandedId(focusAppendixId);
+    const target = APPENDIX_ITEMS.find((x) => x.id === focusAppendixId);
+    if (target) {
+      setLocalQuery(target.name);
+      setDebouncedQuery(target.name);
+      onUpdateTools({ appendixCategory: 'all', appendixQuery: target.name });
+    }
+    onClearFocusAppendix?.();
+  }, [focusAppendixId, onClearFocusAppendix, onUpdateTools]);
+
+  // 同步演示脚本或历史芯片发起的 query 变更
+  useEffect(() => {
+    const ext = toolsState.appendixQuery || '';
+    setLocalQuery(ext);
+    if (!ext.trim()) setDebouncedQuery('');
+  }, [toolsState.appendixQuery]);
+
+  // 200ms 输入防抖
+  useEffect(() => {
+    if (!localQuery.trim()) {
+      setDebouncedQuery('');
+      setSearchMs(null);
+      return undefined;
+    }
+    const timer = window.setTimeout(() => {
+      setDebouncedQuery(localQuery);
+      onUpdateTools({ appendixQuery: localQuery });
+    }, 200);
+    return () => window.clearTimeout(timer);
+  }, [localQuery, onUpdateTools]);
 
   const filteredItems = useMemo(() => {
-    const q = query.trim();
-    const baseList = q ? fuse.search(q).map((r) => r.item) : APPENDIX_ITEMS;
-    if (category === 'all') return baseList;
-    return baseList.filter((item) => item.category === category);
-  }, [fuse, query, category]);
+    const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    const q = debouncedQuery.trim();
+    const baseList = q ? PREBUILT_APPENDIX_FUSE.search(q).map((r) => r.item) : APPENDIX_ITEMS;
+    const out = category === 'all' ? baseList : baseList.filter((item) => item.category === category);
+    if (q) {
+      const dt = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0;
+      setSearchMs(Math.max(0.1, Number(dt.toFixed(1))));
+    }
+    return out;
+  }, [debouncedQuery, category]);
+
+  const query = localQuery;
+  const activeDetailItem = useMemo(
+    () => (expandedId ? APPENDIX_ITEMS.find((x) => x.id === expandedId) || null : null),
+    [expandedId]
+  );
 
   const commitRecentSearch = (term) => {
     const t = String(term || '').trim();
@@ -107,7 +154,11 @@ export default function AppendixSearchView({
   };
 
   const handleQueryChange = (nextQ) => {
-    onUpdateTools({ appendixQuery: nextQ });
+    setLocalQuery(nextQ);
+    if (!nextQ.trim()) {
+      setDebouncedQuery('');
+      onUpdateTools({ appendixQuery: '' });
+    }
   };
 
   const stopDemo = () => {
@@ -376,6 +427,7 @@ export default function AppendixSearchView({
         </div>
         <span style={{ fontSize: 12.5, color: 'var(--dawn-mu)' }}>
           匹配到 <strong style={{ color: 'var(--dawn-hi)' }}>{filteredItems.length}</strong> 条数据
+          {searchMs !== null ? ` · ${searchMs} ms` : ''}
         </span>
       </div>
 
@@ -400,7 +452,87 @@ export default function AppendixSearchView({
         </div>
       )}
 
-      {/* 结果列表 */}
+      {/* 选中物质完整数据详情卡（不撑坏下方虚拟滚动行高） */}
+      {activeDetailItem && (
+        <div className="appendix-row-card is-open appendix-detail-spotlight" id="appendixSelectedDetail">
+          <div className="appendix-detail-top">
+            <div className="appendix-row-title">
+              <span>{activeDetailItem.name}</span>
+              <ChemText text={activeDetailItem.formula} />
+              <span className="appendix-cat-pill">
+                {CATEGORY_LABELS[activeDetailItem.category] || activeDetailItem.category}
+              </span>
+            </div>
+            <button
+              type="button"
+              className="calc-icon-btn"
+              aria-label="收起物质详情"
+              onClick={() => setExpandedId(null)}
+            >
+              <X size={15} />
+            </button>
+          </div>
+          <div className="appendix-row-detail">
+            {activeDetailItem.equationLatex && (
+              <div className="appendix-eq-box">
+                <ChemText text={activeDetailItem.equationLatex} />
+              </div>
+            )}
+
+            <div className="appendix-val-table">
+              {activeDetailItem.values.map((val, vIdx) => (
+                <div key={`${activeDetailItem.id}-${vIdx}`} className="appendix-val-row">
+                  <div className="appendix-val-info">
+                    <small>{val.label}</small>
+                    <ChemText text={val.latex} />
+                  </div>
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      data-appendix-demo={`fill-${activeDetailItem.id}-${vIdx}`}
+                      className={`appendix-fill-btn ${
+                        demoHighlight === `fill-${activeDetailItem.id}-${vIdx}` ? 'is-demo-target' : ''
+                      }`}
+                      onClick={() => {
+                        commitRecentSearch(query.trim() || activeDetailItem.name);
+                        onFillCalculator({
+                          expr: val.calcExpr,
+                          label: `${activeDetailItem.name} · ${val.label}`,
+                          openMode: 'calc',
+                        });
+                      }}
+                    >
+                      <Calculator size={13} />
+                      <span>填入计算器</span>
+                    </button>
+                    {val.templateHint && (
+                      <button
+                        type="button"
+                        className="appendix-fill-btn"
+                        onClick={() => {
+                          commitRecentSearch(query.trim() || activeDetailItem.name);
+                          onFillCalculator({
+                            templateHint: val.templateHint,
+                            label: `${activeDetailItem.name} 已带入化学模板`,
+                            openMode: 'templates',
+                          });
+                        }}
+                      >
+                        <Sparkles size={13} />
+                        <span>带入模板</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {activeDetailItem.note && <div className="appendix-note">{activeDetailItem.note}</div>}
+          </div>
+        </div>
+      )}
+
+      {/* 虚拟滚动结果列表（仅渲染可见项，保证手机端毫秒级流畅） */}
       {filteredItems.length === 0 ? (
         <div className="empty-state glass-card">
           <p style={{ fontWeight: 700, color: 'var(--dawn-hi)', marginBottom: 4 }}>
@@ -411,14 +543,18 @@ export default function AppendixSearchView({
           </p>
         </div>
       ) : (
-        <div className="appendix-list">
-          {filteredItems.map((item) => {
+        <VirtualList
+          items={filteredItems}
+          itemHeight={90}
+          overscan={4}
+          className="appendix-vlist"
+          style={{ maxHeight: 'min(62vh, 560px)' }}
+          renderItem={(item) => {
             const isOpen = expandedId === item.id;
             return (
               <div
-                key={item.id}
                 data-appendix-demo={`card-${item.id}`}
-                className={`appendix-row-card ${isOpen ? 'is-open' : ''} ${
+                className={`appendix-row-card appendix-vrow-card ${isOpen ? 'is-open' : ''} ${
                   demoHighlight === `card-${item.id}` ? 'is-demo-target' : ''
                 }`}
               >
@@ -453,70 +589,10 @@ export default function AppendixSearchView({
                     }}
                   />
                 </button>
-
-                {isOpen && (
-                  <div className="appendix-row-detail">
-                    {item.equationLatex && (
-                      <div className="appendix-eq-box">
-                        <ChemText text={item.equationLatex} />
-                      </div>
-                    )}
-
-                    <div className="appendix-val-table">
-                      {item.values.map((val, vIdx) => (
-                        <div key={`${item.id}-${vIdx}`} className="appendix-val-row">
-                          <div className="appendix-val-info">
-                            <small>{val.label}</small>
-                            <ChemText text={val.latex} />
-                          </div>
-                          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                            <button
-                              type="button"
-                              data-appendix-demo={`fill-${item.id}-${vIdx}`}
-                              className={`appendix-fill-btn ${
-                                demoHighlight === `fill-${item.id}-${vIdx}` ? 'is-demo-target' : ''
-                              }`}
-                              onClick={() => {
-                                commitRecentSearch(query.trim() || item.name);
-                                onFillCalculator({
-                                  expr: val.calcExpr,
-                                  label: `${item.name} · ${val.label}`,
-                                  openMode: 'calc',
-                                });
-                              }}
-                            >
-                              <Calculator size={13} />
-                              <span>填入计算器</span>
-                            </button>
-                            {val.templateHint && (
-                              <button
-                                type="button"
-                                className="appendix-fill-btn"
-                                onClick={() => {
-                                  commitRecentSearch(query.trim() || item.name);
-                                  onFillCalculator({
-                                    templateHint: val.templateHint,
-                                    label: `${item.name} 已带入化学模板`,
-                                    openMode: 'templates',
-                                  });
-                                }}
-                              >
-                                <Sparkles size={13} />
-                                <span>带入模板</span>
-                              </button>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    {item.note && <div className="appendix-note">{item.note}</div>}
-                  </div>
-                )}
               </div>
             );
-          })}
-        </div>
+          }}
+        />
       )}
     </div>
   );

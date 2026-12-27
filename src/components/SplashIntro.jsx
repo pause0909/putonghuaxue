@@ -8,11 +8,31 @@
  *   MIT License — Copyright (c) 2026 GSAP Vault (gsapvault.com)
  */
 
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 
 gsap.registerPlugin(useGSAP);
+
+const SPLASH_PLAYED_KEY = 'pt_splash_played_session_v1';
+
+function hasPlayedSplash() {
+  try {
+    return typeof sessionStorage !== 'undefined' && sessionStorage.getItem(SPLASH_PLAYED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function markSplashPlayed() {
+  try {
+    if (typeof sessionStorage !== 'undefined') {
+      sessionStorage.setItem(SPLASH_PLAYED_KEY, '1');
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
 
 const TITLE_CHARS = ['普', '通', '化', '学'];
 
@@ -84,7 +104,7 @@ function computeDotDestinations(originX, originY) {
 }
 
 export default function SplashIntro() {
-  const [mounted, setMounted] = useState(() => !prefersReducedMotion());
+  const [mounted, setMounted] = useState(() => !prefersReducedMotion() && !hasPlayedSplash());
   const rootRef = useRef(null);
   const curtainRef = useRef(null);
   const molWrapRef = useRef(null);
@@ -97,12 +117,30 @@ export default function SplashIntro() {
   const finalize = useCallback(() => {
     if (finishedRef.current) return;
     finishedRef.current = true;
+    markSplashPlayed();
     document.documentElement.dataset.splash = 'done';
     if (revealTargetsRef.current.length) {
       gsap.set(revealTargetsRef.current, { clearProps: 'transform,opacity,willChange' });
     }
     setMounted(false);
   }, []);
+
+  // 不阻塞搜索与计算器：监听外部关闭事件或 `/` 快捷键立即收起启动层
+  useEffect(() => {
+    if (!mounted) return undefined;
+    const onDismiss = () => finalize();
+    const onKey = (e) => {
+      if (e.key === '/' || e.key === 'Escape') {
+        finalize();
+      }
+    };
+    window.addEventListener('app:dismiss-splash', onDismiss);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('app:dismiss-splash', onDismiss);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [mounted, finalize]);
 
   const handleSkip = useCallback(() => {
     if (finishedRef.current) return;

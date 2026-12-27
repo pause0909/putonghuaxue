@@ -522,8 +522,13 @@ export default function FloatingCalculator({
   };
 
   const panelStyle =
-    dragPos && typeof window !== 'undefined' && window.innerWidth > 640
-      ? { left: dragPos.x, top: dragPos.y, right: 'auto', bottom: 'auto' }
+    dragPos && typeof window !== 'undefined'
+      ? {
+          left: Math.max(8, Math.min(window.innerWidth - 260, dragPos.x)),
+          top: Math.max(8, Math.min(window.innerHeight - 140, dragPos.y)),
+          right: 'auto',
+          bottom: 'auto',
+        }
       : undefined;
 
   return (

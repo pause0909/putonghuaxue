@@ -1,5 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useId, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw, Sparkles } from 'lucide-react';
+import {
+  claimActiveAnimation,
+  releaseActiveAnimation,
+  subscribeMediaState,
+} from '../../utils/mediaCoordinator';
 
 const LazyConceptMol3D = lazy(() => import('./ConceptMol3D'));
 const LazyConceptSvgStage = lazy(() => import('./ConceptSvgStage'));
@@ -7,15 +12,19 @@ const LazyConceptSvgStage = lazy(() => import('./ConceptSvgStage'));
 /**
  * 概念具象化动画容器：
  * - 仅在展开且进入视口（IntersectionObserver）时初始化对应 2D (GSAP+SVG) 或 3D (Three.js) 引擎
- * - 滚离视口或标签页切后台自动暂停渲染，省电不卡顿
+ * - 接入 mediaCoordinator：同屏最多 1 个动画运行；打开搜索或滚离视口自动暂停
  * - 旁附一句话讲清原理 + 重播/暂停控制
  */
 export default function ConceptAnimator({ config, conceptTerm }) {
+  const animId = useId();
   const hostRef = useRef(null);
   const [inView, setInView] = useState(false);
   const [hasEntered, setHasEntered] = useState(false);
   const [paused, setPaused] = useState(false);
   const [replaySeed, setReplaySeed] = useState(0);
+  const [mediaState, setMediaState] = useState({ searchPaused: false, activeAnimId: null });
+
+  useEffect(() => subscribeMediaState(setMediaState), []);
 
   useEffect(() => {
     const el = hostRef.current;
@@ -29,18 +38,34 @@ export default function ConceptAnimator({ config, conceptTerm }) {
       (entries) => {
         const visible = Boolean(entries[0]?.isIntersecting);
         setInView(visible);
-        if (visible) setHasEntered(true);
+        if (visible) {
+          setHasEntered(true);
+        } else {
+          releaseActiveAnimation(animId);
+        }
       },
-      { threshold: 0.08 }
+      { threshold: 0.12 }
     );
     io.observe(el);
-    return () => io.disconnect();
-  }, []);
+    return () => {
+      io.disconnect();
+      releaseActiveAnimation(animId);
+    };
+  }, [animId]);
+
+  useEffect(() => {
+    if (inView && !paused && !mediaState.searchPaused) {
+      claimActiveAnimation(animId);
+    } else if (paused) {
+      releaseActiveAnimation(animId);
+    }
+  }, [inView, paused, mediaState.searchPaused, animId]);
 
   if (!config) return null;
 
   const is3D = config.animType === 'molecule3d';
-  const activePlaying = inView && !paused;
+  const isOwner = !mediaState.activeAnimId || mediaState.activeAnimId === animId;
+  const activePlaying = inView && !paused && !mediaState.searchPaused && isOwner;
 
   return (
     <div ref={hostRef} className="concept-anim-panel" data-anim-type={config.animType}>

@@ -994,18 +994,6 @@
 }
 
 @media (max-width: 640px) {
-  .calc-fab-wrap {
-    right: 14px;
-    bottom: 14px;
-  }
-  .calc-float-panel {
-    right: 10px !important;
-    left: 10px !important;
-    bottom: 76px !important;
-    top: auto !important;
-    width: auto !important;
-    max-height: 78vh;
-  }
   .chem-tpl-grid {
     grid-template-columns: 1fr;
   }

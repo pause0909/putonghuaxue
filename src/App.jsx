@@ -54,6 +54,9 @@ import {
   ToastStack,
 } from './components/dawnui';
 import TopNav from './components/TopNav';
+import BottomNav from './components/BottomNav';
+import FullScreenSearch from './components/FullScreenSearch';
+import ToolsHubView from './components/ToolsHubView';
 import Drawer from './components/Drawer';
 import CalculatorLauncher from './components/tools/CalculatorLauncher';
 import { ChemText, stripChemToPlain } from './utils/katex';
@@ -128,6 +131,9 @@ function describeLastStudy(state, summaryList) {
   if (ls.view === 'appendix') {
     return { title: '化学附录数据速查', detail: '继续检索标准电极电势、平衡常数与热力学数据' };
   }
+  if (ls.view === 'tools') {
+    return { title: '学习工具箱', detail: '继续使用附录速查、计算器与 3D 实验工具' };
+  }
   return null;
 }
 
@@ -144,6 +150,28 @@ export default function App() {
   const [toasts, setToasts] = useState([]);
   const [toolsState, setToolsState] = useState(() => loadToolsState());
   const [calcCommand, setCalcCommand] = useState(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [focusAppendixId, setFocusAppendixId] = useState(null);
+
+  const openFullSearch = useCallback(() => {
+    window.dispatchEvent(new Event('app:dismiss-splash'));
+    setSearchOpen(true);
+  }, []);
+
+  // 全局 `/` 快捷键直接打开全屏搜索（不阻塞、立即收起启动层）
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const tag = (document.activeElement?.tagName || '').toLowerCase();
+        if (tag !== 'input' && tag !== 'textarea' && !document.activeElement?.isContentEditable) {
+          e.preventDefault();
+          openFullSearch();
+        }
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [openFullSearch]);
 
   // 按需加载的章节数据缓存状态（首屏为 null，零 684KB 加载开销）
   const [loadedChapter, setLoadedChapter] = useState(() => getCachedChapter(state.chapterId));
@@ -824,6 +852,11 @@ export default function App() {
   };
 
   const handleSearchSelect = (item) => {
+    if (item.kind === 'appendix') {
+      setFocusAppendixId(item.appendixId);
+      navigateTo('appendix');
+      return;
+    }
     if (item.kind === 'section') {
       navigateTo('chapter', {
         chapterId: item.chId,
@@ -906,9 +939,52 @@ export default function App() {
       list.push({ label: '错题本' });
     } else if (view === 'appendix') {
       list.push({ label: '附录数据速查' });
+    } else if (view === 'tools') {
+      list.push({ label: '学习工具箱' });
     }
     return list;
   }, [view, chapterSummary, expandedKey, activeExpandedSection]);
+
+  const topBarMeta = useMemo(() => {
+    if (view === 'home') return { title: '普通化学', subtitle: '前五章精讲' };
+    if (view === 'chapter') {
+      return {
+        title: chapterSummary.title,
+        subtitle: activeExpandedSection ? `${activeExpandedSection.code} ${activeExpandedSection.title}` : '章节目录',
+      };
+    }
+    if (view === 'memory') return { title: '今日记忆复习', subtitle: 'FSRS' };
+    if (view === 'tools') return { title: '学习工具箱', subtitle: '' };
+    if (view === 'appendix') return { title: '附录数据速查', subtitle: '' };
+    if (view === 'mol3d') return { title: '3D 分子实验室', subtitle: '' };
+    if (view === 'quiz') return { title: '一题一屏刷题', subtitle: '' };
+    if (view === 'wrongbook') return { title: '错题本', subtitle: '' };
+    return { title: '普通化学', subtitle: '' };
+  }, [view, chapterSummary, activeExpandedSection]);
+
+  const activeBottomTab =
+    view === 'home'
+      ? 'home'
+      : view === 'chapter'
+        ? 'chapter'
+        : view === 'memory'
+          ? 'memory'
+          : 'tools';
+
+  const handleBottomNavSelect = useCallback(
+    (tabId) => {
+      if (tabId === 'home') {
+        jumpHome();
+      } else if (tabId === 'chapter') {
+        navigateTo('chapter', { chapterId: state.chapterId || courseSummary[0]?.id });
+      } else if (tabId === 'memory') {
+        navigateTo('memory');
+      } else if (tabId === 'tools') {
+        navigateTo('tools');
+      }
+    },
+    [jumpHome, navigateTo, state.chapterId]
+  );
 
   return (
     <div data-dawn-theme="indigo">
@@ -919,245 +995,107 @@ export default function App() {
 
       <div className="pt-shell">
         <TopNav
-          courseSummary={courseSummary}
-          fullChapters={allChapters}
-          onRequestFullData={ensureAllChapters}
-          breadcrumbs={breadcrumbs}
+          title={topBarMeta.title}
+          subtitle={topBarMeta.subtitle}
           canGoBack={view !== 'home'}
           onGoBack={navigateBack}
-          onSelectResult={handleSearchSelect}
-          onOpenMemory={() => navigateTo('memory')}
-          memoryDueCount={memorySummary.todayQueueCount}
-          onOpenAppendix={() => navigateTo('appendix')}
-          onOpenReset={() => setDrawerMode('reset')}
+          onGoHome={jumpHome}
+          onOpenSearch={openFullSearch}
         />
 
         <main className="layered-main">
-          {/* ========== VIEW 1: HOME OVERVIEW (Ultra-Fast, Zero Heavy Modules) ========== */}
+          {/* ========== VIEW 1: 手机优先四块总览（继续学习 / 今日复习 / 章节列表 / 工具） ========== */}
           {view === 'home' && (
-            <div className="home-view rb-page-enter" key="view-home">
-              <section className="home-hero">
-                <div className="home-eyebrow">
-                  <FlaskConical size={14} strokeWidth={2} />
-                  <span>浙大《普通化学》第七版 · 第 1—5 章交互复习系统</span>
-                </div>
-                <h1 className="home-title">
-                  普通化学 <span className="dawn-grad-title">精讲手账</span>
-                </h1>
-                <p className="home-subtitle">
-                  按章节攻克 77 张配动画概念卡、FSRS 间隔重复记忆、带做母题与全部 109 道课后原题。
-                </p>
-
-                <div className="home-stat-strip glass-card">
-                  <div className="home-stat-item">
-                    <span>总掌握进度</span>
-                    <strong>
-                      <Odometer value={totals.totalMastered} /> / {totals.totalEx} 题
-                    </strong>
-                  </div>
-                  <div className="home-stat-item">
-                    <span>今日待复习</span>
-                    <strong>
-                      <Odometer value={memorySummary.todayQueueCount} /> 张
-                    </strong>
-                  </div>
-                  <div className="home-stat-item">
-                    <span>连续学习</span>
-                    <strong>
-                      <Odometer value={memorySummary.streakDays} /> 天
-                    </strong>
-                  </div>
-                  <div className="quiz-track-wrap" style={{ minWidth: 220 }}>
-                    <ChapterBar
-                      segments={chapterSegments}
-                      onSelectSegment={(seg) => navigateTo('chapter', { chapterId: seg.id })}
-                    />
-                  </div>
-                </div>
-
-                {lastStudyInfo && (
-                  <div className="resume-study-card glass-card" id="resumeStudyBanner">
-                    <div className="resume-study-meta">
-                      <span className="resume-study-kicker">已自动保存上次进度</span>
-                      <strong>{lastStudyInfo.title}</strong>
-                      <small>{lastStudyInfo.detail}</small>
-                    </div>
-                    <KeyPressButton
-                      variant="primary"
-                      weight="light"
-                      size="sm"
-                      id="btnContinueLastStudy"
-                      style={{ marginBottom: 0, flexShrink: 0 }}
-                      onClick={handleResumeLastStudy}
-                    >
-                      <Play size={14} strokeWidth={2.3} />
-                      <span>继续上次学习</span>
-                    </KeyPressButton>
-                  </div>
-                )}
-              </section>
-
-              {/* Feature Entry Cards */}
-              <section className="home-section">
-                <div className="home-section-head">
-                  <h2>快捷功能入口</h2>
-                  <span>FSRS 记忆调度、交互工具与专项训练</span>
-                </div>
-                <div className="entry-cards-grid">
-                  {/* 独立记忆复习入口（总览页直接展示到期卡数） */}
-                  <TiltCard
-                    as="button"
-                    type="button"
-                    interactive
-                    id="entryMemoryReview"
-                    className="entry-card"
-                    glareColor="rgba(168, 85, 247, 0.24)"
-                    onClick={() => navigateTo('memory')}
-                  >
-                    <div className="entry-card-top">
-                      <span
-                        className="mol3d-icon-badge"
-                        style={{
-                          background: 'linear-gradient(135deg, #7c3aed 0%, #c084fc 100%)',
-                        }}
-                        aria-hidden="true"
-                      >
-                        <Brain size={20} strokeWidth={2} />
-                      </span>
-                      <span className="entry-count-badge num-tab" id="homeMemoryBadge">
-                        <Odometer value={memorySummary.todayQueueCount} /> 张待复习
-                      </span>
-                    </div>
-                    <h3>今日记忆复习（FSRS）</h3>
-                    <p>
-                      先想后揭晓 + 一行口诀，已掌握 {memorySummary.masteredCount} 张 · 连续{' '}
-                      {memorySummary.streakDays} 天，错题自动入队。
+            <div className="home-view home-four-blocks rb-page-enter" key="view-home">
+              {/* 块 1：继续学习 */}
+              <section id="homeBlockContinue" className="home-block u-card home-continue-card">
+                <div className="home-continue-top">
+                  <div className="home-continue-titles">
+                    <h1 className="t-h1">
+                      普通化学 <span className="dawn-grad-title">精讲手账</span>
+                    </h1>
+                    <p className="t-sub">
+                      已掌握 <strong className="num-tab">{totals.totalMastered}</strong>/{totals.totalEx} 题 · 连续学习{' '}
+                      <strong className="num-tab">{memorySummary.streakDays}</strong> 天
                     </p>
-                  </TiltCard>
+                  </div>
+                </div>
 
-                  <TiltCard
-                    as="button"
-                    type="button"
-                    interactive
-                    className="entry-card"
-                    glareColor="rgba(129, 140, 248, 0.22)"
-                    onClick={() => navigateTo('mol3d')}
-                  >
-                    <div className="entry-card-top">
-                      <span className="mol3d-icon-badge" aria-hidden="true">
-                        <Atom size={20} strokeWidth={2} />
-                      </span>
-                      <ArrowRight size={17} strokeWidth={2} className="entry-arrow" />
-                    </div>
-                    <h3>3D 分子实验室</h3>
-                    <p>7 种 VSEPR 典型分子球棍模型，滚入视口按需加载、离开自动暂停省电。</p>
-                  </TiltCard>
+                <div className="home-continue-bar">
+                  <ChapterBar
+                    segments={chapterSegments}
+                    onSelectSegment={(seg) => navigateTo('chapter', { chapterId: seg.id })}
+                  />
+                </div>
 
-                  <TiltCard
-                    as="button"
-                    type="button"
-                    interactive
-                    className="entry-card"
-                    glareColor="rgba(236, 72, 153, 0.22)"
-                    onClick={() =>
-                      navigateTo('quiz', {
-                        quizInit: { chapterId: null, mode: 'objective' },
-                      })
+                <div className="home-continue-action" id="resumeStudyBanner">
+                  <div className="home-continue-meta">
+                    <span className="u-kicker">{lastStudyInfo ? '上次学到' : '开始学习'}</span>
+                    <strong className="t-h3">
+                      {lastStudyInfo ? lastStudyInfo.title : `${courseSummary[0]?.title || '第 1 章'} · 概念与习题`}
+                    </strong>
+                    <small className="t-body-sm">
+                      {lastStudyInfo
+                        ? lastStudyInfo.detail
+                        : '进度与答题记录全自动保存，随时回来续学'}
+                    </small>
+                  </div>
+                  <KeyPressButton
+                    variant="primary"
+                    weight="light"
+                    size="sm"
+                    id="btnContinueLastStudy"
+                    className="home-continue-btn"
+                    style={{ marginBottom: 0 }}
+                    onClick={
+                      lastStudyInfo
+                        ? handleResumeLastStudy
+                        : () => navigateTo('chapter', { chapterId: courseSummary[0]?.id })
                     }
                   >
-                    <div className="entry-card-top">
-                      <span className="mol3d-icon-badge" aria-hidden="true">
-                        <Target size={20} strokeWidth={2} />
-                      </span>
-                      <ArrowRight size={17} strokeWidth={2} className="entry-arrow" />
-                    </div>
-                    <h3>一题一屏刷题模式</h3>
-                    <p>自选章节与题量，即选即锁、红绿判分，答错自动进入记忆复习队列。</p>
-                  </TiltCard>
-
-                  <TiltCard
-                    as="button"
-                    type="button"
-                    interactive
-                    className="entry-card"
-                    glareColor="rgba(244, 63, 94, 0.22)"
-                    onClick={() => navigateTo('wrongbook')}
-                  >
-                    <div className="entry-card-top">
-                      <span
-                        className="mol3d-icon-badge"
-                        style={{
-                          background: 'linear-gradient(135deg, #e11d48 0%, #f43f5e 100%)',
-                        }}
-                        aria-hidden="true"
-                      >
-                        <AlertCircle size={20} strokeWidth={2} />
-                      </span>
-                      <span className="entry-count-badge num-tab">
-                        <Odometer value={wrongBookCount} /> 题
-                      </span>
-                    </div>
-                    <h3>错题本与卡壳题</h3>
-                    <p>自动收录答错与标卡壳题目，支持定位原节或一键开启错题复测。</p>
-                  </TiltCard>
-
-                  <TiltCard
-                    as="button"
-                    type="button"
-                    interactive
-                    id="entryAppendixSearch"
-                    className="entry-card"
-                    glareColor="rgba(56, 189, 248, 0.22)"
-                    onClick={() => navigateTo('appendix')}
-                  >
-                    <div className="entry-card-top">
-                      <span
-                        className="mol3d-icon-badge"
-                        style={{
-                          background: 'linear-gradient(135deg, #0284c7 0%, #38bdf8 100%)',
-                        }}
-                        aria-hidden="true"
-                      >
-                        <Database size={20} strokeWidth={2} />
-                      </span>
-                      <ArrowRight size={17} strokeWidth={2} className="entry-arrow" />
-                    </div>
-                    <h3>附录数据搜索</h3>
-                    <p>Fuse.js 模糊检索电势、平衡常数、溶度积与热力学数据，一键填入计算器。</p>
-                  </TiltCard>
-
-                  <TiltCard
-                    as="button"
-                    type="button"
-                    interactive
-                    id="entryScientificCalc"
-                    className="entry-card"
-                    glareColor="rgba(16, 185, 129, 0.22)"
-                    onClick={() => setCalcCommand({ openOnly: true })}
-                  >
-                    <div className="entry-card-top">
-                      <span
-                        className="mol3d-icon-badge"
-                        style={{
-                          background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)',
-                        }}
-                        aria-hidden="true"
-                      >
-                        <Calculator size={20} strokeWidth={2} />
-                      </span>
-                      <span className="entry-count-badge">快捷键 C</span>
-                    </div>
-                    <h3>悬浮科学计算器</h3>
-                    <p>按需加载 math.js 引擎 + 化学公式模板 + 3D 滴定曲面 + 按键演示。</p>
-                  </TiltCard>
+                    <Play size={14} strokeWidth={2.3} />
+                    <span>{lastStudyInfo ? '继续学习' : '开始第 1 章'}</span>
+                  </KeyPressButton>
                 </div>
               </section>
 
-              {/* Chapter Cards Grid */}
-              <section className="home-section">
-                <div className="home-section-head">
-                  <h2>教材章节总览</h2>
-                  <span>点击任意章节按需加载子目录（77 张概念卡均配动画与口诀）</span>
+              {/* 块 2：今日复习（独立记忆页入口，不堆记忆卡在总览） */}
+              <section id="homeBlockReview" className="home-block">
+                <div className="home-block-head">
+                  <h2 className="t-h2">今日复习</h2>
+                  <span className="t-caption">FSRS 间隔重复</span>
+                </div>
+                <button
+                  type="button"
+                  id="entryMemoryReview"
+                  className="u-card u-card-interactive home-review-card"
+                  onClick={() => navigateTo('memory')}
+                >
+                  <div className="home-review-left">
+                    <span className="tool-icon-badge is-violet" aria-hidden="true">
+                      <Brain size={20} strokeWidth={2.1} />
+                    </span>
+                    <div className="home-review-text">
+                      <h3 className="t-h3">进入今日回忆队列</h3>
+                      <p className="t-body-sm">
+                        已掌握 {memorySummary.masteredCount} 张 · 连续 {memorySummary.streakDays} 天 · 错题自动入队
+                      </p>
+                    </div>
+                  </div>
+                  <div className="home-review-right">
+                    <span className="u-pill-badge is-accent num-tab" id="homeMemoryBadge">
+                      <Odometer value={memorySummary.todayQueueCount} /> 张待复习
+                    </span>
+                    <ArrowRight size={16} className="tool-arrow" />
+                  </div>
+                </button>
+              </section>
+
+              {/* 块 3：章节列表 */}
+              <section id="homeBlockChapters" className="home-block">
+                <div className="home-block-head">
+                  <h2 className="t-h2">章节列表</h2>
+                  <span className="t-caption">共 5 章 · 点进展开概念动画与习题</span>
                 </div>
                 <div className="chapter-cards-grid">
                   {courseSummary.map((ch) => {
@@ -1168,34 +1106,27 @@ export default function App() {
                     const shortName = ch.title.replace(/^第\s*\d+\s*章\s*/, '');
 
                     return (
-                      <TiltCard
+                      <button
                         key={ch.id}
-                        as="button"
                         type="button"
-                        interactive
-                        className="chapter-card"
-                        glareColor="rgba(129, 140, 248, 0.18)"
+                        className="u-card u-card-interactive chapter-card"
                         onClick={() => navigateTo('chapter', { chapterId: ch.id })}
                       >
                         <div className="chapter-card-top">
-                          <span className="chapter-num-pill num-tab">CHAPTER 0{ch.number}</span>
+                          <span className="chapter-num-pill num-tab">第 {ch.number} 章</span>
                           <span className="chapter-page-pill num-tab">{ch.pageRange}</span>
                         </div>
 
-                        <h3 className="chapter-card-title">{shortName}</h3>
+                        <h3 className="t-h3 chapter-card-title">{shortName}</h3>
 
                         <div className="chapter-card-metrics">
                           <span className="meta-chip">
                             <Layers size={12} strokeWidth={2} />
-                            <span>
-                              {ch.tocSections.length} 节 · {ch.conceptCount} 概念动画
-                            </span>
+                            <span>{ch.tocSections.length} 节 · {ch.conceptCount} 概念</span>
                           </span>
                           <span className="meta-chip">
                             <GraduationCap size={12} strokeWidth={2} />
-                            <span>
-                              {ch.workedExamples.length} 母题 · {ch.exercises.length} 习题
-                            </span>
+                            <span>{ch.exercises.length} 习题</span>
                           </span>
                         </div>
 
@@ -1203,16 +1134,64 @@ export default function App() {
                           <div className="chapter-prog-head">
                             <span>掌握进度</span>
                             <strong className="num-tab">
-                              {mastered} / {ch.exercises.length}（{Math.round(ratio * 100)}%）
+                              {mastered}/{ch.exercises.length}（{Math.round(ratio * 100)}%）
                             </strong>
                           </div>
                           <div className="quiz-track">
                             <div className="quiz-fill" style={{ transform: `scaleX(${ratio})` }} />
                           </div>
                         </div>
-                      </TiltCard>
+                      </button>
                     );
                   })}
+                </div>
+              </section>
+
+              {/* 块 4：工具（附录搜索 / 计算器） */}
+              <section id="homeBlockTools" className="home-block">
+                <div className="home-block-head">
+                  <h2 className="t-h2">学习工具</h2>
+                  <button
+                    type="button"
+                    className="home-more-link"
+                    onClick={() => navigateTo('tools')}
+                  >
+                    <span>全部工具</span>
+                    <ArrowRight size={13} />
+                  </button>
+                </div>
+                <div className="home-tools-grid">
+                  <button
+                    type="button"
+                    id="entryAppendixSearch"
+                    className="u-card u-card-interactive home-tool-card"
+                    onClick={() => navigateTo('appendix')}
+                  >
+                    <div className="tool-hub-top">
+                      <span className="tool-icon-badge is-blue" aria-hidden="true">
+                        <Database size={19} strokeWidth={2.1} />
+                      </span>
+                      <ArrowRight size={16} className="tool-arrow" />
+                    </div>
+                    <h3 className="t-h3">附录数据搜索</h3>
+                    <p className="t-body-sm">电势、Ka/Kb、Ksp、热力学数据毫秒速查</p>
+                  </button>
+
+                  <button
+                    type="button"
+                    id="entryScientificCalc"
+                    className="u-card u-card-interactive home-tool-card"
+                    onClick={() => setCalcCommand({ openOnly: true })}
+                  >
+                    <div className="tool-hub-top">
+                      <span className="tool-icon-badge is-emerald" aria-hidden="true">
+                        <Calculator size={19} strokeWidth={2.1} />
+                      </span>
+                      <span className="u-pill-badge">快捷键 C</span>
+                    </div>
+                    <h3 className="t-h3">悬浮科学计算器</h3>
+                    <p className="t-body-sm">pH / 能斯特模板 · 手把手演示 · 3D 曲面</p>
+                  </button>
                 </div>
               </section>
             </div>
@@ -1221,6 +1200,24 @@ export default function App() {
           {/* ========== VIEW 2: CHAPTER SUBDIRECTORY (Lazy Chapter JSON + Lazy Stages) ========== */}
           {view === 'chapter' && (
             <div className="layered-page rb-page-enter" key={`view-chapter-${chapterSummary.id}`}>
+              {/* 章节横向快捷切换条（手机底部点「章节」也能直切任意章） */}
+              <div className="chapter-switcher-strip" role="tablist" aria-label="切换章节">
+                {courseSummary.map((ch) => (
+                  <button
+                    key={ch.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={ch.id === chapterSummary.id}
+                    className={`chapter-switch-pill ${ch.id === chapterSummary.id ? 'is-active' : ''}`}
+                    onClick={() => {
+                      setState((prev) => ({ ...prev, chapterId: ch.id }));
+                      window.scrollTo({ top: 0, behavior: 'auto' });
+                    }}
+                  >
+                    第 {ch.number} 章
+                  </button>
+                ))}
+              </div>
               <TiltCard
                 as="section"
                 className="chapter-hero-compact"
@@ -1606,12 +1603,33 @@ export default function App() {
                   toolsState={toolsState}
                   onUpdateTools={updateToolsState}
                   onFillCalculator={(cmd) => setCalcCommand(cmd)}
+                  focusAppendixId={focusAppendixId}
+                  onClearFocusAppendix={() => setFocusAppendixId(null)}
                 />
               </Suspense>
             </div>
           )}
 
-          <div className="pt-footer-credit" style={{ marginTop: 32 }}>
+          {/* ========== VIEW 8: TOOLS HUB ========== */}
+          {view === 'tools' && (
+            <div className="layered-page" key="view-tools">
+              <ToolsHubView
+                wrongBookCount={wrongBookCount}
+                onOpenAppendix={() => navigateTo('appendix')}
+                onOpenCalculator={() => setCalcCommand({ openOnly: true })}
+                onOpenMol3D={() => navigateTo('mol3d')}
+                onOpenQuiz={() =>
+                  navigateTo('quiz', {
+                    quizInit: { chapterId: null, mode: 'objective' },
+                  })
+                }
+                onOpenWrongBook={() => navigateTo('wrongbook')}
+                onOpenReset={() => setDrawerMode('reset')}
+              />
+            </div>
+          )}
+
+          <div className="pt-footer-credit" style={{ marginTop: 28 }}>
             <span>普通化学（第七版）前五章分层复习工作台 · 本地学习与 FSRS 记忆自动保存</span>
             <span className="rb-credit">
               微交互组件采用{' '}
@@ -1634,15 +1652,32 @@ export default function App() {
           onResetAll={handleResetAllProgress}
           onNotify={pushToast}
         />
-
-        <CalculatorLauncher
-          toolsState={toolsState}
-          onUpdateTools={updateToolsState}
-          externalCommand={calcCommand}
-          onClearExternalCommand={() => setCalcCommand(null)}
-          onNotify={pushToast}
-        />
       </div>
+
+      {/* 底部固定四键导航栏：总览 / 章节 / 记忆 / 工具 */}
+      <BottomNav
+        activeTab={activeBottomTab}
+        memoryDueCount={memorySummary.todayQueueCount}
+        onSelectTab={handleBottomNavSelect}
+      />
+
+      {/* 全屏极速搜索弹层（预构建索引 + 200ms 防抖 + 虚拟滚动 + 暂停动画与 3D） */}
+      <FullScreenSearch
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        fullChapters={allChapters}
+        onRequestFullData={ensureAllChapters}
+        onSelectResult={handleSearchSelect}
+      />
+
+      {/* 独立顶层挂载的悬浮科学计算器：常驻所有页面，不随页面切换卸载，z-index 最高 */}
+      <CalculatorLauncher
+        toolsState={toolsState}
+        onUpdateTools={updateToolsState}
+        externalCommand={calcCommand}
+        onClearExternalCommand={() => setCalcCommand(null)}
+        onNotify={pushToast}
+      />
     </div>
   );
 }

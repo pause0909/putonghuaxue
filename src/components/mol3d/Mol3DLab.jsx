@@ -2,6 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Atom, RotateCcw } from 'lucide-react';
 import { ATOM_RADII, CPK_COLORS, MOLECULES } from './molecules';
 import {
+  claimActiveAnimation,
+  getMediaState,
+  releaseActiveAnimation,
+  subscribeMediaState,
+} from '../../utils/mediaCoordinator';
+import {
   AccordionItem,
   ElasticSwitch,
   ElasticTabs,
@@ -225,6 +231,7 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
 
       let inView = true;
       let tabVisible = !document.hidden;
+      let searchPaused = getMediaState().searchPaused;
 
       function tick() {
         controls.update();
@@ -232,13 +239,21 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
       }
 
       function updateLoop() {
-        const shouldRun = inView && isOpenRef.current && tabVisible;
+        const shouldRun = inView && isOpenRef.current && tabVisible && !searchPaused;
         renderer.setAnimationLoop(shouldRun ? tick : null);
         if (shouldRun) {
+          claimActiveAnimation('mol3d-lab');
           resize();
           renderer.render(scene, camera);
+        } else {
+          releaseActiveAnimation('mol3d-lab');
         }
       }
+
+      const unsubMedia = subscribeMediaState((ms) => {
+        searchPaused = ms.searchPaused;
+        updateLoop();
+      });
 
       const resizeObs = new ResizeObserver(resize);
       resizeObs.observe(stage);
@@ -281,6 +296,8 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
       updateLoop();
 
       cleanup = () => {
+        unsubMedia();
+        releaseActiveAnimation('mol3d-lab');
         renderer.setAnimationLoop(null);
         resizeObs.disconnect();
         if (interObs) interObs.disconnect();

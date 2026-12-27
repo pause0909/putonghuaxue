@@ -176,13 +176,13 @@ export function QuizOption({
 
   return (
     <button type="button" className={cls} disabled={disabled} onClick={onClick}>
-      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 11, minWidth: 0, flex: 1 }}>
+      <span className="dawn-qopt-main">
         {letter !== undefined && letter !== null && (
           <span className="dawn-qopt-radio" aria-hidden="true">
             {letter}
           </span>
         )}
-        <span style={{ minWidth: 0, lineHeight: 1.6 }}>{children}</span>
+        <span className="dawn-qopt-text">{children}</span>
       </span>
 
       {state === 'correct' && (

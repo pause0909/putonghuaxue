@@ -163,7 +163,9 @@ function ExerciseCard({
                   )}
                 </div>
 
-                <div className="subitem-controls" style={{ display: 'grid', gridTemplateColumns: ex.type === 'tf_group' ? 'repeat(2, minmax(120px, 1fr))' : 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
+                <div
+                  className={`subitem-controls ${ex.type === 'tf_group' ? 'is-tf' : 'is-mcq'}`}
+                >
                   {opts.map((opt, oIdx) => {
                     const optKey = extractOptTag(opt);
                     let optState = 'idle';
