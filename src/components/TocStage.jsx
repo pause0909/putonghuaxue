@@ -1,25 +1,42 @@
+import { useState } from 'react';
 import {
   AlertCircle,
   ArrowRight,
   BookOpen,
   Check,
+  ChevronDown,
+  ChevronUp,
   FlaskConical,
   Layers,
+  Play,
   Sparkles,
+  Target,
 } from 'lucide-react';
 import { FollowButton, KeyPressButton, TiltCard } from './dawnui';
+import ConceptAnimator from './animations/ConceptAnimator';
+import { getConceptExtra } from '../data/conceptExtras';
 import { getMastery } from '../utils/storage';
 import { chemHtml as html, useKatexReady } from '../utils/katex';
+import './animations/animations.css';
 
 export default function TocStage({
   chapter,
   state,
   highlightedSecId,
+  highlightedConceptId,
   onToggleToc,
+  onToggleConceptMastered,
+  onPracticeConcept,
   onJumpExercise,
   onNextToExamples,
 }) {
   useKatexReady();
+  const [openAnimMap, setOpenAnimMap] = useState({});
+
+  const toggleAnim = (conceptId) => {
+    setOpenAnimMap((prev) => ({ ...prev, [conceptId]: !prev[conceptId] }));
+  };
+
   return (
     <div className="rb-page-enter">
       <div className="toc-cards-stack">
@@ -72,21 +89,112 @@ export default function TocStage({
                 <>
                   <div className="note-section-label">
                     <BookOpen size={15} strokeWidth={2} />
-                    <span>写题前必懂的核心概念与易错辨析</span>
+                    <span>写题前必懂的核心概念（点「动画演示」先看原理再看字）</span>
                   </div>
                   <div className="concept-list">
-                    {sec.concepts.map((c, idx) => (
-                      <div className="concept-item" key={idx}>
-                        <div className="concept-term" dangerouslySetInnerHTML={html(c.term)} />
-                        <div className="concept-explain" dangerouslySetInnerHTML={html(c.explain)} />
-                        {c.pitfall && (
-                          <div className="concept-pitfall">
-                            <strong>避坑批注：</strong>
-                            <span dangerouslySetInnerHTML={html(c.pitfall)} />
+                    {sec.concepts.map((c, idx) => {
+                      const conceptId = `${sec.id}_c${idx}`;
+                      const extra = getConceptExtra(conceptId);
+                      const animOpen = Boolean(openAnimMap[conceptId]);
+                      const isMastered = Boolean(state.conceptMastered?.[conceptId]);
+                      const targetExId = extra?.exerciseId || linked[0] || null;
+
+                      return (
+                        <div
+                          className={`concept-item ${isMastered ? 'is-concept-mastered' : ''} ${highlightedConceptId === conceptId ? 'is-concept-highlight' : ''}`}
+                          id={`concept-card-${conceptId}`}
+                          key={conceptId}
+                        >
+                          <div className="concept-item-head">
+                            <div
+                              className="concept-term"
+                              style={{ cursor: extra ? 'pointer' : 'default' }}
+                              onClick={() => extra && toggleAnim(conceptId)}
+                              dangerouslySetInnerHTML={html(c.term)}
+                            />
+                            <div className="concept-head-actions">
+                              {isMastered && (
+                                <span className="concept-mastered-pill">
+                                  <Check size={12} strokeWidth={2.8} />
+                                  <span>已掌握</span>
+                                </span>
+                              )}
+                              {extra && (
+                                <button
+                                  type="button"
+                                  className={`concept-anim-toggle ${animOpen ? 'is-open' : ''}`}
+                                  data-concept-anim-btn={conceptId}
+                                  aria-expanded={animOpen}
+                                  onClick={() => toggleAnim(conceptId)}
+                                >
+                                  <Play size={12} strokeWidth={2.4} />
+                                  <span>{animOpen ? '收起动画' : '动画演示'}</span>
+                                  {animOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                                </button>
+                              )}
+                            </div>
                           </div>
-                        )}
-                      </div>
-                    ))}
+
+                          {/* 先看动画，再看文字（展开且滚入视口才初始化，离开自动暂停） */}
+                          {extra && animOpen && (
+                            <ConceptAnimator config={extra} conceptTerm={c.term} />
+                          )}
+
+                          <div className="concept-explain" dangerouslySetInnerHTML={html(c.explain)} />
+
+                          {c.pitfall && (
+                            <div className="concept-pitfall">
+                              <strong>避坑批注：</strong>
+                              <span dangerouslySetInnerHTML={html(c.pitfall)} />
+                            </div>
+                          )}
+
+                          {/* 一行记忆口诀 / 谐音钩子 */}
+                          {extra?.mnemonic && (
+                            <div className="concept-mnemonic-row">
+                              <Sparkles size={14} strokeWidth={2.2} />
+                              <div>
+                                <strong>记忆口诀：</strong>
+                                <span dangerouslySetInnerHTML={html(extra.mnemonic)} />
+                              </div>
+                            </div>
+                          )}
+
+                          {/* 卡片底部：练这道 → 做完回卡片标已掌握 */}
+                          <div className="concept-card-footer">
+                            <button
+                              type="button"
+                              className="concept-ghost-btn"
+                              onClick={() => onToggleConceptMastered?.(conceptId)}
+                            >
+                              <Check size={13} strokeWidth={2.3} />
+                              <span>{isMastered ? '取消已掌握' : '直接标为已掌握'}</span>
+                            </button>
+
+                            {targetExId && (
+                              <button
+                                type="button"
+                                className="concept-practice-btn"
+                                data-practice-btn={conceptId}
+                                onClick={() =>
+                                  onPracticeConcept?.({
+                                    chapterId: chapter.id,
+                                    sectionId: sec.id,
+                                    conceptId,
+                                    exerciseId: targetExId,
+                                    conceptTerm: c.term,
+                                  })
+                                }
+                              >
+                                <Target size={13} strokeWidth={2.3} />
+                                <span>练这道（第 {targetExId} 题）</span>
+                                <ArrowRight size={13} strokeWidth={2.2} />
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </>
               )}

@@ -1,6 +1,6 @@
 export const STORAGE_KEY = 'gen_chem_7e_ch1_5_state_v1';
 
-const VALID_VIEWS = new Set(['home', 'chapter', 'mol3d', 'quiz', 'wrongbook']);
+const VALID_VIEWS = new Set(['home', 'chapter', 'mol3d', 'quiz', 'wrongbook', 'appendix', 'memory']);
 
 export function createDefaultState(chapters) {
   return {
@@ -17,6 +17,7 @@ export function createDefaultState(chapters) {
     activeVariantIdx: {},
     exampleProgress: {},
     tocDone: {},
+    conceptMastered: {},
     mastery: {},
     drafts: {},
     subAnswers: {},
@@ -61,6 +62,10 @@ export function loadInitialState(chapters) {
           expandedByChapter:
             parsed.expandedByChapter && typeof parsed.expandedByChapter === 'object'
               ? parsed.expandedByChapter
+              : {},
+          conceptMastered:
+            parsed.conceptMastered && typeof parsed.conceptMastered === 'object'
+              ? parsed.conceptMastered
               : {},
           sectionTab: parsed.sectionTab === 'exercises' ? 'exercises' : 'notes',
           scrollByView:
@@ -112,7 +117,10 @@ export function isExampleVariantDone(state, exId, vIdx, totalSteps) {
 }
 
 export function isExampleDone(state, ex) {
-  return ex.variants.some((v, idx) => isExampleVariantDone(state, ex.id, idx, v.steps.length));
+  if (Array.isArray(ex.variantStepCounts)) {
+    return ex.variantStepCounts.some((cnt, idx) => isExampleVariantDone(state, ex.id, idx, cnt));
+  }
+  return (ex.variants || []).some((v, idx) => isExampleVariantDone(state, ex.id, idx, v.steps.length));
 }
 
 export function extractOptTag(opt) {

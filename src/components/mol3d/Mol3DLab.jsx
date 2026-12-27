@@ -19,8 +19,9 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
     if (typeof window === 'undefined' || !window.matchMedia) return true;
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
-  const [status, setStatus] = useState('loading');
+  const [status, setStatus] = useState('idle');
   const [errorMsg, setErrorMsg] = useState('');
+  const [hasEnteredView, setHasEnteredView] = useState(false);
 
   const stageRef = useRef(null);
   const engineRef = useRef(null);
@@ -42,8 +43,31 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
     []
   );
 
+  // 滚入视口后才允许初始化 Three.js，彻底避免离屏提前初始化 WebGL
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || hasEnteredView) return undefined;
+    const stage = stageRef.current;
+    if (!stage) return undefined;
+    if (typeof IntersectionObserver === 'undefined') {
+      setHasEnteredView(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setHasEnteredView(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(stage);
+    return () => io.disconnect();
+  }, [isOpen, hasEnteredView]);
+
+  useEffect(() => {
+    if (!isOpen || !hasEnteredView) return;
+    setStatus('loading');
     let cancelled = false;
     let cleanup = null;
 
@@ -276,7 +300,7 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
       cancelled = true;
       if (cleanup) cleanup();
     };
-  }, [isOpen]);
+  }, [isOpen, hasEnteredView]);
 
   useEffect(() => {
     if (engineRef.current) engineRef.current.buildMolecule(activeMol);
