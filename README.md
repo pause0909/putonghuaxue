@@ -2,12 +2,14 @@
 
 # 普通化学（第七版）前五章 · 批注目录与习题精讲手账
 
-**单文件交互式复习网页：批注目录、分步例题、109 道课后习题逐题解析，外加 Three.js 3D 分子实验室，打开即用。**
+**基于 Vite + React 的交互式复习站：批注目录、分步例题、109 道课后习题逐题解析，外加 Three.js 3D 分子实验室。**
 
 [![在线体验](https://img.shields.io/badge/在线体验-GitHub%20Pages-2ea44f?style=flat-square&logo=github)](https://pause0909.github.io/putonghuaxue/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
-[![HTML5](https://img.shields.io/badge/HTML5-单文件-E34F26?style=flat-square&logo=html5&logoColor=white)](#本地运行)
+[![React](https://img.shields.io/badge/React-交互式复习站-61DAFB?style=flat-square&logo=react&logoColor=black)](#技术栈)
+[![Vite](https://img.shields.io/badge/Vite-构建工具-646CFF?style=flat-square&logo=vite&logoColor=white)](#本地运行)
 [![Three.js](https://img.shields.io/badge/Three.js-3D%20分子实验室-000000?style=flat-square&logo=threedotjs&logoColor=white)](#功能特性)
+[![GitHub Pages 部署](https://github.com/pause0909/putonghuaxue/actions/workflows/deploy.yml/badge.svg)](https://github.com/pause0909/putonghuaxue/actions/workflows/deploy.yml)
 
 [在线体验](https://pause0909.github.io/putonghuaxue/) · [腾讯云备用（微信可直接点开）](https://starlit-noel-d5gio0km718f7d5ed-1497923111.tcloudbaseapp.com/putonghuaxue/) · [报告勘误](../../issues/new?template=errata.md)
 
@@ -29,8 +31,16 @@
 - 📝 **109 道课后习题逐题解析**：含勘误核对，复习刷题一站搞定
 - 🧪 **3D 分子实验室（Three.js）**：H₂O、CO₂、CH₄、NH₃、BF₃、PCl₅、SF₆ 七个分子球棍模型，拖动旋转、滚轮/双指缩放，附键角、VSEPR 几何构型与杂化说明
 - 📱 **移动端友好**：响应式布局，手机、电脑、微信内均可打开
-- 💾 **单文件离线可用**：样式与数据全部内嵌于 `index.html`，下载后离线也能复习（3D 分子实验室需联网加载 Three.js）
-- 📈 **学习进度本地保存**：进度存于浏览器 localStorage，支持备份导出/导入
+- 📈 **自动留存学习进度**：学习进度自动保存于浏览器 localStorage，刷新或下次打开可继续，支持备份导出/导入
+- 🔎 **附录数据搜索**：书末附录常数与数据可快速检索速查
+- 🧮 **悬浮科学计算器**：页面内悬浮科学计算器，刷题计算不用切应用
+
+## 技术栈
+
+- **React**：组件化构建交互式复习界面
+- **Vite**：本地开发服务器与生产构建
+- **Three.js**：3D 分子实验室球棍模型渲染
+- **GitHub Actions + GitHub Pages**：推送后自动构建并部署上线
 
 ## 章节目录
 
@@ -51,26 +61,41 @@
 
 ## 本地运行
 
-无需安装任何依赖，直接用浏览器打开 `index.html` 即可；也可以起一个静态服务器：
+本项目是 Vite + React 工程，本地运行需先安装依赖：
 
 ```bash
-npx serve .
-# 或
-python -m http.server 8000
+git clone https://github.com/pause0909/putonghuaxue.git
+cd putonghuaxue
+npm install
+npm run dev
 ```
 
-然后打开终端提示的本地地址。
+然后打开终端提示的本地地址（默认 http://localhost:5173/ ）。
+
+构建生产版本：
+
+```bash
+npm run build
+```
+
+构建产物输出到 `dist/`，推送到 `main` 分支后由 GitHub Actions 自动部署到 GitHub Pages。
 
 ## 项目结构
 
 ```
 putonghuaxue/
-├── index.html                        # 全部页面、样式与数据（单文件，含 3D 分子实验室）
+├── src/                              # React 应用源码（页面、组件与数据）
+├── index.html                        # Vite 入口 HTML
+├── package.json                      # 依赖与脚本（dev / build）
+├── package-lock.json                 # 依赖锁定文件
+├── vite.config.js                    # Vite 配置
 ├── README.md                         # 本文件
 ├── CONTRIBUTING.md                   # 参与贡献指南
 ├── LICENSE                           # MIT 许可证
 ├── .gitignore
 └── .github/
+    ├── workflows/
+    │   └── deploy.yml                # GitHub Actions 自动构建并部署到 GitHub Pages
     └── ISSUE_TEMPLATE/
         └── errata.md                 # 勘误报告模板
 ```
