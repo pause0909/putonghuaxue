@@ -204,8 +204,11 @@ export default function BiliConceptVideo({ conceptId, video, isOpen, onOpen, onC
             <span>B站讲解</span>
           </span>
           <span className="bili-meta-pill">
-            {video.bvid} · P{video.p}
+            {video.bvid}{video.p > 1 ? ` · P${video.p}` : ''}
           </span>
+          {video.year && (
+            <span className="bili-meta-pill">{video.year}年</span>
+          )}
           <span className="bili-meta-pill">
             <Clock size={11} strokeWidth={2.2} />
             <span>{video.durationText}</span>

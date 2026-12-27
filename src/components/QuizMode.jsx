@@ -3,6 +3,7 @@ import {
   AlertCircle,
   ArrowRight,
   Award,
+  Brain,
   Play,
   RotateCcw,
   Target,
@@ -10,7 +11,6 @@ import {
 import {
   ChapterBar,
   ChipSelect,
-  ElasticTabs,
   KeyPressButton,
   Odometer,
   QuizOption,
@@ -19,94 +19,119 @@ import {
 import { extractOptTag, normalizeChoice } from '../utils/storage';
 import { chemHtml as html, stripChemToPlain, useKatexReady } from '../utils/katex';
 
-function buildQuizPool(courseData, selectedChIds, sourceMode, wrongKeysSet) {
-  const pool = [];
-  courseData
-    .filter((ch) => selectedChIds.includes(ch.id))
-    .forEach((ch) => {
-      ch.exercises.forEach((ex) => {
-        if (ex.subItems && (ex.type === 'tf_group' || ex.type === 'mcq_group')) {
-          ex.subItems.forEach((sub, idx) => {
-            if (Array.isArray(sub.answer)) return;
-            const qKey = `${ex.id}_${idx}`;
-            const opts = (sub.options || (ex.type === 'tf_group' ? ['+', '-'] : [])).map((o, i) => ({
-              key: extractOptTag(o),
-              letter: ex.type === 'tf_group' ? o : String.fromCharCode(65 + i),
-              label: ex.type === 'tf_group' ? (o === '+' ? '正确' : '错误') : o,
-            }));
-            pool.push({
-              id: qKey,
-              kind: 'exercise',
-              chapterId: ch.id,
-              chapterTitle: ch.title,
-              sourceLabel: `${ex.label || `第 ${ex.num} 题`} ${sub.sub}`,
-              prompt: sub.text,
-              options: opts,
-              correctKey: normalizeChoice(sub.answer),
-              rawAnswer: sub.answer,
-              explain: sub.explain,
-            });
-          });
-        }
-      });
+const QUESTION_TYPES = [
+  { id: 'tf', label: '是非判断' },
+  { id: 'mcq', label: '单项选择题' },
+  { id: 'example', label: '母题分步' },
+  { id: 'wrong', label: '错题本' },
+];
 
-      if (sourceMode === 'all') {
-        ch.workedExamples.forEach((ex) => {
-          ex.variants.forEach((v, vIdx) => {
-            v.steps.forEach((st, sIdx) => {
-              const qKey = `${ex.id}_v${vIdx}_s${sIdx}`;
-              pool.push({
-                id: qKey,
-                kind: 'example',
-                chapterId: ch.id,
-                chapterTitle: ch.title,
-                sourceLabel: `${stripChemToPlain(ex.title)} · ${stripChemToPlain(st.stepTitle)}`,
-                prompt: st.prompt,
-                options: st.options.map((o, i) => ({
-                  key: String(i),
-                  letter: String.fromCharCode(65 + i),
-                  label: o,
-                })),
-                correctKey: String(st.correctIndex),
-                rawAnswer: st.options[st.correctIndex],
-                explain: st.feedback,
-                formulaUsed: st.formulaUsed,
-              });
-            });
+const TYPE_LABEL_MAP = {
+  tf: '是非判断',
+  mcq: '单项选择题',
+  example: '母题分步',
+};
+
+const COUNT_PRESETS = [5, 10, 20, 30];
+
+function buildAllQuestions(courseData) {
+  const pool = [];
+  courseData.forEach((ch) => {
+    ch.exercises.forEach((ex) => {
+      if (ex.subItems && (ex.type === 'tf_group' || ex.type === 'mcq_group')) {
+        const qType = ex.type === 'tf_group' ? 'tf' : 'mcq';
+        ex.subItems.forEach((sub, idx) => {
+          if (Array.isArray(sub.answer)) return;
+          const qKey = `${ex.id}_${idx}`;
+          const opts = (sub.options || (ex.type === 'tf_group' ? ['+', '-'] : [])).map((o, i) => ({
+            key: extractOptTag(o),
+            letter: ex.type === 'tf_group' ? o : String.fromCharCode(65 + i),
+            label: ex.type === 'tf_group' ? (o === '+' ? '正确' : '错误') : o,
+          }));
+          pool.push({
+            id: qKey,
+            kind: 'exercise',
+            qType,
+            chapterId: ch.id,
+            chapterTitle: ch.title,
+            sectionId: ex.sectionIds?.[0] || ch.tocSections?.[0]?.id || null,
+            exerciseId: ex.id,
+            sourceLabel: `${ex.label || `第 ${ex.num} 题`} ${sub.sub}`,
+            prompt: sub.text,
+            options: opts,
+            correctKey: normalizeChoice(sub.answer),
+            rawAnswer: sub.answer,
+            explain: sub.explain,
           });
         });
       }
     });
 
-  if (sourceMode === 'wrong') {
-    return pool.filter((q) => wrongKeysSet.has(q.id));
-  }
+    ch.workedExamples.forEach((ex) => {
+      ex.variants.forEach((v, vIdx) => {
+        v.steps.forEach((st, sIdx) => {
+          const qKey = `${ex.id}_v${vIdx}_s${sIdx}`;
+          pool.push({
+            id: qKey,
+            kind: 'example',
+            qType: 'example',
+            chapterId: ch.id,
+            chapterTitle: ch.title,
+            sectionId: ex.sectionIds?.[0] || ch.tocSections?.[0]?.id || null,
+            exerciseId: null,
+            sourceLabel: `${stripChemToPlain(ex.title)} · ${stripChemToPlain(st.stepTitle)}`,
+            prompt: st.prompt,
+            options: st.options.map((o, i) => ({
+              key: String(i),
+              letter: String.fromCharCode(65 + i),
+              label: o,
+            })),
+            correctKey: String(st.correctIndex),
+            rawAnswer: st.options[st.correctIndex],
+            explain: st.feedback,
+            formulaUsed: st.formulaUsed,
+          });
+        });
+      });
+    });
+  });
   return pool;
+}
+
+function filterQuestions(allQuestions, selectedChapters, selectedTypes, wrongKeysSet) {
+  const chFilter = selectedChapters.length > 0 ? new Set(selectedChapters) : null;
+  const wantWrongOnly = selectedTypes.includes('wrong');
+  const baseTypes = selectedTypes.filter((t) => t !== 'wrong');
+  const typeFilter = baseTypes.length > 0 ? new Set(baseTypes) : null;
+
+  return allQuestions.filter((q) => {
+    if (chFilter && !chFilter.has(q.chapterId)) return false;
+    if (typeFilter && !typeFilter.has(q.qType)) return false;
+    if (wantWrongOnly && !wrongKeysSet.has(q.id)) return false;
+    return true;
+  });
 }
 
 export default function QuizMode({
   courseData,
   initialChapterId = null,
-  initialSourceMode = 'objective',
+  initialSourceMode = null,
   savedSession = null,
   onSessionChange,
   wrongKeysSet,
   onRecordAnswer,
   onOpenWrongBook,
+  onOpenMemory,
   onExit,
 }) {
   useKatexReady();
 
-  // Build lookup of all possible questions so saved questionIds always resolve cleanly
-  const allQuestionsMap = useMemo(() => {
-    const full = buildQuizPool(
-      courseData,
-      courseData.map((c) => c.id),
-      'all',
-      wrongKeysSet
-    );
-    return new Map(full.map((q) => [q.id, q]));
-  }, [courseData, wrongKeysSet]);
+  const allQuestions = useMemo(() => buildAllQuestions(courseData), [courseData]);
+
+  const allQuestionsMap = useMemo(
+    () => new Map(allQuestions.map((q) => [q.id, q])),
+    [allQuestions]
+  );
 
   const restoredQuestions = useMemo(() => {
     if (!savedSession || !Array.isArray(savedSession.questionIds)) return [];
@@ -119,14 +144,27 @@ export default function QuizMode({
     restoredQuestions.length > 0;
 
   const [phase, setPhase] = useState(() => (hasSavedActive ? savedSession.phase : 'setup'));
+
+  // 什么都不选（[]）= 默认全章节混合；仅从特定章节进入或恢复有效会话时才预选
   const [selectedChapters, setSelectedChapters] = useState(() => {
-    if (savedSession?.selectedChapters?.length) return savedSession.selectedChapters;
-    return initialChapterId ? [initialChapterId] : courseData.map((c) => c.id);
+    if (savedSession && Array.isArray(savedSession.selectedChapters)) {
+      if (savedSession.filterVersion === 2) return savedSession.selectedChapters;
+    }
+    return initialChapterId ? [initialChapterId] : [];
   });
-  const [sourceMode, setSourceMode] = useState(
-    () => savedSession?.sourceMode || initialSourceMode
-  );
-  const [countChoice, setCountChoice] = useState(() => savedSession?.countChoice || 10);
+
+  // 什么都不选（[]）= 默认全题型混合；仅从错题本进入或恢复 v2 会话时预选
+  const [selectedTypes, setSelectedTypes] = useState(() => {
+    if (savedSession && savedSession.filterVersion === 2 && Array.isArray(savedSession.selectedTypes)) {
+      return savedSession.selectedTypes;
+    }
+    return initialSourceMode === 'wrong' ? ['wrong'] : [];
+  });
+
+  const [countChoice, setCountChoice] = useState(() => {
+    if (savedSession?.countChoice) return savedSession.countChoice;
+    return 10;
+  });
 
   const [questions, setQuestions] = useState(() => (hasSavedActive ? restoredQuestions : []));
   const [currentIdx, setCurrentIdx] = useState(() =>
@@ -141,7 +179,74 @@ export default function QuizMode({
     Boolean(hasSavedActive && savedSession.reviewWrongOnly)
   );
 
-  // Persist quiz session automatically on every single change
+  // 当前交集库存
+  const availablePool = useMemo(
+    () => filterQuestions(allQuestions, selectedChapters, selectedTypes, wrongKeysSet),
+    [allQuestions, selectedChapters, selectedTypes, wrongKeysSet]
+  );
+
+  // 每个章节选项旁显示的库存题数（随已选题型交集联动）
+  const chapterCountMap = useMemo(() => {
+    const map = {};
+    courseData.forEach((ch) => {
+      map[ch.id] = filterQuestions(allQuestions, [ch.id], selectedTypes, wrongKeysSet).length;
+    });
+    return map;
+  }, [courseData, allQuestions, selectedTypes, wrongKeysSet]);
+
+  // 每个题型选项旁显示的库存题数（随已选章节交集联动）
+  const typeCountMap = useMemo(() => {
+    const map = {};
+    const wantWrong = selectedTypes.includes('wrong');
+    QUESTION_TYPES.forEach((t) => {
+      if (t.id === 'wrong') {
+        const baseSelected = selectedTypes.filter((x) => x !== 'wrong');
+        map[t.id] = filterQuestions(
+          allQuestions,
+          selectedChapters,
+          [...baseSelected, 'wrong'],
+          wrongKeysSet
+        ).length;
+      } else {
+        const typesForCheck = wantWrong ? [t.id, 'wrong'] : [t.id];
+        map[t.id] = filterQuestions(
+          allQuestions,
+          selectedChapters,
+          typesForCheck,
+          wrongKeysSet
+        ).length;
+      }
+    });
+    return map;
+  }, [allQuestions, selectedChapters, selectedTypes, wrongKeysSet]);
+
+  // 题量只给不超过当前库存的选项，库存不足的档位不显示
+  const countTabs = useMemo(() => {
+    const totalAvail = availablePool.length;
+    if (totalAvail === 0) return [];
+    const tabs = [];
+    COUNT_PRESETS.forEach((n) => {
+      if (n < totalAvail) {
+        tabs.push({ id: String(n), label: `${n} 题` });
+      }
+    });
+    tabs.push({ id: 'all', label: `全部 (${totalAvail})` });
+    return tabs;
+  }, [availablePool.length]);
+
+  const effectiveCountId = useMemo(() => {
+    if (countTabs.length === 0) return 'all';
+    const wantId = countChoice === 'all' || countChoice >= 999 ? 'all' : String(countChoice);
+    if (countTabs.some((t) => t.id === wantId)) return wantId;
+    return 'all';
+  }, [countTabs, countChoice]);
+
+  const actualQuestionCount =
+    effectiveCountId === 'all'
+      ? availablePool.length
+      : Math.min(Number(effectiveCountId), availablePool.length);
+
+  // 自动留存刷题进度与配置
   useEffect(() => {
     const correctNow = questions.reduce(
       (acc, q, i) =>
@@ -151,10 +256,11 @@ export default function QuizMode({
     );
     const answeredNow = Object.keys(pickedMap).length;
     onSessionChange?.({
+      filterVersion: 2,
       phase,
       selectedChapters,
-      sourceMode,
-      countChoice,
+      selectedTypes,
+      countChoice: effectiveCountId === 'all' ? 'all' : Number(effectiveCountId),
       questionIds: questions.map((q) => q.id),
       currentIdx,
       pickedMap,
@@ -166,8 +272,8 @@ export default function QuizMode({
   }, [
     phase,
     selectedChapters,
-    sourceMode,
-    countChoice,
+    selectedTypes,
+    effectiveCountId,
     questions,
     currentIdx,
     pickedMap,
@@ -175,43 +281,23 @@ export default function QuizMode({
     onSessionChange,
   ]);
 
-  const availablePool = useMemo(
-    () => buildQuizPool(courseData, selectedChapters, sourceMode, wrongKeysSet),
-    [courseData, selectedChapters, sourceMode, wrongKeysSet]
-  );
-
-  const sourceTabs = useMemo(
-    () => [
-      { id: 'objective', label: '课后客观小题（是非/单选）' },
-      { id: 'all', label: '全题库（含母题分步）' },
-      { id: 'wrong', label: `仅刷错题本 (${wrongKeysSet.size})` },
-    ],
-    [wrongKeysSet.size]
-  );
-
-  const countTabs = useMemo(
-    () => [
-      { id: '5', label: '5 题速测' },
-      { id: '10', label: '10 题标准' },
-      { id: '20', label: '20 题强化' },
-      { id: '999', label: `全部 (${availablePool.length})` },
-    ],
-    [availablePool.length]
-  );
-
   const toggleChapter = (id) => {
-    setSelectedChapters((prev) => {
-      if (prev.includes(id)) {
-        return prev.length > 1 ? prev.filter((x) => x !== id) : prev;
-      }
-      return [...prev, id];
-    });
+    setSelectedChapters((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
+
+  const toggleType = (id) => {
+    setSelectedTypes((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
   };
 
   const handleStart = () => {
     if (!availablePool.length) return;
     const shuffled = [...availablePool].sort(() => Math.random() - 0.5);
-    const chosen = countChoice >= 999 ? shuffled : shuffled.slice(0, countChoice);
+    const chosen =
+      effectiveCountId === 'all' ? shuffled : shuffled.slice(0, Number(effectiveCountId));
     setQuestions(chosen);
     setCurrentIdx(0);
     setPickedMap({});
@@ -252,6 +338,22 @@ export default function QuizMode({
     }
   };
 
+  const scopeSummaryText = useMemo(() => {
+    const chPart =
+      selectedChapters.length === 0
+        ? '全五章混合'
+        : selectedChapters
+            .map((id) => courseData.find((c) => c.id === id)?.title?.replace(/\s+.*/, '') || id)
+            .join(' + ');
+    const typePart =
+      selectedTypes.length === 0
+        ? '全题型混合'
+        : selectedTypes
+            .map((id) => QUESTION_TYPES.find((t) => t.id === id)?.label || id)
+            .join(' · ');
+    return `${chPart} / ${typePart}`;
+  }, [selectedChapters, selectedTypes, courseData]);
+
   if (phase === 'setup') {
     return (
       <div className="quiz-shell rb-page-enter">
@@ -261,65 +363,129 @@ export default function QuizMode({
               <Target size={20} strokeWidth={2} />
             </span>
             <div>
-              <h1 className="dawn-grad-title">一题一屏 · 沉浸刷题模式</h1>
-              <p>自选章节与题量，选中即锁定、即时红绿反馈并滑出解析，错题自动收入错题本。</p>
+              <h1 className="dawn-grad-title">一题一屏 · 自由刷题</h1>
+              <p>什么都不选也能直接开刷（默认全章节全题型混合）；点选章节或题型自动按交集筛题。</p>
             </div>
           </div>
 
           <div className="quiz-setup-section">
             <div className="quiz-setup-label">
-              <span>1. 选择考察章节</span>
-              <KeyPressButton
-                variant="ghost"
-                weight="light"
-                size="sm"
-                style={{ marginBottom: 0 }}
-                onClick={() =>
-                  setSelectedChapters(
-                    selectedChapters.length === courseData.length
-                      ? [courseData[0].id]
-                      : courseData.map((c) => c.id)
-                  )
-                }
-              >
-                {selectedChapters.length === courseData.length ? '只选第一章' : '全选五章'}
-              </KeyPressButton>
+              <span>
+                1. 筛选章节
+                <em className="quiz-label-hint">
+                  {selectedChapters.length === 0 ? '（不选默认全五章）' : `（已选 ${selectedChapters.length} 章）`}
+                </em>
+              </span>
+              {selectedChapters.length > 0 && (
+                <KeyPressButton
+                  variant="ghost"
+                  weight="light"
+                  size="sm"
+                  style={{ marginBottom: 0 }}
+                  onClick={() => setSelectedChapters([])}
+                >
+                  清空章节
+                </KeyPressButton>
+              )}
             </div>
             <div className="quiz-chip-grid">
-              {courseData.map((ch) => (
-                <ChipSelect
-                  key={ch.id}
-                  selected={selectedChapters.includes(ch.id)}
-                  onClick={() => toggleChapter(ch.id)}
+              {courseData.map((ch) => {
+                const cnt = chapterCountMap[ch.id] ?? 0;
+                const isOn = selectedChapters.includes(ch.id);
+                return (
+                  <ChipSelect
+                    key={ch.id}
+                    selected={isOn}
+                    className={cnt === 0 && !isOn ? 'is-zero-stock' : ''}
+                    onClick={() => toggleChapter(ch.id)}
+                  >
+                    <span className="quiz-chip-text">{ch.title}</span>
+                    <span className="quiz-chip-count">{cnt} 题</span>
+                  </ChipSelect>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="quiz-setup-section">
+            <div className="quiz-setup-label">
+              <span>
+                2. 筛选题型
+                <em className="quiz-label-hint">
+                  {selectedTypes.length === 0 ? '（不选默认全题型）' : `（已选 ${selectedTypes.length} 项）`}
+                </em>
+              </span>
+              {selectedTypes.length > 0 && (
+                <KeyPressButton
+                  variant="ghost"
+                  weight="light"
+                  size="sm"
+                  style={{ marginBottom: 0 }}
+                  onClick={() => setSelectedTypes([])}
                 >
-                  {ch.title}
-                </ChipSelect>
-              ))}
+                  清空题型
+                </KeyPressButton>
+              )}
+            </div>
+            <div className="quiz-chip-grid">
+              {QUESTION_TYPES.map((t) => {
+                const cnt = typeCountMap[t.id] ?? 0;
+                const isOn = selectedTypes.includes(t.id);
+                return (
+                  <ChipSelect
+                    key={t.id}
+                    selected={isOn}
+                    className={cnt === 0 && !isOn ? 'is-zero-stock' : ''}
+                    onClick={() => toggleType(t.id)}
+                  >
+                    <span className="quiz-chip-text">{t.label}</span>
+                    <span className="quiz-chip-count">{cnt} 题</span>
+                  </ChipSelect>
+                );
+              })}
             </div>
           </div>
 
           <div className="quiz-setup-section">
             <div className="quiz-setup-label">
-              <span>2. 选择题库来源</span>
+              <span>
+                3. 本轮题量
+                <strong className="quiz-pool-badge">当前可选共 {availablePool.length} 题</strong>
+              </span>
             </div>
-            <ElasticTabs
-              tabs={sourceTabs}
-              activeId={sourceMode}
-              onChange={setSourceMode}
-              ariaLabel="题库来源"
-            />
-          </div>
-
-          <div className="quiz-setup-section">
-            <div className="quiz-setup-label">
-              <span>3. 选择本轮题量（当前匹配题库：{availablePool.length} 题）</span>
-            </div>
-            <ElasticTabs
-              tabs={countTabs}
-              activeId={String(countChoice)}
-              onChange={(id) => setCountChoice(Number(id))}
-              ariaLabel="本轮题量"
-            />
+            {countTabs.length > 0 ? (
+              <div className="quiz-count-grid" role="radiogroup" aria-label="本轮题量">
+                {countTabs.map((tab) => {
+                  const isActive = tab.id === effectiveCountId;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={isActive}
+                      className={`quiz-count-pill ${isActive ? 'is-active' : ''}`}
+                      onClick={() => setCountChoice(tab.id === 'all' ? 'all' : Number(tab.id))}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="quiz-empty-hint">
+                当前筛选交集暂无题目（{scopeSummaryText}）。
+                <button
+                  type="button"
+                  className="quiz-reset-inline"
+                  onClick={() => {
+                    setSelectedChapters([]);
+                    setSelectedTypes([]);
+                  }}
+                >
+                  一键恢复全库混合
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="quiz-setup-actions">
@@ -332,8 +498,12 @@ export default function QuizMode({
               <Play size={16} strokeWidth={2.2} />
               <span>
                 {availablePool.length === 0
-                  ? '当前筛选暂无可刷题目'
-                  : `开始刷题（${Math.min(countChoice, availablePool.length)} 题）`}
+                  ? '当前组合暂无题目'
+                  : `开始刷题（${actualQuestionCount} 题 · ${
+                      selectedChapters.length === 0 && selectedTypes.length === 0
+                        ? '全库混合'
+                        : '已筛交集'
+                    }）`}
               </span>
             </KeyPressButton>
             <KeyPressButton variant="secondary" weight="light" onClick={onExit}>
@@ -360,7 +530,10 @@ export default function QuizMode({
                 <Odometer value={pct} suffix="%" />）
               </h1>
               <p style={{ color: 'var(--ink-2)', marginTop: 4 }}>
-                答对 {correctCount} 题，答错 {wrongItems.length} 题。所有错题已自动同步至错题本。
+                答对 {correctCount} 题，答错 {wrongItems.length} 题。
+                {wrongItems.length > 0
+                  ? '全部错题已自动收录错题本并加入 FSRS 记忆复习队列。'
+                  : '本轮全对，保持这个手感！'}
               </p>
             </div>
           </div>
@@ -374,6 +547,12 @@ export default function QuizMode({
               >
                 <AlertCircle size={15} strokeWidth={2.2} />
                 <span>{reviewWrongOnly ? '收起本轮错题' : `回顾本轮错题 (${wrongItems.length})`}</span>
+              </KeyPressButton>
+            )}
+            {wrongItems.length > 0 && onOpenMemory && (
+              <KeyPressButton variant="secondary" weight="light" onClick={onOpenMemory}>
+                <Brain size={15} strokeWidth={2} />
+                <span>去记忆队列复习</span>
               </KeyPressButton>
             )}
             <KeyPressButton variant="secondary" weight="light" onClick={onOpenWrongBook}>
@@ -417,15 +596,17 @@ export default function QuizMode({
 
   return (
     <div className="quiz-shell rb-page-enter">
-      {/* Top sticky progress bar with DawnUI Odometer + ChapterBar */}
+      {/* Top sticky progress bar: 来源章节 + 第几题/共几题 + 实时得分 */}
       <div className="quiz-score-bar glass-card quiz-top-bar">
+        <div className="quiz-top-source-row">
+          <span className="quiz-top-chapter-pill">
+            {currentQ?.chapterTitle || '全章节混合'}
+          </span>
+          <span className="quiz-top-counter">
+            第 {currentIdx + 1} 题 / 共 {total} 题
+          </span>
+        </div>
         <div className="quiz-score-metrics">
-          <div className="quiz-metric">
-            <span>题目进度</span>
-            <strong>
-              <Odometer value={currentIdx + 1} /> / {total}
-            </strong>
-          </div>
           <div className="quiz-metric is-ok">
             <span>答对</span>
             <strong>
@@ -445,7 +626,7 @@ export default function QuizMode({
             </strong>
           </div>
         </div>
-        <div className="quiz-track-wrap" style={{ minWidth: 200 }}>
+        <div className="quiz-track-wrap">
           <ChapterBar
             segments={questionSegments}
             onSelectSegment={(_, idx) => setCurrentIdx(idx)}
@@ -462,6 +643,7 @@ export default function QuizMode({
         >
           <div className="quiz-card-meta">
             <span className="meta-chip">{currentQ.chapterTitle}</span>
+            <span className="meta-chip">{TYPE_LABEL_MAP[currentQ.qType] || '客观题'}</span>
             <span className="meta-chip">{currentQ.sourceLabel}</span>
           </div>
 
@@ -495,7 +677,7 @@ export default function QuizMode({
           {isLocked && (
             <div className={`subitem-explain quiz-explain-slide ${isCurrentRight ? '' : 'is-wrong'}`}>
               <strong>
-                {isCurrentRight ? '答对了' : '答错了 · 正确答案：'}
+                {isCurrentRight ? '答对了' : '答错了（已自动加入记忆复习队列）· 正确答案：'}
                 {!isCurrentRight && <span dangerouslySetInnerHTML={html(currentQ.rawAnswer)} />}
               </strong>
               <div style={{ marginTop: 4 }} dangerouslySetInnerHTML={html(currentQ.explain)} />

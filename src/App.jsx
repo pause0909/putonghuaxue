@@ -830,26 +830,29 @@ export default function App() {
     }));
   };
 
-  const handleRecordQuizAnswer = (q, optKey) => {
+  const handleRecordQuizAnswer = (q, optKey, isRightFromQuiz) => {
     if (q.kind === 'exercise') {
       setState((prev) => ({
         ...prev,
         subAnswers: { ...prev.subAnswers, [q.id]: optKey },
       }));
-      const isWrong = normalizeChoice(optKey) !== normalizeChoice(q.answer);
-      if (isWrong) {
-        pushWrongToMemory({
-          cardId: `wrong_${q.id}`,
-          chapterId: q.chId || state.chapterId,
-          chapterTitle: q.chTitle || '刷题错题',
-          sectionId: q.secId || null,
-          sectionTitle: q.sourceLabel || '一题一屏错题',
-          exerciseId: q.exId || null,
-          question: q.prompt || q.stem || '刷题错题复盘',
-          answer: `正确答案：${q.answer}${q.explain ? `。${q.explain}` : ''}`,
-          mnemonic: '刷题答错已自动加入 FSRS 记忆复习队列，隔天重现加固。',
-        });
-      }
+    }
+    const isWrong =
+      typeof isRightFromQuiz === 'boolean'
+        ? !isRightFromQuiz
+        : normalizeChoice(optKey) !== normalizeChoice(q.correctKey ?? q.answer);
+    if (isWrong) {
+      pushWrongToMemory({
+        cardId: `wrong_${q.id}`,
+        chapterId: q.chapterId || q.chId || state.chapterId,
+        chapterTitle: q.chapterTitle || q.chTitle || '刷题错题',
+        sectionId: q.sectionId || q.secId || null,
+        sectionTitle: q.sourceLabel || '一题一屏错题',
+        exerciseId: q.exerciseId || q.exId || null,
+        question: q.prompt || q.stem || '刷题错题复盘',
+        answer: `正确答案：${q.rawAnswer ?? q.answer ?? ''}${q.explain ? `。${q.explain}` : ''}`,
+        mnemonic: '刷题答错已自动加入 FSRS 记忆复习队列，隔天重现加固。',
+      });
     }
   };
 
@@ -1561,6 +1564,7 @@ export default function App() {
                   wrongKeysSet={wrongKeysSet}
                   onRecordAnswer={handleRecordQuizAnswer}
                   onOpenWrongBook={() => navigateTo('wrongbook')}
+                  onOpenMemory={() => navigateTo('memory')}
                   onExit={jumpHome}
                 />
               )}

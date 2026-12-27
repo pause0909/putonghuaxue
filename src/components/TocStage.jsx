@@ -156,8 +156,8 @@ export default function TocStage({
                             </div>
                           )}
 
-                          {/* 3. B 站名师讲解（懒加载封面，点开卡内播放，微信降级外链，进度自动留存） */}
-                          {video && (
+                          {/* 3. B 站名师讲解（仅收录 2024+ 精准对口新课；无匹配则诚实标「暂无匹配讲解」） */}
+                          {video ? (
                             <BiliConceptVideo
                               conceptId={conceptId}
                               video={video}
@@ -165,6 +165,11 @@ export default function TocStage({
                               onOpen={handleOpenVideo}
                               onClose={handleCloseVideo}
                             />
+                          ) : (
+                            <div className="bili-empty-box" data-bili-empty={conceptId}>
+                              <span className="bili-badge is-muted">B站讲解</span>
+                              <span className="bili-empty-text">暂无匹配讲解（仅收录 2024 年后精准对口高清视频，不塞老视频凑数）</span>
+                            </div>
                           )}
 
                           {/* 4. 卡内回忆题（遮盖答案先思考，点击揭晓） */}
