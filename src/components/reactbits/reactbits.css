@@ -217,17 +217,17 @@
 /* Attribution footnote */
 .rb-credit {
   font-size: 12px;
-  color: rgba(226, 232, 240, 0.52);
+  color: var(--ink-3);
 }
 
 .rb-credit a {
-  color: rgba(165, 180, 252, 0.85);
+  color: var(--accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .rb-credit a:hover {
-  color: #f472b6;
+  color: var(--accent-text-hi);
 }
 
 /* Reduced motion */

@@ -314,7 +314,7 @@ export function OrbitDots({ size = 56, label = '正在加载…' }) {
         <circle cx="50" cy="50" r="44" className="o" />
         <circle cx="50" cy="50" r="6" className="core" />
         <g style={{ animationDuration: '1.4s' }}>
-          <circle cx="50" cy="34" r="3.6" fill="#f8fafc" />
+          <circle cx="50" cy="34" r="3.6" fill="var(--ink-1)" />
         </g>
         <g style={{ animationDuration: '2.4s', animationDirection: 'reverse' }}>
           <circle cx="50" cy="20" r="4.4" fill="var(--dawn-accent)" />

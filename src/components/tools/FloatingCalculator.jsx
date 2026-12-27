@@ -767,7 +767,7 @@ export default function FloatingCalculator({
                     {katexFormula ? (
                       <ChemText text={katexFormula} />
                     ) : (
-                      <span style={{ opacity: 0.45, fontSize: 12.5 }}>
+                      <span style={{ color: 'var(--ink-placeholder)', fontSize: 12.5 }}>
                         点击按键或直接用键盘输入表达式…
                       </span>
                     )}

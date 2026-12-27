@@ -102,7 +102,7 @@ html[data-search-active="1"] [data-anim-type] * {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #a5b4fc;
+  color: var(--accent-text);
 }
 
 .u-card {
@@ -147,9 +147,9 @@ html[data-search-active="1"] [data-anim-type] * {
 }
 
 .u-pill-badge.is-accent {
-  background: rgba(139, 92, 246, 0.22);
-  border-color: rgba(167, 139, 250, 0.45);
-  color: #e9d5ff;
+  background: var(--surface-chip);
+  border-color: var(--border-indigo);
+  color: var(--accent-text-2);
 }
 
 /* 4. 极简顶栏（仅保留标题 + 搜索图标） */
@@ -191,7 +191,7 @@ html[data-search-active="1"] [data-anim-type] * {
   display: grid;
   place-items: center;
   background: var(--grad-primary);
-  color: #fff;
+  color: var(--ink-on-accent);
   box-shadow: 0 4px 14px rgba(99, 102, 241, 0.36);
 }
 
@@ -420,7 +420,7 @@ html[data-search-active="1"] [data-anim-type] * {
   gap: 4px;
   font-size: 12.5px;
   font-weight: 600;
-  color: #a5b4fc;
+  color: var(--accent-text);
   padding: 4px 6px;
   border-radius: 8px;
 }
@@ -444,7 +444,7 @@ html[data-search-active="1"] [data-anim-type] * {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  color: #ffffff;
+  color: var(--ink-on-accent);
 }
 
 .tool-icon-badge.is-violet { background: linear-gradient(135deg, #7c3aed, #a855f7); }
@@ -510,7 +510,7 @@ html[data-search-active="1"] [data-anim-type] * {
 .chapter-switch-pill.is-active {
   background: var(--grad-primary);
   border-color: transparent;
-  color: #ffffff;
+  color: var(--ink-on-accent);
   box-shadow: 0 4px 14px rgba(139, 92, 246, 0.34);
 }
 
@@ -565,8 +565,8 @@ html[data-search-active="1"] [data-anim-type] * {
 }
 
 .bnav-item.is-active {
-  color: #c7d2fe;
-  background: rgba(129, 140, 248, 0.16);
+  color: var(--accent-text-hi);
+  background: var(--surface-chip);
   border-color: rgba(129, 140, 248, 0.28);
 }
 
@@ -585,8 +585,8 @@ html[data-search-active="1"] [data-anim-type] * {
   height: 16px;
   padding: 0 4px;
   border-radius: 999px;
-  background: #ec4899;
-  color: #ffffff;
+  background: var(--accent-badge-bg);
+  color: var(--ink-on-accent);
   font-size: 10px;
   font-weight: 800;
   line-height: 16px;
@@ -639,7 +639,7 @@ html[data-search-active="1"] [data-anim-type] * {
 }
 
 .fs-search-icon {
-  color: #a5b4fc;
+  color: var(--accent-text);
   flex-shrink: 0;
 }
 
@@ -661,7 +661,7 @@ html[data-search-active="1"] [data-anim-type] * {
 }
 
 .fs-search-input::placeholder {
-  color: var(--ink-3);
+  color: var(--ink-placeholder);
 }
 
 .fs-search-clear {
@@ -680,7 +680,7 @@ html[data-search-active="1"] [data-anim-type] * {
   padding: 6px 10px;
   font-size: 13.5px;
   font-weight: 700;
-  color: #c7d2fe;
+  color: var(--accent-text-hi);
   white-space: nowrap;
 }
 
@@ -712,7 +712,7 @@ html[data-search-active="1"] [data-anim-type] * {
 .fs-filter-chip.is-active {
   background: var(--grad-primary);
   border-color: transparent;
-  color: #ffffff;
+  color: var(--ink-on-accent);
 }
 
 .fs-search-status {
@@ -740,9 +740,9 @@ html[data-search-active="1"] [data-anim-type] * {
   border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
-  background: rgba(129, 140, 248, 0.14);
-  border: 1px solid rgba(129, 140, 248, 0.28);
-  color: #e0e7ff;
+  background: var(--surface-chip);
+  border: 1px solid var(--border-indigo);
+  color: var(--accent-text-hi);
 }
 
 .fs-search-results-wrap {
@@ -759,7 +759,7 @@ html[data-search-active="1"] [data-anim-type] * {
   gap: 6px;
   font-size: 12px;
   font-weight: 700;
-  color: #a5b4fc;
+  color: var(--accent-text);
 }
 
 .fs-vlist {
@@ -822,8 +822,8 @@ html[data-search-active="1"] [data-anim-type] * {
 }
 
 .search-kind-tag.kind-appendix {
-  background: rgba(56, 189, 248, 0.18);
-  color: #bae6fd;
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--accent-text-cyan);
 }
 
 /* 附录虚拟列表与顶部详情卡 */

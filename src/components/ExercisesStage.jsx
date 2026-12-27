@@ -292,7 +292,7 @@ function ExerciseCard({
           <ShowMore
             isOpen={openH1}
             onToggle={() => setOpenH1((v) => !v)}
-            icon={<Lightbulb size={14} strokeWidth={2} style={{ color: '#fbbf24' }} />}
+            icon={<Lightbulb size={14} strokeWidth={2} style={{ color: 'var(--warn-icon)' }} />}
             label="提示 1：考点与公式"
           >
             <div style={{ fontSize: 13.5, color: 'var(--ink-2)', lineHeight: 1.7 }}>
@@ -305,7 +305,7 @@ function ExerciseCard({
           <ShowMore
             isOpen={openH2}
             onToggle={() => setOpenH2((v) => !v)}
-            icon={<Lightbulb size={14} strokeWidth={2} style={{ color: '#fbbf24' }} />}
+            icon={<Lightbulb size={14} strokeWidth={2} style={{ color: 'var(--warn-icon)' }} />}
             label="提示 2：列式思路"
           >
             <div style={{ fontSize: 13.5, color: 'var(--ink-2)', lineHeight: 1.7 }}>

@@ -32,7 +32,7 @@
   border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   background: var(--dawn-accent-grad);
-  color: #fff;
+  color: var(--ink-on-accent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -73,7 +73,7 @@
   line-height: 1;
   padding: 3px 5px;
   border-radius: 6px;
-  background: rgba(10, 15, 34, 0.92);
+  background: var(--surface-dropdown);
   border: 1px solid var(--dawn-accent-border);
   color: var(--dawn-hi);
   pointer-events: none;
@@ -111,7 +111,7 @@
   display: flex;
   flex-direction: column;
   border-radius: 20px;
-  background: rgba(11, 16, 36, 0.94);
+  background: var(--calc-panel-bg);
   backdrop-filter: blur(22px) saturate(150%);
   -webkit-backdrop-filter: blur(22px) saturate(150%);
   border: 1px solid var(--dawn-ln2);
@@ -268,7 +268,7 @@
   flex-shrink: 0;
   border-radius: 14px;
   padding: 11px 13px;
-  background: rgba(5, 9, 22, 0.78);
+  background: var(--calc-screen-bg);
   border: 1px solid var(--dawn-ln2);
   display: flex;
   flex-direction: column;
@@ -317,7 +317,7 @@
 }
 
 .calc-expr-input::placeholder {
-  color: rgba(203, 213, 225, 0.36);
+  color: var(--ink-placeholder);
 }
 
 .calc-result-row {
@@ -325,14 +325,14 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  border-top: 1px dashed var(--border-subtle);
   padding-top: 6px;
 }
 
 .calc-result-val {
   font-size: 20px;
   font-weight: 800;
-  color: #34d399;
+  color: var(--ok-text-strong);
   font-variant-numeric: tabular-nums;
   word-break: break-all;
   text-align: right;
@@ -342,7 +342,7 @@
 .calc-result-val.is-err {
   font-size: 13px;
   font-weight: 600;
-  color: #fda4af;
+  color: var(--err-text-strong);
 }
 
 .calc-keypad {
@@ -384,49 +384,49 @@
 }
 
 .calc-key.is-fn {
-  background: rgba(129, 140, 248, 0.11);
-  border-color: rgba(129, 140, 248, 0.26);
-  color: #c7d2fe;
+  background: var(--calc-key-fn-bg);
+  border-color: var(--calc-key-fn-border);
+  color: var(--calc-key-fn-ink);
   font-size: 12.5px;
 }
 
 [data-dawn-theme="teal"] .calc-key.is-fn {
   background: rgba(45, 212, 191, 0.11);
   border-color: rgba(45, 212, 191, 0.26);
-  color: #99f6e4;
+  color: var(--accent-text-teal);
 }
 
 .calc-key.is-op {
-  background: rgba(192, 132, 252, 0.14);
-  border-color: rgba(192, 132, 252, 0.3);
-  color: #f5d0fe;
+  background: var(--calc-key-op-bg);
+  border-color: var(--calc-key-op-border);
+  color: var(--calc-key-op-ink);
 }
 
 [data-dawn-theme="teal"] .calc-key.is-op {
   background: rgba(56, 189, 248, 0.14);
   border-color: rgba(56, 189, 248, 0.3);
-  color: #bae6fd;
+  color: var(--accent-text-cyan);
 }
 
 .calc-key.is-danger {
-  background: rgba(244, 63, 94, 0.14);
-  border-color: rgba(244, 63, 94, 0.32);
-  color: #fecdd3;
+  background: var(--calc-key-danger-bg);
+  border-color: var(--calc-key-danger-border);
+  color: var(--calc-key-danger-ink);
 }
 
 .calc-key.is-eq {
   background: var(--dawn-accent-grad);
   border-color: rgba(255, 255, 255, 0.28);
-  color: #fff;
+  color: var(--ink-on-accent);
   box-shadow: 0 3px 0 var(--dawn-accent-wall-deep), 0 6px 18px -4px var(--dawn-accent-border);
 }
 
 /* 演示模式按键高亮光圈 */
 .calc-key.is-demo-target {
-  border-color: #fb923c !important;
-  background: rgba(251, 146, 60, 0.28) !important;
-  color: #fff !important;
-  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.45), 0 0 22px rgba(251, 146, 60, 0.55) !important;
+  border-color: var(--accent-indigo) !important;
+  background: var(--grad-primary) !important;
+  color: var(--ink-on-accent) !important;
+  box-shadow: 0 0 0 3px var(--dawn-accent-border), 0 0 22px var(--dawn-accent-border) !important;
   z-index: 3;
 }
 
@@ -477,7 +477,7 @@
 }
 
 .calc-history-item strong {
-  color: #34d399;
+  color: var(--ok-text-strong);
   font-variant-numeric: tabular-nums;
 }
 
@@ -501,7 +501,7 @@
 .chem-tpl-formula {
   padding: 8px 10px;
   border-radius: 10px;
-  background: rgba(5, 9, 22, 0.58);
+  background: var(--calc-screen-bg);
   border: 1px solid var(--dawn-ln);
   text-align: center;
   overflow-x: auto;
@@ -529,7 +529,7 @@
   padding: 7px 9px;
   border-radius: 9px;
   border: 1px solid var(--dawn-ln2);
-  background: rgba(5, 9, 22, 0.65);
+  background: var(--calc-input-bg);
   color: var(--dawn-hi);
   font-family: ui-monospace, Consolas, monospace;
   font-size: 13px;
@@ -544,8 +544,8 @@
 .chem-tpl-result {
   border-radius: 12px;
   padding: 10px 12px;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.4);
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-border);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -553,7 +553,7 @@
 
 .chem-tpl-result strong {
   font-size: 17px;
-  color: #6ee7b7;
+  color: var(--ok-text-bright);
 }
 
 /* ======================== 5. Three.js 3D 曲面面板 ======================== */
@@ -601,7 +601,7 @@
   font-size: 11.5px;
   padding: 4px 9px;
   border-radius: 8px;
-  background: rgba(7, 11, 26, 0.78);
+  background: var(--surface-dropdown);
   border: 1px solid var(--dawn-ln2);
   color: var(--dawn-tx);
   backdrop-filter: blur(8px);
@@ -618,7 +618,7 @@
   padding: 7px 10px;
   border-radius: 10px;
   border: 1px solid var(--dawn-ln2);
-  background: rgba(5, 9, 22, 0.72);
+  background: var(--calc-input-bg);
   color: var(--dawn-hi);
   font-family: ui-monospace, Consolas, monospace;
   font-size: 12.5px;
@@ -635,8 +635,8 @@
   gap: 8px;
   padding: 9px 11px;
   border-radius: 12px;
-  border: 1px solid rgba(251, 146, 60, 0.42);
-  background: linear-gradient(135deg, rgba(251, 146, 60, 0.14), rgba(15, 23, 42, 0.72));
+  border: 1px solid var(--warn-border);
+  background: var(--demo-bar-bg);
 }
 
 .demo-lessons-grid {
@@ -658,9 +658,9 @@
 }
 
 .demo-lesson-btn.is-active {
-  border-color: rgba(251, 146, 60, 0.7);
-  background: rgba(251, 146, 60, 0.22);
-  color: #fff;
+  border-color: transparent;
+  background: var(--grad-primary);
+  color: var(--ink-on-accent);
 }
 
 .demo-speed-group {
@@ -673,9 +673,9 @@
   flex-shrink: 0;
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid rgba(251, 146, 60, 0.46);
-  box-shadow: 0 8px 24px -8px rgba(251, 146, 60, 0.28);
+  background: var(--demo-bar-bg);
+  border: 1px solid var(--warn-border);
+  box-shadow: 0 8px 24px -8px rgba(251, 146, 60, 0.22);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -684,14 +684,14 @@
 .demo-subtitle-step {
   font-size: 11px;
   font-weight: 700;
-  color: #fdba74;
+  color: var(--demo-step-ink);
   letter-spacing: 0.03em;
 }
 
 .demo-subtitle-text {
   font-size: 13.5px;
   line-height: 1.55;
-  color: #f8fafc;
+  color: var(--demo-text-ink);
   font-weight: 600;
 }
 
@@ -742,7 +742,7 @@
   border-radius: 14px;
   padding: 12px 13px;
   border: 1px solid var(--dawn-accent-border);
-  background: linear-gradient(135deg, var(--dawn-accent-bg), rgba(10, 15, 34, 0.86));
+  background: var(--demo-bar-bg);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -759,7 +759,7 @@
   padding: 7px 10px;
   border-radius: 10px;
   border: 1px solid var(--dawn-ln2);
-  background: rgba(5, 9, 22, 0.72);
+  background: var(--calc-input-bg);
   color: var(--dawn-hi);
   font-size: 13px;
   outline: none;
@@ -788,7 +788,7 @@
   padding: 11px 14px;
   border-radius: 14px;
   border: 1px solid var(--dawn-ln2);
-  background: rgba(8, 13, 30, 0.72);
+  background: var(--calc-input-bg);
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
@@ -919,7 +919,7 @@
   flex-direction: column;
   gap: 10px;
   padding-top: 12px;
-  background: rgba(4, 8, 22, 0.35);
+  background: var(--surface-subtle);
 }
 
 .appendix-eq-box {
