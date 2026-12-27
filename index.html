@@ -4,6 +4,40 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>普通化学（第七版）前五章批注目录与习题精讲手账</title>
+  <!-- First-paint splash guard adapted from free-gsap-effects loading-screen-counter (MIT, Copyright (c) 2026 GSAP Vault) -->
+  <style>
+    html[data-splash="loading"] {
+      overflow: hidden;
+      background: #FAF8F3;
+    }
+    html[data-splash="loading"] body {
+      background: #FAF8F3;
+    }
+    html[data-splash="loading"] body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: #FAF8F3;
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html[data-splash="loading"] body::before {
+        display: none;
+      }
+    }
+  </style>
+  <script>
+    (function (html) {
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      html.dataset.splash = reduced ? 'done' : 'loading';
+      if (!reduced) {
+        window.setTimeout(function () {
+          if (html.dataset.splash === 'loading') html.dataset.splash = 'done';
+        }, 4000);
+      }
+    })(document.documentElement);
+  </script>
   <link
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"

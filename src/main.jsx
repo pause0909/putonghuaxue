@@ -4,6 +4,7 @@ import './styles/base.css';
 import './styles/overrides.css';
 import './components/dawnui/dawnui.css';
 import './components/tools/tools.css';
+import './components/splash.css';
 import App from './App';
 
 createRoot(document.getElementById('root')).render(

@@ -52,6 +52,7 @@ import {
   saveToolsState,
 } from './components/tools';
 import { ChemText } from './utils/katex';
+import SplashIntro from './components/SplashIntro';
 
 function describeLastStudy(state, courseData) {
   const ls = state.lastStudy;
@@ -673,6 +674,7 @@ export default function App() {
 
   return (
     <div data-dawn-theme="indigo">
+      <SplashIntro />
       <AuroraBackground theme="indigo" />
       <ToastStack toasts={toasts} />
       <BackToTop />
