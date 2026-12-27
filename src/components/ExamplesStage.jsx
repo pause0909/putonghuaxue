@@ -145,14 +145,7 @@ export default function ExamplesStage({
             <h2 dangerouslySetInnerHTML={html(ex.title)} />
             <div style={{ fontSize: 13, color: 'var(--ink-3)', marginTop: 4 }}>{ex.sourceHint}</div>
           </div>
-          <span
-            className="meta-chip"
-            style={{
-              background: 'rgba(236, 72, 153, 0.16)',
-              color: '#fbcfe8',
-              borderColor: 'var(--border-magenta)',
-            }}
-          >
+          <span className="meta-chip example-badge-chip">
             <Sparkles size={13} strokeWidth={2} />
             <span>{ex.badge || '典型母题'}</span>
           </span>
@@ -206,7 +199,7 @@ export default function ExamplesStage({
         </div>
 
         <div className="problem-box">
-          <div style={{ fontSize: 12, fontWeight: 700, color: '#c4b5fd', marginBottom: 8 }}>
+          <div className="problem-box-kicker">
             例题题干（{variant.label}）
           </div>
           <div style={{ whiteSpace: 'pre-line' }} dangerouslySetInnerHTML={html(variant.problem)} />

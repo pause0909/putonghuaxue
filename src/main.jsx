@@ -7,6 +7,7 @@ import './components/tools/tools.css';
 import './components/splash.css';
 import './styles/concept-card.css';
 import './styles/mobile-fixes.css';
+import './styles/theme-claude.css';
 import App from './App';
 
 createRoot(document.getElementById('root')).render(

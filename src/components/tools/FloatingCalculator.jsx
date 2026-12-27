@@ -805,7 +805,7 @@ export default function FloatingCalculator({
                 {/* 演示结束后的「你来试试」同类题 */}
                 {activeTab === 'demo' && demoFinishedId === activeLesson.id && (
                   <div className="demo-try-card" id="demoTryCard">
-                    <div style={{ fontSize: 12.5, fontWeight: 700, color: '#fdba74' }}>
+                    <div className="demo-try-title">
                       演示完成 · 你来试试（同类题自动留存记录）
                     </div>
                     <div style={{ fontSize: 13, lineHeight: 1.55 }}>
@@ -845,7 +845,7 @@ export default function FloatingCalculator({
                         style={{
                           fontSize: 12,
                           fontWeight: 700,
-                          color: practiceRecord.correct ? '#6ee7b7' : '#fda4af',
+                          color: practiceRecord.correct ? 'var(--ok-text)' : 'var(--err-text)',
                         }}
                       >
                         {practiceRecord.correct
@@ -1083,7 +1083,7 @@ export default function FloatingCalculator({
                     </div>
                   </div>
                 ) : (
-                  <div style={{ fontSize: 12.5, color: '#fda4af' }}>{tplComputed.msg}</div>
+                  <div style={{ fontSize: 12.5, color: 'var(--err-text)' }}>{tplComputed.msg}</div>
                 )}
               </div>
             )}

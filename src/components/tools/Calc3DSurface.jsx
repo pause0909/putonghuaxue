@@ -374,7 +374,7 @@ export default function Calc3DSurface({
           </button>
         </div>
       )}
-      {exprError && <div style={{ fontSize: 12, color: '#fda4af' }}>{exprError}</div>}
+      {exprError && <div style={{ fontSize: 12, color: 'var(--err-text)' }}>{exprError}</div>}
 
       <div className="surface3d-stage" id="calc3dStage">
         <div ref={stageRef} style={{ width: '100%', height: '100%' }} />

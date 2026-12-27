@@ -157,7 +157,7 @@ function ExerciseCard({
                 <div className="subitem-text">
                   <strong>{sub.sub}</strong> <span dangerouslySetInnerHTML={html(sub.text)} />
                   {isMulti && (
-                    <span style={{ fontSize: 12, color: '#f9a8d4', marginLeft: 6 }}>
+                    <span className="subitem-multi-hint">
                       （多选：勾完后点击确认锁定）
                     </span>
                   )}

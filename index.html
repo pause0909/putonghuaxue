@@ -3,9 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050816" />
   <title>普通化学（第七版）前五章批注目录与习题精讲手账</title>
-  <!-- First-paint splash guard adapted from free-gsap-effects loading-screen-counter (MIT, Copyright (c) 2026 GSAP Vault) -->
+  <!-- First-paint theme & splash guard (zero flash on load/refresh) -->
+  <!-- Splash pattern adapted from free-gsap-effects loading-screen-counter (MIT, Copyright (c) 2026 GSAP Vault) -->
   <style>
+    html[data-theme="dark"],
+    html[data-theme="dark"] body {
+      background-color: #050816;
+      color-scheme: dark;
+    }
+    html[data-theme="light"],
+    html[data-theme="light"] body {
+      background-color: #FAF8F3;
+      color: #1F1E1D;
+      color-scheme: light;
+    }
     html[data-splash="loading"] {
       overflow: hidden;
       background: #FAF8F3;
@@ -29,9 +42,22 @@
   </style>
   <script>
     (function (html) {
+      var savedTheme = 'dark';
+      try {
+        savedTheme = localStorage.getItem('pt_ui_theme_v1') === 'light' ? 'light' : 'dark';
+      } catch (e) {}
+      html.dataset.theme = savedTheme;
+      html.style.colorScheme = savedTheme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', savedTheme === 'light' ? '#FAF8F3' : '#050816');
+
       var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      html.dataset.splash = reduced ? 'done' : 'loading';
-      if (!reduced) {
+      var played = false;
+      try {
+        played = sessionStorage.getItem('pt_splash_played_session_v1') === '1';
+      } catch (e) {}
+      html.dataset.splash = (reduced || played) ? 'done' : 'loading';
+      if (!reduced && !played) {
         window.setTimeout(function () {
           if (html.dataset.splash === 'loading') html.dataset.splash = 'done';
         }, 4000);
@@ -39,6 +65,12 @@
     })(document.documentElement);
   </script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.loli.net/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700;800&display=swap"
+    media="print"
+    onload="this.media='all'"
+  />
   <link
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"

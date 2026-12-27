@@ -4,17 +4,22 @@ import {
   Atom,
   BookOpen,
   Calculator,
+  Moon,
+  Palette,
   RotateCcw,
+  Sun,
   Target,
 } from 'lucide-react';
 
 /**
  * 独立「工具」页：
- * 收拢附录数据搜索、悬浮科学计算器、3D 分子实验室、刷题模式、错题本与进度重置，
+ * 收拢外观主题切换、附录数据搜索、悬浮科学计算器、3D 分子实验室、刷题模式、错题本与进度重置，
  * 让总览页保持清爽四块结构的同时保留 100% 功能入口。
  */
 export default function ToolsHubView({
   wrongBookCount = 0,
+  theme = 'dark',
+  onChangeTheme,
   onOpenAppendix,
   onOpenCalculator,
   onOpenMol3D,
@@ -26,8 +31,47 @@ export default function ToolsHubView({
     <div className="tools-hub-view rb-page-enter" key="view-tools">
       <section className="unified-section">
         <div className="unified-section-head">
-          <h1 className="t-h1">学习工具箱</h1>
-          <p className="t-sub">常用化学查询、计算、3D 建模与专项训练</p>
+          <h1 className="t-h1">学习工具箱与设置</h1>
+          <p className="t-sub">主题外观切换、常用化学查询、计算、3D 建模与专项训练</p>
+        </div>
+
+        <div className="u-card tools-theme-card" id="toolsThemeSwitcher">
+          <div className="tools-theme-info">
+            <span className="tool-icon-badge is-terracotta" aria-hidden="true">
+              <Palette size={19} strokeWidth={2.1} />
+            </span>
+            <div className="tools-theme-text">
+              <h2 className="t-h3">外观主题</h2>
+              <p className="t-body-sm">
+                当前：{theme === 'light' ? '浅色 · Claude 暖纸风' : '深色 · 原版渐变风'}（自动保存，刷新不丢）
+              </p>
+            </div>
+          </div>
+
+          <div className="theme-segmented" role="radiogroup" aria-label="深色浅色一键切换">
+            <button
+              type="button"
+              id="toolsThemeDark"
+              role="radio"
+              aria-checked={theme === 'dark'}
+              className={`theme-seg-btn ${theme === 'dark' ? 'is-active' : ''}`}
+              onClick={() => onChangeTheme?.('dark')}
+            >
+              <Moon size={14} strokeWidth={2.2} />
+              <span>深色渐变</span>
+            </button>
+            <button
+              type="button"
+              id="toolsThemeLight"
+              role="radio"
+              aria-checked={theme === 'light'}
+              className={`theme-seg-btn ${theme === 'light' ? 'is-active' : ''}`}
+              onClick={() => onChangeTheme?.('light')}
+            >
+              <Sun size={14} strokeWidth={2.2} />
+              <span>浅色暖纸</span>
+            </button>
+          </div>
         </div>
 
         <div className="tools-hub-grid">

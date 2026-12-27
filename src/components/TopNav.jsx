@@ -1,8 +1,8 @@
-import { ArrowLeft, FlaskConical, Search } from 'lucide-react';
+import { ArrowLeft, FlaskConical, Search, Settings } from 'lucide-react';
 
 /**
  * 极简移动优先顶栏：
- * 仅保留左侧标题（子页带返回按钮）+ 右侧搜索图标按钮，点击唤起全屏搜索。
+ * 左侧标题（子页带返回按钮）+ 右侧设置与搜索图标按钮。
  */
 export default function TopNav({
   title = '普通化学',
@@ -11,6 +11,7 @@ export default function TopNav({
   onGoBack,
   onGoHome,
   onOpenSearch,
+  onOpenSettings,
 }) {
   return (
     <header className="topbar minimal-topbar">
@@ -44,17 +45,30 @@ export default function TopNav({
           </button>
         </div>
 
-        <button
-          type="button"
-          id="btnOpenFullSearch"
-          className="minimal-search-trigger"
-          aria-label="打开全站搜索（快捷键 /）"
-          title="搜索物质、知识点与习题（/）"
-          onClick={onOpenSearch}
-        >
-          <Search size={19} strokeWidth={2.2} />
-          <span className="minimal-search-label">搜索</span>
-        </button>
+        <div className="minimal-topbar-actions">
+          <button
+            type="button"
+            id="btnOpenSettings"
+            className="minimal-icon-btn minimal-settings-btn"
+            aria-label="打开主题与设置"
+            title="主题外观与设置"
+            onClick={onOpenSettings}
+          >
+            <Settings size={18} strokeWidth={2.1} />
+          </button>
+
+          <button
+            type="button"
+            id="btnOpenFullSearch"
+            className="minimal-search-trigger"
+            aria-label="打开全站搜索（快捷键 /）"
+            title="搜索物质、知识点与习题（/）"
+            onClick={onOpenSearch}
+          >
+            <Search size={19} strokeWidth={2.2} />
+            <span className="minimal-search-label">搜索</span>
+          </button>
+        </div>
       </div>
     </header>
   );

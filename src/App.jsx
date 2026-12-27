@@ -43,6 +43,7 @@ import {
   saveToolsState,
 } from './components/tools/toolsStorage';
 import { clearVideoProgress } from './utils/biliProgress';
+import { applyTheme, loadSavedTheme, THEME_META } from './utils/theme';
 import AuroraBackground from './components/reactbits/AuroraBackground';
 import {
   AccordionItem,
@@ -153,6 +154,11 @@ export default function App() {
   const [calcCommand, setCalcCommand] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [focusAppendixId, setFocusAppendixId] = useState(null);
+  const [theme, setTheme] = useState(() => loadSavedTheme());
+
+  useEffect(() => {
+    applyTheme(theme, { animate: false });
+  }, []); // sync initial DOM attribute & theme-color once on mount
 
   const openFullSearch = useCallback(() => {
     window.dispatchEvent(new Event('app:dismiss-splash'));
@@ -223,6 +229,21 @@ export default function App() {
       setToasts((prev) => prev.filter((t) => t.id !== id));
     }, 2800);
   }, []);
+
+  const themeRef = useRef(theme);
+  themeRef.current = theme;
+
+  const handleChangeTheme = useCallback(
+    (nextTheme) => {
+      const applied = applyTheme(nextTheme, { animate: true });
+      if (themeRef.current !== applied) {
+        themeRef.current = applied;
+        setTheme(applied);
+        pushToast(`已切换为「${THEME_META[applied].label}」主题`, 'info');
+      }
+    },
+    [pushToast]
+  );
 
   const chapterSummary = useMemo(
     () => courseSummary.find((c) => c.id === state.chapterId) || courseSummary[0],
@@ -1006,6 +1027,7 @@ export default function App() {
           onGoBack={navigateBack}
           onGoHome={jumpHome}
           onOpenSearch={openFullSearch}
+          onOpenSettings={() => setDrawerMode('settings')}
         />
 
         <main className="layered-main">
@@ -1621,6 +1643,8 @@ export default function App() {
             <div className="layered-page" key="view-tools">
               <ToolsHubView
                 wrongBookCount={wrongBookCount}
+                theme={theme}
+                onChangeTheme={handleChangeTheme}
                 onOpenAppendix={() => navigateTo('appendix')}
                 onOpenCalculator={() => setCalcCommand({ openOnly: true })}
                 onOpenMol3D={() => navigateTo('mol3d')}
@@ -1650,14 +1674,6 @@ export default function App() {
             </span>
           </div>
         </main>
-
-        <Drawer
-          mode={drawerMode}
-          chapter={chapter || chapterSummary}
-          onClose={() => setDrawerMode(null)}
-          onResetAll={handleResetAllProgress}
-          onNotify={pushToast}
-        />
       </div>
 
       {/* 底部固定四键导航栏：总览 / 章节 / 记忆 / 工具 */}
@@ -1682,6 +1698,18 @@ export default function App() {
         onUpdateTools={updateToolsState}
         externalCommand={calcCommand}
         onClearExternalCommand={() => setCalcCommand(null)}
+        onNotify={pushToast}
+      />
+
+      {/* 顶层抽屉弹层（设置 / 附录 / 重置确认），避免受 .pt-shell 层叠上下文限制 */}
+      <Drawer
+        mode={drawerMode}
+        chapter={chapter || chapterSummary}
+        theme={theme}
+        onChangeTheme={handleChangeTheme}
+        onOpenReset={() => setDrawerMode('reset')}
+        onClose={() => setDrawerMode(null)}
+        onResetAll={handleResetAllProgress}
         onNotify={pushToast}
       />
     </div>

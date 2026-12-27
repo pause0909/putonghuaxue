@@ -1,19 +1,26 @@
-import { AlertTriangle, RotateCcw } from 'lucide-react';
+import { AlertTriangle, Check, Moon, RotateCcw, Sun } from 'lucide-react';
 import { BottomSheet, KeyPressButton } from './dawnui';
 import { chemHtml as html, ChemText, useKatexReady } from '../utils/katex';
 
 export default function Drawer({
   mode,
   chapter,
+  theme = 'dark',
+  onChangeTheme,
+  onOpenReset,
   onClose,
   onResetAll,
   onNotify,
 }) {
   useKatexReady();
 
-  const isOpen = mode === 'appendix' || mode === 'reset';
+  const isOpen = mode === 'appendix' || mode === 'reset' || mode === 'settings';
   const title =
-    mode === 'appendix' ? `${chapter.title} 教材附录常数速查` : '确认重置学习进度？';
+    mode === 'appendix'
+      ? `${chapter.title} 教材附录常数速查`
+      : mode === 'settings'
+        ? '外观与设置'
+        : '确认重置学习进度？';
 
   const handleResetConfirmed = () => {
     onResetAll();
@@ -23,6 +30,98 @@ export default function Drawer({
 
   return (
     <BottomSheet open={isOpen} title={title} onClose={onClose}>
+      {mode === 'settings' && (
+        <div className="settings-sheet-body">
+          <div className="settings-group">
+            <div className="settings-group-head">
+              <strong>界面主题</strong>
+              <span>自动保存，刷新不丢</span>
+            </div>
+
+            <div className="theme-choice-grid" role="radiogroup" aria-label="选择界面主题">
+              <button
+                type="button"
+                id="themeBtnDark"
+                role="radio"
+                aria-checked={theme === 'dark'}
+                className={`theme-choice-card ${theme === 'dark' ? 'is-selected' : ''}`}
+                onClick={() => onChangeTheme?.('dark')}
+              >
+                <div className="theme-swatch is-dark" aria-hidden="true">
+                  <span className="theme-swatch-bar" />
+                  <span className="theme-swatch-cards">
+                    <i />
+                    <i />
+                  </span>
+                </div>
+                <div className="theme-choice-meta">
+                  <div className="theme-choice-title">
+                    <Moon size={14} strokeWidth={2.2} />
+                    <span>深色 · 原版渐变</span>
+                    {theme === 'dark' && (
+                      <span className="theme-active-check">
+                        <Check size={12} strokeWidth={2.8} />
+                        使用中
+                      </span>
+                    )}
+                  </div>
+                  <p>深蓝黑玻璃拟态 · 靛紫渐变（默认）</p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                id="themeBtnLight"
+                role="radio"
+                aria-checked={theme === 'light'}
+                className={`theme-choice-card ${theme === 'light' ? 'is-selected' : ''}`}
+                onClick={() => onChangeTheme?.('light')}
+              >
+                <div className="theme-swatch is-light" aria-hidden="true">
+                  <span className="theme-swatch-bar" />
+                  <span className="theme-swatch-cards">
+                    <i />
+                    <i />
+                  </span>
+                </div>
+                <div className="theme-choice-meta">
+                  <div className="theme-choice-title">
+                    <Sun size={14} strokeWidth={2.2} />
+                    <span>浅色 · Claude 暖纸</span>
+                    {theme === 'light' && (
+                      <span className="theme-active-check">
+                        <Check size={12} strokeWidth={2.8} />
+                        使用中
+                      </span>
+                    )}
+                  </div>
+                  <p>暖纸底 #FAF8F3 + 陶土橙 + 思源宋体标题</p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div className="settings-divider" />
+
+          <div className="settings-row-action">
+            <div>
+              <strong>重置学习进度</strong>
+              <p>清空做题记录、错题本与 FSRS 记忆队列（需二次确认）</p>
+            </div>
+            <KeyPressButton
+              variant="secondary"
+              weight="light"
+              size="sm"
+              style={{ marginBottom: 0 }}
+              onClick={() => onOpenReset?.()}
+            >
+              <RotateCcw size={14} strokeWidth={2.1} />
+              <span>去重置</span>
+            </KeyPressButton>
+          </div>
+        </div>
+      )}
+
       {mode === 'appendix' && (
         <>
           <p style={{ fontSize: 14, color: 'var(--ink-2)', marginBottom: 12 }}>
