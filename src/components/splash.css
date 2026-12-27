@@ -121,10 +121,21 @@ html[data-splash="running"] .home-view.rb-page-enter {
   will-change: transform, opacity;
 }
 
+.claude-splash-author {
+  margin: 9px 0 0;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "PingFang SC", serif;
+  font-size: clamp(0.75rem, 1.85vw, 0.86rem);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: rgba(87, 83, 78, 0.78);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
 .claude-splash-rule {
   width: min(196px, 52vw);
   height: 1.5px;
-  margin: 16px 0 0;
+  margin: 15px 0 0;
   border-radius: 999px;
   background: #C15F3C;
   transform-origin: left center;

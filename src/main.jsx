@@ -5,6 +5,7 @@ import './styles/overrides.css';
 import './components/dawnui/dawnui.css';
 import './components/tools/tools.css';
 import './components/splash.css';
+import './styles/concept-card.css';
 import './styles/mobile-fixes.css';
 import App from './App';
 

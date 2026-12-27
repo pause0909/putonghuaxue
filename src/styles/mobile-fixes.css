@@ -1040,7 +1040,9 @@ html[data-search-active="1"] [data-anim-type] * {
 
 /* 按钮、芯片、手风琴标题、卡片标题全站防溢出与防截断 */
 .dawn-key,
-.concept-anim-toggle,
+.bili-play-cta,
+.bili-action-btn,
+.concept-recall-toggle,
 .concept-practice-btn,
 .concept-ghost-btn,
 .appendix-fill-btn,

@@ -287,26 +287,37 @@ export default function SplashIntro() {
         0.06
       );
 
-      // 2. Subtitle fades in, followed by terracotta #C15F3C hairline growing left -> right
+      // 2. Subtitle & author credit fade in, followed by terracotta #C15F3C hairline growing left -> right
       tl.fromTo(
         '.claude-splash-sub',
         { y: 10, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.38,
+          duration: 0.36,
           ease: 'power3.out',
         },
-        0.28
+        0.26
+      );
+      tl.fromTo(
+        '.claude-splash-author',
+        { y: 8, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.34,
+          ease: 'power3.out',
+        },
+        0.34
       );
       tl.to(
         '.claude-splash-rule',
         {
           scaleX: 1,
-          duration: 0.42,
+          duration: 0.4,
           ease: 'power3.out',
         },
-        0.34
+        0.38
       );
 
       // 3b. Molecule dissolves into 5 terracotta dots that glide toward the 5 chapter card positions
@@ -477,6 +488,7 @@ export default function SplashIntro() {
           </h1>
 
           <p className="claude-splash-sub">前五章 · 批注与习题精讲</p>
+          <p className="claude-splash-author">龚显贡（PAUSE）· 南京财经大学</p>
 
           <div className="claude-splash-rule" aria-hidden="true" />
         </div>

@@ -1,23 +1,23 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import {
   AlertCircle,
   ArrowRight,
   BookOpen,
+  Brain,
   Check,
-  ChevronDown,
-  ChevronUp,
+  Eye,
+  EyeOff,
   FlaskConical,
   Layers,
-  Play,
   Sparkles,
   Target,
 } from 'lucide-react';
 import { FollowButton, KeyPressButton, TiltCard } from './dawnui';
-import ConceptAnimator from './animations/ConceptAnimator';
+import BiliConceptVideo from './BiliConceptVideo';
 import { getConceptExtra } from '../data/conceptExtras';
+import { getConceptVideo } from '../data/biliVideos';
 import { getMastery } from '../utils/storage';
 import { chemHtml as html, useKatexReady } from '../utils/katex';
-import './animations/animations.css';
 
 export default function TocStage({
   chapter,
@@ -31,12 +31,25 @@ export default function TocStage({
   onNextToExamples,
 }) {
   useKatexReady();
-  const [openAnimId, setOpenAnimId] = useState(null);
+  // 同屏最多只展开 1 个 B 站内嵌播放器，切换自动释放上一个 iframe
+  const [openVideoId, setOpenVideoId] = useState(null);
+  // 卡内回忆题答案揭晓状态（key: recallId）
+  const [revealedRecalls, setRevealedRecalls] = useState({});
 
-  // 同屏最多展开并运行 1 个概念动画，避免多动画叠加掉帧
-  const toggleAnim = (conceptId) => {
-    setOpenAnimId((prev) => (prev === conceptId ? null : conceptId));
-  };
+  const handleOpenVideo = useCallback((conceptId) => {
+    setOpenVideoId(conceptId);
+  }, []);
+
+  const handleCloseVideo = useCallback(() => {
+    setOpenVideoId(null);
+  }, []);
+
+  const toggleRecall = useCallback((recallId) => {
+    setRevealedRecalls((prev) => ({
+      ...prev,
+      [recallId]: !prev[recallId],
+    }));
+  }, []);
 
   return (
     <div className="rb-page-enter">
@@ -90,15 +103,16 @@ export default function TocStage({
                 <>
                   <div className="note-section-label">
                     <BookOpen size={15} strokeWidth={2} />
-                    <span>写题前必懂的核心概念（点「动画演示」先看原理再看字）</span>
+                    <span>写题前必懂的核心概念（含口诀、B站名师讲解与即时回忆题）</span>
                   </div>
                   <div className="concept-list">
                     {sec.concepts.map((c, idx) => {
                       const conceptId = `${sec.id}_c${idx}`;
                       const extra = getConceptExtra(conceptId);
-                      const animOpen = openAnimId === conceptId;
+                      const video = getConceptVideo(conceptId);
                       const isMastered = Boolean(state.conceptMastered?.[conceptId]);
                       const targetExId = extra?.exerciseId || linked[0] || null;
+                      const recalls = extra?.recalls || [];
 
                       return (
                         <div
@@ -106,11 +120,10 @@ export default function TocStage({
                           id={`concept-card-${conceptId}`}
                           key={conceptId}
                         >
+                          {/* 1. 概念标题与文字 */}
                           <div className="concept-item-head">
                             <div
                               className="concept-term"
-                              style={{ cursor: extra ? 'pointer' : 'default' }}
-                              onClick={() => extra && toggleAnim(conceptId)}
                               dangerouslySetInnerHTML={html(c.term)}
                             />
                             <div className="concept-head-actions">
@@ -120,26 +133,8 @@ export default function TocStage({
                                   <span>已掌握</span>
                                 </span>
                               )}
-                              {extra && (
-                                <button
-                                  type="button"
-                                  className={`concept-anim-toggle ${animOpen ? 'is-open' : ''}`}
-                                  data-concept-anim-btn={conceptId}
-                                  aria-expanded={animOpen}
-                                  onClick={() => toggleAnim(conceptId)}
-                                >
-                                  <Play size={12} strokeWidth={2.4} />
-                                  <span>{animOpen ? '收起动画' : '动画演示'}</span>
-                                  {animOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
-                                </button>
-                              )}
                             </div>
                           </div>
-
-                          {/* 先看动画，再看文字（展开且滚入视口才初始化，离开自动暂停） */}
-                          {extra && animOpen && (
-                            <ConceptAnimator config={extra} conceptTerm={c.term} />
-                          )}
 
                           <div className="concept-explain" dangerouslySetInnerHTML={html(c.explain)} />
 
@@ -150,7 +145,7 @@ export default function TocStage({
                             </div>
                           )}
 
-                          {/* 一行记忆口诀 / 谐音钩子 */}
+                          {/* 2. 记忆口诀 */}
                           {extra?.mnemonic && (
                             <div className="concept-mnemonic-row">
                               <Sparkles size={14} strokeWidth={2.2} />
@@ -161,7 +156,69 @@ export default function TocStage({
                             </div>
                           )}
 
-                          {/* 卡片底部：练这道 → 做完回卡片标已掌握 */}
+                          {/* 3. B 站名师讲解（懒加载封面，点开卡内播放，微信降级外链，进度自动留存） */}
+                          {video && (
+                            <BiliConceptVideo
+                              conceptId={conceptId}
+                              video={video}
+                              isOpen={openVideoId === conceptId}
+                              onOpen={handleOpenVideo}
+                              onClose={handleCloseVideo}
+                            />
+                          )}
+
+                          {/* 4. 卡内回忆题（遮盖答案先思考，点击揭晓） */}
+                          {recalls.length > 0 && (
+                            <div className="concept-recall-box" data-recall-box={conceptId}>
+                              <div className="concept-recall-head">
+                                <span className="concept-recall-badge">
+                                  <Brain size={13} strokeWidth={2.2} />
+                                  <span>即时回忆自测（先想再揭晓）</span>
+                                </span>
+                              </div>
+                              <div className="concept-recall-list">
+                                {recalls.map((r) => {
+                                  const shown = Boolean(revealedRecalls[r.id]);
+                                  return (
+                                    <div className="concept-recall-item" key={r.id}>
+                                      <div
+                                        className="concept-recall-q"
+                                        dangerouslySetInnerHTML={html(`问：${r.q}`)}
+                                      />
+                                      <button
+                                        type="button"
+                                        className="concept-recall-toggle"
+                                        data-recall-toggle={r.id}
+                                        aria-expanded={shown}
+                                        onClick={() => toggleRecall(r.id)}
+                                      >
+                                        {shown ? (
+                                          <>
+                                            <EyeOff size={12} strokeWidth={2.2} />
+                                            <span>收起答案</span>
+                                          </>
+                                        ) : (
+                                          <>
+                                            <Eye size={12} strokeWidth={2.2} />
+                                            <span>揭晓答案</span>
+                                          </>
+                                        )}
+                                      </button>
+                                      {shown && (
+                                        <div
+                                          className="concept-recall-a"
+                                          data-recall-ans={r.id}
+                                          dangerouslySetInnerHTML={html(`答：${r.a}`)}
+                                        />
+                                      )}
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* 5. 卡片底部：「练这道」直达对应习题 */}
                           <div className="concept-card-footer">
                             <button
                               type="button"

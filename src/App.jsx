@@ -42,6 +42,7 @@ import {
   loadToolsState,
   saveToolsState,
 } from './components/tools/toolsStorage';
+import { clearVideoProgress } from './utils/biliProgress';
 import AuroraBackground from './components/reactbits/AuroraBackground';
 import {
   AccordionItem,
@@ -460,6 +461,7 @@ export default function App() {
     clearStoredState();
     clearToolsState();
     clearMemoryState();
+    clearVideoProgress();
     scrollMemoryRef.current = {};
     setHistoryStack([]);
     setPracticeReturn(null);
@@ -1095,7 +1097,7 @@ export default function App() {
               <section id="homeBlockChapters" className="home-block">
                 <div className="home-block-head">
                   <h2 className="t-h2">章节列表</h2>
-                  <span className="t-caption">共 5 章 · 点进展开概念动画与习题</span>
+                  <span className="t-caption">共 5 章 · 点进看 B 站讲解与习题</span>
                 </div>
                 <div className="chapter-cards-grid">
                   {courseSummary.map((ch) => {
@@ -1234,7 +1236,7 @@ export default function App() {
                   </div>
                   <h1 className="dawn-grad-title">{chapterSummary.title}</h1>
                   <p style={{ marginTop: 6 }}>
-                    展开任意小节先看「动画演示」吃透原理，再用「练这道」直跳对应习题，做完回卡片自动标已掌握。
+                    展开任意小节看概念、口诀、B 站名师讲解与即时回忆题，再用「练这道」直跳对应习题，做完回卡片自动标已掌握。
                   </p>
                 </div>
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -1322,7 +1324,7 @@ export default function App() {
                               tabs={[
                                 {
                                   id: 'notes',
-                                  label: '概念动画与公式批注',
+                                  label: '概念与 B 站讲解批注',
                                   icon: <BookOpen size={14} strokeWidth={2} />,
                                 },
                                 {
