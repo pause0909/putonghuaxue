@@ -17,6 +17,10 @@ let katexReadyState =
   typeof window !== 'undefined' && Boolean(window.katex && typeof window.katex.renderToString === 'function');
 let katexLoadingStarted = false;
 
+let symbolAnnotators = null;
+let symbolsLoadingStarted = false;
+const symbolListeners = new Set();
+
 function notifyReady() {
   if (katexReadyState) return;
   if (typeof window !== 'undefined' && window.katex && typeof window.katex.renderToString === 'function') {
@@ -26,6 +30,32 @@ function notifyReady() {
   }
 }
 
+function notifySymbolsReady() {
+  symbolListeners.forEach((fn) => fn(true));
+  symbolListeners.clear();
+}
+
+/**
+ * 按需同源懒加载唯一符号库标注引擎（首屏不加载，遇到化学内容时自动激活全站点选详情）
+ */
+export function ensureSymbolsLoaded() {
+  if (typeof window === 'undefined') return;
+  if (symbolAnnotators || symbolsLoadingStarted) return;
+  symbolsLoadingStarted = true;
+  import('../data/symbolsData')
+    .then((mod) => {
+      symbolAnnotators = {
+        annotateLatexSymbols: mod.annotateLatexSymbols,
+        annotateKatexHtml: mod.annotateKatexHtml,
+        annotateEscapedPlainText: mod.annotateEscapedPlainText,
+      };
+      notifySymbolsReady();
+    })
+    .catch(() => {
+      symbolsLoadingStarted = false;
+    });
+}
+
 /**
  * 按需本地同源懒加载 KaTeX + mhchem：
  * - 首屏总览零网络请求、零主线程阻塞；
@@ -33,9 +63,13 @@ function notifyReady() {
  */
 export function ensureKatexLoaded() {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
-  if (katexReadyState) return;
+  if (katexReadyState) {
+    ensureSymbolsLoaded();
+    return;
+  }
   if (window.katex && typeof window.katex.renderToString === 'function') {
     notifyReady();
+    ensureSymbolsLoaded();
     return;
   }
   if (katexLoadingStarted) return;
@@ -49,7 +83,10 @@ export function ensureKatexLoaded() {
     .catch(() => {
       katexLoadingStarted = false;
     });
+  ensureSymbolsLoaded();
 }
+
+const KATEX_TRUST = (ctx) => ctx.command === '\\htmlData' || ctx.command === '\\htmlClass';
 
 function escapeHtml(s) {
   return s
@@ -106,15 +143,26 @@ function fallbackFormatExpr(expr) {
   return escapeHtml(out);
 }
 
-function renderSegment(segment) {
+function renderSegment(segment, interactive = true) {
   if (!segment) return '';
-  if (segment.indexOf('$') === -1) return escapeHtml(segment);
+  if (interactive && !symbolAnnotators && /[\$Δ⊖°φσπΠλαμνξρηψχ⇌→↑↓△]|(?:\b(?:pH|pOH|pKa|pKb|Ka|Kb|Kw|Ksp|Kc|Kp|Cp|Cv|Ea|Qp|QV|t½|Z\*|sp²|sp³)\b)|\((?:aq|s|l|g)\)/.test(segment)) {
+    ensureSymbolsLoaded();
+  }
+
+  if (segment.indexOf('$') === -1) {
+    const escaped = escapeHtml(segment);
+    if (interactive && symbolAnnotators) {
+      return symbolAnnotators.annotateEscapedPlainText(escaped);
+    }
+    return escaped;
+  }
+
   const hasKatex = typeof window !== 'undefined' && window.katex && typeof window.katex.renderToString === 'function';
   if (!hasKatex) {
     ensureKatexLoaded();
   }
 
-  // Split by $$...$$ or $...$ so non-math text is safely HTML-escaped (preventing bare `< 0 ... > 0` from being parsed as HTML tags)
+  // Split by $$...$$ or $...$ so non-math text is safely HTML-escaped
   const tokens = segment.split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g);
   return tokens
     .map((tok) => {
@@ -122,7 +170,14 @@ function renderSegment(segment) {
         const expr = tok.slice(2, -2).trim();
         if (!hasKatex) return `<span class="katex-fallback-block">${fallbackFormatExpr(expr)}</span>`;
         try {
-          return window.katex.renderToString(expr, { displayMode: true, throwOnError: false, strict: false });
+          const prepared = interactive && symbolAnnotators ? symbolAnnotators.annotateLatexSymbols(expr) : expr;
+          const out = window.katex.renderToString(prepared, {
+            displayMode: true,
+            throwOnError: false,
+            strict: false,
+            trust: interactive ? KATEX_TRUST : false,
+          });
+          return interactive && symbolAnnotators ? symbolAnnotators.annotateKatexHtml(out) : out;
         } catch {
           return fallbackFormatExpr(expr);
         }
@@ -131,49 +186,79 @@ function renderSegment(segment) {
         const expr = tok.slice(1, -1).trim();
         if (!hasKatex) return `<span class="katex-fallback">${fallbackFormatExpr(expr)}</span>`;
         try {
-          return window.katex.renderToString(expr, { displayMode: false, throwOnError: false, strict: false });
+          const prepared = interactive && symbolAnnotators ? symbolAnnotators.annotateLatexSymbols(expr) : expr;
+          const out = window.katex.renderToString(prepared, {
+            displayMode: false,
+            throwOnError: false,
+            strict: false,
+            trust: interactive ? KATEX_TRUST : false,
+          });
+          return interactive && symbolAnnotators ? symbolAnnotators.annotateKatexHtml(out) : out;
         } catch {
           return fallbackFormatExpr(expr);
         }
       }
-      return escapeHtml(tok);
+      const escaped = escapeHtml(tok);
+      return interactive && symbolAnnotators ? symbolAnnotators.annotateEscapedPlainText(escaped) : escaped;
     })
     .join('');
 }
 
 const KNOWN_HTML_TAG_RE = /(<\/?(?:table|thead|tbody|tr|th|td|strong|em|b|i|br|code|span|p|div)\b[^>]*>)/gi;
 
-export function renderChemHtml(raw) {
+export function renderChemHtml(raw, options) {
   if (raw === null || raw === undefined) return '';
+  const interactive = options && options.interactive === false ? false : true;
   const str = String(raw);
   const parts = str.split(KNOWN_HTML_TAG_RE);
   return parts
-    .map((part, idx) => (idx % 2 === 1 ? part : renderSegment(part)))
+    .map((part, idx) => (idx % 2 === 1 ? part : renderSegment(part, interactive)))
     .join('');
 }
 
-export function chemHtml(raw) {
-  return { __html: renderChemHtml(raw) };
+export function chemHtml(raw, options) {
+  return { __html: renderChemHtml(raw, options) };
 }
 
 export function useKatexReady(needed = true) {
   const [ready, setReady] = useState(katexReadyState);
+  const [, setSymTick] = useState(Boolean(symbolAnnotators));
   useEffect(() => {
     if (!needed) return undefined;
     ensureKatexLoaded();
+    ensureSymbolsLoaded();
+    const cleanups = [];
     if (katexReadyState) {
       setReady(true);
-      return undefined;
+    } else {
+      const cb = () => setReady(true);
+      listeners.add(cb);
+      cleanups.push(() => listeners.delete(cb));
     }
-    const cb = () => setReady(true);
-    listeners.add(cb);
-    return () => listeners.delete(cb);
+    if (symbolAnnotators) {
+      setSymTick(true);
+    } else {
+      const scb = () => setSymTick(true);
+      symbolListeners.add(scb);
+      cleanups.push(() => symbolListeners.delete(scb));
+    }
+    return () => cleanups.forEach((fn) => fn());
   }, [needed]);
   return ready;
 }
 
-export function ChemText({ text, as: Tag = 'span', className, style }) {
+export function ChemText({ text, as: Tag = 'span', className, style, interactive = true }) {
   const hasMath = typeof text === 'string' && text.indexOf('$') !== -1;
-  useKatexReady(hasMath);
-  return <Tag className={className} style={style} dangerouslySetInnerHTML={chemHtml(text)} />;
+  const hasPlainSym =
+    interactive &&
+    typeof text === 'string' &&
+    /[Δ⊖°φσπΠλαμνξρηψχ⇌→↑↓△]|(?:\b(?:pH|pOH|pKa|pKb|Ka|Kb|Kw|Ksp|Kc|Kp|Cp|Cv|Ea|Qp|QV|t½|Z\*|sp²|sp³)\b)|\((?:aq|s|l|g)\)/.test(text);
+  useKatexReady(hasMath || hasPlainSym);
+  return (
+    <Tag
+      className={className}
+      style={style}
+      dangerouslySetInnerHTML={chemHtml(text, { interactive })}
+    />
+  );
 }

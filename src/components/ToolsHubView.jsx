@@ -9,6 +9,7 @@ import {
   Moon,
   Palette,
   RotateCcw,
+  Sigma,
   Sparkles,
   Sun,
   Target,
@@ -27,6 +28,7 @@ export default function ToolsHubView({
   onOpenTeacher,
   onOpenOrbitalLab,
   onOpenHybridPredictor,
+  onOpenSymbols,
   onOpenAppendix,
   onOpenCalculator,
   onOpenMol3D,
@@ -133,6 +135,24 @@ export default function ToolsHubView({
             <h2 className="t-h3">杂化轨道速判器</h2>
             <p className="t-body-sm">
               输入或点选分子/离子，分步算出 σ 键、孤对电子、杂化类型与空间构型。
+            </p>
+          </button>
+
+          <button
+            type="button"
+            id="toolsHubSymbols"
+            className="u-card u-card-interactive tool-hub-card"
+            onClick={onOpenSymbols}
+          >
+            <div className="tool-hub-top">
+              <span className="tool-icon-badge is-terracotta">
+                <Sigma size={19} strokeWidth={2.1} />
+              </span>
+              <span className="u-pill-badge num-tab">104 符号</span>
+            </div>
+            <h2 className="t-h3">符号名称速查</h2>
+            <p className="t-body-sm">
+              前五章与全站符号全收录，支持中文/拼音/符号检索、一键复制、常用收藏置顶。
             </p>
           </button>
 

@@ -29,6 +29,7 @@ import {
   subscribeMediaState,
 } from '../../utils/mediaCoordinator';
 import { chemHtml as html, useKatexReady } from '../../utils/katex';
+import ChemSymbol from '../symbols/ChemSymbol';
 import './orbital.css';
 
 // 按设备性能自动分档的电子云粒子数（手机默认低档，帧率 < 30fps 自动再降）
@@ -1480,22 +1481,22 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
 
               <div className="orb-qn-grid">
                 <div className="orb-qn-box">
-                  <span className="orb-qn-sym">n（主）</span>
+                  <span className="orb-qn-sym"><ChemSymbol id="qn-n">n</ChemSymbol>（主）</span>
                   <span className="orb-qn-val num-tab">{nValue}</span>
                   <span className="orb-qn-sub">{['', 'K层', 'L层', 'M层', 'N层'][nValue] || `第${nValue}层`}</span>
                 </div>
                 <div className="orb-qn-box">
-                  <span className="orb-qn-sym">l（角）</span>
+                  <span className="orb-qn-sym"><ChemSymbol id="qn-l">l</ChemSymbol>（角）</span>
                   <span className="orb-qn-val num-tab">{activeOrbital.l}</span>
                   <span className="orb-qn-sub">{activeOrbital.subshell}</span>
                 </div>
                 <div className="orb-qn-box">
-                  <span className="orb-qn-sym">m（磁）</span>
+                  <span className="orb-qn-sym"><ChemSymbol id="qn-m">m</ChemSymbol>（磁）</span>
                   <span className="orb-qn-val num-tab">{activeOrbital.m}</span>
                   <span className="orb-qn-sub">空间取向</span>
                 </div>
                 <div className="orb-qn-box">
-                  <span className="orb-qn-sym">ms（自旋）</span>
+                  <span className="orb-qn-sym"><ChemSymbol id="qn-ms" latex="m_s" />（自旋）</span>
                   <span className="orb-qn-val num-tab">±1/2</span>
                   <span className="orb-qn-sub">↑ / ↓</span>
                 </div>

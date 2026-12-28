@@ -23,6 +23,8 @@ export function createDefaultToolsState() {
     surfaceCustomExpr: 'sin(sqrt(x^2 + y^2)) / (1 + 0.15 * (x^2 + y^2))',
     // 演示后“你来试试”做题记录
     demoPracticeLog: {}, // { [lessonId]: { answer, correct, ts } }
+    // 符号名称工具常用收藏置顶
+    favoriteSymbols: [],
   };
 }
 
@@ -42,6 +44,9 @@ export function loadToolsState() {
         parsed.demoPracticeLog && typeof parsed.demoPracticeLog === 'object'
           ? parsed.demoPracticeLog
           : {},
+      favoriteSymbols: Array.isArray(parsed.favoriteSymbols)
+        ? parsed.favoriteSymbols.filter((x) => typeof x === 'string').slice(0, 120)
+        : [],
     };
   } catch {
     return base;

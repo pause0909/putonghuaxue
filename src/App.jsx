@@ -9,6 +9,7 @@ import {
   GraduationCap,
   Layers,
   Play,
+  Sigma,
   Sparkles,
 } from 'lucide-react';
 import { courseSummary, getCachedChapter, loadAllChapters, loadChapter } from './data/courseLoader';
@@ -53,6 +54,7 @@ import {
 import TopNav from './components/TopNav';
 import BottomNav from './components/BottomNav';
 import CalculatorLauncher from './components/tools/CalculatorLauncher';
+import SymbolPopoverHost from './components/symbols/SymbolPopoverHost';
 import { stripChemToPlain } from './utils/plainChem';
 
 // 所有非首屏页面、搜索、抽屉、工具与启动动画全部按需懒加载，保证手机微信首屏秒开
@@ -60,6 +62,7 @@ const SplashIntro = lazy(() => import('./components/SplashIntro'));
 const TeacherFocusView = lazy(() => import('./components/teacher/TeacherFocusView'));
 const OrbitalLabView = lazy(() => import('./components/orbital/OrbitalLabView'));
 const HybridPredictorView = lazy(() => import('./components/hybrid/HybridPredictorView'));
+const SymbolGuideView = lazy(() => import('./components/symbols/SymbolGuideView'));
 const ChapterView = lazy(() => import('./components/ChapterView'));
 const Mol3DLab = lazy(() => import('./components/mol3d/Mol3DLab'));
 const QuizMode = lazy(() => import('./components/QuizMode'));
@@ -154,6 +157,9 @@ function describeLastStudy(state, summaryList) {
   if (ls.view === 'hybrid') {
     return { title: '杂化轨道速判器', detail: '继续分步判定分子杂化类型与空间构型' };
   }
+  if (ls.view === 'symbols') {
+    return { title: '符号名称速查', detail: '继续检索全站化学符号、读法、单位与例句' };
+  }
   return null;
 }
 
@@ -174,6 +180,7 @@ export default function App() {
   const [searchMounted, setSearchMounted] = useState(false);
   const [splashNeeded] = useState(() => shouldMountSplash());
   const [focusAppendixId, setFocusAppendixId] = useState(null);
+  const [focusSymbolId, setFocusSymbolId] = useState(null);
   const [orbitalInit, setOrbitalInit] = useState({ tab: 'cloud', hybridId: 'sp3' });
   const [theme, setTheme] = useState(() => loadSavedTheme());
 
@@ -213,6 +220,19 @@ export default function App() {
       return next;
     });
   }, []);
+
+  const handleToggleFavoriteSymbol = useCallback(
+    (symId) => {
+      if (!symId) return;
+      updateToolsState((prev) => {
+        const cur = Array.isArray(prev.favoriteSymbols) ? prev.favoriteSymbols : [];
+        const exists = cur.includes(symId);
+        const nextFavs = exists ? cur.filter((x) => x !== symId) : [symId, ...cur];
+        return { ...prev, favoriteSymbols: nextFavs };
+      });
+    },
+    [updateToolsState]
+  );
 
   const view = state.view || 'home';
   const expandedByChapter = state.expandedByChapter || {};
@@ -997,6 +1017,7 @@ export default function App() {
     }
     if (view === 'memory') return { title: '今日记忆复习', subtitle: 'FSRS' };
     if (view === 'tools') return { title: '学习工具箱', subtitle: '' };
+    if (view === 'symbols') return { title: '符号名称速查', subtitle: '全站收录' };
     if (view === 'appendix') return { title: '附录数据速查', subtitle: '' };
     if (view === 'mol3d') return { title: '3D 分子实验室', subtitle: '' };
     if (view === 'quiz') return { title: '一题一屏刷题', subtitle: '' };
@@ -1337,6 +1358,22 @@ export default function App() {
 
                   <button
                     type="button"
+                    id="entrySymbolGuide"
+                    className="u-card u-card-interactive home-tool-card"
+                    onClick={() => navigateTo('symbols')}
+                  >
+                    <div className="tool-hub-top">
+                      <span className="tool-icon-badge is-terracotta" aria-hidden="true">
+                        <Sigma size={19} strokeWidth={2.1} />
+                      </span>
+                      <span className="u-pill-badge num-tab">104 符号</span>
+                    </div>
+                    <h3 className="t-h3">符号名称速查</h3>
+                    <p className="t-body-sm">ΔH/Ksp/φ°/t½/Z*/⇌ 读法、含义、单位一键查</p>
+                  </button>
+
+                  <button
+                    type="button"
                     id="entryAppendixSearch"
                     className="u-card u-card-interactive home-tool-card"
                     onClick={() => navigateTo('appendix')}
@@ -1607,6 +1644,21 @@ export default function App() {
             </div>
           )}
 
+          {/* ========== VIEW 7.5: SYMBOL NAME GUIDE (LAZY) ========== */}
+          {view === 'symbols' && (
+            <div className="layered-page" key="view-symbols">
+              <Suspense fallback={<ViewFallback text="正在按需加载全站符号名称库…" />}>
+                <SymbolGuideView
+                  favorites={toolsState.favoriteSymbols || []}
+                  onToggleFavorite={handleToggleFavoriteSymbol}
+                  focusSymbolId={focusSymbolId}
+                  onClearFocusSymbol={() => setFocusSymbolId(null)}
+                  onNotify={pushToast}
+                />
+              </Suspense>
+            </div>
+          )}
+
           {/* ========== VIEW 8: TOOLS HUB (Lazy) ========== */}
           {view === 'tools' && (
             <div className="layered-page" key="view-tools">
@@ -1622,6 +1674,7 @@ export default function App() {
                     navigateTo('orbital3d');
                   }}
                   onOpenHybridPredictor={() => navigateTo('hybrid')}
+                  onOpenSymbols={() => navigateTo('symbols')}
                   onOpenAppendix={() => navigateTo('appendix')}
                   onOpenCalculator={() => setCalcCommand({ openOnly: true })}
                   onOpenMol3D={() => navigateTo('mol3d')}
@@ -1680,6 +1733,17 @@ export default function App() {
         onUpdateTools={updateToolsState}
         externalCommand={calcCommand}
         onClearExternalCommand={() => setCalcCommand(null)}
+        onNotify={pushToast}
+      />
+
+      {/* 全局唯一符号点选详情浮层宿主（点击任意页面符号原地弹出，首屏零重包） */}
+      <SymbolPopoverHost
+        favorites={toolsState.favoriteSymbols || []}
+        onToggleFavorite={handleToggleFavoriteSymbol}
+        onOpenInTool={(symId) => {
+          setFocusSymbolId(symId);
+          navigateTo('symbols');
+        }}
         onNotify={pushToast}
       />
 

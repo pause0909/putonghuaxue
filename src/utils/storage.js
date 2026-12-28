@@ -10,6 +10,7 @@ const VALID_VIEWS = new Set([
   'quiz',
   'wrongbook',
   'appendix',
+  'symbols',
   'memory',
   'tools',
 ]);

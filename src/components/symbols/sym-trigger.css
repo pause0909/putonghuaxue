@@ -1,0 +1,53 @@
+/* 全站可点选符号极简触发样式（常驻首屏，不足 1 KB） */
+.chem-sym-hit,
+.katex-html [data-sym] {
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(129, 140, 248, 0.55);
+}
+
+.chem-sym-hit:hover,
+.katex-html [data-sym]:hover,
+.chem-sym-hit:focus-visible,
+.katex-html [data-sym]:focus-visible {
+  background-color: rgba(129, 140, 248, 0.22);
+  box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.22);
+  text-decoration-color: rgba(165, 180, 252, 0.95);
+  outline: none;
+}
+
+.chem-sym-inline {
+  display: inline-flex;
+  align-items: baseline;
+  padding: 0 3px;
+  font-weight: 600;
+}
+
+html[data-theme='light'] .chem-sym-hit,
+html[data-theme='light'] .katex-html [data-sym] {
+  text-decoration-color: rgba(217, 119, 87, 0.62);
+}
+
+html[data-theme='light'] .chem-sym-hit:hover,
+html[data-theme='light'] .katex-html [data-sym]:hover,
+html[data-theme='light'] .chem-sym-hit:focus-visible,
+html[data-theme='light'] .katex-html [data-sym]:focus-visible {
+  background-color: rgba(217, 119, 87, 0.16);
+  box-shadow: 0 0 0 2px rgba(217, 119, 87, 0.16);
+  text-decoration-color: #c15f3c;
+}
+
+.calc-key [data-sym],
+.no-sym-pop [data-sym],
+.quiz-opt:not(.is-locked) [data-sym],
+.opt-btn:not(.is-locked) [data-sym] {
+  cursor: inherit;
+  text-decoration: none;
+  background: transparent !important;
+  box-shadow: none !important;
+}

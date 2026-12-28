@@ -93,6 +93,7 @@ export default defineConfig({
           'mol3d-data',
           'chem-templates',
           'katex-vendor',
+          'symbols-data',
         ];
         return deps.filter((d) => !blocked.some((name) => d.includes(name)));
       },
@@ -116,6 +117,7 @@ export default defineConfig({
           if (id.includes('/src/components/hybrid/hybridEngine') || id.includes('\\src\\components\\hybrid\\hybridEngine')) return 'hybrid-engine';
           if (id.includes('/src/components/mol3d/molecules') || id.includes('\\src\\components\\mol3d\\molecules')) return 'mol3d-data';
           if (id.includes('/src/components/tools/chemTemplates') || id.includes('\\src\\components\\tools\\chemTemplates')) return 'chem-templates';
+          if (id.includes('/src/data/symbolsData') || id.includes('\\src\\data\\symbolsData')) return 'symbols-data';
           return undefined;
         },
       },

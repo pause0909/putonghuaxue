@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ArrowRight, Atom, Calculator, History, Search, X } from 'lucide-react';
 import { PDF_QUICK_TABLE, predictHybridization, QUICK_MOLECULES } from './hybridEngine';
 import { chemHtml as html, useKatexReady } from '../../utils/katex';
+import ChemSymbol from '../symbols/ChemSymbol';
 import './hybrid.css';
 
 export default function HybridPredictorView({
@@ -144,7 +145,7 @@ export default function HybridPredictorView({
           {/* 六项核心结论卡片 */}
           <div className="hyb-metrics-grid">
             <div className="hyb-metric-box">
-              <span>σ 键数</span>
+              <span><ChemSymbol id="sigma-bond">σ</ChemSymbol> 键数</span>
               <strong className="num-tab">{result.sigma}</strong>
             </div>
             <div className="hyb-metric-box">
@@ -152,7 +153,7 @@ export default function HybridPredictorView({
               <strong className="num-tab">{result.lonePairs}</strong>
             </div>
             <div className="hyb-metric-box">
-              <span>价层电子对 (σ+孤对)</span>
+              <span>价层电子对 (<ChemSymbol id="sigma-bond">σ</ChemSymbol>+孤对)</span>
               <strong className="num-tab">{result.vp}</strong>
             </div>
             <div className="hyb-metric-box">
