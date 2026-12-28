@@ -619,4 +619,265 @@ html[data-theme="light"] .orb-check-exp.is-err {
     font-size: 12px;
     padding: 7px 6px;
   }
+  .orb-hud-pill {
+    font-size: 10.5px;
+    padding: 3px 7px;
+  }
+  .orb-hud-hint {
+    max-width: 52%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* ========== 搜索框与 1s-4f 能级排布顺序 (n + 0.7l) ========== */
+.orb-search-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.orb-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  min-height: 40px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-med);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.orb-search-box:focus-within {
+  border-color: var(--border-indigo);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
+}
+
+.orb-search-icon {
+  color: var(--ink-3);
+  flex-shrink: 0;
+}
+
+.orb-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ink-1);
+  font-size: 13.5px;
+  padding: 8px 0;
+}
+
+.orb-search-input::placeholder {
+  color: var(--ink-3);
+}
+
+.orb-search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: var(--glass-2);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.orb-search-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.orb-search-hit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-med);
+  background: var(--glass-2);
+  color: var(--ink-1);
+  font-size: 12.5px;
+  cursor: pointer;
+  max-width: 100%;
+  transition: border-color 0.15s ease, transform 0.14s ease;
+}
+
+.orb-search-hit:hover {
+  border-color: var(--border-indigo);
+  transform: translateY(-1px);
+}
+
+.orb-search-hit strong {
+  color: var(--accent-text-hi);
+  font-weight: 800;
+}
+
+.orb-search-hit small {
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+
+.orb-search-empty {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.orb-subshell-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.orb-subshell-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-subtle);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.orb-subshell-pill small {
+  font-size: 10.5px;
+  opacity: 0.78;
+  font-weight: 600;
+}
+
+.orb-subshell-pill.is-active {
+  background: var(--grad-primary);
+  border-color: transparent;
+  color: var(--ink-on-accent);
+}
+
+html[data-theme="light"] .orb-subshell-pill.is-active {
+  background: var(--claude-accent-hover);
+  color: #ffffff;
+}
+
+/* 能级排布顺序 (n + 0.7l) 与构造原理填充顺序面板 */
+.orb-energy-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.orb-energy-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 82px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  color: var(--ink-1);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.orb-energy-card.is-clickable {
+  cursor: pointer;
+}
+
+.orb-energy-card.is-clickable:hover {
+  border-color: var(--border-indigo);
+  transform: translateY(-2px);
+}
+
+.orb-energy-card.is-active {
+  border-color: transparent;
+  background: var(--grad-primary);
+  color: var(--ink-on-accent);
+}
+
+.orb-energy-card.is-active .orb-energy-idx,
+.orb-energy-card.is-active .orb-energy-meta,
+.orb-energy-card.is-active .orb-energy-val {
+  color: var(--ink-on-accent);
+  opacity: 0.94;
+}
+
+.orb-energy-card.is-overlap:not(.is-active) {
+  border-color: var(--warn-border);
+  background: var(--warn-bg);
+}
+
+.orb-energy-card:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.orb-energy-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.orb-energy-idx {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.orb-energy-code {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.orb-energy-val {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent-text-hi);
+}
+
+.orb-energy-meta {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.orb-energy-groups-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+html[data-theme="light"] .orb-energy-card.is-active {
+  background: var(--claude-accent-hover);
+  color: #ffffff;
+}
+
+html[data-theme="light"] .orb-energy-card.is-active .orb-energy-idx,
+html[data-theme="light"] .orb-energy-card.is-active .orb-energy-meta,
+html[data-theme="light"] .orb-energy-card.is-active .orb-energy-val {
+  color: #ffffff;
 }

@@ -1,12 +1,17 @@
 /**
- * 电子云交互实验室数据（严格对齐《杂化轨道类型快速判断规律》18 页 PDF）
- * - 9 种原子轨道（s / px,py,pz / dxy,dxz,dyz,dx2-y2,dz2）及真实球谐函数节点定义
+ * 电子云交互实验室数据（严格对齐《杂化轨道类型快速判断规律》18 页 PDF 与浙大普通化学教材）
+ * - 全收录 1s / 2s / 2p / 3s / 3p / 3d / 4s / 4p / 4d / 4f 共 10 个能级亚层、30 个独立原子轨道
+ *   - s（球形）：1s, 2s, 3s, 4s（4 个）
+ *   - p（哑铃形 px/py/pz）：2p, 3p, 4p（9 个）
+ *   - d（花瓣形/哑铃+环 5 态）：3d, 4d（10 个）
+ *   - f（7 种复杂空间取向）：4f（7 个）
+ * - 徐光宪能级排布顺序（n + 0.7l）与构造原理电子填充顺序
  * - 四个量子数说明卡 + 易混判断（PDF P12–P18）
- * - 7 种杂化轨道拼合演示（sp / sp2 / sp3 / sp3d / sp3d2 + NH3 / H2O 不等性杂化，PDF P01–P04）
- * - σ 键 / π 键重叠对比（PDF P08–P09）
+ * - 7 种杂化轨道拼合演示 + σ/π 键重叠对比
  */
 
 export const ORBITALS = [
+  // ===== s 亚层 (l = 0, 1 个取向, 最多 2e-) =====
   {
     id: 's',
     group: 's',
@@ -15,19 +20,22 @@ export const ORBITALS = [
     subshell: 's 亚层',
     l: 0,
     m: '0',
-    nOptions: [1, 2, 3],
+    nOptions: [1, 2, 3, 4],
     defaultN: 1,
     orbitalCount: 1,
     maxElectrons: 2,
     shapeDesc: '球形对称，无空间方向性',
-    nodalSummary: '角节面：0 个（1s 无节面；2s 有 1 个球形径向节面）',
+    nodalSummary: '角节面：0 个；径向球形节面 = n − 1 个',
     nodalPlanes: [],
-    clickHint: '球形对称分布，电子在距核等距各方向出现概率相同',
+    clickHint: '球形对称分布，电子在距核等距各方向出现概率相同；n 越大球形径向节面越多',
     lobeInfo: {
       pos: 's 轨道正相位球壳：各向同性，无方向性，可与任意方向轨道“头碰头”形成 σ 键。',
-      neg: '高能层 s 轨道内部存在径向球形节面，跨越节面波函数反号。',
+      neg: '高能层 s 轨道内部存在径向球形节面（2s 有 1 个，3s 有 2 个，4s 有 3 个），跨越节面波函数反号。',
     },
+    keywords: ['球形', '球对称', '1s', '2s', '3s', '4s'],
   },
+
+  // ===== p 亚层 (l = 1, 3 个取向, 最多 6e-) =====
   {
     id: 'px',
     group: 'p',
@@ -35,19 +43,20 @@ export const ORBITALS = [
     name: 'pₓ 轨道（沿 x 轴哑铃形）',
     subshell: 'p 亚层',
     l: 1,
-    m: '±1（实组合）',
+    m: '+1（实组合）',
     nOptions: [2, 3, 4],
     defaultN: 2,
     orbitalCount: 3,
     maxElectrons: 6,
     shapeDesc: '哑铃（纺锤）形，沿 x 轴伸展',
-    nodalSummary: '角节面：1 个（yz 平面，x = 0，电子概率为零）',
-    nodalPlanes: [{ kind: 'plane', normal: [1, 0, 0], label: '节面 yz 平面 (x = 0)' }],
-    clickHint: '两瓣沿 +x / -x 对顶伸展，中间 yz 平面为节面',
+    nodalSummary: '角节面：1 个（yz 平面, x = 0）；径向节面 = n − 2 个',
+    nodalPlanes: [{ kind: 'plane', normal: [1, 0, 0], label: '角节面 yz 平面 (x = 0)' }],
+    clickHint: '两瓣沿 +x / -x 对顶伸展，中间 yz 平面为角节面',
     lobeInfo: {
       pos: 'pₓ 正相位瓣（+x 方向）：沿 x 轴头碰头重叠可形成 σ 键。',
       neg: 'pₓ 负相位瓣（-x 方向）：与正瓣波函数符号相反，中间隔着 yz 节面。',
     },
+    keywords: ['哑铃', '纺锤', 'px', '2px', '3px', '4px', 'x轴'],
   },
   {
     id: 'py',
@@ -56,19 +65,20 @@ export const ORBITALS = [
     name: 'pᵧ 轨道（沿 y 轴哑铃形）',
     subshell: 'p 亚层',
     l: 1,
-    m: '±1（实组合）',
+    m: '-1（实组合）',
     nOptions: [2, 3, 4],
     defaultN: 2,
     orbitalCount: 3,
     maxElectrons: 6,
     shapeDesc: '哑铃（纺锤）形，沿 y 轴伸展',
-    nodalSummary: '角节面：1 个（xz 平面，y = 0，电子概率为零）',
-    nodalPlanes: [{ kind: 'plane', normal: [0, 1, 0], label: '节面 xz 平面 (y = 0)' }],
+    nodalSummary: '角节面：1 个（xz 平面, y = 0）；径向节面 = n − 2 个',
+    nodalPlanes: [{ kind: 'plane', normal: [0, 1, 0], label: '角节面 xz 平面 (y = 0)' }],
     clickHint: '两瓣沿 +y / -y 伸展，若键轴为 x 轴则侧面肩并肩成 π 键',
     lobeInfo: {
       pos: 'pᵧ 正相位瓣（+y 方向）：垂直于 x 键轴时，可平行侧面肩并肩形成 π 键。',
       neg: 'pᵧ 负相位瓣（-y 方向）：跨越 xz 节面后符号反转。',
     },
+    keywords: ['哑铃', '纺锤', 'py', '2py', '3py', '4py', 'y轴'],
   },
   {
     id: 'pz',
@@ -83,14 +93,17 @@ export const ORBITALS = [
     orbitalCount: 3,
     maxElectrons: 6,
     shapeDesc: '哑铃（纺锤）形，沿 z 轴伸展',
-    nodalSummary: '角节面：1 个（xy 平面，z = 0，电子概率为零）',
-    nodalPlanes: [{ kind: 'plane', normal: [0, 0, 1], label: '节面 xy 平面 (z = 0)' }],
+    nodalSummary: '角节面：1 个（xy 平面, z = 0）；径向节面 = n − 2 个',
+    nodalPlanes: [{ kind: 'plane', normal: [0, 0, 1], label: '角节面 xy 平面 (z = 0)' }],
     clickHint: '两瓣沿 +z / -z 伸展，与 pₓ、pᵧ 两两正交',
     lobeInfo: {
       pos: 'p_z 正相位瓣（+z 方向）：与 pₓ、pᵧ 相互垂直，三者共容纳 3 对、6 个电子。',
       neg: 'p_z 负相位瓣（-z 方向）：与正瓣以 xy 节面分隔。',
     },
+    keywords: ['哑铃', '纺锤', 'pz', '2pz', '3pz', '4pz', 'z轴'],
   },
+
+  // ===== d 亚层 (l = 2, 5 个取向, 最多 10e-) =====
   {
     id: 'dxy',
     group: 'd',
@@ -104,16 +117,17 @@ export const ORBITALS = [
     orbitalCount: 5,
     maxElectrons: 10,
     shapeDesc: '四瓣花瓣形，位于 xy 平面象限对角线',
-    nodalSummary: '角节面：2 个（xz 平面与 yz 平面）',
+    nodalSummary: '角节面：2 个（xz 与 yz 平面）；径向节面 = n − 3 个',
     nodalPlanes: [
-      { kind: 'plane', normal: [1, 0, 0], label: '节面 yz 平面 (x = 0)' },
-      { kind: 'plane', normal: [0, 1, 0], label: '节面 xz 平面 (y = 0)' },
+      { kind: 'plane', normal: [1, 0, 0], label: '角节面 yz 平面 (x = 0)' },
+      { kind: 'plane', normal: [0, 1, 0], label: '角节面 xz 平面 (y = 0)' },
     ],
     clickHint: '四瓣夹在 x、y 轴 45° 角之间，两个正交节面过坐标轴',
     lobeInfo: {
       pos: 'dₓᵧ 正相位瓣（第一、三象限）：相邻花瓣异号，对角花瓣同号。',
       neg: 'dₓᵧ 负相位瓣（第二、四象限）：两 dₓᵧ 面对面可形成 δ 键。',
     },
+    keywords: ['花瓣', '梅花', 'dxy', '3dxy', '4dxy'],
   },
   {
     id: 'dxz',
@@ -128,16 +142,17 @@ export const ORBITALS = [
     orbitalCount: 5,
     maxElectrons: 10,
     shapeDesc: '四瓣花瓣形，位于 xz 平面象限对角线',
-    nodalSummary: '角节面：2 个（xy 平面与 yz 平面）',
+    nodalSummary: '角节面：2 个（xy 与 yz 平面）；径向节面 = n − 3 个',
     nodalPlanes: [
-      { kind: 'plane', normal: [1, 0, 0], label: '节面 yz 平面 (x = 0)' },
-      { kind: 'plane', normal: [0, 0, 1], label: '节面 xy 平面 (z = 0)' },
+      { kind: 'plane', normal: [1, 0, 0], label: '角节面 yz 平面 (x = 0)' },
+      { kind: 'plane', normal: [0, 0, 1], label: '角节面 xy 平面 (z = 0)' },
     ],
     clickHint: '四瓣在 xz 平面内斜向伸展，节面为 xy 与 yz 平面',
     lobeInfo: {
       pos: 'dₓz 正相位瓣（xz 平面同号对角瓣）。',
       neg: 'dₓz 负相位瓣（xz 平面异号对角瓣）。',
     },
+    keywords: ['花瓣', 'dxz', '3dxz', '4dxz'],
   },
   {
     id: 'dyz',
@@ -152,16 +167,17 @@ export const ORBITALS = [
     orbitalCount: 5,
     maxElectrons: 10,
     shapeDesc: '四瓣花瓣形，位于 yz 平面象限对角线',
-    nodalSummary: '角节面：2 个（xy 平面与 xz 平面）',
+    nodalSummary: '角节面：2 个（xy 与 xz 平面）；径向节面 = n − 3 个',
     nodalPlanes: [
-      { kind: 'plane', normal: [0, 1, 0], label: '节面 xz 平面 (y = 0)' },
-      { kind: 'plane', normal: [0, 0, 1], label: '节面 xy 平面 (z = 0)' },
+      { kind: 'plane', normal: [0, 1, 0], label: '角节面 xz 平面 (y = 0)' },
+      { kind: 'plane', normal: [0, 0, 1], label: '角节面 xy 平面 (z = 0)' },
     ],
     clickHint: '四瓣在 yz 平面内斜向伸展，节面为 xy 与 xz 平面',
     lobeInfo: {
       pos: 'dᵧz 正相位瓣（yz 平面同号对角瓣）。',
       neg: 'dᵧz 负相位瓣（yz 平面异号对角瓣）。',
     },
+    keywords: ['花瓣', 'dyz', '3dyz', '4dyz'],
   },
   {
     id: 'dx2-y2',
@@ -176,16 +192,17 @@ export const ORBITALS = [
     orbitalCount: 5,
     maxElectrons: 10,
     shapeDesc: '四瓣花瓣形，沿 ±x、±y 坐标轴伸展',
-    nodalSummary: '角节面：2 个（x = y 与 x = -y 两个斜平面）',
+    nodalSummary: '角节面：2 个（x = y 与 x = −y 斜平面）；径向节面 = n − 3 个',
     nodalPlanes: [
-      { kind: 'plane', normal: [0.7071, -0.7071, 0], label: '节面 x = y 平面' },
-      { kind: 'plane', normal: [0.7071, 0.7071, 0], label: '节面 x = -y 平面' },
+      { kind: 'plane', normal: [0.7071, -0.7071, 0], label: '角节面 x = y 平面' },
+      { kind: 'plane', normal: [0.7071, 0.7071, 0], label: '角节面 x = −y 平面' },
     ],
-    clickHint: '正瓣沿 ±x 轴、负瓣沿 ±y 轴，参与 sp³d² 八面体杂化',
+    clickHint: '正瓣沿 ±x 轴、负瓣沿 ±y 轴，参与 sp³d² / d²sp³ 八面体杂化',
     lobeInfo: {
       pos: 'dₓ²₋ᵧ² 正相位瓣（±x 轴）：沿坐标轴指向配位原子，适合形成 σ 键。',
       neg: 'dₓ²₋ᵧ² 负相位瓣（±y 轴）：与 ±x 瓣垂直且符号相反。',
     },
+    keywords: ['花瓣', 'dx2-y2', 'dx2y2', '3dx2-y2', '4dx2-y2', '八面体'],
   },
   {
     id: 'dz2',
@@ -200,15 +217,292 @@ export const ORBITALS = [
     orbitalCount: 5,
     maxElectrons: 10,
     shapeDesc: '沿 z 轴两瓣哑铃 + xy 平面赤道环',
-    nodalSummary: '角节面：2 个圆锥面（θ ≈ 54.7° 与 125.3°，3cos²θ - 1 = 0）',
-    nodalPlanes: [{ kind: 'doubleCone', label: '节面双锥面 (3cos²θ = 1)' }],
+    nodalSummary: '角节面：2 个圆锥面（θ ≈ 54.7° 与 125.3°）；径向节面 = n − 3 个',
+    nodalPlanes: [{ kind: 'doubleCone', halfAngleDeg: 54.74, label: '双锥角节面 (3cos²θ = 1)' }],
     clickHint: 'z 轴正相位哑铃配 xy 平面负相位腰环，参与 sp³d / sp³d² 杂化',
     lobeInfo: {
       pos: 'd_z² 轴向正相位瓣（±z 轴）：沿 z 轴伸展，参与三角双锥和八面体杂化。',
       neg: 'd_z² 赤道负相位环（xy 平面）：绕 z 轴呈环状分布，与轴瓣隔着圆锥节面。',
     },
+    keywords: ['赤道环', '哑铃环', 'dz2', '3dz2', '4dz2'],
+  },
+
+  // ===== f 亚层 (l = 3, 7 个取向, 最多 14e-) =====
+  {
+    id: 'fz3',
+    group: 'f',
+    label: 'fz³',
+    name: 'f_z³ 轨道（沿 z 轴双瓣 + 双赤道环）',
+    subshell: 'f 亚层',
+    l: 3,
+    m: '0',
+    nOptions: [4],
+    defaultN: 4,
+    orbitalCount: 7,
+    maxElectrons: 14,
+    shapeDesc: '沿 ±z 轴两主瓣 + 上下两个反向环带（旋转对称）',
+    nodalSummary: '角节面：3 个（xy 平面 + 2 个圆锥面 θ ≈ 39.2° / 140.8°）；4f 径向节面 = 0',
+    nodalPlanes: [
+      { kind: 'plane', normal: [0, 0, 1], label: '角节面 xy 平面 (z = 0)' },
+      { kind: 'doubleCone', halfAngleDeg: 39.23, label: '双锥角节面 (5cos²θ = 3)' },
+    ],
+    clickHint: 'm = 0 绕 z 轴柱对称，3 个角节面将空间分成上下四区交替反号',
+    lobeInfo: {
+      pos: 'f_z³ 正相位区（+z 主瓣与下方环带）：跨过节面即反号。',
+      neg: 'f_z³ 负相位区（−z 主瓣与上方环带）：与正相位区以 xy 平面和 39.2° 双锥面分隔。',
+    },
+    keywords: ['4f', 'fz3', '4fz3', '双环', 'f轨道'],
+  },
+  {
+    id: 'fxz2',
+    group: 'f',
+    label: 'fxz²',
+    name: 'f_xz² 轨道（xz 面六瓣 + x 轴主瓣）',
+    subshell: 'f 亚层',
+    l: 3,
+    m: '+1（实组合）',
+    nOptions: [4],
+    defaultN: 4,
+    orbitalCount: 7,
+    maxElectrons: 14,
+    shapeDesc: '沿 x 轴与 xz 平面斜向伸展的六瓣复合构型',
+    nodalSummary: '角节面：3 个（yz 平面 + 2 个圆锥面 θ ≈ 63.4° / 116.6°）；4f 径向节面 = 0',
+    nodalPlanes: [
+      { kind: 'plane', normal: [1, 0, 0], label: '角节面 yz 平面 (x = 0)' },
+      { kind: 'doubleCone', halfAngleDeg: 63.43, label: '双锥角节面 (5cos²θ = 1)' },
+    ],
+    clickHint: '由 x(5z²−r²) 决定，yz 平面与 63.4° 双锥面把 6 个波瓣隔开',
+    lobeInfo: {
+      pos: 'f_xz² 正相位瓣：位于 +x 高纬度与 −x 赤道方向。',
+      neg: 'f_xz² 负相位瓣：位于 −x 高纬度与 +x 赤道方向。',
+    },
+    keywords: ['4f', 'fxz2', '4fxz2', 'f轨道'],
+  },
+  {
+    id: 'fyz2',
+    group: 'f',
+    label: 'fyz²',
+    name: 'f_yz² 轨道（yz 面六瓣 + y 轴主瓣）',
+    subshell: 'f 亚层',
+    l: 3,
+    m: '-1（实组合）',
+    nOptions: [4],
+    defaultN: 4,
+    orbitalCount: 7,
+    maxElectrons: 14,
+    shapeDesc: '沿 y 轴与 yz 平面斜向伸展的六瓣复合构型',
+    nodalSummary: '角节面：3 个（xz 平面 + 2 个圆锥面 θ ≈ 63.4° / 116.6°）；4f 径向节面 = 0',
+    nodalPlanes: [
+      { kind: 'plane', normal: [0, 1, 0], label: '角节面 xz 平面 (y = 0)' },
+      { kind: 'doubleCone', halfAngleDeg: 63.43, label: '双锥角节面 (5cos²θ = 1)' },
+    ],
+    clickHint: '与 f_xz² 形状等价，绕 z 轴旋转 90° 即重合',
+    lobeInfo: {
+      pos: 'f_yz² 正相位瓣：位于 +y 高纬度与 −y 赤道方向。',
+      neg: 'f_yz² 负相位瓣：位于 −y 高纬度与 +y 赤道方向。',
+    },
+    keywords: ['4f', 'fyz2', '4fyz2', 'f轨道'],
+  },
+  {
+    id: 'fz(x2-y2)',
+    group: 'f',
+    label: 'fz(x²-y²)',
+    name: 'f_z(x²-y²) 轨道（八瓣立交花瓣形）',
+    subshell: 'f 亚层',
+    l: 3,
+    m: '+2（实组合）',
+    nOptions: [4],
+    defaultN: 4,
+    orbitalCount: 7,
+    maxElectrons: 14,
+    shapeDesc: '八瓣对称分布于 xz 与 yz 平面上下象限',
+    nodalSummary: '角节面：3 个平面（xy 平面、x = y 与 x = −y 斜平面）；4f 径向节面 = 0',
+    nodalPlanes: [
+      { kind: 'plane', normal: [0, 0, 1], label: '角节面 xy 平面 (z = 0)' },
+      { kind: 'plane', normal: [0.7071, -0.7071, 0], label: '角节面 x = y 平面' },
+      { kind: 'plane', normal: [0.7071, 0.7071, 0], label: '角节面 x = −y 平面' },
+    ],
+    clickHint: '3 个互相垂直或 45° 相交的平面节面切成 8 个等价波瓣',
+    lobeInfo: {
+      pos: 'f_z(x²−y²) 正相位 4 瓣：位于 xz 面上半与 yz 面下半。',
+      neg: 'f_z(x²−y²) 负相位 4 瓣：位于 xz 面下半与 yz 面上半。',
+    },
+    keywords: ['4f', 'fz(x2-y2)', 'fzx2y2', '4fz(x2-y2)', '八瓣', 'f轨道'],
+  },
+  {
+    id: 'fxyz',
+    group: 'f',
+    label: 'fxyz',
+    name: 'f_xyz 轨道（立方体八卦限八瓣形）',
+    subshell: 'f 亚层',
+    l: 3,
+    m: '-2（实组合）',
+    nOptions: [4],
+    defaultN: 4,
+    orbitalCount: 7,
+    maxElectrons: 14,
+    shapeDesc: '正八瓣分别指向立方体 8 个卦限顶角',
+    nodalSummary: '角节面：3 个坐标平面（xy、xz、yz 平面）；4f 径向节面 = 0',
+    nodalPlanes: [
+      { kind: 'plane', normal: [1, 0, 0], label: '角节面 yz 平面 (x = 0)' },
+      { kind: 'plane', normal: [0, 1, 0], label: '角节面 xz 平面 (y = 0)' },
+      { kind: 'plane', normal: [0, 0, 1], label: '角节面 xy 平面 (z = 0)' },
+    ],
+    clickHint: '最经典的 8 瓣立方体构型，3 个坐标平面恰好是 3 个角节面',
+    lobeInfo: {
+      pos: 'f_xyz 正相位 4 瓣（xyz > 0 的 4 个卦限）：呈正四面体顶角分布。',
+      neg: 'f_xyz 负相位 4 瓣（xyz < 0 的 4 个卦限）：与正瓣穿插组成立方体 8 顶角。',
+    },
+    keywords: ['4f', 'fxyz', '4fxyz', '八瓣', '立方体', 'f轨道'],
+  },
+  {
+    id: 'fx(x2-3y2)',
+    group: 'f',
+    label: 'fx(x²-3y²)',
+    name: 'f_x(x²-3y²) 轨道（xy 面六瓣菊花形）',
+    subshell: 'f 亚层',
+    l: 3,
+    m: '+3（实组合）',
+    nOptions: [4],
+    defaultN: 4,
+    orbitalCount: 7,
+    maxElectrons: 14,
+    shapeDesc: '六瓣共位于 xy 平面内，每隔 60° 正负交替（主瓣沿 ±x 轴）',
+    nodalSummary: '角节面：3 个过 z 轴平面（yz 平面与夹角 ±60° 两平面）；4f 径向节面 = 0',
+    nodalPlanes: [
+      { kind: 'plane', normal: [1, 0, 0], label: '角节面 yz 平面 (x = 0)' },
+      { kind: 'plane', normal: [0.5, 0.866, 0], label: '角节面 60° 平面' },
+      { kind: 'plane', normal: [0.5, -0.866, 0], label: '角节面 −60° 平面' },
+    ],
+    clickHint: '6 片花瓣平铺于 xy 平面，正负相位每 60° 交替一次',
+    lobeInfo: {
+      pos: 'f_x(x²−3y²) 正相位 3 瓣（0°、120°、240° 方向）。',
+      neg: 'f_x(x²−3y²) 负相位 3 瓣（60°、180°、300° 方向）。',
+    },
+    keywords: ['4f', 'fx(x2-3y2)', '4fx(x2-3y2)', '六瓣', 'f轨道'],
+  },
+  {
+    id: 'fy(3x2-y2)',
+    group: 'f',
+    label: 'fy(3x²-y²)',
+    name: 'f_y(3x²-y²) 轨道（xy 面六瓣菊花形）',
+    subshell: 'f 亚层',
+    l: 3,
+    m: '-3（实组合）',
+    nOptions: [4],
+    defaultN: 4,
+    orbitalCount: 7,
+    maxElectrons: 14,
+    shapeDesc: '六瓣共位于 xy 平面内，每隔 60° 正负交替（主瓣沿 ±y 轴）',
+    nodalSummary: '角节面：3 个过 z 轴平面（xz 平面与夹角 ±30° 两平面）；4f 径向节面 = 0',
+    nodalPlanes: [
+      { kind: 'plane', normal: [0, 1, 0], label: '角节面 xz 平面 (y = 0)' },
+      { kind: 'plane', normal: [0.866, 0.5, 0], label: '角节面 30° 平面' },
+      { kind: 'plane', normal: [0.866, -0.5, 0], label: '角节面 −30° 平面' },
+    ],
+    clickHint: '与 f_x(x²−3y²) 形状完全相同，绕 z 轴旋转 30° 即可重合',
+    lobeInfo: {
+      pos: 'f_y(3x²−y²) 正相位 3 瓣（30°、150°、270° 方向）。',
+      neg: 'f_y(3x²−y²) 负相位 3 瓣（90°、210°、330° 方向）。',
+    },
+    keywords: ['4f', 'fy(3x2-y2)', '4fy(3x2-y2)', '六瓣', 'f轨道'],
   },
 ];
+
+// 10 个已收录 3D 交互的亚层快捷索引（按主层与亚层排列）
+export const LAB_SUBSHELLS = [
+  { id: '1s', n: 1, l: 0, group: 's', defaultOrbitalId: 's', orbitals: 1, maxE: 2 },
+  { id: '2s', n: 2, l: 0, group: 's', defaultOrbitalId: 's', orbitals: 1, maxE: 2 },
+  { id: '2p', n: 2, l: 1, group: 'p', defaultOrbitalId: 'px', orbitals: 3, maxE: 6 },
+  { id: '3s', n: 3, l: 0, group: 's', defaultOrbitalId: 's', orbitals: 1, maxE: 2 },
+  { id: '3p', n: 3, l: 1, group: 'p', defaultOrbitalId: 'px', orbitals: 3, maxE: 6 },
+  { id: '3d', n: 3, l: 2, group: 'd', defaultOrbitalId: 'dxy', orbitals: 5, maxE: 10 },
+  { id: '4s', n: 4, l: 0, group: 's', defaultOrbitalId: 's', orbitals: 1, maxE: 2 },
+  { id: '4p', n: 4, l: 1, group: 'p', defaultOrbitalId: 'px', orbitals: 3, maxE: 6 },
+  { id: '4d', n: 4, l: 2, group: 'd', defaultOrbitalId: 'dxy', orbitals: 5, maxE: 10 },
+  { id: '4f', n: 4, l: 3, group: 'f', defaultOrbitalId: 'fxyz', orbitals: 7, maxE: 14 },
+];
+
+/**
+ * 徐光宪能级排布顺序（n + 0.7l 规则）与构造原理电子填充顺序
+ * 完整展示第 1~7 能级组，其中 1s~4f 全部 10 个能级支持一键点击直达 3D 电子云
+ */
+export const ENERGY_FILL_ORDER = [
+  { order: 1, id: '1s', n: 1, l: 0, groupNo: 1, maxE: 2, has3D: true, defaultOrbitalId: 's', overlapNote: '' },
+  { order: 2, id: '2s', n: 2, l: 0, groupNo: 2, maxE: 2, has3D: true, defaultOrbitalId: 's', overlapNote: '' },
+  { order: 3, id: '2p', n: 2, l: 1, groupNo: 2, maxE: 6, has3D: true, defaultOrbitalId: 'px', overlapNote: '' },
+  { order: 4, id: '3s', n: 3, l: 0, groupNo: 3, maxE: 2, has3D: true, defaultOrbitalId: 's', overlapNote: '' },
+  { order: 5, id: '3p', n: 3, l: 1, groupNo: 3, maxE: 6, has3D: true, defaultOrbitalId: 'px', overlapNote: '' },
+  { order: 6, id: '4s', n: 4, l: 0, groupNo: 4, maxE: 2, has3D: true, defaultOrbitalId: 's', overlapNote: '能级交错：4s(4.0) < 3d(4.4)' },
+  { order: 7, id: '3d', n: 3, l: 2, groupNo: 4, maxE: 10, has3D: true, defaultOrbitalId: 'dxy', overlapNote: '先填 4s 后填 3d' },
+  { order: 8, id: '4p', n: 4, l: 1, groupNo: 4, maxE: 6, has3D: true, defaultOrbitalId: 'px', overlapNote: '' },
+  { order: 9, id: '5s', n: 5, l: 0, groupNo: 5, maxE: 2, has3D: false, overlapNote: '能级交错：5s(5.0) < 4d(5.4)' },
+  { order: 10, id: '4d', n: 4, l: 2, groupNo: 5, maxE: 10, has3D: true, defaultOrbitalId: 'dxy', overlapNote: '先填 5s 后填 4d' },
+  { order: 11, id: '5p', n: 5, l: 1, groupNo: 5, maxE: 6, has3D: false, overlapNote: '' },
+  { order: 12, id: '6s', n: 6, l: 0, groupNo: 6, maxE: 2, has3D: false, overlapNote: '能级交错：6s(6.0) < 4f(6.1)' },
+  { order: 13, id: '4f', n: 4, l: 3, groupNo: 6, maxE: 14, has3D: true, defaultOrbitalId: 'fxyz', overlapNote: '4f 排在 6s 之后、5d 之前' },
+  { order: 14, id: '5d', n: 5, l: 2, groupNo: 6, maxE: 10, has3D: false, overlapNote: '' },
+  { order: 15, id: '6p', n: 6, l: 1, groupNo: 6, maxE: 6, has3D: false, overlapNote: '' },
+  { order: 16, id: '7s', n: 7, l: 0, groupNo: 7, maxE: 2, has3D: false, overlapNote: '能级交错：7s(7.0) < 5f(7.1)' },
+  { order: 17, id: '5f', n: 5, l: 3, groupNo: 7, maxE: 14, has3D: false, overlapNote: '' },
+  { order: 18, id: '6d', n: 6, l: 2, groupNo: 7, maxE: 10, has3D: false, overlapNote: '' },
+  { order: 19, id: '7p', n: 7, l: 1, groupNo: 7, maxE: 6, has3D: false, overlapNote: '' },
+].map((item) => ({
+  ...item,
+  energyVal: Number((item.n + 0.7 * item.l).toFixed(1)),
+  orbitals: 2 * item.l + 1,
+}));
+
+/**
+ * 展开全部 30 个独立原子轨道（1s~4f），供搜索框精确直达
+ */
+export function buildAllOrbitalEntries() {
+  const entries = [];
+  LAB_SUBSHELLS.forEach((sub) => {
+    const shapes = ORBITALS.filter((o) => o.group === sub.group && o.nOptions.includes(sub.n));
+    shapes.forEach((orb) => {
+      const code = `${sub.n}${orb.label}`;
+      const plainCode = `${sub.n}${orb.id}`;
+      const energyVal = Number((sub.n + 0.7 * orb.l).toFixed(1));
+      const radialNodes = Math.max(0, sub.n - orb.l - 1);
+      entries.push({
+        key: `${sub.n}_${orb.id}`,
+        code,
+        plainCode,
+        subshellId: sub.id,
+        n: sub.n,
+        l: orb.l,
+        m: orb.m,
+        orbitalId: orb.id,
+        label: orb.label,
+        name: `${sub.n}${orb.label} · ${orb.shapeDesc}`,
+        energyVal,
+        radialNodes,
+        angularNodes: orb.l,
+        totalNodes: sub.n - 1,
+        maxSubshellE: orb.maxElectrons,
+        searchBlob: [
+          code,
+          plainCode,
+          sub.id,
+          orb.id,
+          orb.label,
+          orb.name,
+          orb.shapeDesc,
+          orb.subshell,
+          `n=${sub.n}`,
+          `l=${orb.l}`,
+          ...(orb.keywords || []),
+        ]
+          .join(' ')
+          .toLowerCase(),
+      });
+    });
+  });
+  return entries;
+}
+
+export const ALL_ORBITAL_ENTRIES = buildAllOrbitalEntries(); // 共 30 个独立原子轨道
 
 export const QUANTUM_NUMBER_CARDS = [
   {
@@ -227,8 +521,8 @@ export const QUANTUM_NUMBER_CARDS = [
     name: '角量子数',
     role: 'l 定型',
     range: '$l = 0, 1, \\dots, n-1$（共 $n$ 个）',
-    determines: '亚层种类与轨道形状：$0\\to s$（球）、$1\\to p$（哑铃）、$2\\to d$（花瓣）、$3\\to f$',
-    energyEffect: '多电子原子中与 $n$ 共同决定能级，同层内 $ns < np < nd < nf$',
+    determines: '亚层种类与轨道形状：$0\\to s$（球）、$1\\to p$（哑铃）、$2\\to d$（花瓣）、$3\\to f$（复杂多瓣）',
+    energyEffect: '多电子原子中与 $n$ 共同决定能级，按徐光宪规则 $n + 0.7l$ 排序',
     pitfall: '易错点：$l$ 最大只能取到 $n-1$；$n=1$ 时 $l$ 只能为 $0$，$n=2$ 时 $l$ 不能取 $2$！',
   },
   {
@@ -409,7 +703,7 @@ export const HYBRID_ANIMATIONS = [
     geometry: '正八面体',
     vpGeometry: '正八面体',
     equalType: '等性杂化（6 轨道）',
-    examples: '$\\ce{SF6}$',
+    examples: '$\\ce{SF6}$、$[\\ce{Co(NH3)6}]^{3+}$',
     note: '6 个等价杂化轨道分别指向 $\\pm x, \\pm y, \\pm z$ 六个顶点，相邻键角均为 $90^\\circ$，构成高度对称的正八面体。',
     sources: ['s', 'px', 'py', 'pz', 'dz2'],
     lobes: [

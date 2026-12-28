@@ -8,12 +8,16 @@ import {
   Pause,
   Play,
   RotateCcw,
+  Search,
   Sparkles,
   X,
 } from 'lucide-react';
 import {
+  ALL_ORBITAL_ENTRIES,
   BOND_OVERLAP_MODES,
+  ENERGY_FILL_ORDER,
   HYBRID_ANIMATIONS,
+  LAB_SUBSHELLS,
   ORBITALS,
   QUANTUM_NUMBER_CARDS,
   QUANTUM_PITFALL_CHECKS,
@@ -45,7 +49,7 @@ function detectInitialQualityIndex() {
   return 3; // 桌面默认高粒子
 }
 
-// 真实实球谐函数角向因子（返回带相位符号的幅值，绝对值用于概率采样）
+// 真实实球谐函数角向因子（返回带相位符号的归一化幅值，绝对值平方用于概率采样）
 function angularValue(orbitalId, x, y, z) {
   const r2 = x * x + y * y + z * z;
   if (r2 < 1e-8) return orbitalId === 's' ? 1 : 0;
@@ -72,16 +76,38 @@ function angularValue(orbitalId, x, y, z) {
       return ux * ux - uy * uy;
     case 'dz2':
       return 0.5 * (3 * uz * uz - 1);
+    // 7 个 4f 轨道实球谐函数（归一化到峰值 ≈ 1.0，采样清晰高效）
+    case 'fz3':
+      return 0.5 * uz * (5 * uz * uz - 3);
+    case 'fxz2':
+      return 0.78 * ux * (5 * uz * uz - 1);
+    case 'fyz2':
+      return 0.78 * uy * (5 * uz * uz - 1);
+    case 'fz(x2-y2)':
+      return 2.6 * uz * (ux * ux - uy * uy);
+    case 'fxyz':
+      return 5.196 * ux * uy * uz;
+    case 'fx(x2-3y2)':
+      return ux * (ux * ux - 3 * uy * uy);
+    case 'fy(3x2-y2)':
+      return uy * (3 * ux * ux - uy * uy);
     default:
       return 0.72;
   }
 }
 
-// 拒绝采样生成真实 3D 半透明电子云粒子坐标与相位颜色
-function sampleOrbitalCloud(orbitalId, count, nVal) {
+// 拒绝采样生成真实 3D 半透明电子云粒子坐标与相位颜色（支持 s/p/d/f 及任意径向节面数 n-l-1）
+function sampleOrbitalCloud(orbitalId, count, nVal, lVal = 0) {
   const positions = new Float32Array(count * 3);
   const colors = new Float32Array(count * 3);
-  const radiusScale = orbitalId === 's' ? 1.55 + (nVal - 1) * 0.25 : 2.15 + Math.max(0, nVal - 2) * 0.14;
+  const isF = lVal === 3;
+  const radiusScale =
+    orbitalId === 's'
+      ? 1.55 + (nVal - 1) * 0.22
+      : isF
+        ? 2.48
+        : 2.15 + Math.max(0, nVal - 2) * 0.14;
+  const radialNodes = Math.max(0, nVal - lVal - 1);
 
   // 正相位：亮天青 #38bdf8；负相位：陶土暖橙 #f97316
   const posRGB = [0.22, 0.74, 0.97];
@@ -89,7 +115,7 @@ function sampleOrbitalCloud(orbitalId, count, nVal) {
 
   let placed = 0;
   let attempts = 0;
-  const maxAttempts = count * 28;
+  const maxAttempts = count * (isF ? 42 : 28);
 
   while (placed < count && attempts < maxAttempts) {
     attempts += 1;
@@ -103,18 +129,29 @@ function sampleOrbitalCloud(orbitalId, count, nVal) {
 
     const ang = angularValue(orbitalId, dx, dy, dz);
     const prob = ang * ang;
-    if (orbitalId !== 's' && Math.random() > prob * 1.15) continue;
+    if (orbitalId !== 's' && Math.random() > Math.min(1, prob * (isF ? 1.55 : 1.15))) continue;
 
-    // 径向分布（外缘衰减，s 轨道 n>=2 保留明显径向节面空隙）
-    let rNorm = Math.pow(Math.random(), orbitalId === 's' ? 0.55 : 0.62);
+    // 径向分布（支持 0/1/2/3 个球形径向节面，节面处留空隙且内外反号）
+    const rNorm = Math.pow(Math.random(), orbitalId === 's' ? 0.56 : 0.62);
     let sign = ang >= 0 ? 1 : -1;
-    if (orbitalId === 's' && nVal >= 2) {
-      // 在 rNorm ≈ 0.48 制造清晰径向节面层，内外反号
-      if (Math.abs(rNorm - 0.48) < 0.07) continue;
-      if (rNorm < 0.48) sign = -1;
+    if (radialNodes > 0) {
+      const gapHalf = Math.max(0.032, 0.065 / Math.sqrt(radialNodes));
+      let hitGap = false;
+      let shellsPassed = 0;
+      for (let k = 1; k <= radialNodes; k += 1) {
+        const nodeR = k / (radialNodes + 1);
+        if (Math.abs(rNorm - nodeR) < gapHalf) {
+          hitGap = true;
+          break;
+        }
+        if (rNorm < nodeR) shellsPassed += 1;
+      }
+      if (hitGap) continue;
+      if (shellsPassed % 2 === 1) sign = -sign;
     }
 
-    const r = (0.14 + rNorm * 0.86) * radiusScale * (orbitalId === 's' ? 1 : 0.36 + 0.78 * Math.abs(ang));
+    const angShape = orbitalId === 's' ? 1 : 0.34 + 0.78 * Math.min(1, Math.abs(ang));
+    const r = (0.12 + rNorm * 0.88) * radiusScale * angShape;
     const i3 = placed * 3;
     positions[i3] = dx * r;
     positions[i3 + 1] = dy * r;
@@ -128,7 +165,7 @@ function sampleOrbitalCloud(orbitalId, count, nVal) {
     placed += 1;
   }
 
-  return { positions, colors, count: placed };
+  return { positions, colors, count: placed, radiusScale };
 }
 
 function createSoftDotTexture(THREE) {
@@ -253,6 +290,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
   const [orbitalId, setOrbitalId] = useState('px');
   const [nValue, setNValue] = useState(2);
   const [showNodes, setShowNodes] = useState(true);
+  const [orbSearch, setOrbSearch] = useState('');
   const [autoRotate, setAutoRotate] = useState(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return true;
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -298,14 +336,54 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
     if (initialHybridId) setHybridId(initialHybridId);
   }, [initialHybridId]);
 
-  const handleSelectOrbital = useCallback((orb) => {
+  const handleSelectOrbital = useCallback((orb, explicitN) => {
     setOrbitalId(orb.id);
-    setNValue((prev) => (orb.nOptions.includes(prev) ? prev : orb.defaultN));
+    setNValue((prev) => {
+      if (explicitN && orb.nOptions.includes(explicitN)) return explicitN;
+      return orb.nOptions.includes(prev) ? prev : orb.defaultN;
+    });
+    const usedN = explicitN && orb.nOptions.includes(explicitN) ? explicitN : orb.defaultN;
+    const radialN = Math.max(0, usedN - orb.l - 1);
     setPickedInfo({
-      title: orb.name,
-      detail: `${orb.shapeDesc}。${orb.nodalSummary}。点击画布中的电子云或节面可高亮查看。`,
+      title: `${usedN}${orb.label} · ${orb.name}`,
+      detail: `${orb.shapeDesc}。角节面 ${orb.l} 个，球形径向节面 ${radialN} 个（共 ${usedN - 1} 个节面）。`,
     });
   }, []);
+
+  const handleSelectSubshell = useCallback(
+    (sub) => {
+      setLabTab('cloud');
+      const curGroup = activeOrbital.group;
+      const targetOrb =
+        curGroup === sub.group && activeOrbital.nOptions.includes(sub.n)
+          ? activeOrbital
+          : ORBITALS.find((o) => o.id === sub.defaultOrbitalId) || ORBITALS[0];
+      handleSelectOrbital(targetOrb, sub.n);
+    },
+    [activeOrbital, handleSelectOrbital]
+  );
+
+  // 搜索 30 个独立原子轨道（1s~4f）
+  const orbitalSearchHits = useMemo(() => {
+    const q = orbSearch.trim().toLowerCase().replace(/\s+/g, '');
+    if (!q) return [];
+    const normalized = q.replace(/²/g, '2').replace(/³/g, '3').replace(/[−–]/g, '-');
+    return ALL_ORBITAL_ENTRIES.filter((entry) => {
+      const blob = entry.searchBlob.replace(/²/g, '2').replace(/³/g, '3').replace(/[−–]/g, '-');
+      return blob.includes(normalized);
+    }).slice(0, 10);
+  }, [orbSearch]);
+
+  const handleJumpOrbitalEntry = useCallback(
+    (entry) => {
+      const orb = ORBITALS.find((o) => o.id === entry.orbitalId);
+      if (!orb) return;
+      setLabTab('cloud');
+      handleSelectOrbital(orb, entry.n);
+      setOrbSearch('');
+    },
+    [handleSelectOrbital]
+  );
 
   // 杂化与 σ/π 动画进度自动播放（非 cloud 模式且正在播放时平滑推进）
   const animStateRef = useRef({
@@ -454,7 +532,12 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
 
         if (tab === 'cloud') {
           // 1) 电子云粒子群
-          const { positions, colors, count } = sampleOrbitalCloud(orb.id, tier.points, nVal);
+          const { positions, colors, count, radiusScale } = sampleOrbitalCloud(
+            orb.id,
+            tier.points,
+            nVal,
+            orb.l
+          );
           const geo = new THREE.BufferGeometry();
           geo.setAttribute('position', new THREE.BufferAttribute(positions.subarray(0, count * 3), 3));
           geo.setAttribute('color', new THREE.BufferAttribute(colors.subarray(0, count * 3), 3));
@@ -518,7 +601,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
             };
             hitShells.add(ring);
             pickTargets.push(ring);
-          } else {
+          } else if (orb.group === 'd') {
             // 四瓣 d 轨道拾取球
             const diag = 1.05;
             const dDirs =
@@ -538,18 +621,27 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
                 isPos ? orb.lobeInfo.pos : orb.lobeInfo.neg
               );
             });
+          } else if (orb.group === 'f') {
+            // 4f 轨道核心拾取球（点击可查看对应 f 轨道波瓣与节面说明）
+            makeHitLobe(
+              [0, 0, 0],
+              [2.1, 2.1, 2.1],
+              0x38bdf8,
+              `${nVal}${orb.label} 电子云（l=3, m=${orb.m}）`,
+              `${orb.lobeInfo.pos} ${orb.lobeInfo.neg}`
+            );
           }
           contentGroup.add(hitShells);
 
-          // 3) 节面半透明标注（可点选高亮）
-          if (nodesVisible && orb.nodalPlanes.length > 0) {
-            orb.nodalPlanes.forEach((np) => {
+          // 3) 节面半透明标注（角节面 + 球形径向节面，均可点选高亮）
+          if (nodesVisible) {
+            (orb.nodalPlanes || []).forEach((np) => {
               if (np.kind === 'plane') {
                 const pGeo = new THREE.PlaneGeometry(4.4, 4.4, 8, 8);
                 const pMat = new THREE.MeshBasicMaterial({
                   color: 0xc084fc,
                   transparent: true,
-                  opacity: 0.15,
+                  opacity: 0.13,
                   side: THREE.DoubleSide,
                   depthWrite: false,
                 });
@@ -558,42 +650,60 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
                 plane.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal);
                 plane.userData = {
                   pickTitle: np.label,
-                  pickDetail: '节面上波函数 ψ = 0，电子出现概率为零，两侧波函数相位相反。',
-                  baseOpacity: 0.15,
+                  pickDetail: '角节面上波函数 ψ = 0，电子出现概率为零，两侧波函数相位相反。',
+                  baseOpacity: 0.13,
                 };
                 const wire = new THREE.LineSegments(
                   new THREE.EdgesGeometry(pGeo),
-                  new THREE.LineBasicMaterial({ color: 0xd8b4fe, transparent: true, opacity: 0.45 })
+                  new THREE.LineBasicMaterial({ color: 0xd8b4fe, transparent: true, opacity: 0.42 })
                 );
                 plane.add(wire);
                 contentGroup.add(plane);
                 pickTargets.push(plane);
               } else if (np.kind === 'doubleCone') {
-                const coneGeo = new THREE.ConeGeometry(2.15, 1.52, 28, 1, true);
+                const halfDeg = np.halfAngleDeg || 54.74;
+                const halfRad = (halfDeg * Math.PI) / 180;
+                const h = 1.65;
+                const radius = Math.min(2.4, Math.tan(halfRad) * h);
+                const coneGeo = new THREE.ConeGeometry(radius, h, 28, 1, true);
                 const coneMat = new THREE.MeshBasicMaterial({
                   color: 0xc084fc,
                   transparent: true,
-                  opacity: 0.14,
+                  opacity: 0.13,
                   side: THREE.DoubleSide,
                   depthWrite: false,
                 });
                 const c1 = new THREE.Mesh(coneGeo, coneMat);
                 c1.rotation.x = -Math.PI / 2;
-                c1.position.z = 0.76;
+                c1.position.z = h / 2;
                 const c2 = new THREE.Mesh(coneGeo.clone(), coneMat.clone());
                 c2.rotation.x = Math.PI / 2;
-                c2.position.z = -0.76;
+                c2.position.z = -h / 2;
                 [c1, c2].forEach((c) => {
                   c.userData = {
                     pickTitle: np.label,
-                    pickDetail: 'dz² 轨道的两个圆锥角节面（θ = 54.7° 与 125.3°），将轴向正瓣与赤道负环隔开。',
-                    baseOpacity: 0.14,
+                    pickDetail: `圆锥角节面（半顶角 θ ≈ ${halfDeg.toFixed(1)}°），将正负相位区域分隔开。`,
+                    baseOpacity: 0.13,
                   };
                   contentGroup.add(c);
                   pickTargets.push(c);
                 });
               }
             });
+
+            // 球形径向节面（n - l - 1 个）
+            const radialNodeCount = Math.max(0, nVal - orb.l - 1);
+            for (let k = 1; k <= radialNodeCount; k += 1) {
+              const frac = k / (radialNodeCount + 1);
+              const rSphere = (0.12 + frac * 0.88) * radiusScale * (orb.id === 's' ? 1 : 0.76);
+              const sGeo = new THREE.SphereGeometry(rSphere, 22, 16);
+              const sWire = new THREE.LineSegments(
+                new THREE.WireframeGeometry(sGeo),
+                new THREE.LineBasicMaterial({ color: 0xe879f9, transparent: true, opacity: 0.24 })
+              );
+              sGeo.dispose();
+              contentGroup.add(sWire);
+            }
           }
         } else if (tab === 'hybrid') {
           // 杂化轨道拼合动画场景：未杂化 s+p(+d) 源组 + 拼合后杂化瓣组
@@ -987,13 +1097,67 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
 
   return (
     <div className="orb-page rb-page-enter" id="orbitalLabPage">
-      {/* 顶部模式切换 */}
+      {/* 顶部模式切换 + 轨道搜索直达 */}
       <section className="u-card orb-head-card">
         <div className="orb-head-top">
           <div>
-            <span className="u-kicker">Three.js 真 3D · 按需加载 · 离屏自动释放</span>
+            <span className="u-kicker">
+              Three.js 真 3D · 全收录 1s–4f 共 {LAB_SUBSHELLS.length} 亚层 / {ALL_ORBITAL_ENTRIES.length} 个轨道
+            </span>
             <h1 className="t-h1">电子云交互实验室</h1>
           </div>
+        </div>
+
+        <div className="orb-search-wrap">
+          <div className="orb-search-box">
+            <Search size={15} className="orb-search-icon" aria-hidden="true" />
+            <input
+              id="orbitalSearchInput"
+              type="text"
+              className="orb-search-input"
+              value={orbSearch}
+              onChange={(e) => setOrbSearch(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && orbitalSearchHits.length > 0) {
+                  e.preventDefault();
+                  handleJumpOrbitalEntry(orbitalSearchHits[0]);
+                }
+              }}
+              placeholder="搜轨道直达（如 4f、fxyz、3dz2、2px）"
+              aria-label="搜索原子轨道直达"
+            />
+            {orbSearch && (
+              <button
+                type="button"
+                className="orb-search-clear"
+                aria-label="清空搜索"
+                onClick={() => setOrbSearch('')}
+              >
+                <X size={13} />
+              </button>
+            )}
+          </div>
+          {orbSearch.trim() && (
+            <div className="orb-search-results" id="orbitalSearchResults">
+              {orbitalSearchHits.length > 0 ? (
+                orbitalSearchHits.map((hit) => (
+                  <button
+                    key={hit.key}
+                    type="button"
+                    className="orb-search-hit"
+                    onClick={() => handleJumpOrbitalEntry(hit)}
+                  >
+                    <strong>{hit.code}</strong>
+                    <small>
+                      n={hit.n} l={hit.l} m={hit.m} · 节面{hit.totalNodes}
+                    </small>
+                  </button>
+                ))
+              ) : (
+                <span className="orb-search-empty">未找到匹配轨道，可尝试输入 1s~4f、px、dz2、fxyz</span>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="orb-mode-tabs" role="tablist" aria-label="实验室模式">
@@ -1045,6 +1209,25 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
           {/* 顶部轨道/杂化/成键选择器 */}
           {labTab === 'cloud' && (
             <div className="orb-selector-group">
+              <div className="orb-subshell-bar" aria-label="1s 到 4f 全亚层直达">
+                <span className="orb-group-tag">全能级</span>
+                {LAB_SUBSHELLS.map((sub) => {
+                  const isActiveSub = nValue === sub.n && activeOrbital.group === sub.group;
+                  return (
+                    <button
+                      key={sub.id}
+                      type="button"
+                      id={`orbSub-${sub.id}`}
+                      className={`orb-subshell-pill num-tab ${isActiveSub ? 'is-active' : ''}`}
+                      onClick={() => handleSelectSubshell(sub)}
+                    >
+                      <span>{sub.id}</span>
+                      <small>{sub.maxE}e⁻</small>
+                    </button>
+                  );
+                })}
+              </div>
+
               <div className="orb-selector-row">
                 <span className="orb-group-tag">s / p</span>
                 {ORBITALS.filter((o) => o.group === 's' || o.group === 'p').map((orb) => (
@@ -1060,7 +1243,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
                 ))}
               </div>
               <div className="orb-selector-row">
-                <span className="orb-group-tag">d 轨道</span>
+                <span className="orb-group-tag">d 轨道(5)</span>
                 {ORBITALS.filter((o) => o.group === 'd').map((orb) => (
                   <button
                     key={orb.id}
@@ -1068,6 +1251,20 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
                     id={`orbBtn-${orb.id}`}
                     className={`orb-chip ${orbitalId === orb.id ? 'is-active' : ''}`}
                     onClick={() => handleSelectOrbital(orb)}
+                  >
+                    {orb.label}
+                  </button>
+                ))}
+              </div>
+              <div className="orb-selector-row">
+                <span className="orb-group-tag">f 轨道(7)</span>
+                {ORBITALS.filter((o) => o.group === 'f').map((orb) => (
+                  <button
+                    key={orb.id}
+                    type="button"
+                    id={`orbBtn-${orb.id}`}
+                    className={`orb-chip ${orbitalId === orb.id ? 'is-active' : ''}`}
+                    onClick={() => handleSelectOrbital(orb, 4)}
                   >
                     {orb.label}
                   </button>
@@ -1131,7 +1328,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
           {/* 3D 画布 */}
           <div className="orb-canvas-wrap" id="orbitalCanvasWrap">
             <div className="orb-canvas-hud-top">
-              <span className="orb-hud-pill">拖动旋转 · 滚轮/双指缩放 · 点击高亮</span>
+              <span className="orb-hud-pill orb-hud-hint">拖动旋转 · 缩放 · 点击高亮</span>
               <button
                 type="button"
                 className="orb-hud-pill orb-hud-fps num-tab"
@@ -1306,17 +1503,34 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
 
               <div className="orb-stat-row">
                 <div className="orb-stat-pill">
-                  <span>所属亚层</span>
-                  <strong>{activeOrbital.subshell}</strong>
+                  <span>所属亚层 / 能级值</span>
+                  <strong className="num-tab">
+                    {nValue}
+                    {activeOrbital.group}（n+0.7l = {(nValue + 0.7 * activeOrbital.l).toFixed(1)}）
+                  </strong>
                 </div>
                 <div className="orb-stat-pill">
-                  <span>取向轨道数 (2l+1)</span>
+                  <span>亚层轨道数 (2l+1)</span>
                   <strong className="num-tab">{activeOrbital.orbitalCount} 个</strong>
                 </div>
                 <div className="orb-stat-pill">
-                  <span>最多容纳电子</span>
-                  <strong className="num-tab">{activeOrbital.maxElectrons} 个</strong>
+                  <span>最多电子（单轨 / 亚层 / 层）</span>
+                  <strong className="num-tab">
+                    2 / {activeOrbital.maxElectrons} / {2 * nValue * nValue}
+                  </strong>
                 </div>
+              </div>
+
+              <div className="orb-kv-row">
+                <span>轨道形状</span>
+                <strong>{activeOrbital.shapeDesc}</strong>
+              </div>
+
+              <div className="orb-kv-row">
+                <span>节面统计 (总={nValue - 1})</span>
+                <strong className="num-tab">
+                  角节面 {activeOrbital.l} 个 + 球形径向节面 {Math.max(0, nValue - activeOrbital.l - 1)} 个
+                </strong>
               </div>
 
               <div className="orb-kv-row">
@@ -1410,6 +1624,58 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
           )}
         </div>
       </div>
+
+      {/* 徐光宪能级排布顺序 (n + 0.7l) 与构造原理电子填充顺序 */}
+      <section className="u-card orb-panel" id="energyOrderPanel">
+        <div>
+          <span className="u-kicker">徐光宪经验规则 · 构造原理（点击 1s–4f 直达对应 3D 电子云）</span>
+          <h2 className="t-h2">能级排布顺序（n + 0.7l）与电子填充顺序</h2>
+        </div>
+
+        <div className="orb-energy-flow">
+          {ENERGY_FILL_ORDER.map((item) => {
+            const isCurrent =
+              item.has3D && nValue === item.n && activeOrbital.l === item.l && labTab === 'cloud';
+            return (
+              <button
+                key={item.id}
+                type="button"
+                id={`energySub-${item.id}`}
+                disabled={!item.has3D}
+                className={`orb-energy-card ${item.has3D ? 'is-clickable' : ''} ${isCurrent ? 'is-active' : ''} ${
+                  item.overlapNote ? 'is-overlap' : ''
+                }`}
+                title={item.overlapNote || `${item.id} 亚层（第 ${item.groupNo} 能级组，最多 ${item.maxE} 个电子）`}
+                onClick={() => {
+                  if (!item.has3D) return;
+                  const sub = LAB_SUBSHELLS.find((s) => s.id === item.id);
+                  if (sub) handleSelectSubshell(sub);
+                }}
+              >
+                <div className="orb-energy-top">
+                  <span className="orb-energy-idx num-tab">#{item.order}</span>
+                  <span className="orb-energy-idx">组{item.groupNo}</span>
+                </div>
+                <div className="orb-energy-code">{item.id}</div>
+                <div className="orb-energy-val num-tab">n+0.7l = {item.energyVal.toFixed(1)}</div>
+                <div className="orb-energy-meta num-tab">
+                  {item.orbitals}轨 · {item.maxE}e⁻
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="orb-energy-groups-note">
+          <span>
+            <strong>填充口诀：</strong>1s → 2s → 2p → 3s → 3p → <strong>4s → 3d</strong> → 4p →{' '}
+            <strong>5s → 4d</strong> → 5p → <strong>6s → 4f → 5d</strong> → 6p → 7s → 5f → 6d → 7p。
+          </span>
+          <span>
+            <strong>能级交错核心：</strong>钻穿效应使 (n+1)s 能量低于 nd（如 4s=4.0 &lt; 3d=4.4；6s=6.0 &lt; 4f=6.1），按 n+0.7l 整数位自然分成 7 个能级组（对应元素周期表 7 个周期）。
+          </span>
+        </div>
+      </section>
 
       {/* 四个量子数独立说明卡 + 易混判断（PDF P12–P18） */}
       <section className="u-card orb-panel">

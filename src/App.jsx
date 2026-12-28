@@ -23,6 +23,7 @@ import {
   saveStateNow,
 } from './utils/storage';
 import {
+  applyCustomMemoryRating,
   applyMemoryReview,
   clearMemoryState,
   createDefaultMemoryState,
@@ -31,6 +32,7 @@ import {
   loadMemoryState,
   markConceptCardPracticed,
   saveMemoryState,
+  updateCustomMemoryConfig,
 } from './memory/memoryStore';
 import {
   clearToolsState,
@@ -134,7 +136,7 @@ function describeLastStudy(state, summaryList) {
     return { title: '错题本与卡壳题复盘', detail: '继续上次的错题回顾' };
   }
   if (ls.view === 'mol3d') {
-    return { title: '3D 分子实验室', detail: '继续观察 7 种 VSEPR 分子构型' };
+    return { title: '3D 分子实验室', detail: '继续观察 24 种教材分子与配合物构型' };
   }
   if (ls.view === 'appendix') {
     return { title: '化学附录数据速查', detail: '继续检索标准电极电势、平衡常数与热力学数据' };
@@ -147,7 +149,7 @@ function describeLastStudy(state, summaryList) {
     return { title: `老师复习重点 · 第 ${idx} 张`, detail: '继续按命题分值逐页精讲与易错辨析' };
   }
   if (ls.view === 'orbital3d') {
-    return { title: '3D 电子云交互实验室', detail: '继续探索 s/p/d 电子云、量子数与杂化拼合动画' };
+    return { title: '3D 电子云交互实验室', detail: '继续探索 1s–4f 全部 30 个轨道、能级排布与杂化动画' };
   }
   if (ls.view === 'hybrid') {
     return { title: '杂化轨道速判器', detail: '继续分步判定分子杂化类型与空间构型' };
@@ -646,6 +648,18 @@ export default function App() {
       return next;
     });
   }, []);
+
+  const handleUpdateCustomMemoryConfig = useCallback((patchOrUpdater) => {
+    setMemoryState((prev) => updateCustomMemoryConfig(prev, patchOrUpdater));
+  }, []);
+
+  const handleCustomMemoryRate = useCallback(
+    (cardId, rating) => {
+      setMemoryState((prev) => applyCustomMemoryRating(prev, cardId, rating));
+      if (rating === 1) pushToast('已记入「没记住」，本轮队尾再测一次（不影响今日 FSRS 队列）', 'info');
+    },
+    [pushToast]
+  );
 
   const handleToggleToc = (secId) => {
     const nextVal = !state.tocDone?.[secId];
@@ -1302,7 +1316,7 @@ export default function App() {
                       <span className="u-pill-badge">Three.js 3D</span>
                     </div>
                     <h3 className="t-h3">电子云交互实验室</h3>
-                    <p className="t-body-sm">s/p/d 轨道与节面、四量子数联动、杂化拼合与 σ/π 键</p>
+                    <p className="t-body-sm">1s–4f 全 30 轨道、n+0.7l 能级排布、杂化拼合与 σ/π 键</p>
                   </button>
 
                   <button
@@ -1490,6 +1504,8 @@ export default function App() {
                 memoryState={memoryState}
                 onReviewCard={handleMemoryReview}
                 onAddNewBatch={handleAddMemoryBatch}
+                onUpdateCustomConfig={handleUpdateCustomMemoryConfig}
+                onRateCustomCard={handleCustomMemoryRate}
                 onJumpToConcept={(cid, secId, conceptId) => {
                   setHighlightedConceptId(conceptId);
                   setTimeout(() => setHighlightedConceptId(null), 2200);

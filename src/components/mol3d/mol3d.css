@@ -1,0 +1,191 @@
+/* ==========================================================================
+   3D 分子实验室增强样式（随 Mol3DLab 按需懒加载，深浅双主题高对比）
+   ========================================================================== */
+
+.mol3d-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.mol3d-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mol3d-search-box {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  min-height: 40px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-med);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mol3d-search-box:focus-within {
+  border-color: var(--border-indigo);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
+}
+
+.mol3d-search-icon {
+  color: var(--ink-3);
+  flex-shrink: 0;
+}
+
+.mol3d-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ink-1);
+  font-size: 13.5px;
+  padding: 8px 0;
+}
+
+.mol3d-search-input::placeholder {
+  color: var(--ink-3);
+}
+
+.mol3d-search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: var(--glass-2);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.mol3d-count-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.mol3d-hyb-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.mol3d-hyb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-med);
+  background: var(--surface-subtle);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mol3d-hyb-pill small {
+  font-size: 11px;
+  opacity: 0.78;
+}
+
+.mol3d-hyb-pill.is-active {
+  background: var(--grad-primary);
+  border-color: transparent;
+  color: var(--ink-on-accent);
+}
+
+.mol3d-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 154px;
+  overflow-y: auto;
+  padding: 2px 1px 4px;
+}
+
+.mol3d-item-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 5px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--glass-2);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 100%;
+  transition: all 0.15s ease;
+}
+
+.mol3d-item-chip:hover {
+  border-color: var(--border-indigo);
+  color: var(--ink-1);
+}
+
+.mol3d-item-chip.is-active {
+  background: var(--grad-primary);
+  border-color: transparent;
+  color: var(--ink-on-accent);
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.24);
+}
+
+.mol3d-empty-hint {
+  font-size: 13px;
+  color: var(--ink-3);
+  padding: 8px 4px;
+}
+
+.mol3d-polarity-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.mol3d-polarity-badge.is-polar {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  border: 1px solid var(--warn-border);
+}
+
+.mol3d-polarity-badge.is-nonpolar {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  border: 1px solid var(--ok-border);
+}
+
+.mol3d-spec.is-wide {
+  grid-column: 1 / -1;
+}
+
+html[data-theme="light"] .mol3d-hyb-pill.is-active,
+html[data-theme="light"] .mol3d-item-chip.is-active {
+  background: var(--claude-accent-hover);
+  color: #ffffff;
+}

@@ -115,6 +115,7 @@ export function scheduleFSRS(prevRecord, rating, now = Date.now()) {
     reps,
     lapses,
     intervalDays: nextInterval,
+    lastRating: rating,
     lastReviewedAt: now,
     dueAt: now + nextInterval * DAY_MS,
   };

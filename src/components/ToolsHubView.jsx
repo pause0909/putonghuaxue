@@ -114,7 +114,7 @@ export default function ToolsHubView({
             </div>
             <h2 className="t-h3">3D 电子云交互实验室</h2>
             <p className="t-body-sm">
-              s/p/d 轨道电子云与节面标注、四量子数联动、杂化拼合动画与 σ/π 键重叠。
+              1s–4f 全收录 30 个轨道（s/p/d/f 全取向）、能级排布（n+0.7l）、杂化动画与搜索直达。
             </p>
           </button>
 
@@ -186,7 +186,7 @@ export default function ToolsHubView({
             </div>
             <h2 className="t-h3">3D 分子实验室</h2>
             <p className="t-body-sm">
-              7 种 VSEPR 典型分子球棍模型，支持触摸旋转、缩放与离屏自动暂停省电。
+              全收录 24 种教材分子与八面体配合物，支持按杂化分组、搜索直达与极性解析。
             </p>
           </button>
 

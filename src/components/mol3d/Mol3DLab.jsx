@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Atom, RotateCcw } from 'lucide-react';
-import { ATOM_RADII, CPK_COLORS, MOLECULES } from './molecules';
+import { Atom, RotateCcw, Search, X } from 'lucide-react';
+import { ATOM_RADII, CPK_COLORS, HYBRID_GROUPS, MOLECULES } from './molecules';
 import {
   claimActiveAnimation,
   getMediaState,
@@ -10,16 +10,18 @@ import {
 import {
   AccordionItem,
   ElasticSwitch,
-  ElasticTabs,
   KeyPressButton,
   OrbitDots,
   SkeletonLoad,
   TiltCard,
 } from '../dawnui';
 import { ChemText } from '../../utils/katex';
+import './mol3d.css';
 
 export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
   const [activeId, setActiveId] = useState(MOLECULES[0].id);
+  const [hybFilter, setHybFilter] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [isOpen, setIsOpen] = useState(true);
   const [autoRotate, setAutoRotate] = useState(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return true;
@@ -40,14 +42,41 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
   isOpenRef.current = isOpen;
   autoRotateRef.current = autoRotate;
 
-  const molTabs = useMemo(
-    () =>
-      MOLECULES.map((m) => ({
-        id: m.id,
-        label: <ChemText text={m.btn} />,
-      })),
-    []
-  );
+  // 各杂化分组收录数量
+  const groupCounts = useMemo(() => {
+    const map = { all: MOLECULES.length };
+    MOLECULES.forEach((m) => {
+      map[m.hybGroup] = (map[m.hybGroup] || 0) + 1;
+    });
+    return map;
+  }, []);
+
+  // 按杂化分组 + 搜索关键词实时筛选分子列表
+  const filteredMolecules = useMemo(() => {
+    const q = searchQuery
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, '')
+      .replace(/²/g, '2')
+      .replace(/³/g, '3');
+
+    return MOLECULES.filter((m) => {
+      if (hybFilter !== 'all' && m.hybGroup !== hybFilter) return false;
+      if (!q) return true;
+      const blob = [
+        m.id,
+        m.plainFormula,
+        m.name,
+        m.geo,
+        m.hybGroup,
+        m.polarity,
+        ...(m.keywords || []),
+      ]
+        .join(' ')
+        .toLowerCase();
+      return blob.includes(q);
+    });
+  }, [hybFilter, searchQuery]);
 
   // 滚入视口后才允许初始化 Three.js，彻底避免离屏提前初始化 WebGL
   useEffect(() => {
@@ -93,7 +122,9 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
       } catch {
         if (!cancelled) {
           setStatus('error');
-          setErrorMsg('3D 渲染模块加载失败。右侧 7 种分子的 VSEPR 构型、键角与杂化信息仍可正常切换复习。');
+          setErrorMsg(
+            `3D 渲染模块加载失败。右侧全部 ${MOLECULES.length} 种分子的杂化、构型、键角与极性信息仍可正常切换复习。`
+          );
         }
         return;
       }
@@ -102,30 +133,36 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
 
       let renderer;
       try {
-        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'default' });
+        renderer = new THREE.WebGLRenderer({
+          antialias: window.innerWidth > 768,
+          alpha: true,
+          powerPreference: 'default',
+        });
       } catch {
         setStatus('error');
-        setErrorMsg('当前浏览器暂不支持 WebGL 3D 渲染。右侧 7 种分子的 VSEPR 信息卡仍可正常切换复习。');
+        setErrorMsg(
+          `当前浏览器暂不支持 WebGL 3D 渲染。右侧全部 ${MOLECULES.length} 种分子的信息卡仍可正常切换复习。`
+        );
         return;
       }
 
       const V = (x, y, z) => new THREE.Vector3(x, y, z);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1.5 : 2));
       stage.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-      const DEFAULT_CAM = V(3.4, 2.2, 5.2);
-      camera.position.copy(DEFAULT_CAM);
+      const BASE_DIR = V(3.4, 2.2, 5.2).normalize();
+      camera.position.copy(BASE_DIR).multiplyScalar(activeMolRef.current.camDist || 6.2);
 
       const controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
       controls.dampingFactor = 0.08;
       controls.enablePan = false;
       controls.minDistance = 2.8;
-      controls.maxDistance = 11;
+      controls.maxDistance = 14;
       controls.autoRotate = autoRotateRef.current;
-      controls.autoRotateSpeed = 1.45;
+      controls.autoRotateSpeed = 1.35;
 
       scene.add(new THREE.HemisphereLight(0xf1f5ff, 0x1e2942, 1.15));
       const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
@@ -138,12 +175,12 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
       fillLight.position.set(-3, 4, 3);
       scene.add(fillLight);
 
-      function makeLabel(text) {
+      function makeLabel(text, compact = false) {
         const c = document.createElement('canvas');
         c.width = 128;
         c.height = 128;
         const g = c.getContext('2d');
-        g.font = '700 58px "PingFang SC","Microsoft YaHei",sans-serif';
+        g.font = `700 ${compact ? 48 : 58}px "PingFang SC","Microsoft YaHei",sans-serif`;
         g.textAlign = 'center';
         g.textBaseline = 'middle';
         g.lineWidth = 14;
@@ -156,7 +193,8 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
         const sp = new THREE.Sprite(
           new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false })
         );
-        sp.scale.set(0.62, 0.62, 1);
+        const s = compact ? 0.44 : 0.6;
+        sp.scale.set(s, s, 1);
         return sp;
       }
 
@@ -177,20 +215,34 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
         disposeGroup(group);
         group = new THREE.Group();
         const atomPts = mol.atoms.map(([el, p]) => [el, V(p[0], p[1], p[2])]);
+        const isComplexLarge = atomPts.length > 14;
 
+        // 1) 渲染化学键：支持单键(1) / 双键(2) / 三键(3) / 配位键('coord')
         mol.bonds.forEach(([i, j, order = 1]) => {
           const a = atomPts[i][1];
           const b = atomPts[j][1];
           const dir = b.clone().sub(a);
           const len = dir.length();
+          if (len < 1e-4) return;
           const unit = dir.clone().normalize();
-          const perpRef = Math.abs(unit.y) > 0.9 ? V(1, 0, 0) : V(0, 1, 0);
+          const perpRef = Math.abs(unit.z) < 0.88 ? V(0, 0, 1) : V(0, 1, 0);
           const sideDir = new THREE.Vector3().crossVectors(unit, perpRef).normalize();
-          const offsets = order === 2 ? [-0.12, 0.12] : [0];
+
+          const isCoord = order === 'coord';
+          const offsets = order === 3 ? [-0.15, 0, 0.15] : order === 2 ? [-0.11, 0.11] : [0];
+          const cylR = order === 3 ? 0.062 : order === 2 ? 0.078 : isCoord ? 0.088 : 0.095;
+          const bondColor = isCoord ? 0x38bdf8 : 0xb6c2d6;
+
           offsets.forEach((off) => {
             const cyl = new THREE.Mesh(
-              new THREE.CylinderGeometry(0.1, 0.1, len, 20),
-              new THREE.MeshStandardMaterial({ color: 0xb6c2d6, roughness: 0.34, metalness: 0.18 })
+              new THREE.CylinderGeometry(cylR, cylR, len, isComplexLarge ? 14 : 18),
+              new THREE.MeshStandardMaterial({
+                color: bondColor,
+                emissive: isCoord ? 0x0c4a6e : 0x000000,
+                emissiveIntensity: isCoord ? 0.35 : 0,
+                roughness: 0.32,
+                metalness: 0.2,
+              })
             );
             cyl.position.copy(a).add(b).multiplyScalar(0.5).addScaledVector(sideDir, off);
             cyl.quaternion.setFromUnitVectors(V(0, 1, 0), unit);
@@ -198,24 +250,60 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
           });
         });
 
+        // 2) 苯环离域大 π 键环形光带（直观展示 Π_6^6）
+        if (mol.aromaticRing) {
+          const ringGeo = new THREE.TorusGeometry(mol.aromaticRing.radius, 0.06, 14, 48);
+          const ringMat = new THREE.MeshStandardMaterial({
+            color: 0xf59e0b,
+            emissive: 0xb45309,
+            emissiveIntensity: 0.45,
+            transparent: true,
+            opacity: 0.85,
+            roughness: 0.25,
+          });
+          const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+          group.add(ringMesh);
+        }
+
+        // 3) 正八面体配合物 / SF6 柔和八面体几何线框（清晰呈现 90°/180° 空间框架）
+        if (mol.octaWireRadius) {
+          const octGeo = new THREE.OctahedronGeometry(mol.octaWireRadius, 0);
+          const edges = new THREE.EdgesGeometry(octGeo);
+          const line = new THREE.LineSegments(
+            edges,
+            new THREE.LineBasicMaterial({ color: 0xa78bfa, transparent: true, opacity: 0.35 })
+          );
+          octGeo.dispose();
+          group.add(line);
+        }
+
+        // 4) 渲染原子球与元素标签（大型配合物的外围 H 省略重复标签以免拥挤）
+        const sphereSegs = isComplexLarge ? 20 : 32;
         atomPts.forEach(([el, pos]) => {
           const r = ATOM_RADII[el] || 0.55;
           const sphere = new THREE.Mesh(
-            new THREE.SphereGeometry(r, 36, 24),
+            new THREE.SphereGeometry(r, sphereSegs, Math.round(sphereSegs * 0.7)),
             new THREE.MeshStandardMaterial({
               color: CPK_COLORS[el] ?? 0x94a3b8,
               roughness: 0.24,
-              metalness: 0.12,
+              metalness: el === 'Co' ? 0.38 : 0.12,
             })
           );
           sphere.position.copy(pos);
           group.add(sphere);
-          const lb = makeLabel(el);
-          lb.position.copy(pos).add(V(0, r + 0.32, 0));
-          group.add(lb);
+
+          if (!(isComplexLarge && el === 'H')) {
+            const lb = makeLabel(el, isComplexLarge);
+            lb.position.copy(pos).add(V(0, r + 0.28, 0));
+            group.add(lb);
+          }
         });
 
         scene.add(group);
+        const dist = mol.camDist || 6.2;
+        camera.position.copy(BASE_DIR).multiplyScalar(dist);
+        controls.target.set(0, 0, 0);
+        controls.update();
         renderer.render(scene, camera);
       }
 
@@ -282,7 +370,8 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
           controls.autoRotate = val;
         },
         resetView: () => {
-          camera.position.copy(DEFAULT_CAM);
+          const dist = activeMolRef.current.camDist || 6.2;
+          camera.position.copy(BASE_DIR).multiplyScalar(dist);
           controls.target.set(0, 0, 0);
           controls.update();
           renderer.render(scene, camera);
@@ -339,23 +428,94 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
               <Atom size={18} strokeWidth={1.9} />
             </span>
             <div>
-              <span className="mol3d-title">3D 分子实验室（VSEPR 空间构型）</span>
-              <span className="mol3d-sub">拖动旋转，滚轮或双指缩放，点击标题可折叠</span>
+              <span className="mol3d-title">3D 分子实验室（全收录 {MOLECULES.length} 种教材分子）</span>
+              <span className="mol3d-sub">按杂化分组筛选、搜索直达；拖动旋转、滚轮或双指缩放</span>
             </div>
           </div>
         }
         headerRight={
-          <span className="acc-badge">{isOpen ? '实验中' : '已收起'}</span>
+          <span className="acc-badge">{isOpen ? `${MOLECULES.length} 种分子` : '已收起'}</span>
         }
       >
         <div className="mol3d-body">
-          <div id="mol3d-btns" style={{ marginBottom: 14 }}>
-            <ElasticTabs
-              tabs={molTabs}
-              activeId={activeMol.id}
-              onChange={setActiveId}
-              ariaLabel="切换 7 种 VSEPR 典型分子"
-            />
+          {/* 搜索框 + 杂化类型分组筛选 + 分子芯片列表 */}
+          <div className="mol3d-toolbar">
+            <div className="mol3d-search-row">
+              <div className="mol3d-search-box">
+                <Search size={15} className="mol3d-search-icon" aria-hidden="true" />
+                <input
+                  id="mol3dSearchInput"
+                  type="text"
+                  className="mol3d-search-input"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && filteredMolecules.length > 0) {
+                      e.preventDefault();
+                      setActiveId(filteredMolecules[0].id);
+                    }
+                  }}
+                  placeholder="搜分子直达（如 CO2、苯、C2H4、八面体）"
+                  aria-label="搜索 3D 分子模型"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    className="mol3d-search-clear"
+                    aria-label="清空分子搜索"
+                    onClick={() => setSearchQuery('')}
+                  >
+                    <X size={13} />
+                  </button>
+                )}
+              </div>
+              <span className="mol3d-count-badge num-tab" id="mol3dMatchCount">
+                显示 {filteredMolecules.length} / {MOLECULES.length}
+              </span>
+            </div>
+
+            <div className="mol3d-hyb-filters" role="group" aria-label="按杂化类型分组筛选">
+              {HYBRID_GROUPS.map((g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  id={`molHybFilter-${g.id}`}
+                  className={`mol3d-hyb-pill num-tab ${hybFilter === g.id ? 'is-active' : ''}`}
+                  onClick={() => {
+                    setHybFilter(g.id);
+                    const nextList = MOLECULES.filter((m) => g.id === 'all' || m.hybGroup === g.id);
+                    if (nextList.length > 0 && !nextList.some((m) => m.id === activeId)) {
+                      setActiveId(nextList[0].id);
+                    }
+                  }}
+                >
+                  <span>{g.label}</span>
+                  <small>({groupCounts[g.id] || 0})</small>
+                </button>
+              ))}
+            </div>
+
+            <div id="mol3d-btns" className="mol3d-chip-grid" role="listbox" aria-label="选择分子模型">
+              {filteredMolecules.length > 0 ? (
+                filteredMolecules.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    role="option"
+                    aria-selected={activeMol.id === m.id}
+                    data-mol-id={m.id}
+                    className={`mol3d-item-chip ${activeMol.id === m.id ? 'is-active' : ''}`}
+                    onClick={() => setActiveId(m.id)}
+                  >
+                    <ChemText text={m.btn} />
+                  </button>
+                ))
+              ) : (
+                <div className="mol3d-empty-hint">
+                  未找到匹配分子，可清空搜索或切换到「全部」杂化分组。
+                </div>
+              )}
+            </div>
           </div>
 
           <div className="mol3d-grid">
@@ -371,7 +531,7 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
                     <span>{errorMsg}</span>
                   ) : (
                     <>
-                      <OrbitDots size={64} label="正在初始化 Three.js 3D 分子模型…" />
+                      <OrbitDots size={64} label="正在按需初始化 Three.js 3D 分子模型…" />
                       <SkeletonLoad lines={2} />
                     </>
                   )}
@@ -409,7 +569,15 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
                     </span>
                   </div>
                   <div className="mol3d-spec">
-                    <span className="mol3d-spec-k">孤对电子</span>
+                    <span className="mol3d-spec-k">分子极性</span>
+                    <span id="mol3d-polarity" className="mol3d-spec-v">
+                      <span className={`mol3d-polarity-badge ${activeMol.isPolar ? 'is-polar' : 'is-nonpolar'}`}>
+                        {activeMol.polarity}
+                      </span>
+                    </span>
+                  </div>
+                  <div className="mol3d-spec is-wide">
+                    <span className="mol3d-spec-k">孤对电子 / 成键特点</span>
                     <span id="mol3d-lp" className="mol3d-spec-v">
                       <ChemText text={activeMol.lp} />
                     </span>
@@ -440,7 +608,7 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
                   </KeyPressButton>
                 </div>
                 <p className="mol3d-legend">
-                  球棍模型采用 CPK 元素配色（H 白、C 深灰、O 红、N 蓝、B 粉、F 浅绿、Cl 绿、P 橙、S 黄）；键长为示意比例，重点观察空间构型与键角关系。
+                  球棍模型采用 CPK 配色（H 白、C 深灰、O 红、N 蓝、F 浅绿、Cl 绿、S 黄、P 橙、B 粉、Be 黄绿、Co 玫红、Xe 天青）；蓝色键代表配位键，金色内环代表苯环离域大 π 键。
                 </p>
               </div>
             </TiltCard>

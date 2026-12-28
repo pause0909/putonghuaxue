@@ -4,6 +4,28 @@ export const MEMORY_STORAGE_KEY = 'putonghuaxue_fsrs_memory_v1';
 export const TOTAL_CONCEPT_RECALL_CARDS = 80; // 77 张概念卡共 80 道主动回忆题
 const DAILY_NEW_CAP = 12;
 
+export const DEFAULT_CUSTOM_MEMORY_CONFIG = {
+  chapterIds: [], // [] 表示全部章节
+  sectionIds: [], // [] 表示所选章节下的全部小节
+  scope: 'all', // 'all' | 'wrong' | 'unremembered'
+  order: 'random', // 'random' | 'sequential'
+  count: 10, // 10 | 20 | 'all'
+};
+
+export function normalizeCustomConfig(raw) {
+  if (!raw || typeof raw !== 'object') return { ...DEFAULT_CUSTOM_MEMORY_CONFIG };
+  const scope = ['all', 'wrong', 'unremembered'].includes(raw.scope) ? raw.scope : 'all';
+  const order = raw.order === 'sequential' ? 'sequential' : 'random';
+  const count = raw.count === 20 || raw.count === 'all' ? raw.count : 10;
+  return {
+    chapterIds: Array.isArray(raw.chapterIds) ? raw.chapterIds.filter((x) => typeof x === 'string') : [],
+    sectionIds: Array.isArray(raw.sectionIds) ? raw.sectionIds.filter((x) => typeof x === 'string') : [],
+    scope,
+    order,
+    count,
+  };
+}
+
 export function getLocalDateKey(now = Date.now()) {
   const d = new Date(now);
   const y = d.getFullYear();
@@ -18,8 +40,10 @@ function getYesterdayKey(now = Date.now()) {
 
 export function createDefaultMemoryState() {
   return {
-    records: {}, // { [cardId]: FSRSRecord }
+    records: {}, // { [cardId]: FSRSRecord } 仅用于今日 FSRS 调度
     wrongCards: {}, // { [cardId]: { cardId, kind:'wrong', chapterId, chapterTitle, sectionId, exerciseId, question, answer, mnemonic, addedAt } }
+    customConfig: { ...DEFAULT_CUSTOM_MEMORY_CONFIG }, // 自选记忆筛选配置（自动留存）
+    customRatings: {}, // { [cardId]: { lastRating: 1|2|3, updatedAt: number } } 与 FSRS 队列完全隔离
     streak: {
       count: 0,
       lastActiveDate: null,
@@ -43,6 +67,8 @@ export function loadMemoryState() {
       ...parsed,
       records: parsed.records && typeof parsed.records === 'object' ? parsed.records : {},
       wrongCards: parsed.wrongCards && typeof parsed.wrongCards === 'object' ? parsed.wrongCards : {},
+      customConfig: normalizeCustomConfig(parsed.customConfig),
+      customRatings: parsed.customRatings && typeof parsed.customRatings === 'object' ? parsed.customRatings : {},
       streak: parsed.streak && typeof parsed.streak === 'object' ? { ...base.streak, ...parsed.streak } : base.streak,
     };
   } catch {
@@ -257,4 +283,115 @@ export function buildTodayReviewQueue(memState, conceptCards, now = Date.now()) 
   const newLimit = Math.max(0, DAILY_NEW_CAP + (memState?.dailyNewBonus || 0) - reviewedToday);
 
   return [...dueWrong, ...dueConcept, ...newCards.slice(0, newLimit)];
+}
+
+/**
+ * 自动留存自选记忆配置（章节/小节/范围/顺序/数量）
+ */
+export function updateCustomMemoryConfig(memState, patchOrUpdater) {
+  const prevCfg = normalizeCustomConfig(memState?.customConfig);
+  const rawNext =
+    typeof patchOrUpdater === 'function' ? patchOrUpdater(prevCfg) : { ...prevCfg, ...patchOrUpdater };
+  const next = {
+    ...memState,
+    customConfig: normalizeCustomConfig(rawNext),
+  };
+  saveMemoryState(next);
+  return next;
+}
+
+/**
+ * 自选记忆自评（仅记录 customRatings 与连续学习天数，绝不修改 FSRS records 与今日复习队列）
+ */
+export function applyCustomMemoryRating(memState, cardId, rating, now = Date.now()) {
+  const today = getLocalDateKey(now);
+  const yesterday = getYesterdayKey(now);
+  const prevStreak = memState?.streak || { count: 0, lastActiveDate: null, activeDates: [] };
+  let nextCount = prevStreak.count || 0;
+  if (prevStreak.lastActiveDate === today) {
+    nextCount = Math.max(1, nextCount);
+  } else if (prevStreak.lastActiveDate === yesterday) {
+    nextCount = nextCount + 1;
+  } else {
+    nextCount = 1;
+  }
+  const activeDates = prevStreak.activeDates?.includes(today)
+    ? prevStreak.activeDates
+    : [...(prevStreak.activeDates || []).slice(-60), today];
+
+  const next = {
+    ...memState,
+    customRatings: {
+      ...(memState?.customRatings || {}),
+      [cardId]: { lastRating: rating, updatedAt: now },
+    },
+    streak: {
+      count: nextCount,
+      lastActiveDate: today,
+      activeDates,
+    },
+  };
+  saveMemoryState(next);
+  return next;
+}
+
+/**
+ * 判断卡片是否属于「没记住的（忘了/模糊）」
+ * 综合 FSRS 评分与自选记忆评分，取最近一次自评；兼容无 lastRating 的旧记录
+ */
+export function isCardUnremembered(memState, cardId) {
+  const fsrsRec = memState?.records?.[cardId];
+  const customRec = memState?.customRatings?.[cardId];
+
+  const fsrsTime = fsrsRec?.lastReviewedAt || 0;
+  const customTime = customRec?.updatedAt || 0;
+
+  if (customRec && customTime >= fsrsTime) {
+    return customRec.lastRating === 1 || customRec.lastRating === 2;
+  }
+  if (fsrsRec) {
+    if (fsrsRec.lastRating === 1 || fsrsRec.lastRating === 2) return true;
+    if (fsrsRec.lastRating === 3) return false;
+    // 兼容旧版未记录 lastRating 的 FSRS 历史数据
+    if ((fsrsRec.lapses || 0) > 0 || fsrsRec.state === 'learning') return true;
+  }
+  return false;
+}
+
+/**
+ * 汇总自选记忆可用卡片池（根据 scope / chapterIds / sectionIds 过滤）
+ */
+export function filterCustomMemoryCards(memState, conceptCards, config) {
+  const cfg = normalizeCustomConfig(config);
+  const wrongList = Object.values(memState?.wrongCards || {});
+  const allCards = [...wrongList, ...conceptCards];
+  const chSet = cfg.chapterIds.length ? new Set(cfg.chapterIds) : null;
+  const secSet = cfg.sectionIds.length ? new Set(cfg.sectionIds) : null;
+
+  return allCards.filter((card) => {
+    if (cfg.scope === 'wrong' && card.kind !== 'wrong') return false;
+    if (cfg.scope === 'unremembered' && !isCardUnremembered(memState, card.cardId)) return false;
+    if (chSet && !chSet.has(card.chapterId)) return false;
+    if (secSet && !secSet.has(card.sectionId)) return false;
+    return true;
+  });
+}
+
+/**
+ * 按顺序或随机抽选生成本次自选记忆牌堆
+ */
+export function drawCustomMemoryDeck(pool, config) {
+  const cfg = normalizeCustomConfig(config);
+  const list = [...pool];
+  if (cfg.order === 'random') {
+    for (let i = list.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = list[i];
+      list[i] = list[j];
+      list[j] = tmp;
+    }
+  }
+  if (cfg.count === 'all') return list;
+  const limit = Math.max(1, Number(cfg.count) || 10);
+  return list.slice(0, limit);
 }

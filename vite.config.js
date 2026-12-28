@@ -89,6 +89,7 @@ export default defineConfig({
           'teacher-data',
           'orbital-data',
           'hybrid-engine',
+          'mol3d-data',
         ];
         return deps.filter((d) => !blocked.some((name) => d.includes(name)));
       },
@@ -108,6 +109,7 @@ export default defineConfig({
           if (id.includes('/src/components/teacher/teacherFocusData') || id.includes('\\src\\components\\teacher\\teacherFocusData')) return 'teacher-data';
           if (id.includes('/src/components/orbital/orbitalData') || id.includes('\\src\\components\\orbital\\orbitalData')) return 'orbital-data';
           if (id.includes('/src/components/hybrid/hybridEngine') || id.includes('\\src\\components\\hybrid\\hybridEngine')) return 'hybrid-engine';
+          if (id.includes('/src/components/mol3d/molecules') || id.includes('\\src\\components\\mol3d\\molecules')) return 'mol3d-data';
           return undefined;
         },
       },
