@@ -321,7 +321,7 @@ export default function MemoryReviewView({
                         onClick={() => onJumpToConcept?.(currentCard.chapterId, currentCard.sectionId, currentCard.conceptId)}
                       >
                         <BookOpen size={13} strokeWidth={2} />
-                        <span>回到概念卡看动画</span>
+                        <span>回到概念卡看讲解</span>
                       </button>
                     )}
                     {currentCard.exerciseId && (

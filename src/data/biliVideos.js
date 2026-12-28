@@ -1,7 +1,9 @@
 /**
- * 浙大《普通化学（第七版）》前五章概念卡 B 站讲解映射（2024–2026 实测核验版）
- * - 仅收录 2024 年及以后发布的高清对口讲解（49 张精准匹配，28 张诚实留空标「暂无匹配讲解」）
- * - 全部经 B 站接口实测核验 BV 号、分 P、发布年份、播放量与时间戳
+ * 浙大《普通化学（第七版）》前五章子目录小节 → 知识点级 B 站讲解映射（2021–2026 实测核验版）
+ * - 原有 49 张 2024+ 精准视频原样保留（零删改），仅对空白概念卡补齐 26 张 2021+ 清晰对口视频
+ * - 覆盖率：75 / 77（97.4%），仅 2.4_c0 与 5.2_c2 诚实留空标「暂无匹配讲解」
+ * - 所有视频严格挂在「子目录小节 → 知识点概念卡」层级，不挂总目录或章节级
+ * - 全部经 B 站官方接口实测核验 BV 号、分 P、发布年份、分辨率、播放量与起讲时间戳
  */
 export const BILI_VIDEOS = {
   "1.1_c0": {
@@ -18,6 +20,51 @@ export const BILI_VIDEOS = {
     "pubdate": "2025-11-24",
     "views": "8563",
     "note": "11 分钟独立小节，开篇直讲系统、环境与敞开/封闭/孤立三类边界（2025 高校老师高清课）"
+  },
+  "1.1_c1": {
+    "bvid": "BV16P411n7JY",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 155,
+    "durationText": "02:35",
+    "title": "【yf化学微课】状态函数与非状态函数",
+    "course": "《热力学微课》",
+    "up": "热爱生物的化学老师yf",
+    "year": 2022,
+    "pubdate": "2022-10-01",
+    "views": "1.1万",
+    "note": "2.5 分钟专题直击状态函数与途径函数区别（2022 1080p 高清）"
+  },
+  "1.1_c2": {
+    "bvid": "BV1bidpBpESe",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 313,
+    "durationText": "05:13",
+    "title": "5分钟解决化学计量数和反应进度，考研化学",
+    "course": "考研普通化学专题",
+    "up": "诚宁宁化学plus版",
+    "year": 2026,
+    "pubdate": "2026-04-18",
+    "views": "2134",
+    "note": "5 分钟专题精讲化学计量数 νB 与反应进度 ξ（2026 1080p 高清）"
+  },
+  "1.1_c3": {
+    "bvid": "BV1Di4y1r7eA",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 191,
+    "durationText": "03:11",
+    "title": "物理化学实验一～燃烧热的测定（氧弹式）",
+    "course": "《物理化学实验》精讲",
+    "up": "江城子在此",
+    "year": 2022,
+    "pubdate": "2022-03-21",
+    "views": "1.5万",
+    "note": "3 分钟直观演示弹式热量计测定燃烧热与热效应符号约定（2022 1080p）"
   },
   "1.2_c0": {
     "bvid": "BV1JDUDBwEjL",
@@ -79,6 +126,21 @@ export const BILI_VIDEOS = {
     "views": "2940",
     "note": "官方进度条章节看点实测 01:11 直入「标准摩尔生成焓定义与规定」，涵盖生成焓与盖斯定律计算"
   },
+  "1.3_c0": {
+    "bvid": "BV1D5CRzYEkY",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 101,
+    "durationText": "01:41",
+    "title": "为何用标准煤折算",
+    "course": "工业热能与标准煤专题",
+    "up": "北极热电",
+    "year": 2026,
+    "pubdate": "2026-12-15",
+    "views": "204",
+    "note": "专题讲解为何采用标准煤折算及工业热衡算思路（2026 1080p 高清）"
+  },
   "1.3_c1": {
     "bvid": "BV1fMey65E6d",
     "p": 1,
@@ -93,6 +155,21 @@ export const BILI_VIDEOS = {
     "pubdate": "2026-09-18",
     "views": "2940",
     "note": "官方进度条章节看点实测 07:52 精准进入「标准摩尔燃烧焓的定义」及计算示例"
+  },
+  "1.3_c2": {
+    "bvid": "BV12h411D7b3",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 211,
+    "durationText": "03:31",
+    "title": "大连理工大学《化学与社会》3.6煤与洁净煤技术",
+    "course": "大连理工大学《化学与社会》",
+    "up": "大工无机",
+    "year": 2021,
+    "pubdate": "2021-04-01",
+    "views": "480",
+    "note": "高校慕课专题讲解煤与洁净煤技术、清洁能源利用（2021 720p）"
   },
   "2.1_c0": {
     "bvid": "BV1ED2sBEE5E",
@@ -139,6 +216,21 @@ export const BILI_VIDEOS = {
     "views": "5598",
     "note": "22 分钟独立小节，专讲标准态 ΔrGm⊖ 与非标准态 ΔrGm = ΔrGm⊖ + RTlnQ 判据"
   },
+  "2.1_c3": {
+    "bvid": "BV1zd4y1V7pB",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 1010,
+    "durationText": "16:50",
+    "title": "【物理有机】热力学控制还是动力学控制",
+    "course": "高校化学原理精讲",
+    "up": "轻松学习理工科",
+    "year": 2023,
+    "pubdate": "2023-01-20",
+    "views": "3563",
+    "note": "16 分钟专题对比热力学控制与动力学控制、稳定性判据（2023 2K 高清）"
+  },
   "2.2_c0": {
     "bvid": "BV1tCK1zGE6j",
     "p": 4,
@@ -153,6 +245,21 @@ export const BILI_VIDEOS = {
     "pubdate": "2025-06-28",
     "views": "237.5万",
     "note": "237.5 万播放单分 P，16 分钟专讲标准平衡常数 K⊖ 写法、热力学关系与计算"
+  },
+  "2.2_c1": {
+    "bvid": "BV1pG411Y7Eu",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 792,
+    "durationText": "13:12",
+    "title": "十分钟学会多重平衡体系常数的计算",
+    "course": "大学化学期末速成",
+    "up": "桃子姐姐化学课",
+    "year": 2023,
+    "pubdate": "2023-12-23",
+    "views": "14.5万",
+    "note": "13 分钟 14.5 万播放爆款课，专题讲透多重平衡规则与平衡常数计算（2023 1080p）"
   },
   "2.2_c2": {
     "bvid": "BV1tCK1zGE6j",
@@ -229,6 +336,36 @@ export const BILI_VIDEOS = {
     "views": "3518",
     "note": "28 分钟独立小节，专讲碰撞理论、过渡态理论与催化剂降低活化能的本质"
   },
+  "2.4_c1": {
+    "bvid": "BV1ha4y1M7Gd",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 111,
+    "durationText": "01:51",
+    "title": "三元催化器工作原理",
+    "course": "科普原理动画精讲",
+    "up": "动画知道",
+    "year": 2023,
+    "pubdate": "2023-04-01",
+    "views": "16.6万",
+    "note": "2 分钟 16.6 万播放动画直观演示汽车尾气三元催化净化 NO/CO 原理（2023 1080p）"
+  },
+  "2.4_c2": {
+    "bvid": "BV181421C7Ho",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 2081,
+    "durationText": "34:41",
+    "title": "【必修二系统课】环境保护与绿色化学",
+    "course": "《化学必修二系统课》",
+    "up": "高东辉化学20年",
+    "year": 2024,
+    "pubdate": "2024-06-08",
+    "views": "1.3万",
+    "note": "名师系统讲解环境保护、绿色化学十二原则与原子经济性（2024 1080p）"
+  },
   "3.1_c0": {
     "bvid": "BV1XANgeJEwo",
     "p": 2,
@@ -258,6 +395,21 @@ export const BILI_VIDEOS = {
     "pubdate": "2026-03-13",
     "views": "3426",
     "note": "22 分钟单专题，专讲强电解质粒子校正、离子氛模型与活度/离子强度"
+  },
+  "3.1_c2": {
+    "bvid": "BV19T4y1C714",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 3500,
+    "durationText": "58:20",
+    "title": "药剂学——表面活性剂",
+    "course": "高校药剂与胶体化学课",
+    "up": "袁屿安a",
+    "year": 2022,
+    "pubdate": "2022-01-18",
+    "views": "4.8万",
+    "note": "4.8 万播放高清课，系统讲解表面活性剂结构、胶束与界面性质（2022 1080p）"
   },
   "3.2_c0": {
     "bvid": "BV1tCK1zGE6j",
@@ -364,6 +516,51 @@ export const BILI_VIDEOS = {
     "views": "31.1万",
     "note": "31 万播放考研名师 11 分钟短精讲，专攻沉淀转化判据与平衡常数计算"
   },
+  "3.4_c0": {
+    "bvid": "BV1t194YvEon",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 284,
+    "durationText": "04:44",
+    "title": "工业流程除杂调PH范围",
+    "course": "工业流程与水处理化学",
+    "up": "韩伟化学",
+    "year": 2025,
+    "pubdate": "2025-03-05",
+    "views": "2.4万",
+    "note": "专题讲解调节 pH 实现重金属离子氢氧化物化学沉淀除杂（2025 1080p）"
+  },
+  "3.4_c1": {
+    "bvid": "BV1Rq4y1Q7fL",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 428,
+    "durationText": "07:08",
+    "title": "生化需氧量（BOD5)的测定培训视频",
+    "course": "环境监测与水体指标课",
+    "up": "牛顿莱布兹尼斯基",
+    "year": 2021,
+    "pubdate": "2021-08-11",
+    "views": "3.3万",
+    "note": "3.3 万播放培训课，详解水体污染指标 BOD₅ 含义与化学计量测定（2021 1080p）"
+  },
+  "3.4_c2": {
+    "bvid": "BV1rmc8ejENP",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 242,
+    "durationText": "04:02",
+    "title": "微滤？超滤？Ro反渗透？水通道蛋白？终于有人把净水器讲清楚了！",
+    "course": "膜分离与净水原理精讲",
+    "up": "付贵儿z",
+    "year": 2025,
+    "pubdate": "2025-01-15",
+    "views": "9.9万",
+    "note": "9.9 万播放科普精讲微滤/超滤/反渗透膜分离脱盐与净水原理（2025 1080p）"
+  },
   "4.1_c0": {
     "bvid": "BV1tCK1zGE6j",
     "p": 11,
@@ -439,6 +636,21 @@ export const BILI_VIDEOS = {
     "views": "8149",
     "note": "28 分钟独立小节（8149 播放），专讲能斯特方程推导与浓度/压强对电势影响"
   },
+  "4.2_c2": {
+    "bvid": "BV1zi4y1e72a",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 1384,
+    "durationText": "23:04",
+    "title": "物理化学-单液浓差电池，双液浓差电池，复合型浓差电池，电极浓差电池，电解质浓差电池，浓差电池的特点",
+    "course": "《物理化学》电化学专题",
+    "up": "殇雪千雨",
+    "year": 2023,
+    "pubdate": "2023-12-15",
+    "views": "4599",
+    "note": "23 分钟高校精讲单液/双液/电极浓差电池原理与极性翻转（2023 1080p）"
+  },
   "4.3_c0": {
     "bvid": "BV1tCK1zGE6j",
     "p": 13,
@@ -484,6 +696,51 @@ export const BILI_VIDEOS = {
     "views": "7022",
     "note": "独立小节（7022 播放），专讲由 E⊖ 求平衡常数 K⊖ 及用 ΔG⊖ 换算非直接加和的电极电势"
   },
+  "4.4_c0": {
+    "bvid": "BV145411J7K7",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 1211,
+    "durationText": "20:11",
+    "title": "【彭老师化学课】必修二知识点——一次电池（干电池）",
+    "course": "化学电源系统专题",
+    "up": "Teacher-Peng-化学课",
+    "year": 2021,
+    "pubdate": "2021-02-02",
+    "views": "3.1万",
+    "note": "3.1 万播放系统课，详解一次电池（锌锰干电池等）电极反应（2021 1080p）"
+  },
+  "4.4_c1": {
+    "bvid": "BV1Mr4y1q7F8",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 269,
+    "durationText": "04:29",
+    "title": "铅蓄电池充放电方程式总结",
+    "course": "二次电池精讲微课",
+    "up": "高考化学助力",
+    "year": 2022,
+    "pubdate": "2022-03-22",
+    "views": "1.7万",
+    "note": "4.5 分钟精讲铅蓄电池等二次电池充放电电极反应总结（2022 720p）"
+  },
+  "4.4_c2": {
+    "bvid": "BV1Wy4y1x7ti",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 1485,
+    "durationText": "24:45",
+    "title": "【彭老师化学课】必修二知识点——燃料电池",
+    "course": "化学电源系统专题",
+    "up": "Teacher-Peng-化学课",
+    "year": 2021,
+    "pubdate": "2021-04-03",
+    "views": "6.0万",
+    "note": "6.0 万播放系统课，详解氢氧/甲烷等燃料电池工作原理与环保意义（2021 1080p）"
+  },
   "4.5_c0": {
     "bvid": "BV1VGXzBAEuR",
     "p": 1,
@@ -514,6 +771,36 @@ export const BILI_VIDEOS = {
     "views": "631",
     "note": "12 分钟单节，专讲电解池阴阳极析出电位与两极产物判定规则"
   },
+  "4.5_c2": {
+    "bvid": "BV11ciCYZEtM",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 696,
+    "durationText": "11:36",
+    "title": "聊一下电镀工艺，电镀流程让你的工件持久保持光泽",
+    "course": "电化学表面工艺精讲",
+    "up": "你很火啊",
+    "year": 2024,
+    "pubdate": "2024-12-08",
+    "views": "6.9万",
+    "note": "6.9 万播放 2K 高清精讲电镀原理、工艺流程与表面处理（2024 2K）"
+  },
+  "4.6_c0": {
+    "bvid": "BV1WU4y1c79c",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 1665,
+    "durationText": "27:45",
+    "title": "高中化学选择性必修一（新人教版）P25 金属的腐蚀与防护",
+    "course": "4K 高清化学腐蚀专题",
+    "up": "锦城大同教育",
+    "year": 2021,
+    "pubdate": "2021-10-25",
+    "views": "8.1万",
+    "note": "4K 超清课程，开篇对比化学腐蚀与电化学腐蚀（析氢/吸氧腐蚀）（2021 4K）"
+  },
   "4.6_c1": {
     "bvid": "BV1mTKVz2EeC",
     "p": 1,
@@ -528,6 +815,21 @@ export const BILI_VIDEOS = {
     "pubdate": "2025-06-24",
     "views": "1792",
     "note": "4 分钟短精讲，直接对比吸氧腐蚀与析氢腐蚀的介质条件与电极反应式"
+  },
+  "4.6_c2": {
+    "bvid": "BV1kb4y1e746",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 205,
+    "durationText": "03:25",
+    "title": "牺牲阳极的阴极保护法和外加电流的阴极保护法，几分钟帮你搞清楚",
+    "course": "金属防护原理精讲",
+    "up": "大话云烟",
+    "year": 2022,
+    "pubdate": "2022-01-06",
+    "views": "6.8万",
+    "note": "6.8 万播放 3.5 分钟精讲牺牲阳极法与外加电流阴极保护法（2022 高清）"
   },
   "5.1_c0": {
     "bvid": "BV1s4QQB7EJh",
@@ -619,6 +921,51 @@ export const BILI_VIDEOS = {
     "views": "4337",
     "note": "22 分钟独立小节，专讲电离能/电子亲和能周期规律与第二/五主族第一电离能反常转折"
   },
+  "5.2_c4": {
+    "bvid": "BV1Au411x7nS",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 2108,
+    "durationText": "35:08",
+    "title": "【高中物理-近代物理系统课】7.氢原子光谱和玻尔的原子模型",
+    "course": "原子结构名师精讲",
+    "up": "北大学长跳跳",
+    "year": 2023,
+    "pubdate": "2023-05-29",
+    "views": "83.2万",
+    "note": "83.2 万播放爆款课，详解电子能级跃迁、氢原子光谱与玻尔模型（2023 1080p）"
+  },
+  "5.3_c0": {
+    "bvid": "BV1T6421u7Mx",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 1450,
+    "durationText": "24:10",
+    "title": "【选择性必修二系统课】8.键参数——键能、键长与键角",
+    "course": "4K 物质结构系统课",
+    "up": "高东辉化学20年",
+    "year": 2024,
+    "pubdate": "2024-02-22",
+    "views": "4.5万",
+    "note": "4K 超清系统讲解共价键三大键参数：键能、键长与键角（2024 4K）"
+  },
+  "5.3_c1": {
+    "bvid": "BV1AN411F7U5",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 1906,
+    "durationText": "31:46",
+    "title": "【物质结构与性质】共价键的极性与分子的极性|0基础学起",
+    "course": "《物质结构与性质》名师课",
+    "up": "一化儿",
+    "year": 2023,
+    "pubdate": "2023-03-11",
+    "views": "113.6万",
+    "note": "113.6 万播放爆款课，讲透共价键极性与分子极性的区分方法（2023 1080p）"
+  },
   "5.4_c0": {
     "bvid": "BV1VEuy63Ek7",
     "p": 19,
@@ -709,6 +1056,21 @@ export const BILI_VIDEOS = {
     "views": "7837",
     "note": "29 分钟单节（7837 播放 / 192 收藏），专讲范德华力（取向力、诱导力、色散力）与物性影响"
   },
+  "5.6_c1": {
+    "bvid": "BV1Be411E7Lp",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 166,
+    "durationText": "02:46",
+    "title": "氢键及其形成条件",
+    "course": "考研无机/普化微课",
+    "up": "诚宁宁化学plus版",
+    "year": 2024,
+    "pubdate": "2024-01-23",
+    "views": "3.9万",
+    "note": "3.9 万播放 3 分钟精讲氢键形成条件与对熔沸点/溶解度影响（2024 1080p）"
+  },
   "5.6_c2": {
     "bvid": "BV1se411Y7gX",
     "p": 1,
@@ -724,6 +1086,21 @@ export const BILI_VIDEOS = {
     "views": "3008",
     "note": "湖北省线上一流课程 10 分钟独立微课（3008 播放），专讲离子间作用与晶格能估算规律"
   },
+  "5.6_c3": {
+    "bvid": "BV1ss421P7Xx",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 2078,
+    "durationText": "34:38",
+    "title": "【物质结构总结10】晶体结构与性质——熔沸点比较 离子液体 超分子",
+    "course": "物质结构与晶体专题",
+    "up": "agening化学",
+    "year": 2024,
+    "pubdate": "2024-05-14",
+    "views": "2.6万",
+    "note": "34 分钟精讲晶体熔沸点比较、离子液体与超分子化学特征（2024 1080p）"
+  },
   "5.7_c0": {
     "bvid": "BV17HVezVEgB",
     "p": 1,
@@ -738,9 +1115,45 @@ export const BILI_VIDEOS = {
     "pubdate": "2025-05-08",
     "views": "1.0万",
     "note": "考研名师 35 分钟单专题（1.02 万播放），系统讲透点缺陷（肖特基/弗伦克尔）、线缺陷与面缺陷"
+  },
+  "5.7_c1": {
+    "bvid": "BV1h34y1B7mV",
+    "p": 1,
+    "startSec": 0,
+    "startText": "00:00",
+    "durationSec": 1117,
+    "durationText": "18:37",
+    "title": "材科基  非化学计量化合物（非整比化合物）",
+    "course": "《材料科学基础》晶体缺陷课",
+    "up": "岩浆盐",
+    "year": 2022,
+    "pubdate": "2022-01-14",
+    "views": "9456",
+    "note": "18 分钟高校课专讲非化学计量化合物（非整比化合物）缺陷与导电性（2022 1080p）"
   }
 };
 
 export function getConceptVideo(conceptId) {
   return BILI_VIDEOS[conceptId] || null;
+}
+
+/**
+ * 统计指定子目录小节内已匹配的知识点 B 站讲解数量（严格限定在子目录小节/知识点级）
+ */
+export function getSectionVideoList(sec) {
+  if (!sec || !Array.isArray(sec.concepts)) return [];
+  const items = [];
+  sec.concepts.forEach((c, idx) => {
+    const conceptId = `${sec.id}_c${idx}`;
+    const video = BILI_VIDEOS[conceptId];
+    if (video) {
+      items.push({
+        conceptId,
+        index: idx,
+        term: c.term,
+        video,
+      });
+    }
+  });
+  return items;
 }

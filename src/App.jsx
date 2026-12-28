@@ -17,6 +17,7 @@ import {
   Target,
 } from 'lucide-react';
 import { courseSummary, getCachedChapter, loadAllChapters, loadChapter } from './data/courseLoader';
+import { getSectionVideoList } from './data/biliVideos';
 import {
   clearStoredState,
   createDefaultState,
@@ -1302,6 +1303,7 @@ export default function App() {
                     const masteredCount = secExercises.filter(
                       (e) => getMastery(state, e.id) === 'mastered'
                     ).length;
+                    const secVideoCount = getSectionVideoList(sec).length;
                     const miniChapter = { ...chapter, tocSections: [sec], exercises: secExercises };
 
                     return (
@@ -1330,7 +1332,7 @@ export default function App() {
                                 {sec.code} <ChemText text={sec.title} />
                               </strong>
                               <small>
-                                {(sec.concepts || []).length} 核心概念（含动画） ·{' '}
+                                {(sec.concepts || []).length} 核心概念 · {secVideoCount} 节B站讲解 ·{' '}
                                 {(sec.formulas || []).length} 公式 · {secExercises.length}{' '}
                                 道课后习题（已吃透 {masteredCount}/{secExercises.length}）
                               </small>

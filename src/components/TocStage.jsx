@@ -9,13 +9,15 @@ import {
   EyeOff,
   FlaskConical,
   Layers,
+  Play,
   Sparkles,
   Target,
+  Tv,
 } from 'lucide-react';
 import { FollowButton, KeyPressButton, TiltCard } from './dawnui';
 import BiliConceptVideo from './BiliConceptVideo';
 import { getConceptExtra } from '../data/conceptExtras';
-import { getConceptVideo } from '../data/biliVideos';
+import { getConceptVideo, getSectionVideoList } from '../data/biliVideos';
 import { getMastery } from '../utils/storage';
 import { chemHtml as html, useKatexReady } from '../utils/katex';
 
@@ -44,6 +46,16 @@ export default function TocStage({
     setOpenVideoId(null);
   }, []);
 
+  const handleJumpSectionVideo = useCallback((conceptId) => {
+    setOpenVideoId(conceptId);
+    if (typeof document !== 'undefined') {
+      const el = document.getElementById(`concept-card-${conceptId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }, []);
+
   const toggleRecall = useCallback((recallId) => {
     setRevealedRecalls((prev) => ({
       ...prev,
@@ -60,6 +72,7 @@ export default function TocStage({
             .map((s) => `${s.code} ${s.title}（${s.page}）`)
             .join(' · ');
           const linked = sec.linkedExercises || [];
+          const sectionVideos = getSectionVideoList(sec);
 
           return (
             <TiltCard
@@ -101,6 +114,35 @@ export default function TocStage({
 
               {(sec.concepts || []).length > 0 && (
                 <>
+                  {sectionVideos.length > 0 && (
+                    <div className="section-bili-index" data-section-bili-index={sec.id}>
+                      <div className="section-bili-index-head">
+                        <Tv size={14} strokeWidth={2.2} />
+                        <span>
+                          {sec.code} 小节知识点 B 站讲解（{sectionVideos.length}/{sec.concepts.length} 节已配，点击直达）
+                        </span>
+                      </div>
+                      <div className="section-bili-pills">
+                        {sectionVideos.map((item) => (
+                          <button
+                            key={item.conceptId}
+                            type="button"
+                            className={`section-bili-pill ${openVideoId === item.conceptId ? 'is-active' : ''}`}
+                            data-section-bili-pill={item.conceptId}
+                            onClick={() => handleJumpSectionVideo(item.conceptId)}
+                          >
+                            <Play size={11} strokeWidth={2.4} fill="currentColor" />
+                            <span
+                              className="section-bili-pill-term"
+                              dangerouslySetInnerHTML={html(item.term)}
+                            />
+                            <span className="section-bili-pill-time">{item.video.durationText}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   <div className="note-section-label">
                     <BookOpen size={15} strokeWidth={2} />
                     <span>写题前必懂的核心概念（含口诀、B站名师讲解与即时回忆题）</span>
@@ -156,10 +198,11 @@ export default function TocStage({
                             </div>
                           )}
 
-                          {/* 3. B 站名师讲解（仅收录 2024+ 精准对口新课；无匹配则诚实标「暂无匹配讲解」） */}
+                          {/* 3. B 站名师讲解（挂在子目录小节 → 知识点级；原有 49 条保留 + 补全 26 条 2021+ 清晰视频） */}
                           {video ? (
                             <BiliConceptVideo
                               conceptId={conceptId}
+                              secCode={sec.code}
                               video={video}
                               isOpen={openVideoId === conceptId}
                               onOpen={handleOpenVideo}
@@ -168,7 +211,7 @@ export default function TocStage({
                           ) : (
                             <div className="bili-empty-box" data-bili-empty={conceptId}>
                               <span className="bili-badge is-muted">B站讲解</span>
-                              <span className="bili-empty-text">暂无匹配讲解（仅收录 2024 年后精准对口高清视频，不塞老视频凑数）</span>
+                              <span className="bili-empty-text">暂无匹配讲解（仅收录 2021 年后清晰对口视频，不塞模糊录屏凑数）</span>
                             </div>
                           )}
 

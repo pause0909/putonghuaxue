@@ -59,7 +59,7 @@ function getTouchDistance(t1, t2) {
  * - 微信内置浏览器嵌不了全屏时提供「去B站全屏看」直链跳转
  * - 自动留存观看至哪张卡、第几秒，下次打开自动续播
  */
-export default function BiliConceptVideo({ conceptId, video, isOpen, onOpen, onClose }) {
+export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, onOpen, onClose }) {
   const isWeChat = useMemo(() => isWeChatBrowser(), []);
   const saved = useMemo(() => getVideoProgress(conceptId), [conceptId, isOpen]);
 
@@ -493,6 +493,9 @@ export default function BiliConceptVideo({ conceptId, video, isOpen, onOpen, onC
             <Tv size={12} strokeWidth={2.3} />
             <span>B站讲解</span>
           </span>
+          {secCode && (
+            <span className="bili-meta-pill">{secCode} 小节</span>
+          )}
           <span className="bili-meta-pill">
             {video.bvid}{video.p > 1 ? ` · P${video.p}` : ''}
           </span>
