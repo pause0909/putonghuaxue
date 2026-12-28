@@ -607,6 +607,8 @@
   color: var(--ink-1);
   background: var(--glass-2);
   border: 1px solid var(--border-med);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .tf-pager-btn.is-primary {
@@ -672,7 +674,15 @@ html[data-theme="light"] .tf-check-explain.is-err {
     padding: 14px;
   }
   .tf-pager-btn {
-    padding: 9px 12px;
+    padding: 9px 11px;
+    gap: 3px;
     font-size: 13px;
+  }
+  .tf-pager-center {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .tf-pager-center small {
+    display: none;
   }
 }

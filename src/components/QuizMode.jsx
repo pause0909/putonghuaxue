@@ -57,6 +57,7 @@ function buildAllQuestions(courseData) {
             sectionId: ex.sectionIds?.[0] || ch.tocSections?.[0]?.id || null,
             exerciseId: ex.id,
             sourceLabel: `${ex.label || `第 ${ex.num} 题`} ${sub.sub}`,
+            sourceHtml: `${ex.label || `第 ${ex.num} 题`} ${sub.sub}`,
             prompt: sub.text,
             options: opts,
             correctKey: normalizeChoice(sub.answer),
@@ -80,6 +81,7 @@ function buildAllQuestions(courseData) {
             sectionId: ex.sectionIds?.[0] || ch.tocSections?.[0]?.id || null,
             exerciseId: null,
             sourceLabel: `${stripChemToPlain(ex.title)} · ${stripChemToPlain(st.stepTitle)}`,
+            sourceHtml: `${ex.title} · ${st.stepTitle}`,
             prompt: st.prompt,
             options: st.options.map((o, i) => ({
               key: String(i),
@@ -568,9 +570,17 @@ export default function QuizMode({
             <div className="subitems-list" style={{ marginTop: 18 }}>
               {wrongItems.map(({ q, i }) => (
                 <div key={q.id} className="subitem-box">
-                  <div className="meta-chip" style={{ marginBottom: 8 }}>
-                    第 {i + 1} 题 · {q.chapterTitle} · {q.sourceLabel}
+                  <div className="quiz-card-meta" style={{ marginBottom: 6 }}>
+                    <span className="meta-chip">第 {i + 1} 题</span>
+                    <span className="meta-chip">{q.chapterTitle}</span>
                   </div>
+                  {(q.sourceHtml || q.sourceLabel) && (
+                    <p
+                      className="quiz-source-desc"
+                      style={{ marginBottom: 8 }}
+                      dangerouslySetInnerHTML={html(q.sourceHtml || q.sourceLabel)}
+                    />
+                  )}
                   <div className="subitem-text" dangerouslySetInnerHTML={html(q.prompt)} />
                   <div className="subitem-explain is-wrong">
                     <strong>正确答案：</strong>
@@ -594,18 +604,31 @@ export default function QuizMode({
     ratio: pickedMap[i] !== undefined ? 1 : i === currentIdx ? 0.35 : 0,
   }));
 
+  const explainText =
+    currentQ && !isCurrentRight && typeof currentQ.explain === 'string'
+      ? currentQ.explain.replace(/^\s*(正确|回答正确|答对了)[！!：:\s]*/, '')
+      : currentQ?.explain || '';
+
   return (
-    <div className="quiz-shell rb-page-enter">
-      {/* Top sticky progress bar: 来源章节 + 第几题/共几题 + 实时得分 */}
+    <div className="quiz-shell quiz-playing-shell rb-page-enter">
+      {/* 顶部进度区（普通文档流，不悬浮压字）：第1行标签+题号，第2行得分统计，第3行进度点独占一行 */}
       <div className="quiz-score-bar glass-card quiz-top-bar">
         <div className="quiz-top-source-row">
-          <span className="quiz-top-chapter-pill">
-            {currentQ?.chapterTitle || '全章节混合'}
-          </span>
+          <div className="quiz-top-tags">
+            <span className="quiz-top-chapter-pill">
+              {currentQ?.chapterTitle || '全章节混合'}
+            </span>
+            {currentQ?.qType && (
+              <span className="quiz-top-type-pill">
+                {TYPE_LABEL_MAP[currentQ.qType] || '客观题'}
+              </span>
+            )}
+          </div>
           <span className="quiz-top-counter">
-            第 {currentIdx + 1} 题 / 共 {total} 题
+            第 {currentIdx + 1} / {total} 题
           </span>
         </div>
+
         <div className="quiz-score-metrics">
           <div className="quiz-metric is-ok">
             <span>答对</span>
@@ -626,7 +649,8 @@ export default function QuizMode({
             </strong>
           </div>
         </div>
-        <div className="quiz-track-wrap">
+
+        <div className="quiz-track-wrap" aria-label="刷题进度点">
           <ChapterBar
             segments={questionSegments}
             onSelectSegment={(_, idx) => setCurrentIdx(idx)}
@@ -641,11 +665,12 @@ export default function QuizMode({
           tiltStrength={2}
           glareColor="rgba(129, 140, 248, 0.14)"
         >
-          <div className="quiz-card-meta">
-            <span className="meta-chip">{currentQ.chapterTitle}</span>
-            <span className="meta-chip">{TYPE_LABEL_MAP[currentQ.qType] || '客观题'}</span>
-            <span className="meta-chip">{currentQ.sourceLabel}</span>
-          </div>
+          {(currentQ.sourceHtml || currentQ.sourceLabel) && (
+            <p
+              className="quiz-source-desc"
+              dangerouslySetInnerHTML={html(currentQ.sourceHtml || currentQ.sourceLabel)}
+            />
+          )}
 
           <div className="quiz-single-prompt" dangerouslySetInnerHTML={html(currentQ.prompt)} />
 
@@ -680,7 +705,7 @@ export default function QuizMode({
                 {isCurrentRight ? '答对了' : '答错了（已自动加入记忆复习队列）· 正确答案：'}
                 {!isCurrentRight && <span dangerouslySetInnerHTML={html(currentQ.rawAnswer)} />}
               </strong>
-              <div style={{ marginTop: 4 }} dangerouslySetInnerHTML={html(currentQ.explain)} />
+              <div style={{ marginTop: 6 }} dangerouslySetInnerHTML={html(explainText)} />
               {currentQ.formulaUsed && (
                 <span className="step-formula-pill">
                   核心公式：<span dangerouslySetInnerHTML={html(currentQ.formulaUsed)} />

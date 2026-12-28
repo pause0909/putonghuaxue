@@ -775,9 +775,9 @@ html[data-theme="light"] .home-eyebrow {
 
 /* ---------- 5. TopNav & BottomNav ---------- */
 html[data-theme="light"] .minimal-topbar {
-  background: rgba(250, 248, 243, 0.90);
+  background: #FAF8F3;
   border-bottom: 1px solid #E8E0D5;
-  box-shadow: 0 1px 0 rgba(31, 30, 29, 0.02);
+  box-shadow: 0 1px 0 rgba(31, 30, 29, 0.04);
 }
 
 html[data-theme="light"] .minimal-brand-dot {
@@ -811,9 +811,9 @@ html[data-theme="light"] .minimal-search-trigger:hover {
 }
 
 html[data-theme="light"] .mobile-bottom-nav {
-  background: rgba(255, 255, 255, 0.94);
+  background: #FFFFFF;
   border-top: 1px solid #E8E0D5;
-  box-shadow: 0 -4px 18px rgba(31, 30, 29, 0.04);
+  box-shadow: 0 -4px 18px rgba(31, 30, 29, 0.06);
 }
 
 html[data-theme="light"] .bnav-item {
@@ -1513,6 +1513,18 @@ html[data-theme="light"] .quiz-top-chapter-pill {
   background: rgba(217, 119, 87, 0.10);
   border-color: rgba(217, 119, 87, 0.30);
   color: var(--accent-text-hi);
+}
+
+html[data-theme="light"] .quiz-top-type-pill {
+  background: var(--claude-paper-2);
+  border-color: #E8E0D5;
+  color: var(--ink-2);
+}
+
+html[data-theme="light"] .quiz-source-desc {
+  background: var(--claude-paper);
+  border-left-color: var(--accent-solid);
+  color: var(--ink-2);
 }
 
 html[data-theme="light"] .quiz-trophy-badge {

@@ -763,14 +763,12 @@
 }
 
 .quiz-top-bar {
-  position: sticky;
-  top: 72px;
-  z-index: 20;
+  position: static;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 10px;
-  padding: 14px 18px;
+  padding: 14px 16px;
 }
 
 .quiz-top-bar .quiz-score-metrics {
@@ -783,6 +781,11 @@
   flex: none;
   width: 100%;
   min-width: 0;
+  padding-top: 2px;
+}
+
+.quiz-top-bar .dawn-chapbar {
+  padding: 6px 0 4px;
 }
 
 .quiz-top-source-row {
@@ -794,30 +797,57 @@
   width: 100%;
 }
 
+.quiz-top-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
 .quiz-top-chapter-pill {
   display: inline-flex;
   align-items: center;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--accent-text-hi);
   background: var(--surface-chip);
   border: 1px solid rgba(129, 140, 248, 0.4);
   max-width: 100%;
+  line-height: 1.35;
+}
+
+.quiz-top-type-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--glass-2);
+  border: 1px solid var(--border-subtle);
+  line-height: 1.35;
 }
 
 .quiz-top-counter {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--ink-1);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .quiz-single-card {
-  padding: 26px 28px;
+  padding: 24px 26px;
+}
+
+.quiz-single-card > .dawn-tilt-content {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .quiz-card-meta {
@@ -826,8 +856,28 @@
   gap: 8px;
 }
 
+/* 母题 / 题目来源说明：正常左对齐段落，绝不塞进圆角胶囊 */
+.quiz-source-desc {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border-left: 3px solid var(--accent-indigo);
+  background: var(--surface-subtle);
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.65;
+  text-align: left;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.quiz-source-desc .katex {
+  font-size: 0.98em;
+}
+
 .quiz-single-prompt {
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 700;
   color: var(--ink-1);
   line-height: 1.75;
@@ -835,7 +885,7 @@
 
 .quiz-single-options {
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 
 .quiz-single-opt {
@@ -848,8 +898,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  padding-top: 10px;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -905,11 +956,18 @@
   .quiz-setup-card,
   .quiz-single-card,
   .chapter-hero-compact {
-    padding: 18px 16px;
+    padding: 16px 14px;
+  }
+
+  .quiz-single-prompt {
+    font-size: 15.5px;
+    line-height: 1.75;
   }
 
   .quiz-top-bar {
-    top: 104px;
+    position: static;
+    top: auto;
+    padding: 12px 14px;
   }
 }
 

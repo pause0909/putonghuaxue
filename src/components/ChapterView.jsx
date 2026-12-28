@@ -172,12 +172,12 @@ export default function ChapterView({
                       tabs={[
                         {
                           id: 'notes',
-                          label: '概念与 B 站讲解批注',
+                          label: '概念与B站讲解',
                           icon: <BookOpen size={14} strokeWidth={2} />,
                         },
                         {
                           id: 'exercises',
-                          label: `本节习题与解析 (${secExercises.length})`,
+                          label: `本节习题 (${secExercises.length})`,
                           icon: <Target size={14} strokeWidth={2} />,
                         },
                       ]}

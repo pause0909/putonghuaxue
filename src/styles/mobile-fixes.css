@@ -59,10 +59,10 @@ html[data-search-active="1"] [data-anim-type] * {
     -webkit-backdrop-filter: none !important;
   }
   .minimal-topbar {
-    background: rgba(7, 11, 26, 0.96);
+    background: #070b1a;
   }
   .mobile-bottom-nav {
-    background: rgba(7, 11, 26, 0.98);
+    background: #070b1a;
   }
 }
 
@@ -170,15 +170,13 @@ html[data-search-active="1"] [data-anim-type] * {
   color: var(--accent-text-2);
 }
 
-/* 4. 极简顶栏（仅保留标题 + 搜索图标） */
+/* 4. 极简顶栏（实底不透字，仅保留标题 + 搜索图标） */
 .minimal-topbar {
   position: sticky;
   top: 0;
   z-index: 900;
   height: var(--topbar-h);
-  background: rgba(7, 11, 26, 0.9);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: #070b1a;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -288,11 +286,11 @@ html[data-search-active="1"] [data-anim-type] * {
   }
 }
 
-/* 5. 主体内容留出底部导航与悬浮球安全空间 */
+/* 5. 主体内容留出底部导航与悬浮球充足安全空间（滚到底页脚和按钮均高于悬浮球） */
 .layered-main {
   max-width: 1040px;
   margin: 0 auto;
-  padding: 16px 14px calc(var(--bottom-nav-h) + 84px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: 16px 14px calc(var(--bottom-nav-h) + 128px + env(safe-area-inset-bottom, 0px)) !important;
 }
 
 /* 6. 总览四块统一布局（每块间距严格 16px） */
@@ -626,17 +624,16 @@ html[data-search-active="1"] [data-anim-type] * {
   }
 }
 
-/* 7. 底部固定四键导航栏（总览 / 章节 / 记忆 / 工具） */
+/* 7. 底部固定五键导航栏（实底不透字） */
 .mobile-bottom-nav {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 950;
-  background: rgba(7, 11, 26, 0.94);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: #070b1a;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 -6px 20px rgba(2, 6, 23, 0.45);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -682,19 +679,19 @@ html[data-search-active="1"] [data-anim-type] * {
 
 .bnav-badge {
   position: absolute;
-  top: -5px;
-  right: -12px;
-  min-width: 16px;
-  height: 16px;
+  top: -6px;
+  right: -14px;
+  min-width: 15px;
+  height: 15px;
   padding: 0 4px;
   border-radius: 999px;
   background: var(--accent-badge-bg);
   color: var(--ink-on-accent);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 800;
-  line-height: 16px;
+  line-height: 15px;
   text-align: center;
-  box-shadow: 0 0 0 2px rgba(7, 11, 26, 0.96);
+  box-shadow: 0 0 0 2px #070b1a;
 }
 
 .bnav-label {
@@ -989,19 +986,31 @@ html[data-search-active="1"] [data-anim-type] * {
 
 @media (max-width: 640px) {
   .calc-fab-wrap {
-    right: 10px !important;
-    bottom: calc(var(--bottom-nav-h) + 10px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 8px !important;
+    bottom: calc(var(--bottom-nav-h) + 8px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   .calc-fab {
-    width: 46px !important;
-    height: 46px !important;
-    border-radius: 15px !important;
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 14px !important;
   }
 
+  .calc-fab-kbd {
+    display: none !important;
+  }
+
+  /* 移动端回到顶部移至左下角，避免与右下角悬浮计算器垂直堆叠挡住内容 */
   .dawn-btt {
-    right: 12px !important;
-    bottom: calc(var(--bottom-nav-h) + 64px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 10px !important;
+    right: auto !important;
+    bottom: calc(var(--bottom-nav-h) + 8px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* 页脚与底部按钮留出右侧避让，避免撞到悬浮球 */
+  .pt-footer-credit {
+    padding-bottom: 10px;
+    line-height: 1.65;
   }
 
   .calc-float-panel {
@@ -1288,25 +1297,95 @@ html[data-search-active="1"] [data-anim-type] * {
 .step-options {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
   min-width: 0;
 }
 
+/* 触摸屏隐藏进度条 hover 浮窗，防止压住上方分数 */
+@media (hover: none) {
+  .dawn-chapbar-tip {
+    display: none !important;
+  }
+}
+
+/* 概念卡目录批注改为正常圆角段落框，不再挤成细长胶囊 */
+.toc-note-card .toc-card-note-tag {
+  display: block;
+  border-radius: 10px !important;
+  padding: 7px 11px !important;
+  line-height: 1.55 !important;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* 360px ~ 480px 窄屏横向 Tab / 切章条零裁切适配 */
+@media (max-width: 480px) {
+  .chapter-switcher-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+
+  .chapter-switch-pill {
+    width: 100%;
+    min-width: 0;
+    padding: 7px 2px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .acc-inner-tabs .dawn-etabs,
+  .memory-hero-card .dawn-etabs {
+    display: flex;
+    width: 100%;
+    overflow-x: visible;
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .acc-inner-tabs .dawn-etab-btn,
+  .memory-hero-card .dawn-etab-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 7px 6px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .acc-inner-tabs .dawn-etab-btn svg,
+  .memory-hero-card .dawn-etab-btn svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+  }
+}
+
 @media (max-width: 400px) {
+  .memory-hero-card .dawn-etab-btn svg {
+    display: none;
+  }
+
+  .memory-hero-card .dawn-etab-btn {
+    padding: 7px 4px;
+    font-size: 12px;
+  }
   .layered-main {
-    padding-left: 10px !important;
-    padding-right: 10px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
   }
 
   .dawn-qopt {
-    padding: 11px 12px;
-    font-size: 13.5px;
-    gap: 8px;
+    padding: 12px 13px;
+    font-size: 14px;
+    gap: 10px;
   }
 
   .dawn-qopt-text .katex {
-    font-size: 0.86em;
+    font-size: 0.95em;
   }
 
   .quiz-single-card,
@@ -1314,11 +1393,11 @@ html[data-search-active="1"] [data-anim-type] * {
   .ex-card,
   .toc-note-card,
   .home-continue-card {
-    padding: 14px 12px !important;
+    padding: 16px 14px !important;
   }
 
   .quiz-score-metrics {
-    gap: 8px;
+    gap: 12px;
   }
 
   .dawn-acc-trigger {

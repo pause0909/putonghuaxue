@@ -242,7 +242,7 @@ export default function TeacherFocusView({
         {!chartCollapsed && (
           <div className="tf-score-chart" id="teacherScoreChart" role="region" aria-label="七大板块命题分值版图">
             <div className="tf-chart-head">
-              <span>七大板块按命题分值排序（点击条形直达该板块卡片）</span>
+              <span>七大板块按命题分值排序（点击直达对应卡片）</span>
               <span className="tf-chart-note">热力学 + 电化学为双核心</span>
             </div>
             <div className="tf-chart-rows">
