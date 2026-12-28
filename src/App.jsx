@@ -1,14 +1,18 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
+  Award,
   Brain,
   Calculator,
+  Compass,
   Database,
   GraduationCap,
   Layers,
   Play,
+  Sparkles,
 } from 'lucide-react';
 import { courseSummary, getCachedChapter, loadAllChapters, loadChapter } from './data/courseLoader';
+import { TEACHER_SECTORS, TEACHER_TOTAL_PAGES } from './components/teacher/teacherSectors';
 import {
   clearStoredState,
   createDefaultState,
@@ -47,10 +51,13 @@ import {
 import TopNav from './components/TopNav';
 import BottomNav from './components/BottomNav';
 import CalculatorLauncher from './components/tools/CalculatorLauncher';
-import { stripChemToPlain } from './utils/katex';
+import { stripChemToPlain } from './utils/plainChem';
 
 // 所有非首屏页面、搜索、抽屉、工具与启动动画全部按需懒加载，保证手机微信首屏秒开
 const SplashIntro = lazy(() => import('./components/SplashIntro'));
+const TeacherFocusView = lazy(() => import('./components/teacher/TeacherFocusView'));
+const OrbitalLabView = lazy(() => import('./components/orbital/OrbitalLabView'));
+const HybridPredictorView = lazy(() => import('./components/hybrid/HybridPredictorView'));
 const ChapterView = lazy(() => import('./components/ChapterView'));
 const Mol3DLab = lazy(() => import('./components/mol3d/Mol3DLab'));
 const QuizMode = lazy(() => import('./components/QuizMode'));
@@ -135,6 +142,16 @@ function describeLastStudy(state, summaryList) {
   if (ls.view === 'tools') {
     return { title: '学习工具箱', detail: '继续使用附录速查、计算器与 3D 实验工具' };
   }
+  if (ls.view === 'teacher') {
+    const idx = (state.teacherState?.activeIdx || 0) + 1;
+    return { title: `老师复习重点 · 第 ${idx} 张`, detail: '继续按命题分值逐页精讲与易错辨析' };
+  }
+  if (ls.view === 'orbital3d') {
+    return { title: '3D 电子云交互实验室', detail: '继续探索 s/p/d 电子云、量子数与杂化拼合动画' };
+  }
+  if (ls.view === 'hybrid') {
+    return { title: '杂化轨道速判器', detail: '继续分步判定分子杂化类型与空间构型' };
+  }
   return null;
 }
 
@@ -155,6 +172,7 @@ export default function App() {
   const [searchMounted, setSearchMounted] = useState(false);
   const [splashNeeded] = useState(() => shouldMountSplash());
   const [focusAppendixId, setFocusAppendixId] = useState(null);
+  const [orbitalInit, setOrbitalInit] = useState({ tab: 'cloud', hybridId: 'sp3' });
   const [theme, setTheme] = useState(() => loadSavedTheme());
 
   useEffect(() => {
@@ -477,6 +495,28 @@ export default function App() {
     setState((prev) => {
       if (JSON.stringify(prev.quizSession) === JSON.stringify(nextSession)) return prev;
       return { ...prev, quizSession: nextSession };
+    });
+  }, []);
+
+  const handleUpdateTeacherState = useCallback((patch) => {
+    setState((prev) => {
+      const cur = prev.teacherState || {
+        sector: 'all',
+        sort: 'score',
+        activeIdx: 0,
+        mastered: {},
+        tfAnswers: {},
+      };
+      const next = typeof patch === 'function' ? patch(cur) : { ...cur, ...patch };
+      return { ...prev, teacherState: next };
+    });
+  }, []);
+
+  const handlePushHybridHistory = useCallback((formula) => {
+    setState((prev) => {
+      const list = Array.isArray(prev.hybridHistory) ? prev.hybridHistory : [];
+      const next = [formula, ...list.filter((x) => x.toLowerCase() !== formula.toLowerCase())].slice(0, 12);
+      return { ...prev, hybridHistory: next };
     });
   }, []);
 
@@ -932,6 +972,9 @@ export default function App() {
 
   const topBarMeta = useMemo(() => {
     if (view === 'home') return { title: '普通化学', subtitle: '前五章精讲' };
+    if (view === 'teacher') return { title: '老师复习重点', subtitle: '30 页分值版图' };
+    if (view === 'orbital3d') return { title: '电子云交互实验室', subtitle: 'Three.js 3D' };
+    if (view === 'hybrid') return { title: '杂化轨道速判器', subtitle: '分步推演' };
     if (view === 'chapter') {
       return {
         title: chapterSummary.title,
@@ -950,16 +993,20 @@ export default function App() {
   const activeBottomTab =
     view === 'home'
       ? 'home'
-      : view === 'chapter'
-        ? 'chapter'
-        : view === 'memory'
-          ? 'memory'
-          : 'tools';
+      : view === 'teacher'
+        ? 'teacher'
+        : view === 'chapter'
+          ? 'chapter'
+          : view === 'memory'
+            ? 'memory'
+            : 'tools';
 
   const handleBottomNavSelect = useCallback(
     (tabId) => {
       if (tabId === 'home') {
         jumpHome();
+      } else if (tabId === 'teacher') {
+        navigateTo('teacher');
       } else if (tabId === 'chapter') {
         navigateTo('chapter', { chapterId: state.chapterId || courseSummary[0]?.id });
       } else if (tabId === 'memory') {
@@ -969,6 +1016,11 @@ export default function App() {
       }
     },
     [jumpHome, navigateTo, state.chapterId]
+  );
+
+  const teacherMasteredCount = useMemo(
+    () => Object.values(state.teacherState?.mastered || {}).filter(Boolean).length,
+    [state.teacherState]
   );
 
   return (
@@ -1046,6 +1098,89 @@ export default function App() {
                     <Play size={14} strokeWidth={2.3} />
                     <span>{lastStudyInfo ? '继续学习' : '开始第 1 章'}</span>
                   </KeyPressButton>
+                </div>
+              </section>
+
+              {/* 块 1.5：老师重点 · 命题分值版图条形图入口（轻量元数据，30 页详卡按需懒加载） */}
+              <section id="homeBlockTeacher" className="home-block">
+                <div className="home-block-head">
+                  <h2 className="t-h2">老师重点 · 命题分值版图</h2>
+                  <button
+                    type="button"
+                    id="entryTeacherFocus"
+                    className="home-more-link"
+                    onClick={() => navigateTo('teacher')}
+                  >
+                    <span>进入 30 页精讲</span>
+                    <ArrowRight size={13} />
+                  </button>
+                </div>
+                <div className="u-card home-teacher-card" id="homeTeacherScoreCard">
+                  <div className="home-teacher-head">
+                    <div className="home-teacher-head-left">
+                      <span className="tool-icon-badge is-terracotta" aria-hidden="true">
+                        <Award size={19} strokeWidth={2.1} />
+                      </span>
+                      <div>
+                        <h3 className="t-h3">七大板块按分值排序（热电双核心）</h3>
+                        <p className="t-body-sm">
+                          点任意板块直达对应 PDF 重点卡 · 已掌握{' '}
+                          <strong className="num-tab">
+                            {teacherMasteredCount}/{TEACHER_TOTAL_PAGES}
+                          </strong>{' '}
+                          页
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      id="btnOpenTeacherFocus"
+                      className="u-pill-badge is-accent"
+                      onClick={() => navigateTo('teacher')}
+                    >
+                      <span>逐页刷重点</span>
+                      <ArrowRight size={12} />
+                    </button>
+                  </div>
+
+                  <div className="home-score-bars" role="list" aria-label="七大板块命题分值条形图">
+                    {TEACHER_SECTORS.map((sec) => {
+                      const barColors = {
+                        indigo: 'linear-gradient(90deg, #4f46e5, #818cf8)',
+                        violet: 'linear-gradient(90deg, #7c3aed, #a78bfa)',
+                        rose: 'linear-gradient(90deg, #e11d48, #fb7185)',
+                        cyan: 'linear-gradient(90deg, #0284c7, #38bdf8)',
+                        amber: 'linear-gradient(90deg, #d97706, #fbbf24)',
+                        emerald: 'linear-gradient(90deg, #059669, #34d399)',
+                        pink: 'linear-gradient(90deg, #db2777, #f472b6)',
+                      };
+                      return (
+                        <button
+                          key={sec.id}
+                          type="button"
+                          role="listitem"
+                          className="home-score-row"
+                          onClick={() => {
+                            handleUpdateTeacherState({ sector: sec.id, activeIdx: 0 });
+                            navigateTo('teacher');
+                          }}
+                        >
+                          <span className="home-score-name">{sec.name}</span>
+                          <span className="home-score-track" aria-hidden="true">
+                            <span
+                              className="home-score-fill"
+                              style={{
+                                display: 'block',
+                                width: `${sec.barPercent}%`,
+                                background: barColors[sec.colorKey] || barColors.indigo,
+                              }}
+                            />
+                          </span>
+                          <span className="home-score-tier">{sec.tier.slice(0, 2)}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </section>
 
@@ -1153,6 +1288,41 @@ export default function App() {
                 <div className="home-tools-grid">
                   <button
                     type="button"
+                    id="entryOrbitalLab"
+                    className="u-card u-card-interactive home-tool-card"
+                    onClick={() => {
+                      setOrbitalInit({ tab: 'cloud', hybridId: 'sp3' });
+                      navigateTo('orbital3d');
+                    }}
+                  >
+                    <div className="tool-hub-top">
+                      <span className="tool-icon-badge is-indigo" aria-hidden="true">
+                        <Sparkles size={19} strokeWidth={2.1} />
+                      </span>
+                      <span className="u-pill-badge">Three.js 3D</span>
+                    </div>
+                    <h3 className="t-h3">电子云交互实验室</h3>
+                    <p className="t-body-sm">s/p/d 轨道与节面、四量子数联动、杂化拼合与 σ/π 键</p>
+                  </button>
+
+                  <button
+                    type="button"
+                    id="entryHybridPredictor"
+                    className="u-card u-card-interactive home-tool-card"
+                    onClick={() => navigateTo('hybrid')}
+                  >
+                    <div className="tool-hub-top">
+                      <span className="tool-icon-badge is-violet" aria-hidden="true">
+                        <Compass size={19} strokeWidth={2.1} />
+                      </span>
+                      <ArrowRight size={16} className="tool-arrow" />
+                    </div>
+                    <h3 className="t-h3">杂化速判器</h3>
+                    <p className="t-body-sm">输入 CO₂/SO₂/NH₃ 等分步算出孤对、杂化与构型</p>
+                  </button>
+
+                  <button
+                    type="button"
                     id="entryAppendixSearch"
                     className="u-card u-card-interactive home-tool-card"
                     onClick={() => navigateTo('appendix')}
@@ -1184,6 +1354,60 @@ export default function App() {
                   </button>
                 </div>
               </section>
+            </div>
+          )}
+
+          {/* ========== VIEW 1.5: TEACHER FOCUS (30-PAGE PDF ALIGNED, LAZY) ========== */}
+          {view === 'teacher' && (
+            <div className="layered-page" key="view-teacher">
+              <Suspense fallback={<ViewFallback text="正在按需加载老师 30 页重点精讲…" />}>
+                <TeacherFocusView
+                  teacherState={state.teacherState}
+                  onUpdateTeacher={handleUpdateTeacherState}
+                  onJumpExercise={(cid, secId, exId) =>
+                    navigateTo('chapter', {
+                      chapterId: cid,
+                      expandKey: secId,
+                      secTab: 'exercises',
+                      scrollTargetId: `ex-card-${exId}`,
+                    })
+                  }
+                  onOpenOrbitalLab={() => {
+                    setOrbitalInit({ tab: 'cloud', hybridId: 'sp3' });
+                    navigateTo('orbital3d');
+                  }}
+                  onOpenHybridPredictor={() => navigateTo('hybrid')}
+                  onOpenAppendix={() => navigateTo('appendix')}
+                />
+              </Suspense>
+            </div>
+          )}
+
+          {/* ========== VIEW 1.6: 3D ORBITAL ELECTRONIC CLOUD LAB (LAZY Three.js) ========== */}
+          {view === 'orbital3d' && (
+            <div className="layered-page" key="view-orbital3d">
+              <Suspense fallback={<ViewFallback text="正在按需加载 3D 电子云交互实验室…" />}>
+                <OrbitalLabView
+                  initialTab={orbitalInit.tab}
+                  initialHybridId={orbitalInit.hybridId}
+                />
+              </Suspense>
+            </div>
+          )}
+
+          {/* ========== VIEW 1.7: HYBRIDIZATION FAST PREDICTOR (LAZY) ========== */}
+          {view === 'hybrid' && (
+            <div className="layered-page" key="view-hybrid">
+              <Suspense fallback={<ViewFallback text="正在按需加载杂化轨道速判器…" />}>
+                <HybridPredictorView
+                  hybridHistory={state.hybridHistory || []}
+                  onPushHistory={handlePushHybridHistory}
+                  onOpenOrbitalHybrid={(hid) => {
+                    setOrbitalInit({ tab: 'hybrid', hybridId: hid || 'sp3' });
+                    navigateTo('orbital3d');
+                  }}
+                />
+              </Suspense>
             </div>
           )}
 
@@ -1373,8 +1597,15 @@ export default function App() {
               <Suspense fallback={<ViewFallback text="正在按需加载学习工具箱…" />}>
                 <ToolsHubView
                   wrongBookCount={wrongBookCount}
+                  teacherMasteredCount={teacherMasteredCount}
                   theme={theme}
                   onChangeTheme={handleChangeTheme}
+                  onOpenTeacher={() => navigateTo('teacher')}
+                  onOpenOrbitalLab={() => {
+                    setOrbitalInit({ tab: 'cloud', hybridId: 'sp3' });
+                    navigateTo('orbital3d');
+                  }}
+                  onOpenHybridPredictor={() => navigateTo('hybrid')}
                   onOpenAppendix={() => navigateTo('appendix')}
                   onOpenCalculator={() => setCalcCommand({ openOnly: true })}
                   onOpenMol3D={() => navigateTo('mol3d')}

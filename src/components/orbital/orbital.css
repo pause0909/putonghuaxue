@@ -1,0 +1,622 @@
+/* ==========================================================================
+   电子云交互实验室专属样式（随 OrbitalLabView 按需懒加载，双主题高对比度）
+   ========================================================================== */
+
+.orb-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.orb-head-card {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.orb-head-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.orb-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px;
+  border-radius: 13px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.orb-mode-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.orb-mode-tab.is-active {
+  background: var(--grad-primary);
+  color: var(--ink-on-accent);
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.28);
+}
+
+/* 3D 舞台与右侧/下方信息联动布局 */
+.orb-lab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 880px) {
+  .orb-lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.orb-stage-card {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.orb-selector-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.orb-selector-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.orb-group-tag {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink-3);
+  min-width: 44px;
+}
+
+.orb-chip {
+  min-height: 34px;
+  padding: 5px 11px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  background: var(--glass-2);
+  border: 1px solid var(--border-subtle);
+}
+
+.orb-chip.is-active {
+  background: var(--grad-primary);
+  color: var(--ink-on-accent);
+  border-color: transparent;
+}
+
+.orb-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, rgba(30, 41, 82, 0.72), rgba(7, 11, 26, 0.96));
+  border: 1px solid var(--border-med);
+  touch-action: none;
+}
+
+@media (max-width: 520px) {
+  .orb-canvas-wrap {
+    height: 300px;
+  }
+}
+
+.orb-canvas-mount {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.orb-canvas-hud-top {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.orb-hud-pill {
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(7, 11, 26, 0.78);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.orb-hud-fps {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.orb-canvas-legend {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.orb-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(7, 11, 26, 0.8);
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.orb-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.orb-dot.is-pos {
+  background: #38bdf8;
+}
+
+.orb-dot.is-neg {
+  background: #f97316;
+}
+
+.orb-dot.is-node {
+  background: #c084fc;
+}
+
+.orb-dot.is-lone {
+  background: #facc15;
+}
+
+.orb-fallback-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+  color: #e2e8f0;
+  font-size: 13px;
+  background: rgba(7, 11, 26, 0.86);
+  z-index: 4;
+}
+
+.orb-pick-banner {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--glass-formula);
+  border: 1px solid var(--border-indigo);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-1);
+}
+
+.orb-pick-banner strong {
+  color: var(--accent-text);
+  margin-right: 6px;
+}
+
+/* 控制栏（旋转 / 节面 / 重置 / 杂化或成键进度条） */
+.orb-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.orb-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-1);
+  background: var(--glass-2);
+  border: 1px solid var(--border-subtle);
+}
+
+.orb-ctrl-btn.is-active {
+  background: var(--surface-chip);
+  border-color: var(--border-indigo);
+  color: var(--accent-text-hi);
+}
+
+.orb-anim-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.orb-anim-slider-row input[type='range'] {
+  flex: 1;
+  min-width: 80px;
+  accent-color: var(--accent-indigo);
+}
+
+.orb-anim-stage-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+/* 右侧量子数 / 杂化 / σπ 信息面板 */
+.orb-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.orb-panel {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.orb-qn-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 460px) {
+  .orb-qn-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.orb-qn-box {
+  padding: 10px 8px;
+  border-radius: 11px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.orb-qn-sym {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent-text);
+}
+
+.orb-qn-val {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink-1);
+}
+
+.orb-qn-sub {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.orb-stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.orb-stat-pill {
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.orb-stat-pill span {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.orb-stat-pill strong {
+  font-size: 13.5px;
+  color: var(--ink-1);
+}
+
+.orb-mnemonic-banner {
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--glass-note);
+  border: 1px solid var(--border-magenta);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-1);
+  line-height: 1.6;
+}
+
+/* 四个量子数说明卡 */
+.orb-qcards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .orb-qcards-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.orb-qcard {
+  padding: 13px;
+  border-radius: 13px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.orb-qcard-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.orb-qcard-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink-1);
+}
+
+.orb-qcard-role {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--surface-chip);
+  color: var(--accent-text-hi);
+}
+
+.orb-qcard-line {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.orb-qcard-pitfall {
+  font-size: 12px;
+  line-height: 1.55;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: var(--glass-errata);
+  color: var(--ink-1);
+}
+
+/* 量子数易混判断区 */
+.orb-checks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 680px) {
+  .orb-checks-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.orb-check-card {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.orb-check-stmt {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-1);
+  line-height: 1.55;
+}
+
+.orb-check-btns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.orb-tf-btn {
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-1);
+  background: var(--surface-card);
+  border: 1.5px solid var(--border-med);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.orb-tf-btn.is-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-text);
+}
+
+.orb-tf-btn.is-err {
+  background: var(--err-bg);
+  border-color: var(--err-border);
+  color: var(--err-text);
+}
+
+.orb-check-exp {
+  font-size: 12px;
+  line-height: 1.55;
+  padding: 8px 10px;
+  border-radius: 9px;
+}
+
+.orb-check-exp.is-ok {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  border: 1px solid var(--ok-border);
+}
+
+.orb-check-exp.is-err {
+  background: var(--err-bg);
+  color: var(--err-text);
+  border: 1px solid var(--err-border);
+}
+
+/* 杂化 & σ/π 信息表格 */
+.orb-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.orb-kv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  font-size: 13px;
+}
+
+.orb-kv-row span {
+  color: var(--ink-3);
+  flex-shrink: 0;
+}
+
+.orb-kv-row strong {
+  color: var(--ink-1);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.orb-bond-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .orb-bond-compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.orb-bond-col {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.orb-bond-col h4 {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink-1);
+}
+
+/* 浅色 Claude 暖纸主题高对比修正 */
+html[data-theme="light"] .orb-mode-tab.is-active,
+html[data-theme="light"] .orb-chip.is-active {
+  background: var(--claude-accent-hover);
+  color: #ffffff;
+}
+
+html[data-theme="light"] .orb-canvas-wrap {
+  background: radial-gradient(circle at 50% 42%, #1d263b, #0e1424);
+  border-color: var(--claude-line-strong);
+}
+
+html[data-theme="light"] .orb-tf-btn.is-ok,
+html[data-theme="light"] .orb-check-exp.is-ok {
+  background: #e6f6ee;
+  border-color: #15803d;
+  color: #14532d;
+}
+
+html[data-theme="light"] .orb-tf-btn.is-err,
+html[data-theme="light"] .orb-check-exp.is-err {
+  background: #fdecec;
+  border-color: #b91c1c;
+  color: #7f1d1d;
+}
+
+@media (max-width: 480px) {
+  .orb-mode-tab {
+    font-size: 12px;
+    padding: 7px 6px;
+  }
+}

@@ -432,6 +432,91 @@ html[data-search-active="1"] [data-anim-type] * {
   gap: 8px;
 }
 
+/* 首页「老师重点 · 命题分值版图」紧凑条形图入口 */
+.home-teacher-card {
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.home-teacher-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.home-teacher-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.home-score-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.home-score-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-1);
+  text-align: left;
+  transition: background-color 150ms ease;
+}
+
+.home-score-row:hover {
+  background: var(--surface-chip);
+}
+
+.home-score-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-score-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--glass-2);
+  overflow: hidden;
+}
+
+.home-score-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.home-score-tier {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-3);
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  .home-score-row {
+    grid-template-columns: 82px minmax(0, 1fr) 46px;
+    gap: 6px;
+  }
+  .home-score-name {
+    font-size: 12px;
+  }
+}
+
 .home-more-link {
   display: inline-flex;
   align-items: center;
@@ -559,11 +644,11 @@ html[data-search-active="1"] [data-anim-type] * {
   max-width: 640px;
   height: var(--bottom-nav-h);
   margin: 0 auto;
-  padding: 4px 8px;
+  padding: 4px 6px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 
 .bnav-item {

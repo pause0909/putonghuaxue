@@ -1,6 +1,18 @@
 export const STORAGE_KEY = 'gen_chem_7e_ch1_5_state_v1';
 
-const VALID_VIEWS = new Set(['home', 'chapter', 'mol3d', 'quiz', 'wrongbook', 'appendix', 'memory']);
+const VALID_VIEWS = new Set([
+  'home',
+  'teacher',
+  'chapter',
+  'mol3d',
+  'orbital3d',
+  'hybrid',
+  'quiz',
+  'wrongbook',
+  'appendix',
+  'memory',
+  'tools',
+]);
 
 export function createDefaultState(chapters) {
   return {
@@ -26,6 +38,14 @@ export function createDefaultState(chapters) {
     filterSection: 'all',
     searchQuery: '',
     selectedExerciseId: null,
+    teacherState: {
+      sector: 'all',
+      sort: 'score',
+      activeIdx: 0,
+      mastered: {},
+      tfAnswers: {},
+    },
+    hybridHistory: [],
   };
 }
 
@@ -83,6 +103,25 @@ export function loadInitialState(chapters) {
             parsed.quizSession && typeof parsed.quizSession === 'object'
               ? parsed.quizSession
               : null,
+          teacherState:
+            parsed.teacherState && typeof parsed.teacherState === 'object'
+              ? {
+                  sector: parsed.teacherState.sector || 'all',
+                  sort: parsed.teacherState.sort === 'page' ? 'page' : 'score',
+                  activeIdx: Number.isInteger(parsed.teacherState.activeIdx)
+                    ? parsed.teacherState.activeIdx
+                    : 0,
+                  mastered:
+                    parsed.teacherState.mastered && typeof parsed.teacherState.mastered === 'object'
+                      ? parsed.teacherState.mastered
+                      : {},
+                  tfAnswers:
+                    parsed.teacherState.tfAnswers && typeof parsed.teacherState.tfAnswers === 'object'
+                      ? parsed.teacherState.tfAnswers
+                      : {},
+                }
+              : base.teacherState,
+          hybridHistory: Array.isArray(parsed.hybridHistory) ? parsed.hybridHistory.slice(0, 12) : [],
         };
       }
     }

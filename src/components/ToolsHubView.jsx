@@ -2,11 +2,14 @@ import {
   AlertCircle,
   ArrowRight,
   Atom,
+  Award,
   BookOpen,
   Calculator,
+  Compass,
   Moon,
   Palette,
   RotateCcw,
+  Sparkles,
   Sun,
   Target,
 } from 'lucide-react';
@@ -18,8 +21,12 @@ import {
  */
 export default function ToolsHubView({
   wrongBookCount = 0,
+  teacherMasteredCount = 0,
   theme = 'dark',
   onChangeTheme,
+  onOpenTeacher,
+  onOpenOrbitalLab,
+  onOpenHybridPredictor,
   onOpenAppendix,
   onOpenCalculator,
   onOpenMol3D,
@@ -75,6 +82,60 @@ export default function ToolsHubView({
         </div>
 
         <div className="tools-hub-grid">
+          <button
+            type="button"
+            id="toolsHubTeacher"
+            className="u-card u-card-interactive tool-hub-card"
+            onClick={onOpenTeacher}
+          >
+            <div className="tool-hub-top">
+              <span className="tool-icon-badge is-terracotta">
+                <Award size={19} strokeWidth={2.1} />
+              </span>
+              <span className="u-pill-badge num-tab">{teacherMasteredCount}/30 页</span>
+            </div>
+            <h2 className="t-h3">老师复习重点（30 页）</h2>
+            <p className="t-body-sm">
+              按命题分值排序七大板块，逐页单卡精讲、核心公式、易错辨析与直达习题。
+            </p>
+          </button>
+
+          <button
+            type="button"
+            id="toolsHubOrbital3D"
+            className="u-card u-card-interactive tool-hub-card"
+            onClick={onOpenOrbitalLab}
+          >
+            <div className="tool-hub-top">
+              <span className="tool-icon-badge is-indigo">
+                <Sparkles size={19} strokeWidth={2.1} />
+              </span>
+              <ArrowRight size={16} className="tool-arrow" />
+            </div>
+            <h2 className="t-h3">3D 电子云交互实验室</h2>
+            <p className="t-body-sm">
+              s/p/d 轨道电子云与节面标注、四量子数联动、杂化拼合动画与 σ/π 键重叠。
+            </p>
+          </button>
+
+          <button
+            type="button"
+            id="toolsHubHybrid"
+            className="u-card u-card-interactive tool-hub-card"
+            onClick={onOpenHybridPredictor}
+          >
+            <div className="tool-hub-top">
+              <span className="tool-icon-badge is-violet">
+                <Compass size={19} strokeWidth={2.1} />
+              </span>
+              <ArrowRight size={16} className="tool-arrow" />
+            </div>
+            <h2 className="t-h3">杂化轨道速判器</h2>
+            <p className="t-body-sm">
+              输入或点选分子/离子，分步算出 σ 键、孤对电子、杂化类型与空间构型。
+            </p>
+          </button>
+
           <button
             type="button"
             id="toolsHubAppendix"

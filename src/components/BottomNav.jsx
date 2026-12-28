@@ -1,7 +1,8 @@
-import { BookOpen, Brain, Home, Wrench } from 'lucide-react';
+import { Award, BookOpen, Brain, Home, Wrench } from 'lucide-react';
 
 const NAV_ITEMS = [
   { id: 'home', label: '总览', Icon: Home },
+  { id: 'teacher', label: '重点', Icon: Award },
   { id: 'chapter', label: '章节', Icon: BookOpen },
   { id: 'memory', label: '记忆', Icon: Brain },
   { id: 'tools', label: '工具', Icon: Wrench },

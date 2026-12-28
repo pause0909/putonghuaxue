@@ -86,6 +86,9 @@ export default defineConfig({
           'bili-videos',
           'appendix-data',
           'concept-extras',
+          'teacher-data',
+          'orbital-data',
+          'hybrid-engine',
         ];
         return deps.filter((d) => !blocked.some((name) => d.includes(name)));
       },
@@ -102,6 +105,9 @@ export default defineConfig({
           if (id.includes('/src/data/biliVideos') || id.includes('\\src\\data\\biliVideos')) return 'bili-videos';
           if (id.includes('/src/components/tools/appendixData') || id.includes('\\src\\components\\tools\\appendixData')) return 'appendix-data';
           if (id.includes('/src/data/conceptExtras') || id.includes('\\src\\data\\conceptExtras')) return 'concept-extras';
+          if (id.includes('/src/components/teacher/teacherFocusData') || id.includes('\\src\\components\\teacher\\teacherFocusData')) return 'teacher-data';
+          if (id.includes('/src/components/orbital/orbitalData') || id.includes('\\src\\components\\orbital\\orbitalData')) return 'orbital-data';
+          if (id.includes('/src/components/hybrid/hybridEngine') || id.includes('\\src\\components\\hybrid\\hybridEngine')) return 'hybrid-engine';
           return undefined;
         },
       },

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+export { stripChemToPlain } from './plainChem';
 
 const KATEX_CSS_URL = 'https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css';
 const KATEX_JS_URL = 'https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js';
@@ -190,25 +191,6 @@ export function renderChemHtml(raw) {
 
 export function chemHtml(raw) {
   return { __html: renderChemHtml(raw) };
-}
-
-export function stripChemToPlain(raw) {
-  const s = String(raw || '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\$\$?/g, '')
-    .replace(/\\ce\{([^}]*)\}/g, '$1')
-    .replace(/\\(?:mathrm|text|operatorname)\{([^}]*)\}/g, '$1')
-    .replace(/\\Delta/g, 'Δ')
-    .replace(/\\ominus/g, '⊖')
-    .replace(/\\circ/g, '°')
-    .replace(/\\cdot/g, '·')
-    .replace(/\\times/g, '×')
-    .replace(/\\varphi/g, 'φ')
-    .replace(/\\[a-zA-Z]+/g, ' ')
-    .replace(/[{}^_]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-  return s;
 }
 
 export function useKatexReady(needed = true) {
