@@ -629,6 +629,16 @@ export default function App() {
     }
   };
 
+  const handleChangeConceptIndex = useCallback((secId, idx) => {
+    setState((prev) => {
+      if (prev.activeConceptBySec?.[secId] === idx) return prev;
+      return {
+        ...prev,
+        activeConceptBySec: { ...(prev.activeConceptBySec || {}), [secId]: idx },
+      };
+    });
+  }, []);
+
   // 概念卡「练这道」→ 跳对应课后习题并保留返回卡片入口
   const handlePracticeConcept = ({ chapterId, sectionId, conceptId, exerciseId, conceptTerm }) => {
     const chSum = courseSummary.find((c) => c.id === chapterId);
@@ -1375,6 +1385,7 @@ export default function App() {
                                 highlightedConceptId={highlightedConceptId}
                                 onToggleToc={handleToggleToc}
                                 onToggleConceptMastered={handleToggleConceptMastered}
+                                onChangeConceptIndex={handleChangeConceptIndex}
                                 onPracticeConcept={handlePracticeConcept}
                                 onJumpExercise={(cid, exId) => {
                                   const targetEx = chapter.exercises.find((x) => x.id === exId);

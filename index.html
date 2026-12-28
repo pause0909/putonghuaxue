@@ -3,8 +3,149 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="app-version" content="__APP_VERSION__" />
+  <meta name="app-commit" content="__APP_COMMIT__" />
   <meta name="theme-color" content="#050816" />
   <title>普通化学（第七版）前五章批注目录与习题精讲手账</title>
+  <!-- Auto-update version check: fetch uncached version.json on load / resume and reload with cache-busting query -->
+  <script>
+    (function () {
+      var CURRENT_VERSION = '__APP_VERSION__';
+      var APP_BASE = '__APP_BASE__';
+      if (!CURRENT_VERSION || CURRENT_VERSION.indexOf('__APP_') === 0) return;
+      if (typeof window.fetch !== 'function') return;
+
+      var GUARD_KEY = 'pt_auto_reload_guard_v1';
+      var lastCheckAt = 0;
+      var inFlight = false;
+
+      function resolveVersionUrl() {
+        var path = window.location.pathname || '/';
+        if (APP_BASE && APP_BASE.indexOf('__APP_') !== 0) {
+          var trimmedBase = APP_BASE.replace(/\/+$/, '');
+          if (path === trimmedBase || path.indexOf(APP_BASE) === 0) {
+            return APP_BASE + 'version.json';
+          }
+        }
+        return './version.json';
+      }
+
+      function stripCacheQueryIfCurrent() {
+        try {
+          var u = new URL(window.location.href);
+          if (u.searchParams.has('_v') || u.searchParams.has('_r')) {
+            u.searchParams.delete('_v');
+            u.searchParams.delete('_r');
+            window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+          }
+        } catch (e) {}
+      }
+
+      function canAttemptReload(targetVersion) {
+        try {
+          var raw = sessionStorage.getItem(GUARD_KEY);
+          var now = Date.now();
+          if (raw) {
+            var rec = JSON.parse(raw);
+            if (rec && rec.v === targetVersion && now - rec.ts < 20000 && rec.count >= 2) {
+              return false;
+            }
+            var nextCount = rec && rec.v === targetVersion && now - rec.ts < 20000 ? rec.count + 1 : 1;
+            sessionStorage.setItem(GUARD_KEY, JSON.stringify({ v: targetVersion, ts: now, count: nextCount }));
+            return true;
+          }
+          sessionStorage.setItem(GUARD_KEY, JSON.stringify({ v: targetVersion, ts: now, count: 1 }));
+        } catch (e) {}
+        return true;
+      }
+
+      function performHardReload(remoteVersion) {
+        if (!canAttemptReload(remoteVersion)) return;
+        var navigate = function () {
+          try {
+            var u = new URL(window.location.href);
+            u.searchParams.set('_v', remoteVersion);
+            u.searchParams.set('_r', String(Date.now()));
+            window.location.replace(u.toString());
+          } catch (e) {
+            window.location.reload();
+          }
+        };
+
+        var cleanupTasks = [];
+        try {
+          if ('caches' in window && window.caches && typeof window.caches.keys === 'function') {
+            cleanupTasks.push(
+              window.caches.keys().then(function (keys) {
+                return Promise.all(keys.map(function (k) { return window.caches.delete(k); }));
+              }).catch(function () {})
+            );
+          }
+          if (navigator.serviceWorker && typeof navigator.serviceWorker.getRegistrations === 'function') {
+            cleanupTasks.push(
+              navigator.serviceWorker.getRegistrations().then(function (regs) {
+                return Promise.all(regs.map(function (r) { return r.unregister(); }));
+              }).catch(function () {})
+            );
+          }
+        } catch (e) {}
+
+        if (cleanupTasks.length > 0) {
+          Promise.all(cleanupTasks).then(navigate, navigate);
+        } else {
+          navigate();
+        }
+      }
+
+      function checkVersion(force) {
+        var now = Date.now();
+        if (inFlight) return;
+        if (!force && now - lastCheckAt < 25000) return;
+        inFlight = true;
+        lastCheckAt = now;
+
+        var baseUrl = resolveVersionUrl();
+        var reqUrl = baseUrl + '?_t=' + now + '&_r=' + Math.random().toString(36).slice(2, 8);
+        window.fetch(reqUrl, {
+          method: 'GET',
+          cache: 'no-store',
+          headers: {
+            'Cache-Control': 'no-cache, no-store, must-revalidate',
+            'Pragma': 'no-cache'
+          }
+        })
+          .then(function (res) {
+            if (!res || !res.ok) return null;
+            return res.json();
+          })
+          .then(function (data) {
+            inFlight = false;
+            if (!data || !data.version) return;
+            if (data.version !== CURRENT_VERSION) {
+              performHardReload(data.version);
+            } else {
+              try { sessionStorage.removeItem(GUARD_KEY); } catch (e) {}
+              stripCacheQueryIfCurrent();
+            }
+          })
+          .catch(function () {
+            inFlight = false;
+          });
+      }
+
+      checkVersion(true);
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') checkVersion(false);
+      });
+      window.addEventListener('pageshow', function (ev) {
+        if (ev && ev.persisted) checkVersion(true);
+      });
+    })();
+  </script>
   <!-- First-paint theme & splash guard (zero flash on load/refresh) -->
   <!-- Splash pattern adapted from free-gsap-effects loading-screen-counter (MIT, Copyright (c) 2026 GSAP Vault) -->
   <style>

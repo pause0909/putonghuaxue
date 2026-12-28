@@ -2022,3 +2022,77 @@ html[data-theme="light"] .pt-footer-credit {
 html[data-theme="light"] .rb-credit a:hover {
   color: var(--accent-text);
 }
+
+/* Single concept card deck & collapsed section refs in Claude light theme */
+html[data-theme="light"] .concept-deck-counter {
+  background: var(--surface-chip);
+  border-color: var(--claude-accent-border);
+  color: var(--accent-text-hi);
+}
+
+html[data-theme="light"] .concept-deck-bar {
+  background: #E8E0D5;
+}
+
+html[data-theme="light"] .concept-deck-dot {
+  background: #D6C9B8;
+}
+
+html[data-theme="light"] .concept-deck-dot.is-mastered {
+  background: rgba(21, 128, 61, 0.55);
+}
+
+html[data-theme="light"] .concept-deck-dot.is-current {
+  background: var(--accent-solid);
+}
+
+html[data-theme="light"] .concept-deck-dot.is-current.is-mastered {
+  background: var(--ok-border);
+}
+
+html[data-theme="light"] .concept-nav-btn {
+  background: var(--claude-card);
+  border-color: #DDD2C3;
+  color: var(--ink-1);
+}
+
+html[data-theme="light"] .concept-nav-btn.is-next:not(:disabled) {
+  background: var(--accent-solid);
+  border-color: var(--accent-text);
+  color: var(--ink-on-accent);
+}
+
+html[data-theme="light"] .concept-nav-btn:hover:not(:disabled) {
+  border-color: var(--accent-text);
+}
+
+html[data-theme="light"] .concept-nav-btn:disabled {
+  background: var(--surface-disabled);
+  color: var(--ink-disabled);
+  border-color: #E8E0D5;
+  opacity: 0.72;
+}
+
+html[data-theme="light"] .concept-sec-refs {
+  background: var(--claude-paper);
+  border-color: #E8E0D5;
+}
+
+html[data-theme="light"] .concept-refs-toggle {
+  color: var(--ink-2);
+}
+
+html[data-theme="light"] .concept-refs-toggle:hover {
+  background: var(--claude-paper-2);
+  color: var(--ink-1);
+}
+
+html[data-theme="light"] .concept-refs-body {
+  border-top-color: #E8E0D5;
+}
+
+html[data-theme="light"] .bili-wechat-fallback {
+  background: #FEF6E4;
+  border-top-color: rgba(180, 83, 9, 0.32);
+  color: var(--warn-text);
+}

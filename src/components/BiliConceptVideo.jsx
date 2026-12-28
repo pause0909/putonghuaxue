@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
+  AlertTriangle,
   Clock,
   ExternalLink,
   Maximize2,
@@ -53,10 +54,10 @@ function getTouchDistance(t1, t2) {
 /**
  * 概念卡内嵌 B 站讲解组件：
  * - 默认懒加载封面（零首屏 iframe 开销）
- * - 点击封面在卡内展开 player.bilibili.com 外链播放器（开启 allowfullscreen）
- * - 支持「全屏观看」横屏全屏播放（原生 Fullscreen + 竖屏横置适配 + 顶层 Portal 防遮挡）
+ * - 点击「卡内播放」在卡内展开 player.bilibili.com 外链播放器（开启 allowfullscreen）
+ * - 点击「全屏观看」直接在站内进入横屏全屏播放（原生 Fullscreen + 横屏锁定 + 手机竖屏自动 90° 横置铺满），不跳出站外
  * - 手机端支持双指捏合手势放大、双击放大与横屏自动进入全屏
- * - 微信内置浏览器嵌不了全屏时提供「去B站全屏看」直链跳转
+ * - 仅微信内置浏览器且实在播不了（加载失败或用户点击「播不了？」兜底）时，才显示「去B站看」按钮
  * - 自动留存观看至哪张卡、第几秒，下次打开自动续播
  */
 export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, onOpen, onClose }) {
@@ -71,7 +72,8 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
   const [watchedSec, setWatchedSec] = useState(initialSec);
   const [embedStartSec, setEmbedStartSec] = useState(initialSec);
   const [reloadNonce, setReloadNonce] = useState(0);
-  const [forceEmbedInWeChat, setForceEmbedInWeChat] = useState(false);
+  // 微信内播放器实在无法加载/播不了时，才展开「去B站看」兜底入口
+  const [weChatFallbackVisible, setWeChatFallbackVisible] = useState(false);
 
   // 全屏与放大状态
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -83,6 +85,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
   secRef.current = watchedSec;
   const fsOverlayRef = useRef(null);
   const autoEnteredFsRef = useRef(false);
+  const enteredNativeFsRef = useRef(false);
   const pinchStartDistRef = useRef(0);
   const pinchStartScaleRef = useRef(1);
   const lastTapRef = useRef(0);
@@ -98,6 +101,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
         : video.startSec || 0;
     setWatchedSec(base);
     setEmbedStartSec(base);
+    setWeChatFallbackVisible(false);
   }, [conceptId, video.bvid, video.p, video.startSec]);
 
   const persistProgress = useCallback(() => {
@@ -113,6 +117,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
 
   const exitFullscreenMode = useCallback(() => {
     autoEnteredFsRef.current = false;
+    enteredNativeFsRef.current = false;
     setIsFullscreen(false);
     setRotateLandscape(false);
     setZoomScale(1);
@@ -129,13 +134,13 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
 
   const enterFullscreenMode = useCallback(
     (autoTriggered = false) => {
-      if (isWeChat) return;
       persistProgress();
       setEmbedStartSec(secRef.current);
       autoEnteredFsRef.current = autoTriggered;
+      enteredNativeFsRef.current = false;
       const portraitNow = isPortraitViewport();
       setIsPortrait(portraitNow);
-      // 手机竖屏点「全屏观看」默认旋转横屏铺满，确保观看面积最大
+      // 手机竖屏点「全屏观看」默认直接旋转横屏铺满，确保站内横屏观感最大
       setRotateLandscape(!autoTriggered && portraitNow && window.innerWidth <= 900);
       setZoomScale(1);
       setIsFullscreen(true);
@@ -143,10 +148,10 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
         onOpen?.(conceptId);
       }
     },
-    [isWeChat, persistProgress, isOpen, onOpen, conceptId]
+    [persistProgress, isOpen, onOpen, conceptId]
   );
 
-  // 进入全屏后尝试调用原生 Fullscreen API + 横屏锁定 + 禁止底层滚动
+  // 进入站内全屏后尝试原生 Fullscreen API + 横屏锁定 + 禁止底层滚动
   useEffect(() => {
     if (!isFullscreen) return undefined;
 
@@ -159,6 +164,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
       if (typeof reqFs === 'function') {
         Promise.resolve(reqFs.call(el))
           .then(() => {
+            enteredNativeFsRef.current = true;
             if (isTouchDevice() && window.screen?.orientation?.lock) {
               window.screen.orientation
                 .lock('landscape')
@@ -166,7 +172,9 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                 .catch(() => {});
             }
           })
-          .catch(() => {});
+          .catch(() => {
+            // 浏览器拒绝原生全屏时，无缝使用站内全屏影院层 + 横屏旋转
+          });
       }
     }
 
@@ -177,14 +185,17 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
     };
 
     const onNativeFsChange = () => {
-      // 用户按系统 ESC/返回退出了原生全屏
-      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-        // 如果刚才确实进入过原生全屏，现在退出时可保持或关闭；若非手动旋转模式则同步关闭
-        if (!rotateLandscape) {
-          setIsFullscreen(false);
-          setZoomScale(1);
-          autoEnteredFsRef.current = false;
-        }
+      const inFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      if (inFs) {
+        enteredNativeFsRef.current = true;
+        return;
+      }
+      // 仅当确实进入过原生全屏后被用户按系统返回/ESC退出时，同步关闭影院层
+      if (enteredNativeFsRef.current && !rotateLandscape) {
+        enteredNativeFsRef.current = false;
+        setIsFullscreen(false);
+        setZoomScale(1);
+        autoEnteredFsRef.current = false;
       }
     };
 
@@ -208,10 +219,10 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
       const portraitNow = isPortraitViewport();
       setIsPortrait(portraitNow);
 
-      if (!isOpen || isWeChat || !isTouchDevice()) return;
+      if (!isOpen || !isTouchDevice()) return;
 
       if (!portraitNow && window.innerHeight <= 600) {
-        // 手机转为横屏，自动进入全屏播放
+        // 手机转为横屏，自动进入站内全屏播放
         setRotateLandscape(false);
         if (!isFullscreen) {
           enterFullscreenMode(true);
@@ -232,7 +243,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
       window.removeEventListener('orientationchange', handleOrientation);
       mql?.removeEventListener?.('change', handleOrientation);
     };
-  }, [isOpen, isWeChat, isFullscreen, enterFullscreenMode, exitFullscreenMode]);
+  }, [isOpen, isFullscreen, enterFullscreenMode, exitFullscreenMode]);
 
   // 接入全局媒体协调器：搜索打开或另一播放器/3D启动时，自动保存进度并收起当前播放器
   useEffect(() => {
@@ -304,7 +315,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
   const handleClosePlayer = () => {
     persistProgress();
     exitFullscreenMode();
-    setForceEmbedInWeChat(false);
+    setWeChatFallbackVisible(false);
     onClose?.();
   };
 
@@ -367,9 +378,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
     pinchStartDistRef.current = 0;
   };
 
-  const showIframe = isOpen && (!isWeChat || forceEmbedInWeChat);
-
-  // 全屏影院 Portal 层（脱离 .pt-shell，确保最高层级且支持横屏旋转与手势放大）
+  // 站内全屏影院 Portal 层（脱离 .pt-shell，保证最高层级且支持横屏全屏与手势放大，绝不跳出站外）
   const fullscreenOverlay =
     isFullscreen && typeof document !== 'undefined'
       ? createPortal(
@@ -378,7 +387,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
             className={`bili-fs-overlay${rotateLandscape ? ' is-rotated-landscape' : ''}`}
             role="dialog"
             aria-modal="true"
-            aria-label={`${video.title} 全屏播放`}
+            aria-label={`${video.title} 站内全屏播放`}
             data-bili-fullscreen-overlay={conceptId}
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
@@ -387,7 +396,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
             <div className="bili-fs-shell">
               <div className="bili-fs-topbar">
                 <div className="bili-fs-title-wrap">
-                  <span className="bili-badge">B站全屏</span>
+                  <span className="bili-badge">站内全屏</span>
                   <span className="bili-fs-title">{video.title}</span>
                   <span className="bili-fs-meta">
                     {video.bvid}
@@ -437,16 +446,18 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                     </button>
                   )}
 
-                  <a
-                    href={biliWatchUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bili-fs-btn"
-                    onClick={handleExternalClick}
-                  >
-                    <ExternalLink size={14} strokeWidth={2.2} />
-                    <span>去B站全屏看</span>
-                  </a>
+                  {isWeChat && weChatFallbackVisible && (
+                    <a
+                      href={biliWatchUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bili-fs-btn"
+                      onClick={handleExternalClick}
+                    >
+                      <ExternalLink size={14} strokeWidth={2.2} />
+                      <span>去B站看</span>
+                    </a>
+                  )}
 
                   <button
                     type="button"
@@ -468,18 +479,21 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                   <iframe
                     key={`fs-${video.bvid}-${video.p}-${reloadNonce}`}
                     src={embedSrc}
-                    title={`${video.title} - B站全屏讲解`}
+                    title={`${video.title} - B站站内全屏讲解`}
                     allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture"
                     allowFullScreen
                     webkitallowfullscreen="true"
                     mozallowfullscreen="true"
                     referrerPolicy="no-referrer"
+                    onError={() => {
+                      if (isWeChat) setWeChatFallbackVisible(true);
+                    }}
                   />
                 </div>
               </div>
 
               <div className="bili-fs-foot-hint">
-                <span>支持播放器原生全屏 · 手机可双指捏合/双击黑边放大，横握手机自动全屏 · ESC 退出</span>
+                <span>站内横屏全屏播放 · 支持双指捏合缩放 · ESC 或点右上角退出全屏</span>
               </div>
             </div>
           </div>,
@@ -503,11 +517,10 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
             </span>
           )}
           <span className="bili-meta-pill">
-            {video.bvid}{video.p > 1 ? ` · P${video.p}` : ''}
+            {video.bvid}
+            {video.p > 1 ? ` · P${video.p}` : ''}
           </span>
-          {video.year && (
-            <span className="bili-meta-pill">{video.year}年</span>
-          )}
+          {video.year && <span className="bili-meta-pill">{video.year}年</span>}
           <span className="bili-meta-pill">
             <Clock size={11} strokeWidth={2.2} />
             <span>{video.durationText}</span>
@@ -520,7 +533,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
         </div>
       </div>
 
-      {!showIframe ? (
+      {!isOpen ? (
         <div className="bili-cover-surface">
           <div className="bili-cover-main">
             <div className="bili-cover-course">{video.course}</div>
@@ -534,71 +547,28 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
           </div>
 
           <div className="bili-cover-actions">
-            {isWeChat ? (
-              <>
-                <a
-                  href={biliWatchUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bili-play-cta"
-                  data-bili-play-btn={conceptId}
-                  onClick={handleExternalClick}
-                >
-                  <ExternalLink size={14} strokeWidth={2.3} />
-                  <span>
-                    {hasSavedResume
-                      ? `去B站全屏续看（${formatSec(watchedSec)}）`
-                      : `去B站全屏看（P${video.p} · ${video.startText}）`}
-                  </span>
-                </a>
-                <button
-                  type="button"
-                  className="bili-action-btn"
-                  onClick={() => {
-                    setForceEmbedInWeChat(true);
-                    handleOpenPlayer();
-                  }}
-                >
-                  <Play size={12} strokeWidth={2.3} />
-                  <span>尝试卡内播放</span>
-                </button>
-              </>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  className="bili-play-cta"
-                  data-bili-play-btn={conceptId}
-                  onClick={handleOpenPlayer}
-                >
-                  <Play size={14} strokeWidth={2.4} fill="currentColor" />
-                  <span>
-                    {hasSavedResume
-                      ? `继续播放（${formatSec(watchedSec)}）`
-                      : `卡内播放（${video.startText} 起）`}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  className="bili-action-btn is-fullscreen"
-                  data-bili-cover-fs-btn={conceptId}
-                  onClick={() => enterFullscreenMode(false)}
-                >
-                  <Maximize2 size={12} strokeWidth={2.3} />
-                  <span>全屏观看</span>
-                </button>
-                <a
-                  href={biliWatchUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bili-action-btn"
-                  onClick={handleExternalClick}
-                >
-                  <ExternalLink size={12} strokeWidth={2.2} />
-                  <span>去B站全屏看</span>
-                </a>
-              </>
-            )}
+            <button
+              type="button"
+              className="bili-play-cta"
+              data-bili-play-btn={conceptId}
+              onClick={handleOpenPlayer}
+            >
+              <Play size={14} strokeWidth={2.4} fill="currentColor" />
+              <span>
+                {hasSavedResume
+                  ? `继续播放（${formatSec(watchedSec)}）`
+                  : `卡内播放（${video.startText} 起）`}
+              </span>
+            </button>
+            <button
+              type="button"
+              className="bili-action-btn is-fullscreen"
+              data-bili-cover-fs-btn={conceptId}
+              onClick={() => enterFullscreenMode(false)}
+            >
+              <Maximize2 size={12} strokeWidth={2.3} />
+              <span>全屏观看</span>
+            </button>
           </div>
         </div>
       ) : (
@@ -621,11 +591,14 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                 mozallowfullscreen="true"
                 loading="lazy"
                 referrerPolicy="no-referrer"
+                onError={() => {
+                  if (isWeChat) setWeChatFallbackVisible(true);
+                }}
               />
             ) : (
               <div className="bili-fs-placeholder">
                 <Maximize2 size={18} strokeWidth={2.1} />
-                <span>正在全屏播放中…</span>
+                <span>正在站内全屏播放中…</span>
                 <button
                   type="button"
                   className="bili-action-btn"
@@ -642,29 +615,16 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
               <span>进度自动留存：{formatSec(watchedSec)} / {video.durationText}</span>
             </div>
             <div className="bili-player-controls">
-              {!isWeChat ? (
-                <button
-                  type="button"
-                  className="bili-action-btn is-fullscreen"
-                  data-bili-fullscreen-btn={conceptId}
-                  onClick={() => enterFullscreenMode(false)}
-                  title="横屏全屏放大观看"
-                >
-                  <Maximize2 size={12} strokeWidth={2.3} />
-                  <span>全屏观看</span>
-                </button>
-              ) : (
-                <a
-                  href={biliWatchUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bili-action-btn is-fullscreen"
-                  onClick={handleExternalClick}
-                >
-                  <ExternalLink size={12} strokeWidth={2.3} />
-                  <span>去B站全屏看</span>
-                </a>
-              )}
+              <button
+                type="button"
+                className="bili-action-btn is-fullscreen"
+                data-bili-fullscreen-btn={conceptId}
+                onClick={() => enterFullscreenMode(false)}
+                title="站内横屏全屏播放"
+              >
+                <Maximize2 size={12} strokeWidth={2.3} />
+                <span>全屏观看</span>
+              </button>
               <button
                 type="button"
                 className="bili-action-btn"
@@ -688,17 +648,16 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                 <RotateCcw size={12} strokeWidth={2.2} />
                 <span>起点</span>
               </button>
-              {!isWeChat && (
-                <a
-                  href={biliWatchUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+              {isWeChat && !weChatFallbackVisible && (
+                <button
+                  type="button"
                   className="bili-action-btn"
-                  onClick={handleExternalClick}
+                  data-bili-wx-trouble={conceptId}
+                  onClick={() => setWeChatFallbackVisible(true)}
                 >
-                  <ExternalLink size={12} strokeWidth={2.2} />
-                  <span>去B站全屏看</span>
-                </a>
+                  <AlertTriangle size={12} strokeWidth={2.2} />
+                  <span>播不了？</span>
+                </button>
               )}
               <button
                 type="button"
@@ -711,6 +670,22 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
               </button>
             </div>
           </div>
+
+          {isWeChat && weChatFallbackVisible && (
+            <div className="bili-wechat-fallback" data-bili-wx-fallback={conceptId}>
+              <span>微信内置浏览器若受限无法加载视频，可点右侧去 B 站观看：</span>
+              <a
+                href={biliWatchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bili-action-btn is-fullscreen"
+                onClick={handleExternalClick}
+              >
+                <ExternalLink size={12} strokeWidth={2.3} />
+                <span>去B站看</span>
+              </a>
+            </div>
+          )}
         </div>
       )}
 

@@ -7,6 +7,7 @@ export function createDefaultState(chapters) {
     chapterId: chapters[0] ? chapters[0].id : 'ch1',
     view: 'home',
     expandedByChapter: {},
+    activeConceptBySec: {},
     sectionTab: 'notes',
     scrollByView: {},
     lastStudy: null,
@@ -62,6 +63,10 @@ export function loadInitialState(chapters) {
           expandedByChapter:
             parsed.expandedByChapter && typeof parsed.expandedByChapter === 'object'
               ? parsed.expandedByChapter
+              : {},
+          activeConceptBySec:
+            parsed.activeConceptBySec && typeof parsed.activeConceptBySec === 'object'
+              ? parsed.activeConceptBySec
               : {},
           conceptMastered:
             parsed.conceptMastered && typeof parsed.conceptMastered === 'object'
