@@ -289,8 +289,10 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
       saved.sec > (video.startSec || 0) + 4
   );
 
-  const biliWatchUrl = `https://www.bilibili.com/video/${video.bvid}?p=${video.p}&t=${Math.floor(watchedSec)}`;
-  const embedSrc = `https://player.bilibili.com/player.html?bvid=${encodeURIComponent(video.bvid)}&page=${video.p}&t=${Math.floor(embedStartSec)}&as_wide=1&high_quality=1&danmaku=0&autoplay=1`;
+  const biliWatchUrl = `https://www.bilibili.com/video/${video.bvid}/?p=${video.p}&t=${Math.floor(watchedSec)}`;
+  const cidParam = video.cid ? `&cid=${encodeURIComponent(video.cid)}` : '';
+  const aidParam = video.aid ? `&aid=${encodeURIComponent(video.aid)}` : '';
+  const embedSrc = `https://player.bilibili.com/player.html?isOutside=true${aidParam}&bvid=${encodeURIComponent(video.bvid)}${cidParam}&p=${video.p}&page=${video.p}&t=${Math.floor(embedStartSec)}&as_wide=1&high_quality=1&danmaku=0&autoplay=1`;
 
   const handleOpenPlayer = () => {
     const startAt = secRef.current;
@@ -493,8 +495,12 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
             <Tv size={12} strokeWidth={2.3} />
             <span>B站讲解</span>
           </span>
-          {secCode && (
-            <span className="bili-meta-pill">{secCode} 小节</span>
+          {(video.subCode || secCode) && (
+            <span className="bili-meta-pill">
+              {video.subCode
+                ? `${video.subCode}${video.subTitle ? ` ${video.subTitle}` : ''}`
+                : `${secCode} 小节`}
+            </span>
           )}
           <span className="bili-meta-pill">
             {video.bvid}{video.p > 1 ? ` · P${video.p}` : ''}

@@ -9,15 +9,13 @@ import {
   EyeOff,
   FlaskConical,
   Layers,
-  Play,
   Sparkles,
   Target,
-  Tv,
 } from 'lucide-react';
 import { FollowButton, KeyPressButton, TiltCard } from './dawnui';
 import BiliConceptVideo from './BiliConceptVideo';
 import { getConceptExtra } from '../data/conceptExtras';
-import { getConceptVideo, getSectionVideoList } from '../data/biliVideos';
+import { getConceptVideo } from '../data/biliVideos';
 import { getMastery } from '../utils/storage';
 import { chemHtml as html, useKatexReady } from '../utils/katex';
 
@@ -46,16 +44,6 @@ export default function TocStage({
     setOpenVideoId(null);
   }, []);
 
-  const handleJumpSectionVideo = useCallback((conceptId) => {
-    setOpenVideoId(conceptId);
-    if (typeof document !== 'undefined') {
-      const el = document.getElementById(`concept-card-${conceptId}`);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    }
-  }, []);
-
   const toggleRecall = useCallback((recallId) => {
     setRevealedRecalls((prev) => ({
       ...prev,
@@ -72,7 +60,6 @@ export default function TocStage({
             .map((s) => `${s.code} ${s.title}（${s.page}）`)
             .join(' · ');
           const linked = sec.linkedExercises || [];
-          const sectionVideos = getSectionVideoList(sec);
 
           return (
             <TiltCard
@@ -114,35 +101,6 @@ export default function TocStage({
 
               {(sec.concepts || []).length > 0 && (
                 <>
-                  {sectionVideos.length > 0 && (
-                    <div className="section-bili-index" data-section-bili-index={sec.id}>
-                      <div className="section-bili-index-head">
-                        <Tv size={14} strokeWidth={2.2} />
-                        <span>
-                          {sec.code} 小节知识点 B 站讲解（{sectionVideos.length}/{sec.concepts.length} 节已配，点击直达）
-                        </span>
-                      </div>
-                      <div className="section-bili-pills">
-                        {sectionVideos.map((item) => (
-                          <button
-                            key={item.conceptId}
-                            type="button"
-                            className={`section-bili-pill ${openVideoId === item.conceptId ? 'is-active' : ''}`}
-                            data-section-bili-pill={item.conceptId}
-                            onClick={() => handleJumpSectionVideo(item.conceptId)}
-                          >
-                            <Play size={11} strokeWidth={2.4} fill="currentColor" />
-                            <span
-                              className="section-bili-pill-term"
-                              dangerouslySetInnerHTML={html(item.term)}
-                            />
-                            <span className="section-bili-pill-time">{item.video.durationText}</span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
                   <div className="note-section-label">
                     <BookOpen size={15} strokeWidth={2} />
                     <span>写题前必懂的核心概念（含口诀、B站名师讲解与即时回忆题）</span>
