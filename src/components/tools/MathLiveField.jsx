@@ -1,0 +1,193 @@
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import 'mathlive';
+import { MathfieldElement } from 'mathlive';
+
+let configured = false;
+function ensureMathLiveConfig() {
+  if (configured || typeof window === 'undefined') return;
+  configured = true;
+  try {
+    const base = (import.meta.env?.BASE_URL || '/').replace(/\/?$/, '/');
+    MathfieldElement.fontsDirectory = `${base}mathlive-fonts`;
+    MathfieldElement.soundsDirectory = null;
+  } catch {
+    // ignore read-only env errors
+  }
+}
+
+/**
+ * 基于 MathLive (<math-field>) 的所见即所得公式输入框：
+ * - 分数、根号、上标、指数、对数、括号全可视化呈现与光标编辑，告别手打代码
+ * - 禁用 MathLive 自带虚拟键盘，配合外层大按键一屏操作（手机单手友好、电脑物理键盘直打）
+ * - 使用打包在 public/mathlive-fonts 的本地 KaTeX woff2 字体，微信与离线同样 0 404
+ */
+const MathLiveField = forwardRef(function MathLiveField(
+  { value = '', onChange, onEnter, placeholder = '点下方按键或直接输入公式', disabled = false },
+  ref
+) {
+  const hostRef = useRef(null);
+  const mfRef = useRef(null);
+  const onChangeRef = useRef(onChange);
+  const onEnterRef = useRef(onEnter);
+  const lastValueRef = useRef(value);
+  const [ready, setReady] = useState(false);
+
+  onChangeRef.current = onChange;
+  onEnterRef.current = onEnter;
+
+  useEffect(() => {
+    ensureMathLiveConfig();
+    const host = hostRef.current;
+    if (!host) return undefined;
+
+    const mf = new MathfieldElement();
+    mf.className = 'calc-mathlive-field';
+    mf.setAttribute('aria-label', '所见即所得数学公式输入区');
+    mf.setAttribute('math-virtual-keyboard-policy', 'manual');
+
+    // 移动端点击公式框调整光标位置时不弹出系统软键盘，避免遮住大按键
+    const isCoarsePointer =
+      typeof window !== 'undefined' &&
+      (window.matchMedia?.('(pointer: coarse)')?.matches || window.innerWidth <= 640);
+    if (isCoarsePointer) {
+      mf.setAttribute('inputmode', 'none');
+    }
+
+    // 必须先挂载进 DOM（触发 connectedCallback），再配置实例属性与初始值，否则 MathLive 会抛 "Mathfield not mounted"
+    host.innerHTML = '';
+    host.appendChild(mf);
+
+    try {
+      mf.mathVirtualKeyboardPolicy = 'manual';
+      mf.smartFence = true;
+      mf.smartSuperscript = true;
+      mf.removeExtraneousParentheses = false;
+      mf.menuItems = [];
+      mf.inlineShortcuts = {
+        ...mf.inlineShortcuts,
+        lg: '\\lg\\left(#@\\right)',
+        log: '\\lg\\left(#@\\right)',
+        ln: '\\ln\\left(#@\\right)',
+        sqrt: '\\sqrt{#@}',
+        pi: '\\pi',
+        ANS: '\\mathrm{ANS}',
+        ans: '\\mathrm{ANS}',
+      };
+      if (value) {
+        mf.setValue(value, { silenceNotifications: true });
+        lastValueRef.current = value;
+      }
+    } catch {
+      // 兜底：若极少数环境延迟升级 custom element，交由后续 sync effect 补写
+    }
+
+    const handleInput = () => {
+      const stdLatex = mf.value || '';
+      lastValueRef.current = stdLatex;
+      onChangeRef.current?.(stdLatex);
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        onEnterRef.current?.();
+      }
+    };
+
+    mf.addEventListener('input', handleInput);
+    mf.addEventListener('keydown', handleKeyDown);
+    mfRef.current = mf;
+    setReady(true);
+
+    return () => {
+      mf.removeEventListener('input', handleInput);
+      mf.removeEventListener('keydown', handleKeyDown);
+      if (host.contains(mf)) host.removeChild(mf);
+      mfRef.current = null;
+    };
+  }, []);
+
+  // 同步外部变更（如历史回填、附录填入、清空 AC）
+  useEffect(() => {
+    const mf = mfRef.current;
+    if (!mf) return;
+    const nextVal = value || '';
+    if (nextVal !== lastValueRef.current && nextVal !== (mf.value || '')) {
+      lastValueRef.current = nextVal;
+      mf.setValue(nextVal, { silenceNotifications: true });
+    }
+  }, [value]);
+
+  useEffect(() => {
+    const mf = mfRef.current;
+    if (!mf) return;
+    mf.readOnly = Boolean(disabled);
+  }, [disabled]);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      insert(snippet, options = {}) {
+        const mf = mfRef.current;
+        if (!mf) return '';
+        mf.insert(snippet, {
+          focus: false,
+          insertionMode: 'replaceSelection',
+          selectionMode: 'placeholder',
+          ...options,
+        });
+        const next = mf.value || '';
+        lastValueRef.current = next;
+        onChangeRef.current?.(next);
+        return next;
+      },
+      executeCommand(cmd) {
+        const mf = mfRef.current;
+        if (!mf) return '';
+        mf.executeCommand(cmd);
+        const next = mf.value || '';
+        lastValueRef.current = next;
+        onChangeRef.current?.(next);
+        return next;
+      },
+      clear() {
+        const mf = mfRef.current;
+        if (!mf) return;
+        mf.setValue('', { silenceNotifications: true });
+        lastValueRef.current = '';
+        onChangeRef.current?.('');
+      },
+      setLatex(latex) {
+        const mf = mfRef.current;
+        const next = latex || '';
+        lastValueRef.current = next;
+        if (mf) {
+          mf.setValue(next, { silenceNotifications: true });
+        }
+        onChangeRef.current?.(next);
+      },
+      getLatex() {
+        return mfRef.current?.value || lastValueRef.current || '';
+      },
+      focus() {
+        mfRef.current?.focus?.();
+      },
+    }),
+    []
+  );
+
+  const isEmpty = !value || !value.trim();
+
+  return (
+    <div className={`calc-mf-shell ${isEmpty ? 'is-empty' : ''} ${ready ? 'is-ready' : ''}`}>
+      <div ref={hostRef} className="calc-mf-host" />
+      {isEmpty && (
+        <span className="calc-mf-placeholder" aria-hidden="true">
+          {placeholder}
+        </span>
+      )}
+    </div>
+  );
+});
+
+export default MathLiveField;

@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   Clock,
   ExternalLink,
+  Gauge,
   Maximize2,
   Minimize2,
   Play,
@@ -21,8 +22,11 @@ import {
   subscribeMediaState,
 } from '../utils/mediaCoordinator';
 import {
+  BILI_PLAYBACK_RATES,
   formatSec,
+  getPlaybackRate,
   getVideoProgress,
+  savePlaybackRate,
   saveVideoProgress,
 } from '../utils/biliProgress';
 
@@ -75,6 +79,13 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
   // 微信内播放器实在无法加载/播不了时，才展开「去B站看」兜底入口
   const [weChatFallbackVisible, setWeChatFallbackVisible] = useState(false);
 
+  // 倍速偏好（0.5 / 0.75 / 1 / 1.25 / 1.5 / 2）自动持久化留存
+  const [playbackRate, setPlaybackRate] = useState(() => getPlaybackRate());
+  const [rateNoticeVisible, setRateNoticeVisible] = useState(() => getPlaybackRate() !== 1);
+  const rateRef = useRef(playbackRate);
+  rateRef.current = playbackRate;
+  const isTouch = useMemo(() => isTouchDevice(), []);
+
   // 全屏与放大状态
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [rotateLandscape, setRotateLandscape] = useState(false);
@@ -85,6 +96,8 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
   secRef.current = watchedSec;
   const cardBoxRef = useRef(null);
   const fsOverlayRef = useRef(null);
+  const inlineIframeRef = useRef(null);
+  const fsIframeRef = useRef(null);
   const autoEnteredFsRef = useRef(false);
   const enteredNativeFsRef = useRef(false);
   const pinchStartDistRef = useRef(0);
@@ -288,16 +301,30 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
     return () => io.disconnect();
   }, [isOpen, isFullscreen, persistProgress, onClose]);
 
-  // 播放期间每 2 秒自动更新估算秒数并写入 localStorage（跨域 iframe 无法直读内部 currentTime）
+  // 跨概念卡同步倍速偏好
+  useEffect(() => {
+    const onRateChange = (e) => {
+      const next = Number(e?.detail);
+      if (BILI_PLAYBACK_RATES.includes(next)) {
+        setPlaybackRate(next);
+        setRateNoticeVisible(next !== 1);
+      }
+    };
+    window.addEventListener('bili:rate-change', onRateChange);
+    return () => window.removeEventListener('bili:rate-change', onRateChange);
+  }, []);
+
+  // 播放期间每 2 秒按当前倍速估算进度并写入 localStorage（跨域 iframe 无法直读内部 currentTime）
   useEffect(() => {
     if (!isOpen) return undefined;
     persistProgress();
     const timer = window.setInterval(() => {
       if (document.hidden) return;
+      const step = Math.max(1, Math.round(2 * (rateRef.current || 1)));
       const next =
         video.durationSec > 0
-          ? Math.min(secRef.current + 2, Math.max(0, video.durationSec - 3))
-          : secRef.current + 2;
+          ? Math.min(secRef.current + step, Math.max(0, video.durationSec - 3))
+          : secRef.current + step;
       secRef.current = next;
       setWatchedSec(next);
       saveVideoProgress({
@@ -326,7 +353,30 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
   const biliWatchUrl = `https://www.bilibili.com/video/${video.bvid}/?p=${video.p}&t=${Math.floor(watchedSec)}`;
   const cidParam = video.cid ? `&cid=${encodeURIComponent(video.cid)}` : '';
   const aidParam = video.aid ? `&aid=${encodeURIComponent(video.aid)}` : '';
-  const embedSrc = `https://player.bilibili.com/player.html?isOutside=true${aidParam}&bvid=${encodeURIComponent(video.bvid)}${cidParam}&p=${video.p}&page=${video.p}&t=${Math.floor(embedStartSec)}&as_wide=1&high_quality=1&danmaku=0&autoplay=1`;
+  const embedSrc = `https://player.bilibili.com/player.html?isOutside=true${aidParam}&bvid=${encodeURIComponent(video.bvid)}${cidParam}&p=${video.p}&page=${video.p}&t=${Math.floor(embedStartSec)}&as_wide=1&high_quality=1&danmaku=0&autoplay=1&playbackRate=${playbackRate}`;
+
+  const dispatchPostMessageRate = useCallback((rate) => {
+    const targets = [inlineIframeRef.current, fsIframeRef.current].filter(Boolean);
+    targets.forEach((frame) => {
+      try {
+        frame.contentWindow?.postMessage({ type: 'setPlaybackRate', rate, value: rate }, '*');
+        frame.contentWindow?.postMessage({ cmd: 'playbackRate', playbackRate: rate }, '*');
+      } catch {
+        // B站外链 iframe 跨域受限，静默兜底
+      }
+    });
+  }, []);
+
+  const handleSelectRate = useCallback(
+    (nextRate) => {
+      const savedRate = savePlaybackRate(nextRate);
+      setPlaybackRate(savedRate);
+      setRateNoticeVisible(savedRate !== 1);
+      dispatchPostMessageRate(savedRate);
+      persistProgress();
+    },
+    [dispatchPostMessageRate, persistProgress]
+  );
 
   const handleOpenPlayer = () => {
     const startAt = secRef.current;
@@ -500,6 +550,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                   style={{ transform: `scale(${zoomScale})` }}
                 >
                   <iframe
+                    ref={fsIframeRef}
                     key={`fs-${video.bvid}-${video.p}-${reloadNonce}`}
                     src={embedSrc}
                     title={`${video.title} - B站站内全屏讲解`}
@@ -508,6 +559,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                     webkitallowfullscreen="true"
                     mozallowfullscreen="true"
                     referrerPolicy="no-referrer"
+                    onLoad={() => dispatchPostMessageRate(rateRef.current)}
                     onError={() => {
                       if (isWeChat) setWeChatFallbackVisible(true);
                     }}
@@ -515,8 +567,43 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                 </div>
               </div>
 
-              <div className="bili-fs-foot-hint">
-                <span>站内横屏全屏播放 · 支持双指捏合缩放 · ESC 或点右上角退出全屏</span>
+              <div className="bili-fs-rate-bar" data-bili-fs-rate-bar={conceptId}>
+                <div className="bili-rate-group" role="group" aria-label="全屏倍速控制">
+                  <span className="bili-rate-label">
+                    <Gauge size={12} strokeWidth={2.2} />
+                    <span>倍速</span>
+                  </span>
+                  {BILI_PLAYBACK_RATES.map((rate) => (
+                    <button
+                      key={rate}
+                      type="button"
+                      data-bili-fs-rate={rate}
+                      className={`bili-rate-btn ${playbackRate === rate ? 'is-active' : ''}`}
+                      onClick={() => handleSelectRate(rate)}
+                    >
+                      {rate}x
+                    </button>
+                  ))}
+                </div>
+                {playbackRate !== 1 ? (
+                  <a
+                    href={biliWatchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bili-rate-jump-btn"
+                    data-bili-fs-rate-jump={conceptId}
+                    onClick={handleExternalClick}
+                  >
+                    <ExternalLink size={12} strokeWidth={2.3} />
+                    <span>以 {playbackRate}x 去B站 {formatSec(watchedSec)} 播</span>
+                  </a>
+                ) : (
+                  <span className="bili-fs-foot-note">
+                    {isTouch
+                      ? '手机端 B 站外链受限，选倍速可直达 B 站对应时间点'
+                      : '电脑端也可直接点播放器右下角「倍速」菜单 · ESC 退出全屏'}
+                  </span>
+                )}
               </div>
             </div>
           </div>,
@@ -605,6 +692,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
           <div className="bili-player-frame">
             {!isFullscreen ? (
               <iframe
+                ref={inlineIframeRef}
                 key={`${video.bvid}-${video.p}-${reloadNonce}`}
                 src={embedSrc}
                 title={`${video.title} - B站讲解`}
@@ -614,6 +702,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                 mozallowfullscreen="true"
                 loading="lazy"
                 referrerPolicy="no-referrer"
+                onLoad={() => dispatchPostMessageRate(rateRef.current)}
                 onError={() => {
                   if (isWeChat) setWeChatFallbackVisible(true);
                 }}
@@ -692,6 +781,58 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                 <span>收起</span>
               </button>
             </div>
+          </div>
+
+          {/* 站内倍速控制条（自动留存偏好，受跨域限制时提供清晰说明 + 一键跳 B 站当前时间点替代） */}
+          <div className="bili-rate-bar" data-bili-rate-bar={conceptId}>
+            <div className="bili-rate-group" role="group" aria-label="视频播放倍速选择">
+              <span className="bili-rate-label">
+                <Gauge size={12} strokeWidth={2.2} />
+                <span>倍速（已存 {playbackRate}x）</span>
+              </span>
+              {BILI_PLAYBACK_RATES.map((rate) => (
+                <button
+                  key={rate}
+                  type="button"
+                  data-bili-rate={rate}
+                  className={`bili-rate-btn ${playbackRate === rate ? 'is-active' : ''}`}
+                  onClick={() => handleSelectRate(rate)}
+                >
+                  {rate}x
+                </button>
+              ))}
+            </div>
+            {playbackRate !== 1 && rateNoticeVisible && (
+              <div className="bili-rate-notice" data-bili-rate-notice={conceptId}>
+                <span className="bili-rate-notice-text">
+                  已记住 <strong>{playbackRate}x</strong> 偏好。B 站外链 iframe 因同源安全策略与官方未开放倍速接口，无法由父页脚本直调速率：
+                  {isTouch
+                    ? '手机端建议点右侧跳 B 站从当前秒数倍速续播。'
+                    : '电脑端可直接在上方播放器右下角点「倍速」菜单切换，或点右侧跳 B 站续播。'}
+                </span>
+                <div className="bili-rate-notice-actions">
+                  <a
+                    href={biliWatchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bili-rate-jump-btn"
+                    data-bili-rate-jump={conceptId}
+                    onClick={handleExternalClick}
+                  >
+                    <ExternalLink size={12} strokeWidth={2.3} />
+                    <span>以 {playbackRate}x 去B站 {formatSec(watchedSec)} 播</span>
+                  </a>
+                  <button
+                    type="button"
+                    className="bili-rate-dismiss-btn"
+                    aria-label="收起倍速提示"
+                    onClick={() => setRateNoticeVisible(false)}
+                  >
+                    <X size={12} />
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
           {isWeChat && weChatFallbackVisible && (

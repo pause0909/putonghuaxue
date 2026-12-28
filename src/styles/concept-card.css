@@ -516,6 +516,151 @@
   flex-wrap: wrap;
 }
 
+/* ========== B站播放器倍速控制条（卡内 + 全屏双端适配） ========== */
+.bili-rate-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px 12px 10px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.56);
+}
+
+.bili-fs-rate-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 14px;
+  background: var(--cinema-bar-bg);
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.bili-fs-foot-note {
+  font-size: 11px;
+  color: var(--cinema-ink-3);
+}
+
+.bili-rate-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.bili-rate-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  margin-right: 2px;
+}
+
+.bili-fs-rate-bar .bili-rate-label {
+  color: var(--cinema-ink-2);
+}
+
+.bili-rate-btn {
+  padding: 4px 8px;
+  min-height: 26px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-1);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+
+.bili-fs-rate-bar .bili-rate-btn {
+  color: var(--cinema-ink-1);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.bili-rate-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.bili-rate-btn:active {
+  transform: scale(0.94);
+}
+
+.bili-rate-btn.is-active {
+  background: var(--bili-fs-btn-hover-bg);
+  border-color: var(--bili-fs-btn-border);
+  color: var(--bili-fs-btn-hover-ink);
+}
+
+.bili-rate-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(251, 146, 60, 0.34);
+  background: rgba(251, 146, 60, 0.10);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-1);
+}
+
+.bili-rate-notice-text {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.bili-rate-notice-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.bili-rate-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--bili-fs-btn-border);
+  background: var(--bili-fs-btn-hover-bg);
+  color: var(--bili-fs-btn-hover-ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.bili-rate-dismiss-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: transparent;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .bili-fs-rate-bar {
+    padding: 6px 10px;
+  }
+  .bili-rate-btn {
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+}
+
 /* ========== 卡内即时回忆题（先遮答案思考，点揭晓） ========== */
 .concept-recall-box {
   margin-top: 12px;

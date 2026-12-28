@@ -74,7 +74,8 @@ export default function CalculatorLauncher({
     if (mounted) return undefined;
     const onKey = (e) => {
       const tag = (e.target?.tagName || '').toLowerCase();
-      const editable = tag === 'input' || tag === 'textarea' || e.target?.isContentEditable;
+      const editable =
+        tag === 'input' || tag === 'textarea' || tag === 'math-field' || e.target?.isContentEditable;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         wakeAndOpen({ openOnly: true });

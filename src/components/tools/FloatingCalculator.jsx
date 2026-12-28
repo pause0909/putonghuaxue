@@ -3,6 +3,8 @@ import {
   Box,
   Calculator,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Delete,
   FlaskConical,
   GripHorizontal,
@@ -13,70 +15,127 @@ import {
   RotateCcw,
   Sparkles,
   Trash2,
-  X,
 } from 'lucide-react';
 import {
   CALC_DEMO_LESSONS,
   evaluateCalcExpression,
+  evaluateChemTemplate,
   exprToKatex,
-  formatNumber,
+  plainExprToLatex,
 } from './calcEngine';
-import { ChemText } from '../../utils/katex';
+import MathLiveField from './MathLiveField';
+import { ChemText, ensureKatexLoaded } from '../../utils/katex';
 import './tools.css';
 
 const Calc3DSurface = lazy(() => import('./Calc3DSurface'));
 
-const KEYPAD_ROWS = [
+// 顶部轻量常用辅助键（单行胶囊，一屏全可见且供演示模式与三角运算直达）
+const AUX_KEYS = [
+  { id: 'sin', label: 'sin', snippet: '\\sin\\left(#0\\right)' },
+  { id: 'cos', label: 'cos', snippet: '\\cos\\left(#0\\right)' },
+  { id: 'tan', label: 'tan', snippet: '\\tan\\left(#0\\right)' },
+  { id: 'e', label: 'e', snippet: 'e' },
+  { id: 'sci', label: '×10ⁿ', snippet: '\\times 10^{#0}' },
+];
+
+// 5 × 6 主大按键网格（手机单手一屏够用，所见即所得公式结构一键插入）
+const MAIN_KEYPAD_ROWS = [
   [
-    { id: 'sin(', label: 'sin', kind: 'fn' },
-    { id: 'cos(', label: 'cos', kind: 'fn' },
-    { id: 'tan(', label: 'tan', kind: 'fn' },
-    { id: 'pi', label: 'π', kind: 'fn' },
-    { id: 'e', label: 'e', kind: 'fn' },
+    { id: 'frac', label: 'a/b', kind: 'struct', snippet: '\\frac{#@}{#?}', aria: '输入分数' },
+    { id: 'sqrt', label: '√', kind: 'struct', snippet: '\\sqrt{#0}', aria: '输入根号' },
+    { id: 'x2', label: 'x²', kind: 'struct', snippet: '^{2}', aria: '输入平方' },
+    { id: '10^', label: '10ˣ', kind: 'fn', snippet: '10^{#0}', aria: '输入10的x次方' },
+    { id: 'exp', label: 'eˣ', kind: 'fn', snippet: 'e^{#0}', aria: '输入e的x次方' },
   ],
   [
-    { id: 'log(', label: 'log', kind: 'fn' },
-    { id: 'ln(', label: 'ln', kind: 'fn' },
-    { id: 'exp(', label: 'eˣ', kind: 'fn' },
-    { id: '^2', label: 'x²', kind: 'fn' },
-    { id: '^', label: 'xʸ', kind: 'fn' },
+    { id: 'log', label: 'log', kind: 'fn', snippet: '\\lg\\left(#0\\right)', aria: '输入常用对数 lg' },
+    { id: 'ln', label: 'ln', kind: 'fn', snippet: '\\ln\\left(#0\\right)', aria: '输入自然对数 ln' },
+    { id: '(', label: '(', kind: 'fn', snippet: '(', aria: '左括号' },
+    { id: ')', label: ')', kind: 'fn', snippet: ')', aria: '右括号' },
+    { id: 'AC', label: 'AC', kind: 'danger', aria: '清空' },
   ],
   [
-    { id: 'sqrt(', label: '√', kind: 'fn' },
-    { id: '(', label: '(', kind: 'fn' },
-    { id: ')', label: ')', kind: 'fn' },
-    { id: 'ANS', label: 'ANS', kind: 'fn' },
-    { id: 'AC', label: 'AC', kind: 'danger' },
+    { id: '7', label: '7', snippet: '7' },
+    { id: '8', label: '8', snippet: '8' },
+    { id: '9', label: '9', snippet: '9' },
+    { id: '/', label: '÷', kind: 'op', snippet: '\\div ' },
+    { id: 'BS', label: '⌫', kind: 'danger', aria: '删除' },
   ],
   [
-    { id: '7', label: '7' },
-    { id: '8', label: '8' },
-    { id: '9', label: '9' },
-    { id: '/', label: '÷', kind: 'op' },
-    { id: 'BS', label: '⌫', kind: 'danger' },
+    { id: '4', label: '4', snippet: '4' },
+    { id: '5', label: '5', snippet: '5' },
+    { id: '6', label: '6', snippet: '6' },
+    { id: '*', label: '×', kind: 'op', snippet: '\\times ' },
+    { id: 'xy', label: 'xʸ', kind: 'fn', snippet: '^{#0}', aria: '输入任意次幂' },
   ],
   [
-    { id: '4', label: '4' },
-    { id: '5', label: '5' },
-    { id: '6', label: '6' },
-    { id: '*', label: '×', kind: 'op' },
-    { id: 'e-', label: '×10⁻', kind: 'fn' },
+    { id: '1', label: '1', snippet: '1' },
+    { id: '2', label: '2', snippet: '2' },
+    { id: '3', label: '3', snippet: '3' },
+    { id: '-', label: '−', kind: 'op', snippet: '-' },
+    { id: 'pi', label: 'π', kind: 'fn', snippet: '\\pi', aria: '圆周率 π' },
   ],
   [
-    { id: '1', label: '1' },
-    { id: '2', label: '2' },
-    { id: '3', label: '3' },
-    { id: '-', label: '−', kind: 'op' },
-    { id: 'e+', label: '×10⁺', kind: 'fn' },
-  ],
-  [
-    { id: '0', label: '0' },
-    { id: '.', label: '.' },
-    { id: '00', label: '00' },
-    { id: '+', label: '+', kind: 'op' },
-    { id: '=', label: '=', kind: 'eq' },
+    { id: '0', label: '0', snippet: '0' },
+    { id: '.', label: '.', snippet: '.' },
+    { id: 'ANS', label: 'ANS', kind: 'fn', snippet: '\\mathrm{ANS}', aria: '上次计算结果' },
+    { id: '+', label: '+', kind: 'op', snippet: '+' },
+    { id: '=', label: '=', kind: 'eq', aria: '等于' },
   ],
 ];
+
+const ALL_KEY_MAP = Object.fromEntries(
+  [...AUX_KEYS, ...MAIN_KEYPAD_ROWS.flat()].map((k) => [k.id, k])
+);
+
+function renderKeyFace(key) {
+  switch (key.id) {
+    case 'BS':
+      return <Delete size={17} strokeWidth={2.2} />;
+    case 'frac':
+      return (
+        <span className="calc-frac-glyph" aria-hidden="true">
+          <span>a</span>
+          <i />
+          <span>b</span>
+        </span>
+      );
+    case 'x2':
+      return (
+        <span className="calc-math-glyph">
+          x<sup>2</sup>
+        </span>
+      );
+    case 'xy':
+      return (
+        <span className="calc-math-glyph">
+          x<sup>y</sup>
+        </span>
+      );
+    case '10^':
+      return (
+        <span className="calc-math-glyph">
+          10<sup>x</sup>
+        </span>
+      );
+    case 'exp':
+      return (
+        <span className="calc-math-glyph">
+          e<sup>x</sup>
+        </span>
+      );
+    case 'sci':
+      return (
+        <span className="calc-math-glyph">
+          ×10<sup>n</sup>
+        </span>
+      );
+    case 'sqrt':
+      return <span className="calc-math-glyph">√x</span>;
+    default:
+      return key.label;
+  }
+}
 
 export default function FloatingCalculator({
   toolsState,
@@ -86,13 +145,20 @@ export default function FloatingCalculator({
   onNotify,
 }) {
   const isOpen = Boolean(toolsState.calcOpen);
-  const expr = toolsState.calcExpr || '';
+  // 统一把旧版纯文本表达式自动升级为规范 LaTeX
+  const rawStoredExpr = toolsState.calcExpr || '';
+  const exprLatex = useMemo(() => plainExprToLatex(rawStoredExpr), [rawStoredExpr]);
   const ans = toolsState.calcAns || '0';
   const history = toolsState.calcHistory || [];
   const activeTab = toolsState.calcTab || 'calc';
   const angleMode = toolsState.calcAngleMode || 'deg';
   const savedPos = toolsState.calcPos || null;
   const demoPracticeLog = toolsState.demoPracticeLog || {};
+
+  // 计算器打开时立刻确保 KaTeX 就绪，保证公式与化学模板 100% 课本印刷排版
+  useEffect(() => {
+    if (isOpen) ensureKatexLoaded();
+  }, [isOpen]);
 
   // 磁吸悬浮球偏移与长按检测
   const [fabOffset, setFabOffset] = useState({ x: 0, y: 0 });
@@ -102,25 +168,30 @@ export default function FloatingCalculator({
 
   // 拖动浮层状态
   const panelRef = useRef(null);
+  const mathFieldRef = useRef(null);
   const dragRef = useRef(null);
   const [dragPos, setDragPos] = useState(savedPos);
   useEffect(() => {
     setDragPos(savedPos);
   }, [savedPos]);
 
-  // 化学模板状态
-  const [tplType, setTplType] = useState('ph'); // 'ph' | 'nernst' | 'arrhenius'
+  // 4 大化学模板状态
+  const [tplType, setTplType] = useState('ph'); // 'ph' | 'nernst' | 'arrhenius' | 'keq'
   const [phMode, setPhMode] = useState('strong'); // 'strong' | 'weak'
   const [phConc, setPhConc] = useState('0.0025');
   const [phKa, setPhKa] = useState('1.76e-5');
   const [nernstE0, setNernstE0] = useState('0.771');
   const [nernstN, setNernstN] = useState('1');
-  const [nernstOx, setNernstOx] = useState('0.5');
-  const [nernstRed, setNernstRed] = useState('0.05');
+  const [nernstOx, setNernstOx] = useState('1.0');
+  const [nernstRed, setNernstRed] = useState('0.1');
   const [arrK1, setArrK1] = useState('1.0');
-  const [arrEa, setArrEa] = useState('52'); // kJ/mol
+  const [arrEa, setArrEa] = useState('52'); // kJ·mol⁻¹
   const [arrT1, setArrT1] = useState('298.15');
   const [arrT2, setArrT2] = useState('318.15');
+  const [keqMode, setKeqMode] = useState('dg2k'); // 'dg2k' | 'k2dg'
+  const [keqDg, setKeqDg] = useState('-5.708');
+  const [keqK, setKeqK] = useState('10');
+  const [keqT, setKeqT] = useState('298.15');
 
   // 实时虚拟手指演示状态
   const [demoLessonId, setDemoLessonId] = useState(CALC_DEMO_LESSONS[0].id);
@@ -137,23 +208,21 @@ export default function FloatingCalculator({
   const demoPausedRef = useRef(demoPaused);
   const demoSpeedRef = useRef(demoSpeed);
   const demoCancelRef = useRef(false);
-  const exprRef = useRef(expr);
+  const exprRef = useRef(exprLatex);
   const ansRef = useRef(ans);
   const historyRef = useRef(history);
   const angleModeRef = useRef(angleMode);
   demoPausedRef.current = demoPaused;
   demoSpeedRef.current = demoSpeed;
-  exprRef.current = expr;
+  exprRef.current = exprLatex;
   ansRef.current = ans;
   historyRef.current = history;
   angleModeRef.current = angleMode;
 
   const evalRes = useMemo(
-    () => evaluateCalcExpression(expr, { ans, angleMode }),
-    [expr, ans, angleMode]
+    () => evaluateCalcExpression(exprLatex, { ans, angleMode }),
+    [exprLatex, ans, angleMode]
   );
-
-  const katexFormula = useMemo(() => exprToKatex(expr), [expr]);
 
   const stopDemo = useCallback(() => {
     demoCancelRef.current = true;
@@ -179,12 +248,21 @@ export default function FloatingCalculator({
       patch.calcTab = externalCommand.openMode;
     }
     if (typeof externalCommand.expr === 'string') {
-      patch.calcExpr = externalCommand.expr;
-      const r = evaluateCalcExpression(externalCommand.expr, { ans: ansRef.current, angleMode: angleModeRef.current });
+      const latex = plainExprToLatex(externalCommand.expr);
+      patch.calcExpr = latex;
+      exprRef.current = latex;
+      mathFieldRef.current?.setLatex(latex);
+      const r = evaluateCalcExpression(latex, { ans: ansRef.current, angleMode: angleModeRef.current });
       if (r.ok && !r.empty) {
         patch.calcAns = r.formatted;
         patch.calcHistory = [
-          { id: Date.now(), expr: externalCommand.expr, result: r.formatted, ts: Date.now() },
+          {
+            id: Date.now(),
+            expr: latex,
+            result: r.formatted,
+            resultLatex: r.latexVal,
+            ts: Date.now(),
+          },
           ...historyRef.current.slice(0, 29),
         ];
       }
@@ -194,13 +272,22 @@ export default function FloatingCalculator({
       patch.calcTab = 'templates';
       if (hint.type === 'nernst') {
         setTplType('nernst');
-        if (hint.E0) setNernstE0(hint.E0);
-        if (hint.n) setNernstN(hint.n);
+        if (hint.E0) setNernstE0(String(hint.E0));
+        if (hint.n) setNernstN(String(hint.n));
       } else if (hint.type === 'ph_weak') {
         setTplType('ph');
         setPhMode('weak');
-        if (hint.Ka) setPhKa(hint.Ka);
-        if (hint.c) setPhConc(hint.c);
+        if (hint.Ka) setPhKa(String(hint.Ka));
+        if (hint.c) setPhConc(String(hint.c));
+      } else if (hint.type === 'keq') {
+        setTplType('keq');
+        if (hint.dg) {
+          setKeqMode('dg2k');
+          setKeqDg(String(hint.dg));
+        } else if (hint.K) {
+          setKeqMode('k2dg');
+          setKeqK(String(hint.K));
+        }
       }
     }
     onUpdateTools(patch);
@@ -213,12 +300,14 @@ export default function FloatingCalculator({
   // 全局快捷键：C 键（非输入聚焦时）或 Ctrl+K / Cmd+K 呼唤/收起
   useEffect(() => {
     const onKeyDown = (e) => {
-      const tag = document.activeElement?.tagName;
+      const activeEl = document.activeElement;
+      const tag = (activeEl?.tagName || '').toUpperCase();
       const isEditable =
         tag === 'INPUT' ||
         tag === 'TEXTAREA' ||
         tag === 'SELECT' ||
-        document.activeElement?.isContentEditable;
+        tag === 'MATH-FIELD' ||
+        activeEl?.isContentEditable;
 
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -243,31 +332,56 @@ export default function FloatingCalculator({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, onUpdateTools, stopDemo]);
 
-  // 执行单个按键（供真人点击与虚拟手指演示共用）
+  // 执行单个按键（供真人点击与虚拟手指演示共用，直接驱动 MathLive 所见即所得编辑器）
   const applyCalcKey = useCallback(
     (keyId, { fromDemo = false } = {}) => {
       if (!fromDemo && demoRunning) {
         stopDemo();
       }
-      const curExpr = exprRef.current || '';
+      const mf = mathFieldRef.current;
+
       if (keyId === 'AC') {
         exprRef.current = '';
-        onUpdateTools({ calcExpr: '' });
+        if (mf) mf.clear();
+        else onUpdateTools({ calcExpr: '' });
         return;
       }
+
       if (keyId === 'BS') {
-        const next = curExpr.slice(0, -1);
-        exprRef.current = next;
-        onUpdateTools({ calcExpr: next });
+        if (mf) {
+          mf.executeCommand('deleteBackward');
+        } else {
+          const next = (exprRef.current || '').slice(0, -1);
+          exprRef.current = next;
+          onUpdateTools({ calcExpr: next });
+        }
         return;
       }
+
+      if (keyId === 'LEFT') {
+        mf?.executeCommand('moveToPreviousChar');
+        return;
+      }
+
+      if (keyId === 'RIGHT') {
+        mf?.executeCommand('moveToNextChar');
+        return;
+      }
+
       if (keyId === '=') {
-        const r = evaluateCalcExpression(curExpr, {
+        const curLatex = mf ? mf.getLatex() : exprRef.current || '';
+        const r = evaluateCalcExpression(curLatex, {
           ans: ansRef.current,
           angleMode: angleModeRef.current,
         });
         if (r.ok && !r.empty) {
-          const item = { id: Date.now() + Math.random(), expr: curExpr, result: r.formatted, ts: Date.now() };
+          const item = {
+            id: Date.now() + Math.random(),
+            expr: curLatex,
+            result: r.formatted,
+            resultLatex: r.latexVal,
+            ts: Date.now(),
+          };
           const nextHist = [item, ...historyRef.current.slice(0, 34)];
           ansRef.current = r.formatted;
           historyRef.current = nextHist;
@@ -275,14 +389,21 @@ export default function FloatingCalculator({
         }
         return;
       }
-      const nextExpr = curExpr + keyId;
-      exprRef.current = nextExpr;
-      onUpdateTools({ calcExpr: nextExpr });
+
+      const def = ALL_KEY_MAP[keyId];
+      const snippet = def ? def.snippet : keyId;
+      if (mf && snippet) {
+        mf.insert(snippet);
+      } else if (snippet) {
+        const fallback = (exprRef.current || '') + snippet.replace(/#0|#@|#\?/g, '');
+        exprRef.current = fallback;
+        onUpdateTools({ calcExpr: fallback });
+      }
     },
     [demoRunning, onUpdateTools, stopDemo]
   );
 
-  // 拖动标题栏定位（限制在视口内）
+  // 拖动标题栏定位（桌面端限制在视口内）
   const handleHeaderPointerDown = (e) => {
     if (e.target.closest('button')) return;
     if (window.innerWidth <= 640) return;
@@ -348,7 +469,7 @@ export default function FloatingCalculator({
       calcAngleMode: lesson.angleMode || 'deg',
     });
 
-    await sleepDemo(220);
+    await sleepDemo(260);
 
     for (let i = 0; i < lesson.steps.length; i += 1) {
       if (demoCancelRef.current) break;
@@ -367,10 +488,8 @@ export default function FloatingCalculator({
         });
       }
 
-      // 停顿让用户看清高亮按键与字幕
-      if (!(await sleepDemo(460))) break;
+      if (!(await sleepDemo(440))) break;
 
-      // 模拟手指按下回弹
       setCursorPos((p) => ({ ...p, pressing: true }));
       setDemoPressedKey(st.key);
       applyCalcKey(st.key, { fromDemo: true });
@@ -379,8 +498,7 @@ export default function FloatingCalculator({
       setCursorPos((p) => ({ ...p, pressing: false }));
       setDemoPressedKey(null);
 
-      // 等号收尾稍多停留一点让用户看结果
-      if (!(await sleepDemo(st.key === '=' ? 900 : 280))) break;
+      if (!(await sleepDemo(st.key === '=' ? 900 : 260))) break;
     }
 
     if (!demoCancelRef.current) {
@@ -392,72 +510,45 @@ export default function FloatingCalculator({
     }
   };
 
-  // 计算化学模板实时结果
-  const tplComputed = useMemo(() => {
-    if (tplType === 'ph') {
-      const c = Number(phConc);
-      if (!(c > 0)) return { ok: false, msg: '请输入大于 0 的浓度' };
-      if (phMode === 'strong') {
-        const ph = -Math.log10(c);
-        return {
-          ok: true,
-          title: `pH = ${ph.toFixed(3)}`,
-          sub: `pOH = ${(14 - ph).toFixed(3)}`,
-          latex: `$\\mathrm{pH} = -\\lg(${phConc}) = ${ph.toFixed(3)}$`,
-          calcExpr: `-log(${phConc})`,
-        };
-      }
-      const ka = Number(phKa);
-      if (!(ka > 0)) return { ok: false, msg: '请输入大于 0 的电离常数 Ka' };
-      // 精确一元二次方程 [H+] = (-Ka + sqrt(Ka^2 + 4 Ka c)) / 2
-      const h = (-ka + Math.sqrt(ka * ka + 4 * ka * c)) / 2;
-      const ph = -Math.log10(h);
-      const approxPh = -Math.log10(Math.sqrt(ka * c));
-      return {
-        ok: true,
-        title: `pH = ${ph.toFixed(3)}`,
-        sub: `最简近似 pH ≈ ${approxPh.toFixed(3)} · [H⁺] = ${formatNumber(h)} mol·L⁻¹`,
-        latex: `$[\\ce{H^+}] = \\sqrt{K_{\\mathrm{a}}^{\\ominus}\\cdot c} \\Rightarrow \\mathrm{pH} = ${ph.toFixed(3)}$`,
-        calcExpr: `-log(sqrt(${phKa} * ${phConc}))`,
-      };
-    }
-
-    if (tplType === 'nernst') {
-      const e0 = Number(nernstE0);
-      const n = Number(nernstN);
-      const ox = Number(nernstOx);
-      const red = Number(nernstRed);
-      if (!Number.isFinite(e0) || !(n > 0) || !(ox > 0) || !(red > 0)) {
-        return { ok: false, msg: '请确保 n > 0 且氧化态/还原态浓度 > 0' };
-      }
-      const phi = e0 + (0.05916 / n) * Math.log10(ox / red);
-      return {
-        ok: true,
-        title: `φ = ${phi.toFixed(4)} V`,
-        sub: `298.15 K 下相对标准态偏移 ${(phi - e0 >= 0 ? '+' : '') + (phi - e0).toFixed(4)} V`,
-        latex: `$\\varphi = ${e0} + \\dfrac{0.05916}{${n}}\\lg\\dfrac{${ox}}{${red}} = ${phi.toFixed(4)}\\ \\mathrm{V}$`,
-        calcExpr: `${e0} + (0.05916/${n}) * log(${ox}/${red})`,
-      };
-    }
-
-    // 阿伦尼乌斯方程
-    const k1 = Number(arrK1);
-    const eaKj = Number(arrEa);
-    const t1 = Number(arrT1);
-    const t2 = Number(arrT2);
-    if (!(k1 > 0) || !Number.isFinite(eaKj) || !(t1 > 0) || !(t2 > 0)) {
-      return { ok: false, msg: '请输入正数 k₁ 与开尔文温度 T₁, T₂' };
-    }
-    const ratio = Math.exp(((eaKj * 1000) / 8.3145) * (1 / t1 - 1 / t2));
-    const k2 = k1 * ratio;
-    return {
-      ok: true,
-      title: `k₂ = ${formatNumber(k2)}`,
-      sub: `速率倍数 k₂ / k₁ = ${formatNumber(ratio)} 倍`,
-      latex: `$k_2 = ${k1}\\cdot\\exp\\!\\left[\\dfrac{${eaKj}\\times 10^3}{8.3145}\\left(\\dfrac{1}{${t1}}-\\dfrac{1}{${t2}}\\right)\\right] = ${formatNumber(k2)}$`,
-      calcExpr: `${k1} * exp((${eaKj}*1000/8.3145)*(1/${t1} - 1/${t2}))`,
-    };
-  }, [tplType, phMode, phConc, phKa, nernstE0, nernstN, nernstOx, nernstRed, arrK1, arrEa, arrT1, arrT2]);
+  // 4 大化学模板全部走 math.js 引擎求值 + 全 KaTeX 渲染
+  const tplComputed = useMemo(
+    () =>
+      evaluateChemTemplate(tplType, {
+        phMode,
+        phConc,
+        phKa,
+        nernstE0,
+        nernstN,
+        nernstOx,
+        nernstRed,
+        arrK1,
+        arrEa,
+        arrT1,
+        arrT2,
+        keqMode,
+        keqDg,
+        keqK,
+        keqT,
+      }),
+    [
+      tplType,
+      phMode,
+      phConc,
+      phKa,
+      nernstE0,
+      nernstN,
+      nernstOx,
+      nernstRed,
+      arrK1,
+      arrEa,
+      arrT1,
+      arrT2,
+      keqMode,
+      keqDg,
+      keqK,
+      keqT,
+    ]
+  );
 
   // 演示完同类题提交
   const activeLesson =
@@ -482,7 +573,10 @@ export default function FloatingCalculator({
       },
     });
     if (onNotify) {
-      onNotify(isCorrect ? '回答正确，演示题已掌握并自动保存！' : `差一点，参考答案约为 ${p.answerText}`, isCorrect ? 'ok' : 'err');
+      onNotify(
+        isCorrect ? '回答正确，演示题已掌握并自动保存！' : `差一点，参考答案约为 ${p.answerText}`,
+        isCorrect ? 'ok' : 'err'
+      );
     }
   };
 
@@ -598,7 +692,7 @@ export default function FloatingCalculator({
               <GripHorizontal size={15} style={{ color: 'var(--dawn-mu)' }} />
               <Calculator size={15} style={{ color: 'var(--dawn-accent)' }} />
               <span className="calc-header-title">化学科学计算器</span>
-              <span className="calc-header-hint">拖动移位 · C / Ctrl+K 收放</span>
+              <span className="calc-header-hint">所见即所得 · C / Ctrl+K</span>
             </div>
             <div className="calc-header-actions">
               {dragPos && (
@@ -677,7 +771,7 @@ export default function FloatingCalculator({
           </div>
 
           <div className="calc-body">
-            {/* ========== 演示模式顶部题库与字幕条（下方保留真实屏幕与键盘！） ========== */}
+            {/* ========== 演示模式顶部题库与字幕条（下方共用真实公式框与大按键！） ========== */}
             {activeTab === 'demo' && (
               <>
                 <div className="demo-control-bar">
@@ -731,7 +825,7 @@ export default function FloatingCalculator({
                 <div className="demo-subtitle-bar" role="status" aria-live="polite">
                   <span className="demo-subtitle-step">
                     {demoRunning && currentStep
-                      ? `正在演示「${activeLesson.title}」第 ${demoStepIdx + 1}/${activeLesson.steps.length} 步（点任意计算器按键立即退出）`
+                      ? `正在演示「${activeLesson.title}」第 ${demoStepIdx + 1}/${activeLesson.steps.length} 步（点任意按键立即接管）`
                       : `演示题目 · ${activeLesson.badge}`}
                   </span>
                   <span className="demo-subtitle-text">
@@ -745,14 +839,16 @@ export default function FloatingCalculator({
               </>
             )}
 
-            {/* ========== 科学计算器主界面（calc 模式和 demo 模式共用同一套真实键盘） ========== */}
+            {/* ========== 所见即所得科学计算器主界面（calc 与 demo 共用） ========== */}
             {(activeTab === 'calc' || activeTab === 'demo') && (
               <>
                 <div className="calc-screen">
                   <div className="calc-screen-top">
-                    <span>math.js 引擎 · KaTeX 印刷预览</span>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                      <span>ANS = {ans}</span>
+                    <span>MathLive 公式编辑 · math.js 引擎</span>
+                    <div className="calc-screen-badges">
+                      <span className="calc-ans-badge">
+                        <ChemText text={`$\\mathrm{ANS} = ${plainExprToLatex(ans) || '0'}$`} />
+                      </span>
                       <button
                         type="button"
                         className="calc-angle-toggle"
@@ -765,41 +861,60 @@ export default function FloatingCalculator({
                     </div>
                   </div>
 
-                  <div className="calc-katex-preview" aria-label="印刷版公式预览">
-                    {katexFormula ? (
-                      <ChemText text={katexFormula} />
-                    ) : (
-                      <span style={{ color: 'var(--ink-placeholder)', fontSize: 12.5 }}>
-                        点击按键或直接用键盘输入表达式…
-                      </span>
-                    )}
+                  {/* 所见即所得 MathLive 输入区 + 光标左右微调键 */}
+                  <div className="calc-editor-row">
+                    <MathLiveField
+                      ref={mathFieldRef}
+                      value={exprLatex}
+                      onChange={(nextLatex) => {
+                        if (demoRunning) stopDemo();
+                        exprRef.current = nextLatex;
+                        onUpdateTools({ calcExpr: nextLatex });
+                      }}
+                      onEnter={() => applyCalcKey('=')}
+                      placeholder="点按钮直接输入分数、根号、指数、log…"
+                    />
+                    <div className="calc-cursor-pad" aria-label="移动公式光标">
+                      <button
+                        type="button"
+                        data-calc-key="LEFT"
+                        className={`calc-cursor-btn ${demoTargetKey === 'LEFT' ? 'is-demo-target' : ''} ${
+                          demoPressedKey === 'LEFT' ? 'is-demo-pressed' : ''
+                        }`}
+                        title="光标左移"
+                        aria-label="光标左移"
+                        onClick={() => applyCalcKey('LEFT')}
+                      >
+                        <ChevronLeft size={16} strokeWidth={2.4} />
+                      </button>
+                      <button
+                        type="button"
+                        data-calc-key="RIGHT"
+                        className={`calc-cursor-btn ${demoTargetKey === 'RIGHT' ? 'is-demo-target' : ''} ${
+                          demoPressedKey === 'RIGHT' ? 'is-demo-pressed' : ''
+                        }`}
+                        title="光标右移 / 跳出分子分母或括号"
+                        aria-label="光标右移"
+                        onClick={() => applyCalcKey('RIGHT')}
+                      >
+                        <ChevronRight size={16} strokeWidth={2.4} />
+                      </button>
+                    </div>
                   </div>
 
-                  <input
-                    id="calcExprInput"
-                    className="calc-expr-input"
-                    type="text"
-                    value={expr}
-                    placeholder="例如：-log(0.0025) 或 sqrt(1.76e-5 * 0.1)"
-                    onChange={(e) => {
-                      if (demoRunning) stopDemo();
-                      onUpdateTools({ calcExpr: e.target.value });
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault();
-                        applyCalcKey('=');
-                      }
-                    }}
-                  />
-
                   <div className="calc-result-row">
-                    <span style={{ fontSize: 11.5, color: 'var(--dawn-mu)' }}>实时结果</span>
+                    <span className="calc-result-label">实时结果</span>
                     <span
                       id="calcLiveResult"
-                      className={`calc-result-val ${!evalRes.ok && expr ? 'is-err' : ''}`}
+                      className={`calc-result-val ${!evalRes.ok && exprLatex ? 'is-err' : ''}`}
                     >
-                      {!expr ? '0' : evalRes.ok ? `= ${evalRes.formatted}` : evalRes.error}
+                      {!exprLatex ? (
+                        <ChemText text="$0$" />
+                      ) : evalRes.ok ? (
+                        <ChemText text={`$= ${evalRes.latexVal}$`} />
+                      ) : (
+                        evalRes.error
+                      )}
                     </span>
                   </div>
                 </div>
@@ -810,7 +925,7 @@ export default function FloatingCalculator({
                     <div className="demo-try-title">
                       演示完成 · 你来试试（同类题自动留存记录）
                     </div>
-                    <div style={{ fontSize: 13, lineHeight: 1.55 }}>
+                    <div style={{ fontSize: 13, lineHeight: 1.6 }}>
                       <ChemText text={activeLesson.practice.promptLatex} />
                     </div>
                     <div style={{ fontSize: 12, color: 'var(--dawn-dim)' }}>
@@ -820,6 +935,7 @@ export default function FloatingCalculator({
                       <input
                         id="demoTryInput"
                         type="text"
+                        inputMode="decimal"
                         value={tryInput}
                         onChange={(e) => setTryInput(e.target.value)}
                         placeholder="输入你算出的数值…"
@@ -858,9 +974,9 @@ export default function FloatingCalculator({
                   </div>
                 )}
 
-                {/* 真实科学计算器按键网格（DawnUI 回弹手感） */}
-                <div className="calc-keypad" role="group" aria-label="科学计算器按键">
-                  {KEYPAD_ROWS.flat().map((k) => {
+                {/* 顶部单行快捷三角/科学计数条 */}
+                <div className="calc-aux-strip" role="group" aria-label="三角与科学计数快捷键">
+                  {AUX_KEYS.map((k) => {
                     const isTarget = demoTargetKey === k.id;
                     const isPressed = demoPressedKey === k.id;
                     return (
@@ -868,23 +984,45 @@ export default function FloatingCalculator({
                         key={k.id}
                         type="button"
                         data-calc-key={k.id}
-                        className={`calc-key ${k.kind ? `is-${k.kind}` : ''} ${
-                          isTarget ? 'is-demo-target' : ''
-                        } ${isPressed ? 'is-demo-pressed' : ''}`}
+                        className={`calc-aux-key ${isTarget ? 'is-demo-target' : ''} ${
+                          isPressed ? 'is-demo-pressed' : ''
+                        }`}
                         onClick={() => applyCalcKey(k.id)}
                       >
-                        {k.id === 'BS' ? <Delete size={15} /> : k.label}
+                        {renderKeyFace(k)}
                       </button>
                     );
                   })}
                 </div>
 
-                {/* 计算历史自动留存 */}
+                {/* 5×6 大圆角单手按键网格（DawnUI 回弹手感） */}
+                <div className="calc-keypad" role="group" aria-label="科学计算器大按键">
+                  {MAIN_KEYPAD_ROWS.flat().map((k) => {
+                    const isTarget = demoTargetKey === k.id;
+                    const isPressed = demoPressedKey === k.id;
+                    return (
+                      <button
+                        key={k.id}
+                        type="button"
+                        data-calc-key={k.id}
+                        aria-label={k.aria || k.label}
+                        className={`calc-key ${k.kind ? `is-${k.kind}` : ''} ${
+                          isTarget ? 'is-demo-target' : ''
+                        } ${isPressed ? 'is-demo-pressed' : ''}`}
+                        onClick={() => applyCalcKey(k.id)}
+                      >
+                        {renderKeyFace(k)}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* 印刷版计算历史（点击一键回填，自动留存） */}
                 {activeTab === 'calc' && (
                   <div className="calc-history-box">
                     <div className="calc-history-head">
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                        <History size={12} /> 计算历史（自动留存 · 共 {history.length} 条）
+                        <History size={12} /> 计算历史（点击回填 · 共 {history.length} 条）
                       </span>
                       {history.length > 0 && (
                         <button
@@ -898,24 +1036,37 @@ export default function FloatingCalculator({
                       )}
                     </div>
                     {history.length === 0 ? (
-                      <div style={{ fontSize: 12, color: 'var(--dawn-mu)', padding: '2px 0' }}>
-                        按 = 后结果自动记录在这里，关掉浏览器重开仍在。
+                      <div className="calc-history-empty">
+                        按 = 后结果自动记录在这里，点击任意记录即可回填继续编辑。
                       </div>
                     ) : (
                       <div className="calc-history-list">
-                        {history.slice(0, 12).map((h) => (
-                          <button
-                            key={h.id}
-                            type="button"
-                            className="calc-history-item"
-                            onClick={() => onUpdateTools({ calcExpr: h.expr })}
-                          >
-                            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                              {h.expr}
-                            </span>
-                            <strong>= {h.result}</strong>
-                          </button>
-                        ))}
+                        {history.slice(0, 12).map((h) => {
+                          const histLatex = exprToKatex(h.expr);
+                          const resLatex = h.resultLatex
+                            ? `$= ${h.resultLatex}$`
+                            : `$= ${plainExprToLatex(h.result)}$`;
+                          return (
+                            <button
+                              key={h.id}
+                              type="button"
+                              className="calc-history-item"
+                              onClick={() => {
+                                const latex = plainExprToLatex(h.expr);
+                                exprRef.current = latex;
+                                mathFieldRef.current?.setLatex(latex);
+                                onUpdateTools({ calcExpr: latex });
+                              }}
+                            >
+                              <span className="calc-history-expr">
+                                <ChemText text={histLatex} />
+                              </span>
+                              <strong className="calc-history-res">
+                                <ChemText text={resLatex} />
+                              </strong>
+                            </button>
+                          );
+                        })}
                       </div>
                     )}
                   </div>
@@ -923,19 +1074,21 @@ export default function FloatingCalculator({
               </>
             )}
 
-            {/* ========== 化学常用一键模板 ========== */}
+            {/* ========== 化学常用一键模板（全 KaTeX 课本印刷排版，零代码字体） ========== */}
             {activeTab === 'templates' && (
-              <div className="chem-tpl-card">
+              <div className="chem-tpl-card" id="chemTemplatePanel">
                 <div className="chem-tpl-tabs">
                   <button
                     type="button"
+                    data-tpl-tab="ph"
                     className={`calc-mode-pill ${tplType === 'ph' ? 'is-active' : ''}`}
                     onClick={() => setTplType('ph')}
                   >
-                    pH 计算
+                    <ChemText text="$\mathrm{pH}$ 计算" />
                   </button>
                   <button
                     type="button"
+                    data-tpl-tab="nernst"
                     className={`calc-mode-pill ${tplType === 'nernst' ? 'is-active' : ''}`}
                     onClick={() => setTplType('nernst')}
                   >
@@ -943,10 +1096,19 @@ export default function FloatingCalculator({
                   </button>
                   <button
                     type="button"
+                    data-tpl-tab="arrhenius"
                     className={`calc-mode-pill ${tplType === 'arrhenius' ? 'is-active' : ''}`}
                     onClick={() => setTplType('arrhenius')}
                   >
                     阿伦尼乌斯
+                  </button>
+                  <button
+                    type="button"
+                    data-tpl-tab="keq"
+                    className={`calc-mode-pill ${tplType === 'keq' ? 'is-active' : ''}`}
+                    onClick={() => setTplType('keq')}
+                  >
+                    <ChemText text="平衡常数 $K^{\ominus}$" />
                   </button>
                 </div>
 
@@ -956,7 +1118,7 @@ export default function FloatingCalculator({
                       <ChemText
                         text={
                           phMode === 'strong'
-                            ? '$\\mathrm{pH} = -\\lg\\,c(\\ce{H^+})$'
+                            ? '$\\mathrm{pH} = -\\lg\\,c(\\ce{H^+})\\quad (25\\ ^\\circ\\mathrm{C})$'
                             : '$\\mathrm{pH} = -\\lg\\!\\left(\\dfrac{-K_{\\mathrm{a}}^{\\ominus}+\\sqrt{(K_{\\mathrm{a}}^{\\ominus})^2+4K_{\\mathrm{a}}^{\\ominus}c}}{2}\\right)$'
                         }
                       />
@@ -967,30 +1129,65 @@ export default function FloatingCalculator({
                         className={`demo-lesson-btn ${phMode === 'strong' ? 'is-active' : ''}`}
                         onClick={() => setPhMode('strong')}
                       >
-                        强酸直接求 pH
+                        <ChemText text="强酸求 $\mathrm{pH}$" />
                       </button>
                       <button
                         type="button"
                         className={`demo-lesson-btn ${phMode === 'weak' ? 'is-active' : ''}`}
                         onClick={() => setPhMode('weak')}
                       >
-                        一元弱酸 (Ka, c)
+                        <ChemText text="一元弱酸 ($K_{\mathrm{a}}^{\ominus},\, c$)" />
+                      </button>
+                    </div>
+                    <div className="chem-tpl-presets">
+                      <button
+                        type="button"
+                        className="chem-preset-chip"
+                        onClick={() => {
+                          setPhMode('strong');
+                          setPhConc('0.0025');
+                        }}
+                      >
+                        <ChemText text="$0.0025\ \mathrm{mol\cdot L^{-1}}\ \ce{HCl}$" />
+                      </button>
+                      <button
+                        type="button"
+                        className="chem-preset-chip"
+                        onClick={() => {
+                          setPhMode('weak');
+                          setPhConc('0.1');
+                          setPhKa('1.76e-5');
+                        }}
+                      >
+                        <ChemText text="$0.1\ \mathrm{mol\cdot L^{-1}}$ 醋酸 ($K_{\mathrm{a}}^{\ominus}$)" />
                       </button>
                     </div>
                     <div className="chem-tpl-grid">
                       <div className="chem-tpl-field">
-                        <label>{phMode === 'strong' ? '氢离子浓度 [H⁺] (mol·L⁻¹)' : '弱酸初始浓度 c (mol·L⁻¹)'}</label>
+                        <label>
+                          <ChemText
+                            text={
+                              phMode === 'strong'
+                                ? '氢离子浓度 $c(\\ce{H^+})\\ /\\ (\\mathrm{mol\\cdot L^{-1}})$'
+                                : '弱酸初始浓度 $c\\ /\\ (\\mathrm{mol\\cdot L^{-1}})$'
+                            }
+                          />
+                        </label>
                         <input
                           type="text"
+                          inputMode="decimal"
                           value={phConc}
                           onChange={(e) => setPhConc(e.target.value)}
                         />
                       </div>
                       {phMode === 'weak' && (
                         <div className="chem-tpl-field">
-                          <label>电离常数 Ka⊖（默认醋酸）</label>
+                          <label>
+                            <ChemText text="电离常数 $K_{\mathrm{a}}^{\ominus}$ ($25\ ^\circ\mathrm{C}$)" />
+                          </label>
                           <input
                             type="text"
+                            inputMode="decimal"
                             value={phKa}
                             onChange={(e) => setPhKa(e.target.value)}
                           />
@@ -1003,24 +1200,78 @@ export default function FloatingCalculator({
                 {tplType === 'nernst' && (
                   <>
                     <div className="chem-tpl-formula">
-                      <ChemText text="$\\varphi = \\varphi^{\\ominus} + \\dfrac{0.05916}{n}\\lg\\dfrac{c(\\text{氧化态})}{c(\\text{还原态})}\\quad (298.15\\ \\mathrm{K})$" />
+                      <ChemText text="$E = E^{\\ominus} + \\dfrac{0.0592}{n}\\lg\\dfrac{c(\\text{氧化态})}{c(\\text{还原态})}\\quad (25\\ ^\\circ\\mathrm{C})$" />
+                    </div>
+                    <div className="chem-tpl-presets">
+                      <button
+                        type="button"
+                        className="chem-preset-chip"
+                        onClick={() => {
+                          setNernstE0('0.771');
+                          setNernstN('1');
+                          setNernstOx('1.0');
+                          setNernstRed('0.1');
+                        }}
+                      >
+                        <ChemText text="$\ce{Fe^3+/Fe^2+}$ ($E^{\ominus}=0.771\ \mathrm{V}$)" />
+                      </button>
+                      <button
+                        type="button"
+                        className="chem-preset-chip"
+                        onClick={() => {
+                          setNernstE0('0.3419');
+                          setNernstN('2');
+                          setNernstOx('0.01');
+                          setNernstRed('1.0');
+                        }}
+                      >
+                        <ChemText text="$\ce{Cu^2+/Cu}$ ($E^{\ominus}=0.3419\ \mathrm{V}$)" />
+                      </button>
                     </div>
                     <div className="chem-tpl-grid">
                       <div className="chem-tpl-field">
-                        <label>标准电极电势 φ⊖ (V)</label>
-                        <input type="text" value={nernstE0} onChange={(e) => setNernstE0(e.target.value)} />
+                        <label>
+                          <ChemText text="标准电极电势 $E^{\ominus}\ /\ \mathrm{V}$" />
+                        </label>
+                        <input
+                          type="text"
+                          inputMode="decimal"
+                          value={nernstE0}
+                          onChange={(e) => setNernstE0(e.target.value)}
+                        />
                       </div>
                       <div className="chem-tpl-field">
-                        <label>转移电子数 n</label>
-                        <input type="text" value={nernstN} onChange={(e) => setNernstN(e.target.value)} />
+                        <label>
+                          <ChemText text="转移电子数 $n$" />
+                        </label>
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          value={nernstN}
+                          onChange={(e) => setNernstN(e.target.value)}
+                        />
                       </div>
                       <div className="chem-tpl-field">
-                        <label>氧化态活度/浓度 Ox</label>
-                        <input type="text" value={nernstOx} onChange={(e) => setNernstOx(e.target.value)} />
+                        <label>
+                          <ChemText text="氧化态浓度 $c(\text{Ox})\ /\ (\mathrm{mol\cdot L^{-1}})$" />
+                        </label>
+                        <input
+                          type="text"
+                          inputMode="decimal"
+                          value={nernstOx}
+                          onChange={(e) => setNernstOx(e.target.value)}
+                        />
                       </div>
                       <div className="chem-tpl-field">
-                        <label>还原态活度/浓度 Red</label>
-                        <input type="text" value={nernstRed} onChange={(e) => setNernstRed(e.target.value)} />
+                        <label>
+                          <ChemText text="还原态浓度 $c(\text{Red})\ /\ (\mathrm{mol\cdot L^{-1}})$" />
+                        </label>
+                        <input
+                          type="text"
+                          inputMode="decimal"
+                          value={nernstRed}
+                          onChange={(e) => setNernstRed(e.target.value)}
+                        />
                       </div>
                     </div>
                   </>
@@ -1033,20 +1284,116 @@ export default function FloatingCalculator({
                     </div>
                     <div className="chem-tpl-grid">
                       <div className="chem-tpl-field">
-                        <label>初始速率常数 k₁</label>
-                        <input type="text" value={arrK1} onChange={(e) => setArrK1(e.target.value)} />
+                        <label>
+                          <ChemText text="初始速率常数 $k_1$" />
+                        </label>
+                        <input
+                          type="text"
+                          inputMode="decimal"
+                          value={arrK1}
+                          onChange={(e) => setArrK1(e.target.value)}
+                        />
                       </div>
                       <div className="chem-tpl-field">
-                        <label>活化能 Ea (kJ·mol⁻¹)</label>
-                        <input type="text" value={arrEa} onChange={(e) => setArrEa(e.target.value)} />
+                        <label>
+                          <ChemText text="活化能 $E_{\mathrm{a}}\ /\ (\mathrm{kJ\cdot mol^{-1}})$" />
+                        </label>
+                        <input
+                          type="text"
+                          inputMode="decimal"
+                          value={arrEa}
+                          onChange={(e) => setArrEa(e.target.value)}
+                        />
                       </div>
                       <div className="chem-tpl-field">
-                        <label>初始温度 T₁ (K)</label>
-                        <input type="text" value={arrT1} onChange={(e) => setArrT1(e.target.value)} />
+                        <label>
+                          <ChemText text="初始温度 $T_1\ /\ \mathrm{K}$" />
+                        </label>
+                        <input
+                          type="text"
+                          inputMode="decimal"
+                          value={arrT1}
+                          onChange={(e) => setArrT1(e.target.value)}
+                        />
                       </div>
                       <div className="chem-tpl-field">
-                        <label>目标温度 T₂ (K)</label>
-                        <input type="text" value={arrT2} onChange={(e) => setArrT2(e.target.value)} />
+                        <label>
+                          <ChemText text="目标温度 $T_2\ /\ \mathrm{K}$" />
+                        </label>
+                        <input
+                          type="text"
+                          inputMode="decimal"
+                          value={arrT2}
+                          onChange={(e) => setArrT2(e.target.value)}
+                        />
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                {tplType === 'keq' && (
+                  <>
+                    <div className="chem-tpl-formula">
+                      <ChemText
+                        text={
+                          keqMode === 'dg2k'
+                            ? '$K^{\\ominus} = e^{-\\frac{\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}}{RT}}\\quad (R = 8.3145\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}})$'
+                            : '$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} = -RT\\ln K^{\\ominus}\\quad (25\\ ^\\circ\\mathrm{C} = 298.15\\ \\mathrm{K})$'
+                        }
+                      />
+                    </div>
+                    <div className="chem-tpl-tabs">
+                      <button
+                        type="button"
+                        className={`demo-lesson-btn ${keqMode === 'dg2k' ? 'is-active' : ''}`}
+                        onClick={() => setKeqMode('dg2k')}
+                      >
+                        <ChemText text="由 $\Delta_{\mathrm{r}}G_{\mathrm{m}}^{\ominus}$ 求 $K^{\ominus}$" />
+                      </button>
+                      <button
+                        type="button"
+                        className={`demo-lesson-btn ${keqMode === 'k2dg' ? 'is-active' : ''}`}
+                        onClick={() => setKeqMode('k2dg')}
+                      >
+                        <ChemText text="由 $K^{\ominus}$ 求 $\Delta_{\mathrm{r}}G_{\mathrm{m}}^{\ominus}$" />
+                      </button>
+                    </div>
+                    <div className="chem-tpl-grid">
+                      {keqMode === 'dg2k' ? (
+                        <div className="chem-tpl-field">
+                          <label>
+                            <ChemText text="标准吉布斯自由能变 $\Delta_{\mathrm{r}}G_{\mathrm{m}}^{\ominus}\ /\ (\mathrm{kJ\cdot mol^{-1}})$" />
+                          </label>
+                          <input
+                            type="text"
+                            inputMode="decimal"
+                            value={keqDg}
+                            onChange={(e) => setKeqDg(e.target.value)}
+                          />
+                        </div>
+                      ) : (
+                        <div className="chem-tpl-field">
+                          <label>
+                            <ChemText text="标准平衡常数 $K^{\ominus}$" />
+                          </label>
+                          <input
+                            type="text"
+                            inputMode="decimal"
+                            value={keqK}
+                            onChange={(e) => setKeqK(e.target.value)}
+                          />
+                        </div>
+                      )}
+                      <div className="chem-tpl-field">
+                        <label>
+                          <ChemText text="热力学温度 $T\ /\ \mathrm{K}$" />
+                        </label>
+                        <input
+                          type="text"
+                          inputMode="decimal"
+                          value={keqT}
+                          onChange={(e) => setKeqT(e.target.value)}
+                        />
                       </div>
                     </div>
                   </>
@@ -1054,33 +1401,50 @@ export default function FloatingCalculator({
 
                 {tplComputed.ok ? (
                   <div className="chem-tpl-result">
-                    <strong>{tplComputed.title}</strong>
-                    <div style={{ fontSize: 12.5, color: 'var(--dawn-tx)' }}>{tplComputed.sub}</div>
-                    <div style={{ fontSize: 13, marginTop: 2, overflowX: 'auto' }}>
-                      <ChemText text={tplComputed.latex} />
+                    <div className="chem-tpl-result-main">
+                      <ChemText text={tplComputed.mainLatex} />
                     </div>
-                    <div style={{ marginTop: 6 }}>
+                    <div className="chem-tpl-result-sub">
+                      <ChemText text={tplComputed.subLatex} />
+                    </div>
+                    <div className="chem-tpl-result-step">
+                      <ChemText text={tplComputed.stepLatex} />
+                    </div>
+                    <div className="chem-tpl-actions">
                       <button
                         type="button"
                         className="appendix-fill-btn"
                         onClick={() => {
-                          const r = evaluateCalcExpression(tplComputed.calcExpr, { ans, angleMode });
+                          const r = evaluateCalcExpression(tplComputed.calcLatex, { ans, angleMode });
                           const nextHist =
                             r.ok && !r.empty
                               ? [
-                                  { id: Date.now(), expr: tplComputed.calcExpr, result: r.formatted, ts: Date.now() },
+                                  {
+                                    id: Date.now(),
+                                    expr: tplComputed.calcLatex,
+                                    result: r.formatted,
+                                    resultLatex: r.latexVal,
+                                    ts: Date.now(),
+                                  },
                                   ...history.slice(0, 34),
                                 ]
                               : history;
                           onUpdateTools({
                             calcTab: 'calc',
-                            calcExpr: tplComputed.calcExpr,
+                            calcExpr: tplComputed.calcLatex,
                             calcAns: r.ok && !r.empty ? r.formatted : ans,
                             calcHistory: nextHist,
                           });
                         }}
                       >
-                        <Calculator size={13} /> 送入主计算器并记入历史
+                        <Calculator size={13} /> 送入公式计算器
+                      </button>
+                      <button
+                        type="button"
+                        className="demo-lesson-btn"
+                        onClick={() => startDemoLesson(tplComputed.demoLessonId || 'demo-ph')}
+                      >
+                        <Sparkles size={12} /> 演示按键过程
                       </button>
                     </div>
                   </div>
