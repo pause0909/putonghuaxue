@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Atom, RotateCcw, Search, X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Atom, Maximize2, Minimize2, RotateCcw, Search, X } from 'lucide-react';
 import { ATOM_RADII, CPK_COLORS, HYBRID_GROUPS, MOLECULES } from './molecules';
 import {
   claimActiveAnimation,
@@ -7,6 +7,7 @@ import {
   releaseActiveAnimation,
   subscribeMediaState,
 } from '../../utils/mediaCoordinator';
+import { useLabFullscreen } from '../../utils/useLabFullscreen';
 import {
   AccordionItem,
   ElasticSwitch,
@@ -31,11 +32,21 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
   const [errorMsg, setErrorMsg] = useState('');
   const [hasEnteredView, setHasEnteredView] = useState(false);
 
+  const fsHostRef = useRef(null);
   const stageRef = useRef(null);
   const engineRef = useRef(null);
   const activeMolRef = useRef(MOLECULES[0]);
   const isOpenRef = useRef(isOpen);
   const autoRotateRef = useRef(autoRotate);
+
+  const handleViewportChange = useCallback(() => {
+    engineRef.current?.handleResize?.(true);
+  }, []);
+
+  const { isFullscreen, toggleFullscreen, exitFullscreen } = useLabFullscreen(
+    fsHostRef,
+    handleViewportChange
+  );
 
   const activeMol = MOLECULES.find((m) => m.id === activeId) || MOLECULES[0];
   activeMolRef.current = activeMol;
@@ -148,21 +159,59 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
 
       const V = (x, y, z) => new THREE.Vector3(x, y, z);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1.5 : 2));
+      renderer.domElement.style.position = 'absolute';
+      renderer.domElement.style.inset = '0';
+      renderer.domElement.style.width = '100%';
+      renderer.domElement.style.height = '100%';
+      renderer.domElement.style.display = 'block';
       stage.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
       const BASE_DIR = V(3.4, 2.2, 5.2).normalize();
+      let currentFitRadius = 2.4;
       camera.position.copy(BASE_DIR).multiplyScalar(activeMolRef.current.camDist || 6.2);
 
       const controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
       controls.dampingFactor = 0.08;
-      controls.enablePan = false;
-      controls.minDistance = 2.8;
-      controls.maxDistance = 14;
+      controls.enablePan = true;
+      controls.screenSpacePanning = true;
+      controls.panSpeed = 0.72;
+      controls.minDistance = 2.4;
+      controls.maxDistance = 18;
       controls.autoRotate = autoRotateRef.current;
       controls.autoRotateSpeed = 1.35;
+
+      const computeIdealDistance = (radius, fallbackDist) => {
+        const aspect = Math.max(0.45, camera.aspect || 1);
+        const vFovRad = (camera.fov * Math.PI) / 180;
+        const hFovRad = 2 * Math.atan(Math.tan(vFovRad / 2) * aspect);
+        const effHalfFov = Math.min(vFovRad, hFovRad) / 2;
+        const padding = aspect < 0.9 ? 1.28 : 1.24;
+        const fovDist = (radius / Math.sin(effHalfFov)) * padding;
+        return Math.max(fovDist, (fallbackDist || 5.6) * (aspect < 0.85 ? 1.12 : 0.96));
+      };
+
+      const fitMoleculeCamera = (resetAngle = true) => {
+        const safeR = Math.max(1.5, currentFitRadius);
+        const dist = computeIdealDistance(safeR, activeMolRef.current.camDist);
+        controls.minDistance = Math.max(2.0, safeR * 1.05);
+        controls.maxDistance = Math.max(15, dist * 2.4);
+        if (resetAngle) {
+          controls.target.set(0, 0, 0);
+          camera.position.copy(BASE_DIR).multiplyScalar(dist);
+        } else {
+          const dir = camera.position.clone().sub(controls.target);
+          if (dir.lengthSq() < 1e-4) dir.copy(BASE_DIR);
+          else dir.normalize();
+          camera.position.copy(controls.target).addScaledVector(dir, dist);
+        }
+        camera.updateProjectionMatrix();
+        controls.update();
+        stage.dataset.camDist = dist.toFixed(2);
+        renderer.render(scene, camera);
+      };
 
       scene.add(new THREE.HemisphereLight(0xf1f5ff, 0x1e2942, 1.15));
       const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
@@ -300,21 +349,37 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
         });
 
         scene.add(group);
-        const dist = mol.camDist || 6.2;
-        camera.position.copy(BASE_DIR).multiplyScalar(dist);
-        controls.target.set(0, 0, 0);
-        controls.update();
-        renderer.render(scene, camera);
+        const box = new THREE.Box3().setFromObject(group);
+        const sphere = new THREE.Sphere();
+        box.getBoundingSphere(sphere);
+        // 居中模型几何中心并计算适配半径，确保任何分子都不会偏心或裁切
+        if (sphere.center.lengthSq() > 1e-4) {
+          group.position.sub(sphere.center);
+        }
+        currentFitRadius = Math.max(1.5, sphere.radius || 2.2);
+        fitMoleculeCamera(true);
       }
 
-      function resize() {
-        const w = stage.clientWidth;
-        const h = stage.clientHeight;
+      let lastW = 0;
+      let lastH = 0;
+      function resize(refit = false) {
+        const w = Math.round(stage.clientWidth);
+        const h = Math.round(stage.clientHeight);
         if (!w || !h) return;
+        const sizeChanged = Math.abs(w - lastW) > 12 || Math.abs(h - lastH) > 12;
+        lastW = w;
+        lastH = h;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1.5 : 2));
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
-        renderer.render(scene, camera);
+        stage.dataset.canvasW = String(w);
+        stage.dataset.canvasH = String(h);
+        if (refit || sizeChanged) {
+          fitMoleculeCamera(false);
+        } else {
+          renderer.render(scene, camera);
+        }
       }
 
       let inView = true;
@@ -322,6 +387,10 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
       let searchPaused = getMediaState().searchPaused;
 
       function tick() {
+        const maxPan = Math.max(2.2, currentFitRadius * 1.25);
+        if (controls.target.length() > maxPan) {
+          controls.target.setLength(maxPan);
+        }
         controls.update();
         renderer.render(scene, camera);
       }
@@ -343,7 +412,7 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
         updateLoop();
       });
 
-      const resizeObs = new ResizeObserver(resize);
+      const resizeObs = new ResizeObserver(() => resize(false));
       resizeObs.observe(stage);
 
       let interObs = null;
@@ -366,15 +435,12 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
 
       engineRef.current = {
         buildMolecule,
+        handleResize: (refit = true) => resize(refit),
         setAutoRotate: (val) => {
           controls.autoRotate = val;
         },
         resetView: () => {
-          const dist = activeMolRef.current.camDist || 6.2;
-          camera.position.copy(BASE_DIR).multiplyScalar(dist);
-          controls.target.set(0, 0, 0);
-          controls.update();
-          renderer.render(scene, camera);
+          fitMoleculeCamera(true);
         },
         updateLoop,
       };
@@ -416,6 +482,20 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
     if (engineRef.current) engineRef.current.setAutoRotate(autoRotate);
   }, [autoRotate]);
 
+  // 切换分子或进入全屏时，仅滚动分子列表容器自身使选中芯片可见（绝不触发祖先/视口横向偏移）
+  useEffect(() => {
+    const host = fsHostRef.current;
+    if (!host) return;
+    const list = host.querySelector('#mol3d-btns');
+    const activeChip = list?.querySelector(`[data-mol-id="${activeId}"]`);
+    if (list && activeChip) {
+      const nextLeft = activeChip.offsetLeft - list.clientWidth / 2 + activeChip.clientWidth / 2;
+      const nextTop = activeChip.offsetTop - list.clientHeight / 2 + activeChip.clientHeight / 2;
+      list.scrollLeft = Math.max(0, nextLeft);
+      list.scrollTop = Math.max(0, nextTop);
+    }
+  }, [activeId, isFullscreen]);
+
   return (
     <section id="mol3d-lab" className="mol3d-wrap" aria-label="3D 分子实验室">
       <AccordionItem
@@ -437,6 +517,43 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
           <span className="acc-badge">{isOpen ? `${MOLECULES.length} 种分子` : '已收起'}</span>
         }
       >
+        <div
+          ref={fsHostRef}
+          id="mol3dFullscreenHost"
+          className={`mol3d-fs-host ${isFullscreen ? 'is-fullscreen' : ''}`}
+          data-fullscreen={isFullscreen ? '1' : '0'}
+        >
+          {isFullscreen && (
+            <div className="mol3d-fs-topbar" id="mol3dFsTopbar">
+              <div className="mol3d-fs-title-group">
+                <Atom size={16} aria-hidden="true" />
+                <strong className="mol3d-fs-title">
+                  3D 分子 · {activeMol.plainFormula || activeMol.id}
+                </strong>
+                <span className="mol3d-fs-esc-hint">Esc 退出全屏</span>
+              </div>
+              <div className="mol3d-fs-actions">
+                <button
+                  type="button"
+                  className="mol3d-fs-btn"
+                  onClick={() => engineRef.current?.resetView?.()}
+                >
+                  <RotateCcw size={14} />
+                  <span>重置视角</span>
+                </button>
+                <button
+                  type="button"
+                  id="mol3d-exit-fullscreen-btn"
+                  className="mol3d-fs-btn is-exit"
+                  onClick={exitFullscreen}
+                >
+                  <Minimize2 size={14} />
+                  <span>退出全屏</span>
+                </button>
+              </div>
+            </div>
+          )}
+
         <div className="mol3d-body">
           {/* 搜索框 + 杂化类型分组筛选 + 分子芯片列表 */}
           <div className="mol3d-toolbar">
@@ -455,7 +572,7 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
                       setActiveId(filteredMolecules[0].id);
                     }
                   }}
-                  placeholder="搜分子直达（如 CO2、苯、C2H4、八面体）"
+                  placeholder="搜分子（CO2、苯、C2H4、八面体）"
                   aria-label="搜索 3D 分子模型"
                 />
                 {searchQuery && (
@@ -525,6 +642,17 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
               className="mol3d-stage"
               data-ready={status === 'ready' ? '1' : ''}
             >
+              <button
+                type="button"
+                id="mol3d-stage-fs-btn"
+                className="mol3d-stage-fs-btn"
+                title={isFullscreen ? '退出全屏 (Esc)' : '全屏查看 3D 分子'}
+                aria-label={isFullscreen ? '退出全屏' : '进入全屏'}
+                onClick={toggleFullscreen}
+              >
+                {isFullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
+                <span>{isFullscreen ? '退出' : '全屏'}</span>
+              </button>
               {status !== 'ready' && (
                 <div id="mol3d-fallback" className="mol3d-fallback" style={{ gap: 16 }}>
                   {status === 'error' ? (
@@ -595,17 +723,30 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
                     onChange={setAutoRotate}
                     label="自动旋转"
                   />
-                  <KeyPressButton
-                    variant="secondary"
-                    weight="light"
-                    size="sm"
-                    id="mol3d-reset"
-                    style={{ marginBottom: 0 }}
-                    onClick={() => engineRef.current?.resetView()}
-                  >
-                    <RotateCcw size={14} strokeWidth={2} />
-                    <span>重置视角</span>
-                  </KeyPressButton>
+                  <div className="mol3d-action-btns">
+                    <KeyPressButton
+                      variant="secondary"
+                      weight="light"
+                      size="sm"
+                      id="mol3d-reset"
+                      style={{ marginBottom: 0 }}
+                      onClick={() => engineRef.current?.resetView()}
+                    >
+                      <RotateCcw size={14} strokeWidth={2} />
+                      <span>重置视角</span>
+                    </KeyPressButton>
+                    <KeyPressButton
+                      variant="secondary"
+                      weight="light"
+                      size="sm"
+                      id="mol3d-fullscreen-btn"
+                      style={{ marginBottom: 0 }}
+                      onClick={toggleFullscreen}
+                    >
+                      {isFullscreen ? <Minimize2 size={14} strokeWidth={2} /> : <Maximize2 size={14} strokeWidth={2} />}
+                      <span>{isFullscreen ? '退出全屏' : '全屏'}</span>
+                    </KeyPressButton>
+                  </div>
                 </div>
                 <p className="mol3d-legend">
                   球棍模型采用 CPK 配色（H 白、C 深灰、O 红、N 蓝、F 浅绿、Cl 绿、S 黄、P 橙、B 粉、Be 黄绿、Co 玫红、Xe 天青）；蓝色键代表配位键，金色内环代表苯环离域大 π 键。
@@ -613,6 +754,7 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
               </div>
             </TiltCard>
           </div>
+        </div>
         </div>
       </AccordionItem>
     </section>

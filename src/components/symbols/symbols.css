@@ -43,17 +43,17 @@
   box-shadow: none !important;
 }
 
-/* ---- 全局符号详情浮层 Popover（z-index 高于计算器悬浮球 10200 与计算器面板 10210） ---- */
+/* ---- 全局符号详情浮层 Popover（z-index 高于计算器与 3D 实验室全屏层 10300） ---- */
 .sym-pop-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 10250;
+  z-index: 10350;
   background: rgba(6, 10, 24, 0.42);
 }
 
 .sym-popover {
   position: fixed;
-  z-index: 10260;
+  z-index: 10360;
   box-sizing: border-box;
   border-radius: 18px;
   padding: 15px 16px 14px;

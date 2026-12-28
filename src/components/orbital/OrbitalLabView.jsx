@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Atom,
+  Axis3d,
   Check,
   Eye,
   EyeOff,
   Layers,
+  Maximize2,
+  Minimize2,
   Pause,
   Play,
   RotateCcw,
@@ -29,6 +32,7 @@ import {
   subscribeMediaState,
 } from '../../utils/mediaCoordinator';
 import { chemHtml as html, useKatexReady } from '../../utils/katex';
+import { useLabFullscreen } from '../../utils/useLabFullscreen';
 import ChemSymbol from '../symbols/ChemSymbol';
 import './orbital.css';
 
@@ -191,18 +195,26 @@ function createAxisSprite(THREE, text, colorHex) {
   c.width = 96;
   c.height = 96;
   const g = c.getContext('2d');
-  g.font = '800 54px "PingFang SC","Microsoft YaHei",sans-serif';
+  g.font = '800 50px "PingFang SC","Microsoft YaHei",sans-serif';
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.lineWidth = 10;
-  g.strokeStyle = 'rgba(7,11,26,0.9)';
+  g.strokeStyle = 'rgba(7,11,26,0.88)';
   g.strokeText(text, 48, 48);
   g.fillStyle = colorHex;
   g.fillText(text, 48, 48);
   const tex = new THREE.CanvasTexture(c);
-  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+  // depthTest: true + 放在轴末端外侧，保证轴标自然位于轨道外围、不盖住轨道中心
+  const mat = new THREE.SpriteMaterial({
+    map: tex,
+    transparent: true,
+    opacity: 0.9,
+    depthTest: true,
+    depthWrite: false,
+  });
   const sp = new THREE.Sprite(mat);
-  sp.scale.set(0.45, 0.45, 1);
+  sp.scale.set(0.38, 0.38, 1);
+  sp.renderOrder = 0;
   return sp;
 }
 
@@ -291,6 +303,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
   const [orbitalId, setOrbitalId] = useState('px');
   const [nValue, setNValue] = useState(2);
   const [showNodes, setShowNodes] = useState(true);
+  const [showAxes, setShowAxes] = useState(true);
   const [orbSearch, setOrbSearch] = useState('');
   const [autoRotate, setAutoRotate] = useState(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return true;
@@ -312,8 +325,18 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
   const [errText, setErrText] = useState('');
   const [qnAnswers, setQnAnswers] = useState({});
 
+  const fsHostRef = useRef(null);
   const mountRef = useRef(null);
   const engineRef = useRef(null);
+
+  const handleViewportChange = useCallback(() => {
+    engineRef.current?.handleResize?.(true);
+  }, []);
+
+  const { isFullscreen, toggleFullscreen, exitFullscreen } = useLabFullscreen(
+    fsHostRef,
+    handleViewportChange
+  );
 
   const activeOrbital = useMemo(
     () => ORBITALS.find((o) => o.id === orbitalId) || ORBITALS[0],
@@ -337,19 +360,33 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
     if (initialHybridId) setHybridId(initialHybridId);
   }, [initialHybridId]);
 
-  const handleSelectOrbital = useCallback((orb, explicitN) => {
-    setOrbitalId(orb.id);
-    setNValue((prev) => {
-      if (explicitN && orb.nOptions.includes(explicitN)) return explicitN;
-      return orb.nOptions.includes(prev) ? prev : orb.defaultN;
-    });
-    const usedN = explicitN && orb.nOptions.includes(explicitN) ? explicitN : orb.defaultN;
-    const radialN = Math.max(0, usedN - orb.l - 1);
+  const handleSelectOrbital = useCallback(
+    (orb, explicitN) => {
+      const usedN =
+        explicitN && orb.nOptions.includes(explicitN)
+          ? explicitN
+          : orb.nOptions.includes(nValue)
+            ? nValue
+            : orb.defaultN;
+      setOrbitalId(orb.id);
+      setNValue(usedN);
+      const radialN = Math.max(0, usedN - orb.l - 1);
+      setPickedInfo({
+        title: `${usedN}${orb.label} · ${orb.name}`,
+        detail: `${orb.shapeDesc}。角节面 ${orb.l} 个，球形径向节面 ${radialN} 个（共 ${usedN - 1} 个节面）。`,
+      });
+    },
+    [nValue]
+  );
+
+  // 单独切换主量子数 n 时，同步刷新底部说明条，防止仍显示旧主层的节面数
+  useEffect(() => {
+    const radialN = Math.max(0, nValue - activeOrbital.l - 1);
     setPickedInfo({
-      title: `${usedN}${orb.label} · ${orb.name}`,
-      detail: `${orb.shapeDesc}。角节面 ${orb.l} 个，球形径向节面 ${radialN} 个（共 ${usedN - 1} 个节面）。`,
+      title: `${nValue}${activeOrbital.label} · ${activeOrbital.name}`,
+      detail: `${activeOrbital.shapeDesc}。角节面 ${activeOrbital.l} 个，球形径向节面 ${radialN} 个（共 ${nValue - 1} 个节面）。`,
     });
-  }, []);
+  }, [nValue, activeOrbital]);
 
   const handleSelectSubshell = useCallback(
     (sub) => {
@@ -449,22 +486,33 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
       }
 
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1.5 : 2));
+      // 强制 CSS 100% 铺满容器，彻底避免高 DPR 下 canvas 按物理像素撑大导致只露出左上角一角
+      renderer.domElement.style.position = 'absolute';
+      renderer.domElement.style.inset = '0';
+      renderer.domElement.style.width = '100%';
+      renderer.domElement.style.height = '100%';
+      renderer.domElement.style.display = 'block';
       container.innerHTML = '';
       container.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 80);
-      const DEFAULT_CAM = new THREE.Vector3(3.6, 2.5, 4.8);
-      camera.position.copy(DEFAULT_CAM);
+      const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+      const DEFAULT_DIR = new THREE.Vector3(3.4, 2.35, 4.6).normalize();
+      let currentFitRadius = 2.6;
+      camera.position.copy(DEFAULT_DIR).multiplyScalar(7.2);
 
       const controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
       controls.dampingFactor = 0.08;
-      controls.enablePan = false;
-      controls.minDistance = 2.6;
-      controls.maxDistance = 12;
+      controls.enablePan = true;
+      controls.screenSpacePanning = true;
+      controls.panSpeed = 0.72;
+      controls.zoomSpeed = 0.9;
+      controls.rotateSpeed = 0.85;
+      controls.minDistance = 2.2;
+      controls.maxDistance = 16;
       controls.autoRotate = animStateRef.current.autoRotate;
-      controls.autoRotateSpeed = 1.25;
+      controls.autoRotateSpeed = 1.15;
 
       // 柔和照明
       scene.add(new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 1.1));
@@ -475,30 +523,82 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
       rimLight.position.set(-5, -3, -4);
       scene.add(rimLight);
 
-      // 坐标轴组（X 红 / Y 绿 / Z 蓝 + 标签）
+      // 坐标轴组（随轨道实际半径自适应伸缩至外缘，细线低透、轴标置于外端，绝不遮挡轨道）
       const axesGroup = new THREE.Group();
-      const axisLen = 2.75;
-      const makeAxis = (dir, color) => {
+      const makeUnitAxis = (dir, color) => {
         const pts = [
-          new THREE.Vector3(-dir[0] * axisLen, -dir[1] * axisLen, -dir[2] * axisLen),
-          new THREE.Vector3(dir[0] * axisLen, dir[1] * axisLen, dir[2] * axisLen),
+          new THREE.Vector3(-dir[0], -dir[1], -dir[2]),
+          new THREE.Vector3(dir[0], dir[1], dir[2]),
         ];
         const geo = new THREE.BufferGeometry().setFromPoints(pts);
-        const mat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.65 });
-        return new THREE.Line(geo, mat);
+        const mat = new THREE.LineBasicMaterial({
+          color,
+          transparent: true,
+          opacity: 0.34,
+          depthWrite: false,
+        });
+        const line = new THREE.Line(geo, mat);
+        line.renderOrder = 0;
+        return line;
       };
-      axesGroup.add(makeAxis([1, 0, 0], 0xf87171));
-      axesGroup.add(makeAxis([0, 1, 0], 0x4ade80));
-      axesGroup.add(makeAxis([0, 0, 1], 0x60a5fa));
+      const axisLinesGroup = new THREE.Group();
+      axisLinesGroup.add(makeUnitAxis([1, 0, 0], 0xf87171));
+      axisLinesGroup.add(makeUnitAxis([0, 1, 0], 0x4ade80));
+      axisLinesGroup.add(makeUnitAxis([0, 0, 1], 0x60a5fa));
+      axesGroup.add(axisLinesGroup);
 
       const xLbl = createAxisSprite(THREE, 'x', '#fca5a5');
-      xLbl.position.set(axisLen + 0.25, 0, 0);
       const yLbl = createAxisSprite(THREE, 'y', '#86efac');
-      yLbl.position.set(0, axisLen + 0.25, 0);
       const zLbl = createAxisSprite(THREE, 'z', '#93c5fd');
-      zLbl.position.set(0, 0, axisLen + 0.25);
       axesGroup.add(xLbl, yLbl, zLbl);
+      axesGroup.visible = showAxes;
       scene.add(axesGroup);
+
+      let currentAxisTip = 2.6;
+      const updateAxesExtent = (fitR) => {
+        const axisLen = Math.max(2.05, Math.min(3.25, fitR * 1.08));
+        axisLinesGroup.scale.setScalar(axisLen);
+        const lblDist = axisLen + 0.18;
+        currentAxisTip = lblDist + 0.2;
+        xLbl.position.set(lblDist, 0, 0);
+        yLbl.position.set(0, lblDist, 0);
+        zLbl.position.set(0, 0, lblDist);
+      };
+      updateAxesExtent(currentFitRadius);
+
+      // 根据画布宽高比（同时兼顾垂直 FOV 与水平 FOV）计算居中完整显示的距离（含坐标轴末端标签安全边距）
+      const computeIdealDistance = (radius) => {
+        const aspect = Math.max(0.45, camera.aspect || 1);
+        const vFovRad = (camera.fov * Math.PI) / 180;
+        const hFovRad = 2 * Math.atan(Math.tan(vFovRad / 2) * aspect);
+        const effHalfFov = Math.min(vFovRad, hFovRad) / 2;
+        const boundR = Math.max(radius * 1.06, currentAxisTip * 0.96);
+        const padding = aspect < 0.9 ? 1.24 : 1.18;
+        return (boundR / Math.sin(effHalfFov)) * padding;
+      };
+
+      const fitCameraToScene = (resetAngle = true) => {
+        const safeR = Math.max(1.5, currentFitRadius);
+        const idealDist = computeIdealDistance(safeR);
+        controls.minDistance = Math.max(1.8, safeR * 1.05);
+        controls.maxDistance = Math.max(14, idealDist * 2.4);
+
+        if (resetAngle) {
+          controls.target.set(0, 0, 0);
+          camera.position.copy(DEFAULT_DIR).multiplyScalar(idealDist);
+        } else {
+          // 保留用户当前观看方向，按新视口尺寸等比更新距离避免裁切或拉伸失衡
+          const dir = camera.position.clone().sub(controls.target);
+          if (dir.lengthSq() < 1e-4) dir.copy(DEFAULT_DIR);
+          else dir.normalize();
+          camera.position.copy(controls.target).addScaledVector(dir, idealDist);
+        }
+        camera.updateProjectionMatrix();
+        controls.update();
+        container.dataset.camDist = idealDist.toFixed(2);
+        container.dataset.fitRadius = safeR.toFixed(2);
+        renderer.render(scene, camera);
+      };
 
       // 中心原子核微球
       const nucleusGeo = new THREE.SphereGeometry(0.11, 16, 16);
@@ -530,6 +630,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
         nucleusMesh.visible = tab !== 'bond';
 
         const tier = QUALITY_TIERS[qIdx] || QUALITY_TIERS[1];
+        let sceneRadius = 2.4;
 
         if (tab === 'cloud') {
           // 1) 电子云粒子群
@@ -542,16 +643,21 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
           const geo = new THREE.BufferGeometry();
           geo.setAttribute('position', new THREE.BufferAttribute(positions.subarray(0, count * 3), 3));
           geo.setAttribute('color', new THREE.BufferAttribute(colors.subarray(0, count * 3), 3));
+          geo.computeBoundingSphere();
+          const cloudRadius = geo.boundingSphere?.radius || radiusScale * 1.1;
+          sceneRadius = Math.max(1.75, cloudRadius * 1.05);
+
           const mat = new THREE.PointsMaterial({
             size: tier.size * (window.innerWidth <= 768 ? 1.2 : 1),
             map: dotTex,
             vertexColors: true,
             transparent: true,
-            opacity: 0.86,
+            opacity: 0.88,
             depthWrite: false,
             blending: THREE.AdditiveBlending,
           });
           const cloudPoints = new THREE.Points(geo, mat);
+          cloudPoints.renderOrder = 2;
           contentGroup.add(cloudPoints);
 
           // 2) 可点选透明波瓣拾取壳（让点击波瓣高亮准确且有反馈）
@@ -634,43 +740,51 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
           }
           contentGroup.add(hitShells);
 
-          // 3) 节面半透明标注（角节面 + 球形径向节面，均可点选高亮）
+          // 3) 节面半透明标注（按当前轨道半径等比缩放，极清透渲染序低于电子云，不遮挡轨道主体）
           if (nodesVisible) {
+            const planeSize = Math.min(4.0, Math.max(2.5, sceneRadius * 1.48));
             (orb.nodalPlanes || []).forEach((np) => {
               if (np.kind === 'plane') {
-                const pGeo = new THREE.PlaneGeometry(4.4, 4.4, 8, 8);
+                const pGeo = new THREE.PlaneGeometry(planeSize, planeSize, 6, 6);
                 const pMat = new THREE.MeshBasicMaterial({
                   color: 0xc084fc,
                   transparent: true,
-                  opacity: 0.13,
+                  opacity: 0.075,
                   side: THREE.DoubleSide,
                   depthWrite: false,
                 });
                 const plane = new THREE.Mesh(pGeo, pMat);
+                plane.renderOrder = 1;
                 const normal = new THREE.Vector3(np.normal[0], np.normal[1], np.normal[2]).normalize();
                 plane.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal);
                 plane.userData = {
                   pickTitle: np.label,
                   pickDetail: '角节面上波函数 ψ = 0，电子出现概率为零，两侧波函数相位相反。',
-                  baseOpacity: 0.13,
+                  baseOpacity: 0.075,
                 };
                 const wire = new THREE.LineSegments(
                   new THREE.EdgesGeometry(pGeo),
-                  new THREE.LineBasicMaterial({ color: 0xd8b4fe, transparent: true, opacity: 0.42 })
+                  new THREE.LineBasicMaterial({
+                    color: 0xd8b4fe,
+                    transparent: true,
+                    opacity: 0.28,
+                    depthWrite: false,
+                  })
                 );
+                wire.renderOrder = 1;
                 plane.add(wire);
                 contentGroup.add(plane);
                 pickTargets.push(plane);
               } else if (np.kind === 'doubleCone') {
                 const halfDeg = np.halfAngleDeg || 54.74;
                 const halfRad = (halfDeg * Math.PI) / 180;
-                const h = 1.65;
-                const radius = Math.min(2.4, Math.tan(halfRad) * h);
+                const h = Math.min(1.65, sceneRadius * 0.68);
+                const radius = Math.min(2.2, Math.tan(halfRad) * h);
                 const coneGeo = new THREE.ConeGeometry(radius, h, 28, 1, true);
                 const coneMat = new THREE.MeshBasicMaterial({
                   color: 0xc084fc,
                   transparent: true,
-                  opacity: 0.13,
+                  opacity: 0.08,
                   side: THREE.DoubleSide,
                   depthWrite: false,
                 });
@@ -681,10 +795,11 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
                 c2.rotation.x = Math.PI / 2;
                 c2.position.z = -h / 2;
                 [c1, c2].forEach((c) => {
+                  c.renderOrder = 1;
                   c.userData = {
                     pickTitle: np.label,
                     pickDetail: `圆锥角节面（半顶角 θ ≈ ${halfDeg.toFixed(1)}°），将正负相位区域分隔开。`,
-                    baseOpacity: 0.13,
+                    baseOpacity: 0.08,
                   };
                   contentGroup.add(c);
                   pickTargets.push(c);
@@ -697,16 +812,23 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
             for (let k = 1; k <= radialNodeCount; k += 1) {
               const frac = k / (radialNodeCount + 1);
               const rSphere = (0.12 + frac * 0.88) * radiusScale * (orb.id === 's' ? 1 : 0.76);
-              const sGeo = new THREE.SphereGeometry(rSphere, 22, 16);
+              const sGeo = new THREE.SphereGeometry(rSphere, 20, 14);
               const sWire = new THREE.LineSegments(
                 new THREE.WireframeGeometry(sGeo),
-                new THREE.LineBasicMaterial({ color: 0xe879f9, transparent: true, opacity: 0.24 })
+                new THREE.LineBasicMaterial({
+                  color: 0xe879f9,
+                  transparent: true,
+                  opacity: 0.18,
+                  depthWrite: false,
+                })
               );
+              sWire.renderOrder = 1;
               sGeo.dispose();
               contentGroup.add(sWire);
             }
           }
         } else if (tab === 'hybrid') {
+          sceneRadius = 2.45;
           // 杂化轨道拼合动画场景：未杂化 s+p(+d) 源组 + 拼合后杂化瓣组
           const sourceGroup = new THREE.Group();
           const sGeo = new THREE.SphereGeometry(0.92, 20, 16);
@@ -820,7 +942,12 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
 
           contentGroup.add(leftAtom, rightAtom, overlapGlow);
           dynamicRefs = { kind: 'bond', leftAtom, rightAtom, overlapGlow, bondKind: bond.kind };
+          sceneRadius = bond.kind === 'pi_pp' ? 2.75 : 3.25;
         }
+
+        // 更新坐标轴范围与场景适配半径，确保新切换的轨道自动居中完整可见
+        currentFitRadius = Math.max(1.75, sceneRadius);
+        updateAxesExtent(currentFitRadius);
       };
 
       const applyDynamicPose = (tHybrid, tBond) => {
@@ -881,15 +1008,35 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
       renderer.domElement.addEventListener('pointerdown', onPointerDown);
       renderer.domElement.addEventListener('pointerup', onPointerUp);
 
-      const resize = () => {
-        const w = Math.max(240, container.clientWidth);
-        const h = Math.max(240, container.clientHeight);
+      const resize = (refitDistance = false) => {
+        const w = Math.round(container.clientWidth);
+        const h = Math.round(container.clientHeight);
+        if (w < 10 || h < 10) return;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1.5 : 2));
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
+        container.dataset.canvasW = String(w);
+        container.dataset.canvasH = String(h);
+        if (refitDistance) {
+          fitCameraToScene(false);
+        } else {
+          renderer.render(scene, camera);
+        }
       };
-      resize();
-      const ro = new ResizeObserver(resize);
+      resize(false);
+      let lastObservedW = container.clientWidth;
+      let lastObservedH = container.clientHeight;
+      const ro = new ResizeObserver(() => {
+        const nw = container.clientWidth;
+        const nh = container.clientHeight;
+        if (!nw || !nh) return;
+        const aspectChanged =
+          Math.abs(nw - lastObservedW) > 12 || Math.abs(nh - lastObservedH) > 12;
+        lastObservedW = nw;
+        lastObservedH = nh;
+        resize(aspectChanged);
+      });
       ro.observe(container);
 
       // 离屏 / 切后台 / 打开搜索时完全停帧省电
@@ -934,6 +1081,11 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
 
           const st = animStateRef.current;
           controls.autoRotate = st.autoRotate;
+          // 柔和限制平移范围，防止用户平移把轨道移出视野
+          const maxPan = Math.max(2.2, currentFitRadius * 1.25);
+          if (controls.target.length() > maxPan) {
+            controls.target.setLength(maxPan);
+          }
           controls.update();
 
           if (st.labTab === 'hybrid') {
@@ -1018,10 +1170,20 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
       engineRef.current = {
         rebuildScene,
         applyDynamicPose,
+        fitCameraToScene,
+        handleResize: (refit = true) => resize(refit),
+        setAxesVisible: (vis) => {
+          axesGroup.visible = Boolean(vis);
+          renderer.render(scene, camera);
+        },
+        getCameraState: () => ({
+          pos: camera.position.toArray(),
+          target: controls.target.toArray(),
+          dist: camera.position.distanceTo(controls.target),
+          fitRadius: currentFitRadius,
+        }),
         resetCamera: () => {
-          camera.position.copy(DEFAULT_CAM);
-          controls.target.set(0, 0, 0);
-          controls.update();
+          fitCameraToScene(true);
         },
       };
 
@@ -1035,6 +1197,8 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
         bond: activeBond,
       });
       applyDynamicPose(animStateRef.current.hybridProgress, animStateRef.current.bondProgress);
+      resize(false);
+      fitCameraToScene(true);
       setStatus('ready');
       startLoop();
 
@@ -1071,6 +1235,8 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 参数变化时即时重建 3D 场景对象（复用同一个 WebGLRenderer，不重复建上下文）
+  // 切换轨道/模式/主层时自动重新居中适配视角；仅改节面显隐或粒子精度档位时保留用户视角
+  const prevFitKeyRef = useRef('');
   useEffect(() => {
     if (!engineRef.current) return;
     engineRef.current.rebuildScene({
@@ -1083,7 +1249,16 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
       bond: activeBond,
     });
     engineRef.current.applyDynamicPose(hybridProgress, bondProgress);
+    const fitKey = `${labTab}|${activeOrbital.id}|${nValue}|${activeHybrid.id}|${activeBond.id}`;
+    if (prevFitKeyRef.current !== fitKey) {
+      prevFitKeyRef.current = fitKey;
+      engineRef.current.fitCameraToScene?.(true);
+    }
   }, [labTab, activeOrbital, nValue, showNodes, qualityIdx, activeHybrid, activeBond]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    engineRef.current?.setAxesVisible?.(showAxes);
+  }, [showAxes]);
 
   useEffect(() => {
     if (!engineRef.current) return;
@@ -1204,7 +1379,80 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
         </div>
       </section>
 
-      {/* 主体：左 3D 舞台 + 右联动说明面板 */}
+      {/* 主体：可一键全屏的 3D 舞台 + 右侧量子数/杂化/成键实时联动工作区 */}
+      <div
+        ref={fsHostRef}
+        id="orbitalFullscreenHost"
+        className={`orb-fs-host ${isFullscreen ? 'is-fullscreen' : ''}`}
+        data-fullscreen={isFullscreen ? '1' : '0'}
+      >
+        {isFullscreen && (
+          <div className="orb-fs-topbar" id="orbitalFsTopbar">
+            <div className="orb-fs-title-group">
+              <Atom size={16} aria-hidden="true" />
+              <strong className="orb-fs-title">
+                电子云实验室 ·{' '}
+                {labTab === 'cloud'
+                  ? `${nValue}${activeOrbital.label}`
+                  : labTab === 'hybrid'
+                    ? activeHybrid.label
+                    : activeBond.label}
+              </strong>
+              <span className="orb-fs-esc-hint">Esc 退出全屏</span>
+            </div>
+
+            <div className="orb-fs-mode-pills" role="tablist" aria-label="全屏模式切换">
+              <button
+                type="button"
+                className={`orb-fs-pill ${labTab === 'cloud' ? 'is-active' : ''}`}
+                onClick={() => setLabTab('cloud')}
+              >
+                电子云
+              </button>
+              <button
+                type="button"
+                className={`orb-fs-pill ${labTab === 'hybrid' ? 'is-active' : ''}`}
+                onClick={() => {
+                  setLabTab('hybrid');
+                  setHybridPlaying(true);
+                }}
+              >
+                杂化动画
+              </button>
+              <button
+                type="button"
+                className={`orb-fs-pill ${labTab === 'bond' ? 'is-active' : ''}`}
+                onClick={() => {
+                  setLabTab('bond');
+                  setBondPlaying(true);
+                }}
+              >
+                σ/π 重叠
+              </button>
+            </div>
+
+            <div className="orb-fs-top-actions">
+              <button
+                type="button"
+                className="orb-fs-action-btn"
+                onClick={() => engineRef.current?.resetCamera?.()}
+              >
+                <RotateCcw size={14} />
+                <span>重置视角</span>
+              </button>
+              <button
+                type="button"
+                id="orbitalExitFullscreenBtn"
+                className="orb-fs-action-btn is-exit"
+                onClick={exitFullscreen}
+              >
+                <Minimize2 size={14} />
+                <span>退出全屏</span>
+              </button>
+            </div>
+          </div>
+        )}
+
       <div className="orb-lab-grid">
         <section className="u-card orb-stage-card">
           {/* 顶部轨道/杂化/成键选择器 */}
@@ -1329,15 +1577,28 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
           {/* 3D 画布 */}
           <div className="orb-canvas-wrap" id="orbitalCanvasWrap">
             <div className="orb-canvas-hud-top">
-              <span className="orb-hud-pill orb-hud-hint">拖动旋转 · 缩放 · 点击高亮</span>
-              <button
-                type="button"
-                className="orb-hud-pill orb-hud-fps num-tab"
-                title="点击切换粒子精度档位；帧率低于30自动降档"
-                onClick={cycleQuality}
-              >
-                {tierMeta.label} · {liveFps} FPS
-              </button>
+              <span className="orb-hud-pill orb-hud-hint">拖转 · 缩放 · 右键/双指平移</span>
+              <div className="orb-hud-right">
+                <button
+                  type="button"
+                  className="orb-hud-pill orb-hud-fps num-tab"
+                  title="点击切换粒子精度档位；帧率低于30自动降档"
+                  onClick={cycleQuality}
+                >
+                  {tierMeta.label} · {liveFps} FPS
+                </button>
+                <button
+                  type="button"
+                  id="orbitalCanvasFsBtn"
+                  className="orb-hud-pill orb-hud-fs-btn"
+                  title={isFullscreen ? '退出全屏 (Esc)' : '全屏查看电子云实验室'}
+                  aria-label={isFullscreen ? '退出全屏' : '进入全屏'}
+                  onClick={toggleFullscreen}
+                >
+                  {isFullscreen ? <Minimize2 size={12} /> : <Maximize2 size={12} />}
+                  <span>{isFullscreen ? '退出' : '全屏'}</span>
+                </button>
+              </div>
             </div>
 
             <div className="orb-canvas-mount" ref={mountRef} />
@@ -1452,11 +1713,32 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
 
             <button
               type="button"
+              id="orbitalAxesToggleBtn"
+              className={`orb-ctrl-btn ${showAxes ? 'is-active' : ''}`}
+              onClick={() => setShowAxes((v) => !v)}
+            >
+              <Axis3d size={14} />
+              <span>{showAxes ? '坐标轴：显' : '坐标轴：隐'}</span>
+            </button>
+
+            <button
+              type="button"
+              id="orbitalResetViewBtn"
               className="orb-ctrl-btn"
               onClick={() => engineRef.current?.resetCamera?.()}
             >
               <RotateCcw size={14} />
               <span>重置视角</span>
+            </button>
+
+            <button
+              type="button"
+              id="orbitalFullscreenBtn"
+              className={`orb-ctrl-btn ${isFullscreen ? 'is-active' : ''}`}
+              onClick={toggleFullscreen}
+            >
+              {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+              <span>{isFullscreen ? '退出全屏' : '全屏'}</span>
             </button>
           </div>
 
@@ -1624,6 +1906,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
             </section>
           )}
         </div>
+      </div>
       </div>
 
       {/* 徐光宪能级排布顺序 (n + 0.7l) 与构造原理电子填充顺序 */}
