@@ -272,27 +272,52 @@ export default function Calc3DSurface({
       ro.observe(stage);
 
       let inView = true;
+      let tabVisible = !document.hidden;
       let searchPaused = getMediaState().searchPaused;
+      let otherAnimActive = false;
+      let rafId = 0;
+
+      const animate = () => {
+        if (!inView || !tabVisible || searchPaused || otherAnimActive) {
+          rafId = 0;
+          return;
+        }
+        controls.update();
+        renderer.render(scene, camera);
+        rafId = requestAnimationFrame(animate);
+      };
+
+      const updateLoop = () => {
+        const shouldRun = inView && tabVisible && !searchPaused && !otherAnimActive;
+        if (shouldRun && !rafId) {
+          rafId = requestAnimationFrame(animate);
+        } else if (!shouldRun && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      };
+
       const unsubMedia = subscribeMediaState((ms) => {
         searchPaused = ms.searchPaused;
+        otherAnimActive = Boolean(ms.activeAnimId && ms.activeAnimId !== 'calc-3d-surface');
+        updateLoop();
       });
       claimActiveAnimation('calc-3d-surface');
+
       const io = new IntersectionObserver(
         (entries) => {
           inView = entries[0]?.isIntersecting ?? true;
+          updateLoop();
         },
         { threshold: 0.05 }
       );
       io.observe(stage);
 
-      let rafId = 0;
-      const animate = () => {
-        rafId = requestAnimationFrame(animate);
-        if (!inView || document.hidden || searchPaused) return;
-        controls.update();
-        renderer.render(scene, camera);
+      const onVisChange = () => {
+        tabVisible = !document.hidden;
+        updateLoop();
       };
-      animate();
+      document.addEventListener('visibilitychange', onVisChange);
 
       engineRef.current = {
         rebuildSurface,
@@ -303,16 +328,19 @@ export default function Calc3DSurface({
           camera.position.copy(DEFAULT_CAM);
           controls.target.set(0, 0, 0);
           controls.update();
+          renderer.render(scene, camera);
         },
       };
 
       rebuildSurface(mode, customExpr);
       setStatus('ready');
+      updateLoop();
 
       cleanup = () => {
         unsubMedia();
         releaseActiveAnimation('calc-3d-surface');
-        cancelAnimationFrame(rafId);
+        if (rafId) cancelAnimationFrame(rafId);
+        document.removeEventListener('visibilitychange', onVisChange);
         ro.disconnect();
         io.disconnect();
         controls.dispose();

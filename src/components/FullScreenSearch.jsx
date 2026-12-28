@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import VirtualList from './VirtualList';
 import {
+  ensureAppendixIndexed,
   getPrebuiltSearchIndex,
   getQuickPickItems,
   queryPrebuiltSearch,
@@ -38,16 +39,19 @@ export default function FullScreenSearch({
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [filterKind, setFilterKind] = useState('all');
   const [activeIdx, setActiveIdx] = useState(0);
-  const [lastElapsedMs, setLastElapsedMs] = useState(null);
   const [indexRev, setIndexRev] = useState(0);
   const inputRef = useRef(null);
 
-  // 打开搜索时立刻暂停全站所有动画与 3D 渲染，并按需合并全量章节索引（只合并一次）
+  // 打开搜索时立刻暂停全站所有动画与 3D 渲染，并按需并行加载附录索引与全量章节索引（各只构建一次）
   useEffect(() => {
     setSearchPaused(open);
     if (!open) return undefined;
 
+    let cancelled = false;
     onRequestFullData?.();
+    ensureAppendixIndexed().then(() => {
+      if (!cancelled) setIndexRev((r) => r + 1);
+    });
     const t = window.setTimeout(() => {
       inputRef.current?.focus();
     }, 30);
@@ -60,6 +64,7 @@ export default function FullScreenSearch({
     };
     window.addEventListener('keydown', onKey);
     return () => {
+      cancelled = true;
       window.clearTimeout(t);
       window.removeEventListener('keydown', onKey);
     };
@@ -80,7 +85,6 @@ export default function FullScreenSearch({
   useEffect(() => {
     if (!rawQuery.trim()) {
       setDebouncedQuery('');
-      setLastElapsedMs(null);
       return undefined;
     }
     const timer = window.setTimeout(() => {
@@ -89,20 +93,20 @@ export default function FullScreenSearch({
     return () => window.clearTimeout(timer);
   }, [rawQuery]);
 
-  const { results, isFallback, quickPicks } = useMemo(() => {
+  const { results, isFallback, quickPicks, lastElapsedMs } = useMemo(() => {
     const picks = getQuickPickItems();
     const q = debouncedQuery.trim();
     if (!q) {
-      return { results: [], isFallback: false, quickPicks: picks };
+      return { results: [], isFallback: false, quickPicks: picks, lastElapsedMs: null };
     }
     const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
     const hits = queryPrebuiltSearch(q, filterKind);
     const elapsed = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0;
-    setLastElapsedMs(Math.max(0.1, Number(elapsed.toFixed(1))));
     return {
       results: hits.length > 0 ? hits : picks,
       isFallback: hits.length === 0,
       quickPicks: picks,
+      lastElapsedMs: Math.max(0.1, Number(elapsed.toFixed(1))),
     };
   }, [debouncedQuery, filterKind, indexRev]);
 

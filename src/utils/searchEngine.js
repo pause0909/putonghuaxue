@@ -1,23 +1,51 @@
 /**
- * 预构建全站搜索索引（课程摘要 + 教材附录数据 + 增量全量章节）
+ * 预构建全站搜索索引（课程摘要 + 按需异步合并附录数据 + 按需增量合并全量章节）
  * - 模块级单例缓存，绝不在每次输入时重建索引
+ * - appendixData.js (69KB) 不静态进入首屏包，仅在搜索打开时动态导入并一次性建索引
  * - 支持毫秒级前缀/子串/多词加权检索（目标 < 10ms，远低于 100ms 门槛）
  */
 
 import { courseSummary } from '../data/courseLoader';
-import { APPENDIX_CATEGORIES, APPENDIX_ITEMS } from '../components/tools/appendixData';
 import { stripChemToPlain } from './katex';
 
-const CATEGORY_MAP = Object.fromEntries(APPENDIX_CATEGORIES.map((c) => [c.id, c.label]));
-
-let baseEntries = null;
+let courseEntriesCache = null;
+let appendixEntriesCache = [];
+let appendixLoaded = false;
+let appendixPromise = null;
 let fullMerged = false;
+let combinedIndex = null;
 let quickPicksCache = null;
 
-function buildAppendixEntries() {
-  return APPENDIX_ITEMS.map((item) => {
+function rebuildCombined() {
+  if (!courseEntriesCache) {
+    courseEntriesCache = buildSummaryCourseEntries();
+  }
+  combinedIndex = [...appendixEntriesCache, ...courseEntriesCache];
+  const topAppendix = appendixEntriesCache.filter(
+    (x) => x.appendixId === 'ab-hac' || x.appendixId === 'ksp-agcl'
+  );
+  const firstSecs = [];
+  const seenCh = new Set();
+  for (let i = 0; i < courseEntriesCache.length; i += 1) {
+    const it = courseEntriesCache[i];
+    if (it.kind === 'section' && !seenCh.has(it.chId)) {
+      seenCh.add(it.chId);
+      firstSecs.push(it);
+      if (firstSecs.length >= 4) break;
+    }
+  }
+  quickPicksCache = [...topAppendix, ...firstSecs];
+  return combinedIndex;
+}
+
+function buildAppendixEntriesFromModule(mod) {
+  const categories = mod.APPENDIX_CATEGORIES || [];
+  const items = mod.APPENDIX_ITEMS || [];
+  const categoryMap = Object.fromEntries(categories.map((c) => [c.id, c.label]));
+
+  return items.map((item) => {
     const firstVal = item.values?.[0];
-    const catLabel = CATEGORY_MAP[item.category] || '附录数据';
+    const catLabel = categoryMap[item.category] || '附录数据';
     const valTexts = (item.values || []).map((v) => `${v.label} ${v.calcExpr || ''}`).join(' ');
     const previewVal = firstVal ? `${firstVal.label}` : item.plainFormula;
     const aliasText = Array.isArray(item.aliases)
@@ -40,11 +68,10 @@ function buildAppendixEntries() {
 
 function buildSummaryCourseEntries() {
   const entries = [];
-  const picks = [];
 
   (courseSummary || []).forEach((ch) => {
-    (ch.tocSections || []).forEach((sec, sIdx) => {
-      const entry = {
+    (ch.tocSections || []).forEach((sec) => {
+      entries.push({
         key: `sec-${ch.id}-${sec.id}`,
         kind: 'section',
         badge: '知识点',
@@ -54,9 +81,7 @@ function buildSummaryCourseEntries() {
         sub: `${ch.title}${sec.annotationTitle ? ` · ${stripChemToPlain(sec.annotationTitle)}` : ''}`,
         titleLower: `${sec.code} ${sec.title}`.toLowerCase(),
         hay: stripChemToPlain(`${ch.title} ${sec.code} ${sec.title} ${sec.annotationTitle || ''}`).toLowerCase(),
-      };
-      entries.push(entry);
-      if (sIdx === 0) picks.push(entry);
+      });
     });
 
     (ch.exercises || []).forEach((ex) => {
@@ -75,26 +100,38 @@ function buildSummaryCourseEntries() {
     });
   });
 
-  // 也把 2 个高频附录物质加入默认推荐
-  const appEntries = buildAppendixEntries();
-  const topAppendix = appEntries.filter((x) => x.appendixId === 'ab-hac' || x.appendixId === 'ksp-agcl');
-  quickPicksCache = [...topAppendix, ...picks.slice(0, 4)];
-
-  return [...appEntries, ...entries];
+  return entries;
 }
 
 export function getPrebuiltSearchIndex() {
-  if (!baseEntries) {
-    baseEntries = buildSummaryCourseEntries();
+  if (!combinedIndex) {
+    rebuildCombined();
   }
-  return baseEntries;
+  return combinedIndex;
 }
 
 export function getQuickPickItems() {
-  if (!baseEntries) {
-    baseEntries = buildSummaryCourseEntries();
+  if (!combinedIndex) {
+    rebuildCombined();
   }
   return quickPicksCache || [];
+}
+
+/**
+ * 首次打开全屏搜索时按需异步加载 appendixData 并合并进单例索引（整个会话仅加载一次）
+ */
+export async function ensureAppendixIndexed() {
+  if (appendixLoaded) return getPrebuiltSearchIndex();
+  if (!appendixPromise) {
+    appendixPromise = import('../components/tools/appendixData')
+      .then((mod) => {
+        appendixEntriesCache = buildAppendixEntriesFromModule(mod);
+        appendixLoaded = true;
+        return rebuildCombined();
+      })
+      .catch(() => getPrebuiltSearchIndex());
+  }
+  return appendixPromise;
 }
 
 /**
@@ -104,7 +141,6 @@ export function upgradeSearchIndexWithFullChapters(chapters) {
   if (fullMerged || !Array.isArray(chapters) || chapters.length === 0) {
     return getPrebuiltSearchIndex();
   }
-  const appEntries = buildAppendixEntries();
   const courseEntries = [];
 
   chapters.forEach((ch) => {
@@ -163,9 +199,9 @@ export function upgradeSearchIndexWithFullChapters(chapters) {
     });
   });
 
-  baseEntries = [...appEntries, ...courseEntries];
+  courseEntriesCache = courseEntries;
   fullMerged = true;
-  return baseEntries;
+  return rebuildCombined();
 }
 
 /**
@@ -202,5 +238,5 @@ export function queryPrebuiltSearch(rawQuery, filterKind = 'all') {
   }
 
   scored.sort((a, b) => b.score - a.score);
-  return scored.map((s) => s.item);
+  return scored.slice(0, 120).map((s) => s.item);
 }

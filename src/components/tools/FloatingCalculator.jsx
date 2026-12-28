@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Box,
   Calculator,
@@ -21,8 +21,10 @@ import {
   exprToKatex,
   formatNumber,
 } from './calcEngine';
-import Calc3DSurface from './Calc3DSurface';
 import { ChemText } from '../../utils/katex';
+import './tools.css';
+
+const Calc3DSurface = lazy(() => import('./Calc3DSurface'));
 
 const KEYPAD_ROWS = [
   [
@@ -1090,12 +1092,14 @@ export default function FloatingCalculator({
 
             {/* ========== Three.js 3D 函数曲面 / 滴定曲线 3D 版 ========== */}
             {activeTab === '3d' && (
-              <Calc3DSurface
-                mode={toolsState.surfaceMode || 'titration'}
-                customExpr={toolsState.surfaceCustomExpr || 'sin(sqrt(x^2 + y^2)) / (1 + 0.15 * (x^2 + y^2))'}
-                onChangeMode={(m) => onUpdateTools({ surfaceMode: m })}
-                onChangeCustomExpr={(e) => onUpdateTools({ surfaceCustomExpr: e })}
-              />
+              <Suspense fallback={<div className="lazy-view-loader">正在按需加载 3D 曲面引擎…</div>}>
+                <Calc3DSurface
+                  mode={toolsState.surfaceMode || 'titration'}
+                  customExpr={toolsState.surfaceCustomExpr || 'sin(sqrt(x^2 + y^2)) / (1 + 0.15 * (x^2 + y^2))'}
+                  onChangeMode={(m) => onUpdateTools({ surfaceMode: m })}
+                  onChangeCustomExpr={(e) => onUpdateTools({ surfaceCustomExpr: e })}
+                />
+              </Suspense>
             )}
           </div>
         </aside>

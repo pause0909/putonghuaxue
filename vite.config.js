@@ -64,10 +64,32 @@ const APP_BASE = '/putonghuaxue/';
 export default defineConfig({
   base: APP_BASE,
   plugins: [react(), versionManifestPlugin(APP_BASE)],
+  esbuild: {
+    drop: ['console', 'debugger'],
+    legalComments: 'none',
+  },
   build: {
     outDir: 'dist',
     target: 'es2020',
+    minify: 'esbuild',
+    cssMinify: true,
     cssCodeSplit: true,
+    sourcemap: false,
+    modulePreload: {
+      resolveDependencies(_filename, deps) {
+        // 仅允许首屏必需的 vendor/entry 预加载，非首屏重模块绝不塞进首屏 preload
+        const blocked = [
+          'three-vendor',
+          'math-vendor',
+          'gsap-vendor',
+          'fuse-vendor',
+          'bili-videos',
+          'appendix-data',
+          'concept-extras',
+        ];
+        return deps.filter((d) => !blocked.some((name) => d.includes(name)));
+      },
+    },
     rollupOptions: {
       output: {
         manualChunks(id) {
@@ -77,6 +99,9 @@ export default defineConfig({
           if (id.includes('node_modules/fuse.js')) return 'fuse-vendor';
           if (id.includes('node_modules/react-dom') || id.includes('node_modules/react/')) return 'react-vendor';
           if (id.includes('node_modules/lucide-react')) return 'icons-vendor';
+          if (id.includes('/src/data/biliVideos') || id.includes('\\src\\data\\biliVideos')) return 'bili-videos';
+          if (id.includes('/src/components/tools/appendixData') || id.includes('\\src\\components\\tools\\appendixData')) return 'appendix-data';
+          if (id.includes('/src/data/conceptExtras') || id.includes('\\src\\data\\conceptExtras')) return 'concept-extras';
           return undefined;
         },
       },

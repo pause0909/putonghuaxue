@@ -83,6 +83,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
 
   const secRef = useRef(watchedSec);
   secRef.current = watchedSec;
+  const cardBoxRef = useRef(null);
   const fsOverlayRef = useRef(null);
   const autoEnteredFsRef = useRef(false);
   const enteredNativeFsRef = useRef(false);
@@ -264,6 +265,28 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
       releaseActiveAnimation(mediaId);
     };
   }, [isOpen, isFullscreen, mediaId, persistProgress, exitFullscreenMode, onClose]);
+
+  // 离屏自动释放内嵌 iframe：非全屏状态下滚出视口外较远距离，保存秒数并自动收起，防止后台耗电与卡顿
+  useEffect(() => {
+    if (!isOpen || isFullscreen || typeof IntersectionObserver === 'undefined') return undefined;
+    const el = cardBoxRef.current;
+    if (!el) return undefined;
+    let seenInView = false;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = Boolean(entries[0]?.isIntersecting);
+        if (visible) {
+          seenInView = true;
+        } else if (seenInView) {
+          persistProgress();
+          onClose?.();
+        }
+      },
+      { rootMargin: '280px 0px 280px 0px', threshold: 0.01 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [isOpen, isFullscreen, persistProgress, onClose]);
 
   // 播放期间每 2 秒自动更新估算秒数并写入 localStorage（跨域 iframe 无法直读内部 currentTime）
   useEffect(() => {
@@ -502,7 +525,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
       : null;
 
   return (
-    <div className="bili-card-box" data-bili-concept={conceptId} data-bvid={video.bvid}>
+    <div ref={cardBoxRef} className="bili-card-box" data-bili-concept={conceptId} data-bvid={video.bvid}>
       <div className="bili-card-header">
         <div className="bili-badge-group">
           <span className="bili-badge">

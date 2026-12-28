@@ -16,6 +16,7 @@ import { APPENDIX_CATEGORIES, APPENDIX_ITEMS } from './appendixData';
 import { KeyPressButton, TiltCard } from '../dawnui';
 import VirtualList from '../VirtualList';
 import { ChemText } from '../../utils/katex';
+import './tools.css';
 
 const CATEGORY_LABELS = Object.fromEntries(APPENDIX_CATEGORIES.map((c) => [c.id, c.label]));
 
@@ -74,7 +75,6 @@ export default function AppendixSearchView({
   const [expandedId, setExpandedId] = useState(focusAppendixId || null);
   const [localQuery, setLocalQuery] = useState(toolsState.appendixQuery || '');
   const [debouncedQuery, setDebouncedQuery] = useState(toolsState.appendixQuery || '');
-  const [searchMs, setSearchMs] = useState(null);
 
   // 演示模式状态
   const [demoActive, setDemoActive] = useState(false);
@@ -118,7 +118,6 @@ export default function AppendixSearchView({
   useEffect(() => {
     if (!localQuery.trim()) {
       setDebouncedQuery('');
-      setSearchMs(null);
       return undefined;
     }
     const timer = window.setTimeout(() => {
@@ -128,16 +127,15 @@ export default function AppendixSearchView({
     return () => window.clearTimeout(timer);
   }, [localQuery, onUpdateTools]);
 
-  const filteredItems = useMemo(() => {
+  const { filteredItems, searchMs } = useMemo(() => {
     const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
     const q = debouncedQuery.trim();
     const baseList = q ? PREBUILT_APPENDIX_FUSE.search(q).map((r) => r.item) : APPENDIX_ITEMS;
     const out = category === 'all' ? baseList : baseList.filter((item) => item.category === category);
-    if (q) {
-      const dt = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0;
-      setSearchMs(Math.max(0.1, Number(dt.toFixed(1))));
-    }
-    return out;
+    const ms = q
+      ? Math.max(0.1, Number((((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0)).toFixed(1)))
+      : null;
+    return { filteredItems: out, searchMs: ms };
   }, [debouncedQuery, category]);
 
   const query = localQuery;

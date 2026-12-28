@@ -11,6 +11,7 @@
   pointer-events: none;
   overflow: hidden;
   z-index: 0;
+  contain: strict;
 }
 
 .rb-aurora--indigo {
@@ -25,56 +26,86 @@
     linear-gradient(155deg, #040a14 0%, #091826 48%, #060b18 100%);
 }
 
+/* 使用纯多段 radial-gradient 模拟极光柔光球，零 filter: blur(95px) GPU 填充率开销 */
 .rb-aurora-orb {
   position: absolute;
   border-radius: 999px;
-  filter: blur(95px);
-  will-change: transform;
+  contain: layout style paint;
 }
 
 .rb-aurora--indigo .rb-aurora-orb-1 {
-  width: min(620px, 75vw);
-  height: min(620px, 75vw);
-  top: -140px;
-  left: -100px;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.34) 0%, rgba(79, 70, 229, 0.14) 45%, transparent 72%);
-  animation: rbOrbDriftA 22s ease-in-out infinite alternate;
+  width: min(760px, 92vw);
+  height: min(760px, 92vw);
+  top: -210px;
+  left: -170px;
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.28) 0%,
+    rgba(79, 70, 229, 0.14) 36%,
+    rgba(79, 70, 229, 0.04) 60%,
+    transparent 74%
+  );
+  animation: rbOrbDriftA 26s ease-in-out infinite alternate;
 }
 
 .rb-aurora--indigo .rb-aurora-orb-2 {
-  width: min(560px, 72vw);
-  height: min(560px, 72vw);
-  bottom: -140px;
-  right: -90px;
-  background: radial-gradient(circle, rgba(236, 72, 153, 0.28) 0%, rgba(168, 85, 247, 0.14) 48%, transparent 74%);
-  animation: rbOrbDriftB 26s ease-in-out infinite alternate;
+  width: min(700px, 88vw);
+  height: min(700px, 88vw);
+  bottom: -200px;
+  right: -160px;
+  background: radial-gradient(
+    circle,
+    rgba(236, 72, 153, 0.22) 0%,
+    rgba(168, 85, 247, 0.11) 38%,
+    rgba(168, 85, 247, 0.03) 62%,
+    transparent 76%
+  );
+  animation: rbOrbDriftB 30s ease-in-out infinite alternate;
 }
 
 .rb-aurora--teal .rb-aurora-orb-1 {
-  width: min(620px, 75vw);
-  height: min(620px, 75vw);
-  top: -140px;
-  left: -80px;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.30) 0%, rgba(56, 189, 248, 0.14) 46%, transparent 72%);
-  animation: rbOrbDriftA 22s ease-in-out infinite alternate;
+  width: min(760px, 92vw);
+  height: min(760px, 92vw);
+  top: -210px;
+  left: -150px;
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.25) 0%,
+    rgba(56, 189, 248, 0.12) 38%,
+    rgba(56, 189, 248, 0.03) 62%,
+    transparent 74%
+  );
+  animation: rbOrbDriftA 26s ease-in-out infinite alternate;
 }
 
 .rb-aurora--teal .rb-aurora-orb-2 {
-  width: min(580px, 74vw);
-  height: min(580px, 74vw);
-  bottom: -140px;
-  right: -80px;
-  background: radial-gradient(circle, rgba(20, 184, 166, 0.28) 0%, rgba(168, 85, 247, 0.14) 50%, transparent 74%);
-  animation: rbOrbDriftB 26s ease-in-out infinite alternate;
+  width: min(720px, 90vw);
+  height: min(720px, 90vw);
+  bottom: -200px;
+  right: -150px;
+  background: radial-gradient(
+    circle,
+    rgba(20, 184, 166, 0.22) 0%,
+    rgba(168, 85, 247, 0.10) 40%,
+    rgba(168, 85, 247, 0.03) 62%,
+    transparent 76%
+  );
+  animation: rbOrbDriftB 30s ease-in-out infinite alternate;
 }
 
+/* 移除全屏实时 SVG feTurbulence 滤镜重绘，避免手机/高分屏滚动掉帧 */
 .rb-aurora-grain {
-  position: absolute;
-  inset: 0;
-  opacity: 0.042;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 220px 220px;
+  display: none;
+}
+
+/* 搜索、切后台、滚动期间暂停背景漂移，确保当前屏渲染满帧 */
+html[data-search-active="1"] .rb-aurora-orb,
+html[data-page-hidden="1"] .rb-aurora-orb,
+html[data-scrolling="1"] .rb-aurora-orb,
+html[data-search-active="1"] .rb-gradient-text,
+html[data-page-hidden="1"] .rb-gradient-text,
+html[data-scrolling="1"] .rb-gradient-text {
+  animation-play-state: paused !important;
 }
 
 @keyframes rbOrbDriftA {

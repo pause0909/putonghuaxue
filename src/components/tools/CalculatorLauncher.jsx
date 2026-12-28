@@ -39,7 +39,8 @@ export default function CalculatorLauncher({
   onClearExternalCommand,
   onNotify,
 }) {
-  const [mounted, setMounted] = useState(() => Boolean(toolsState?.calcOpen));
+  // 首屏绝不阻塞：即使上次未关闭计算器，也延后到首帧渲染完成后再异步挂载 mathjs
+  const [mounted, setMounted] = useState(false);
   const [pendingCmd, setPendingCmd] = useState(null);
   const [pressing, setPressing] = useState(false);
   const longPressTimerRef = useRef(null);
@@ -53,10 +54,12 @@ export default function CalculatorLauncher({
   }, [onUpdateTools]);
 
   useEffect(() => {
-    if (toolsState?.calcOpen) {
+    if (!toolsState?.calcOpen || mounted) return undefined;
+    const timer = window.setTimeout(() => {
       setMounted(true);
-    }
-  }, [toolsState?.calcOpen]);
+    }, 180);
+    return () => window.clearTimeout(timer);
+  }, [toolsState?.calcOpen, mounted]);
 
   useEffect(() => {
     if (externalCommand) {

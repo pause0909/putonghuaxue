@@ -21,6 +21,7 @@ import { getConceptExtra } from '../data/conceptExtras';
 import { getConceptVideo } from '../data/biliVideos';
 import { getMastery } from '../utils/storage';
 import { chemHtml as html, useKatexReady } from '../utils/katex';
+import '../styles/concept-card.css';
 
 function SingleSectionCard({
   chapter,

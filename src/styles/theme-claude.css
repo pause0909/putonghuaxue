@@ -616,8 +616,9 @@ html[data-theme="light"] .rb-aurora--teal {
 }
 
 html[data-theme="light"] .rb-aurora-orb {
-  opacity: 0.22;
-  filter: blur(110px);
+  opacity: 0.32;
+  filter: none;
+  animation: none !important;
 }
 
 html[data-theme="light"] .rb-aurora--indigo .rb-aurora-orb-1 {
