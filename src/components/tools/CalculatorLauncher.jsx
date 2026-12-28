@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Calculator } from 'lucide-react';
+import { ensureKatexLoaded } from '../../utils/katex';
 
 const LazyFloatingCalculator = lazy(() => import('./FloatingCalculator'));
 
@@ -48,6 +49,7 @@ export default function CalculatorLauncher({
 
   const wakeAndOpen = useCallback((cmd = { openOnly: true }) => {
     window.dispatchEvent(new Event('app:dismiss-splash'));
+    ensureKatexLoaded();
     setMounted(true);
     setPendingCmd(cmd);
     onUpdateTools?.({ calcOpen: true });

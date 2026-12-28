@@ -1836,8 +1836,51 @@ html[data-theme="light"] .calc-key.is-struct {
 }
 
 html[data-theme="light"] .chem-tpl-result-step {
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid #E8E0D5;
   color: var(--ink-1);
+}
+
+html[data-theme="light"] .chem-tpl-step-tag {
+  color: var(--accent-text-hi);
+}
+
+html[data-theme="light"] .calc-hist-toggle,
+html[data-theme="light"] .chem-ch-pill,
+html[data-theme="light"] .chem-tpl-chip {
+  background: var(--claude-card);
+  border-color: #E8E0D5;
+  color: var(--ink-2);
+}
+
+html[data-theme="light"] .calc-history-overlay {
+  background: #FAF8F3;
+  border-color: #DDD2C3;
+  box-shadow: 0 14px 36px rgba(31, 30, 29, 0.16);
+}
+
+html[data-theme="light"] .calc-hist-toggle.is-active,
+html[data-theme="light"] .chem-ch-pill.is-active,
+html[data-theme="light"] .chem-tpl-chip.is-active {
+  background: var(--accent-solid);
+  border-color: var(--accent-text);
+  color: var(--ink-on-accent);
+}
+
+html[data-theme="light"] .chem-tpl-chip.is-active .katex {
+  color: var(--ink-on-accent);
+}
+
+html[data-theme="light"] .chem-tpl-formula-title {
+  color: var(--ink-2);
+}
+
+html[data-theme="light"] .calc-pill-count {
+  background: rgba(31, 30, 29, 0.09);
+}
+
+html[data-theme="light"] .calc-mode-pill.is-active .calc-pill-count {
+  background: rgba(255, 255, 255, 0.22);
 }
 
 html[data-theme="light"] .chem-tpl-result-main {

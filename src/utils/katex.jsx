@@ -1,10 +1,6 @@
 import { useEffect, useState } from 'react';
 export { stripChemToPlain } from './plainChem';
 
-const KATEX_CSS_URL = 'https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css';
-const KATEX_JS_URL = 'https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js';
-const KATEX_MHCHEM_URL = 'https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/mhchem.min.js';
-
 const SUB_MAP = {
   '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄',
   '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉',
@@ -30,34 +26,10 @@ function notifyReady() {
   }
 }
 
-function loadScriptOnce(src) {
-  return new Promise((resolve) => {
-    const existing = document.querySelector(`script[src="${src}"]`);
-    if (existing) {
-      if (existing.dataset.loaded === '1') {
-        resolve(true);
-      } else {
-        existing.addEventListener('load', () => resolve(true), { once: true });
-        existing.addEventListener('error', () => resolve(false), { once: true });
-      }
-      return;
-    }
-    const s = document.createElement('script');
-    s.src = src;
-    s.async = true;
-    s.crossOrigin = 'anonymous';
-    s.onload = () => {
-      s.dataset.loaded = '1';
-      resolve(true);
-    };
-    s.onerror = () => resolve(false);
-    document.head.appendChild(s);
-  });
-}
-
 /**
- * 按需加载 KaTeX + mhchem：首页总览无公式时零网络请求、零主线程阻塞；
- * 首次遇到化学/数学公式（$...$）时异步注入并无缝升级印刷版渲染。
+ * 按需本地同源懒加载 KaTeX + mhchem：
+ * - 首屏总览零网络请求、零主线程阻塞；
+ * - 首次遇到化学/数学公式或打开计算器时，毫秒级同源加载（不依赖外部 CDN，微信与弱网 100% 稳定课本印刷版）。
  */
 export function ensureKatexLoaded() {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
@@ -69,23 +41,14 @@ export function ensureKatexLoaded() {
   if (katexLoadingStarted) return;
   katexLoadingStarted = true;
 
-  if (!document.querySelector(`link[href="${KATEX_CSS_URL}"]`)) {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = KATEX_CSS_URL;
-    link.crossOrigin = 'anonymous';
-    document.head.appendChild(link);
-  }
-
-  loadScriptOnce(KATEX_JS_URL).then((ok) => {
-    if (!ok) {
-      katexLoadingStarted = false;
-      return;
-    }
-    loadScriptOnce(KATEX_MHCHEM_URL).finally(() => {
+  import('./katexLoader')
+    .then((mod) => mod.loadLocalKatex())
+    .then(() => {
       notifyReady();
+    })
+    .catch(() => {
+      katexLoadingStarted = false;
     });
-  });
 }
 
 function escapeHtml(s) {

@@ -1,11 +1,12 @@
 /**
  * 科学计算器核心引擎：
- * - math.js 数值计算引擎（所有表达式与化学模板均由 math.js 求值，绝不手拼字符串算）
+ * - math.js 数值计算引擎（所有表达式与 30 个化学模板均由 math.js 求值）
  * - MathLive LaTeX <-> math.js 双向精准转换
- * - 4 大化学高频模板（pH、能斯特方程、阿伦尼乌斯方程、平衡常数 K⊖）
+ * - 前五章 30 个化学高频模板求值入口
  * - 5 套所见即所得实时虚拟手指演示题库
  */
 import { create, all } from 'mathjs';
+import { CHEM_TEMPLATE_BY_ID } from './chemTemplates';
 
 const math = create(all, {
   number: 'number',
@@ -70,16 +71,14 @@ function findMatchingBrace(str, openIdx) {
 function replaceCommandWithArgs(input, cmdRegex, argCount, builder) {
   let out = input;
   let guard = 0;
-  while (guard < 60) {
+  while (guard < 80) {
     guard += 1;
     const match = cmdRegex.exec(out);
     if (!match) break;
     const startIdx = match.index;
     let cursor = startIdx + match[0].length;
-    // skip optional whitespace
     while (cursor < out.length && out[cursor] === ' ') cursor += 1;
 
-    // Optional [n] for \sqrt[n]{x}
     let optArg = null;
     if (out[cursor] === '[') {
       const closeBracket = out.indexOf(']', cursor + 1);
@@ -133,25 +132,26 @@ export function latexToMathJs(rawLatex) {
   let s = String(rawLatex || '').trim();
   if (!s) return '';
 
-  // 清除 MathLive 占位符与排版装饰
   s = s
     .replace(/\\placeholder\{[^}]*\}/g, '')
     .replace(/\\left\s*/g, '')
     .replace(/\\right\s*/g, '')
     .replace(/\\,|\\;|\\:|\\!|\\quad|\\qquad|\\ /g, ' ')
     .replace(/\\displaystyle\b/g, '')
+    .replace(/\\exponentialE(?![a-zA-Z])/g, 'e')
     .replace(/\\(?:mathrm|text|operatorname)\{\s*ANS\s*\}/gi, '(ANS)')
-    .replace(/\\(?:mathrm|text|operatorname)\{\s*lg\s*\}/gi, 'log')
-    .replace(/\\(?:mathrm|text|operatorname)\{\s*log\s*\}/gi, 'log')
-    .replace(/\\(?:mathrm|text|operatorname)\{\s*ln\s*\}/gi, 'ln')
-    .replace(/\\(?:mathrm|text|operatorname)\{\s*exp\s*\}/gi, 'exp')
+    .replace(/\\(?:mathrm|text|operatorname)\{\s*lg\s*\}/gi, ' log')
+    .replace(/\\(?:mathrm|text|operatorname)\{\s*log\s*\}/gi, ' log')
+    .replace(/\\(?:mathrm|text|operatorname)\{\s*ln\s*\}/gi, ' ln')
+    .replace(/\\(?:mathrm|text|operatorname)\{\s*exp\s*\}/gi, ' exp')
     .replace(/\\(?:mathrm|text|operatorname)\{\s*e\s*\}/g, 'e')
     .replace(/\\(?:mathrm|text|operatorname)\{([^}]*)\}/g, '$1');
 
   // 递归展开分数 \frac{a}{b}, \dfrac{a}{b}, \tfrac{a}{b}
   s = replaceCommandWithArgs(s, /\\[dt]?frac(?![a-zA-Z])/, 2, ([num, den]) => {
-    const n = num.trim() || '0';
-    const d = den.trim() || '1';
+    const n = num.trim();
+    const d = den.trim();
+    if (!n || !d) return '(()/())';
     return `((${n})/(${d}))`;
   });
 
@@ -163,11 +163,11 @@ export function latexToMathJs(rawLatex) {
     return `sqrt(${r})`;
   });
 
-  // 处理 \log_{10}(x) / \log_{base}(x)
+  // 处理 \log_{10}
   s = s.replace(/\\log_\{10\}/g, ' log ');
   s = s.replace(/\\log_10/g, ' log ');
 
-  // 1) 先替换二元运算符与常量，避免后续函数替换成纯字母后粘连到 \times 等命令末尾
+  // 1) 二元运算符与常量
   s = s
     .replace(/\\times(?![a-zA-Z])|×/g, '*')
     .replace(/\\cdot(?![a-zA-Z])|·/g, '*')
@@ -175,7 +175,7 @@ export function latexToMathJs(rawLatex) {
     .replace(/\\pi(?![a-zA-Z])|π/g, '(pi)')
     .replace(/−|–/g, '-');
 
-  // 2) 再替换标准函数名（两侧留空格防粘连）
+  // 2) 标准函数名
   s = s
     .replace(/\\lg(?![a-zA-Z])/g, ' log')
     .replace(/\\log(?![a-zA-Z])/g, ' log')
@@ -185,13 +185,13 @@ export function latexToMathJs(rawLatex) {
     .replace(/\\cos(?![a-zA-Z])/g, ' cos')
     .replace(/\\tan(?![a-zA-Z])/g, ' tan');
 
-  // 3) 仅转换花括号幂次 ^{...} -> ^(...)，替换后 ^{ 不再存在，绝不循环重匹配
+  // 3) 转换花括号幂次 ^{...} -> ^(...)
   s = replaceCommandWithArgs(s, /\^(?=\s*\{)/, 1, ([exp]) => `^(${exp})`);
 
-  // 剩余大括号转为圆括号（如 \sin{30}）
+  // 剩余大括号转为圆括号
   s = s.replace(/\{/g, '(').replace(/\}/g, ')');
 
-  // 支持简写函数无括号写法：如 log 10、ln 2、sin 30
+  // 支持简写函数无括号写法：如 log 0.01、ln 2、sin 30
   s = s.replace(/\b(log|ln|sin|cos|tan|exp|sqrt)\s*([+-]?(?:\d+(?:\.\d+)?|\(pi\)|\(ANS\)))/g, '$1($2)');
 
   // 处理隐式乘法：2(3+4)、(1+2)(3+4)、2log(5)、2(pi)、(pi)2
@@ -200,19 +200,17 @@ export function latexToMathJs(rawLatex) {
     .replace(/(\d|\))\s*(log|ln|sin|cos|tan|exp|sqrt|e\b|ANS)/g, '$1*$2')
     .replace(/\)\s*(\d)/g, ')*$1');
 
-  // 把剩余孤立 e( 防止误解，但保留科学计数法如 1.76e-5
   s = s.replace(/\s+/g, ' ').trim();
   return s;
 }
 
 /**
- * 将普通纯文本表达式（如来自附录的 "1.76e-5" 或 "-log(0.0025)"）转为规范 LaTeX
+ * 将普通纯文本表达式（如来自附录的 "1.76e-5" 或 "-log(0.01)"）转为规范 LaTeX
  */
 export function plainExprToLatex(rawExpr) {
   const s = String(rawExpr || '').trim();
   if (!s) return '';
-  // 若已包含典型 LaTeX 命令，直接规范返回
-  if (/\\(?:frac|dfrac|sqrt|lg|ln|log|times|div|pi|sin|cos|tan|left|mathrm|cdot)/.test(s)) {
+  if (/\\(?:frac|dfrac|sqrt|lg|ln|log|times|div|pi|sin|cos|tan|left|mathrm|cdot|exponentialE)/.test(s)) {
     return s;
   }
 
@@ -220,7 +218,7 @@ export function plainExprToLatex(rawExpr) {
     .replace(/([0-9.]+)[eE]([+-]?\d+)/g, '$1\\times 10^{$2}')
     .replace(/\bpi\b|π/g, '\\pi ')
     .replace(/\bANS\b/g, '\\mathrm{ANS}')
-    .replace(/\blog\(/g, '\\lg\\left(')
+    .replace(/\blog\(/g, '\\log\\left(')
     .replace(/\blg\(/g, '\\lg\\left(')
     .replace(/\bln\(/g, '\\ln\\left(')
     .replace(/\bsin\(/g, '\\sin\\left(')
@@ -235,7 +233,6 @@ export function plainExprToLatex(rawExpr) {
     .replace(/\^(\([^()]+\))/g, (_, g) => `^{${g.slice(1, -1)}}`)
     .replace(/\^([+-]?[0-9a-zA-Z.]+)/g, '^{$1}');
 
-  // 将匹配到 \left( 的闭合 ) 升级为 \right)
   let leftDepth = 0;
   let rebuilt = '';
   for (let i = 0; i < tex.length; i += 1) {
@@ -337,133 +334,32 @@ export function evaluateCalcExpression(rawInput, { ans = 0, angleMode = 'deg' } 
   }
 }
 
-/**
- * 4 大化学常用模板（全部通过 math.js 引擎求值 + 全 KaTeX 课本印刷版渲染）
- */
-export function evaluateChemTemplate(tplType, params) {
-  const parsePos = (v) => {
+const templateHelpers = {
+  math,
+  formatNumber,
+  formatNumberLatex,
+  rawNumToLatex,
+  parsePos(v) {
     const r = evaluateCalcExpression(String(v ?? '').trim());
     return r.ok && !r.empty && r.value > 0 ? r.value : null;
-  };
-  const parseFinite = (v) => {
+  },
+  parseFinite(v) {
     const r = evaluateCalcExpression(String(v ?? '').trim());
     return r.ok && !r.empty && Number.isFinite(r.value) ? r.value : null;
-  };
+  },
+};
 
-  if (tplType === 'ph') {
-    const { phMode, phConc, phKa } = params;
-    const c = parsePos(phConc);
-    if (!c) return { ok: false, msg: '请输入大于 0 的浓度数值（支持如 0.0025 或 1.0e-3）' };
-    const cTex = rawNumToLatex(phConc);
-
-    if (phMode === 'strong') {
-      const ph = math.evaluate('-log10(c)', { c });
-      const poh = math.evaluate('14 - ph', { ph });
-      return {
-        ok: true,
-        mainLatex: `$\\mathrm{pH} = ${ph.toFixed(3)}$`,
-        subLatex: `$\\mathrm{pOH} = ${poh.toFixed(3)}\\quad (25\\ ^\\circ\\mathrm{C},\\ c(\\ce{H^+}) = ${cTex}\\ \\mathrm{mol\\cdot L^{-1}})$`,
-        stepLatex: `$\\mathrm{pH} = -\\lg\\,c(\\ce{H^+}) = -\\lg\\left(${cTex}\\right) = ${ph.toFixed(3)}$`,
-        calcLatex: `-\\lg\\left(${cTex}\\right)`,
-        demoLessonId: 'demo-ph',
-      };
-    }
-
-    const ka = parsePos(phKa);
-    if (!ka) return { ok: false, msg: '请输入大于 0 的酸电离常数 Ka⊖（如 1.76e-5）' };
-    const kaTex = rawNumToLatex(phKa);
-    const h = math.evaluate('(-ka + sqrt(ka^2 + 4 * ka * c)) / 2', { ka, c });
-    const ph = math.evaluate('-log10(h)', { h });
-    const approxPh = math.evaluate('-log10(sqrt(ka * c))', { ka, c });
-    const ratio = math.evaluate('c / ka', { c, ka });
-    return {
-      ok: true,
-      mainLatex: `$\\mathrm{pH} = ${ph.toFixed(3)}$`,
-      subLatex: `$[\\ce{H^+}] = ${formatNumberLatex(h, 3)}\\ \\mathrm{mol\\cdot L^{-1}}\\quad \\big(\\text{最简近似}\\ \\mathrm{pH} \\approx ${approxPh.toFixed(3)},\\ c/K_{\\mathrm{a}}^{\\ominus} = ${formatNumberLatex(ratio, 2)}\\big)$`,
-      stepLatex: `$\\mathrm{pH} = -\\lg\\!\\left(\\dfrac{-K_{\\mathrm{a}}^{\\ominus}+\\sqrt{(K_{\\mathrm{a}}^{\\ominus})^2+4K_{\\mathrm{a}}^{\\ominus}c}}{2}\\right) = ${ph.toFixed(3)}$`,
-      calcLatex: `-\\lg\\left(\\sqrt{${kaTex}\\times ${cTex}}\\right)`,
-      demoLessonId: 'demo-mixed',
-    };
+/**
+ * 统一求值前五章 30 个化学计算模板
+ */
+export function evaluateChemTemplateById(tplId, values, mode) {
+  const tpl = CHEM_TEMPLATE_BY_ID[tplId];
+  if (!tpl) return { ok: false, msg: '未找到对应化学模板' };
+  try {
+    return tpl.compute(values || {}, templateHelpers, mode || tpl.defaultMode);
+  } catch {
+    return { ok: false, msg: '参数格式有误，请输入合法数字或科学计数法（如 1.76e-5）' };
   }
-
-  if (tplType === 'nernst') {
-    const { nernstE0, nernstN, nernstOx, nernstRed } = params;
-    const e0 = parseFinite(nernstE0);
-    const n = parsePos(nernstN);
-    const ox = parsePos(nernstOx);
-    const red = parsePos(nernstRed);
-    if (e0 === null || !n || !ox || !red) {
-      return { ok: false, msg: '请确保 E° 为实数，且 n > 0、氧化态与还原态浓度均 > 0' };
-    }
-    const E = math.evaluate('e0 + (0.05916 / n) * log10(ox / red)', { e0, n, ox, red });
-    const shift = math.evaluate('E - e0', { E, e0 });
-    const shiftSign = shift >= 0 ? '+' : '';
-    return {
-      ok: true,
-      mainLatex: `$E = ${E.toFixed(4)}\\ \\mathrm{V}$`,
-      subLatex: `$25\\ ^\\circ\\mathrm{C}\\ (298.15\\ \\mathrm{K})\\ \\text{下相对标准电极电势偏移}\\ \\Delta E = ${shiftSign}${shift.toFixed(4)}\\ \\mathrm{V}$`,
-      stepLatex: `$E = ${rawNumToLatex(nernstE0)} + \\dfrac{0.0592}{${rawNumToLatex(nernstN)}}\\lg\\dfrac{${rawNumToLatex(nernstOx)}}{${rawNumToLatex(nernstRed)}} = ${E.toFixed(4)}\\ \\mathrm{V}$`,
-      calcLatex: `${rawNumToLatex(nernstE0)}+\\frac{0.05916}{${rawNumToLatex(nernstN)}}\\lg\\left(\\frac{${rawNumToLatex(nernstOx)}}{${rawNumToLatex(nernstRed)}}\\right)`,
-      demoLessonId: 'demo-nernst',
-    };
-  }
-
-  if (tplType === 'arrhenius') {
-    const { arrK1, arrEa, arrT1, arrT2 } = params;
-    const k1 = parsePos(arrK1);
-    const eaKj = parseFinite(arrEa);
-    const t1 = parsePos(arrT1);
-    const t2 = parsePos(arrT2);
-    if (!k1 || eaKj === null || !t1 || !t2) {
-      return { ok: false, msg: '请输入正数 k₁ 与绝对温度 T₁, T₂（单位 K）' };
-    }
-    const ratio = math.evaluate('exp((eaKj * 1000 / 8.3145) * (1 / t1 - 1 / t2))', { eaKj, t1, t2 });
-    const k2 = math.evaluate('k1 * ratio', { k1, ratio });
-    return {
-      ok: true,
-      mainLatex: `$k_2 = ${formatNumberLatex(k2, 4)}$`,
-      subLatex: `$\\text{速率倍数}\\ \\dfrac{k_2}{k_1} = ${formatNumberLatex(ratio, 3)}\\ \\text{倍}\\quad (R = 8.3145\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}})$`,
-      stepLatex: `$k_2 = ${rawNumToLatex(arrK1)}\\cdot e^{\\frac{${rawNumToLatex(arrEa)}\\times 10^3}{8.3145}\\left(\\frac{1}{${rawNumToLatex(arrT1)}}-\\frac{1}{${rawNumToLatex(arrT2)}}\\right)} = ${formatNumberLatex(k2, 4)}$`,
-      calcLatex: `${rawNumToLatex(arrK1)}\\times e^{\\frac{${rawNumToLatex(arrEa)}\\times 10^{3}}{8.3145}\\left(\\frac{1}{${rawNumToLatex(arrT1)}}-\\frac{1}{${rawNumToLatex(arrT2)}}\\right)}`,
-      demoLessonId: 'demo-keq',
-    };
-  }
-
-  // 平衡常数模板：ΔrGm⊖ = -RT ln K⊖（正反互算）
-  const { keqMode, keqDg, keqK, keqT } = params;
-  const T = parsePos(keqT);
-  if (!T) return { ok: false, msg: '请输入大于 0 的热力学温度 T（单位 K，如 298.15）' };
-  const tTex = rawNumToLatex(keqT);
-
-  if (keqMode === 'dg2k') {
-    const dgKj = parseFinite(keqDg);
-    if (dgKj === null) return { ok: false, msg: '请输入标准摩尔吉布斯自由能变 ΔrGm⊖（kJ·mol⁻¹）' };
-    const K = math.evaluate('exp((-dgKj * 1000) / (8.3145 * T))', { dgKj, T });
-    if (!Number.isFinite(K)) return { ok: false, msg: '数值超出浮点范围，请检查 ΔrGm⊖ 单位是否为 kJ·mol⁻¹' };
-    const dgTex = rawNumToLatex(keqDg);
-    const negDgJ = math.evaluate('-dgKj * 1000', { dgKj });
-    return {
-      ok: true,
-      mainLatex: `$K^{\\ominus} = ${formatNumberLatex(K, 4)}$`,
-      subLatex: `$T = ${tTex}\\ \\mathrm{K}$ 时，${dgKj < 0 ? '$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} < 0 \\Rightarrow K^{\\ominus} > 1$（正向自发趋势大）' : dgKj > 0 ? '$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} > 0 \\Rightarrow K^{\\ominus} < 1$' : '$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} = 0 \\Rightarrow K^{\\ominus} = 1$'}` ,
-      stepLatex: `$K^{\\ominus} = e^{-\\frac{\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}}{RT}} = e^{\\frac{${formatNumber(negDgJ)}}{8.3145\\times ${tTex}}} = ${formatNumberLatex(K, 4)}$`,
-      calcLatex: `e^{\\frac{${formatNumber(negDgJ)}}{8.3145\\times ${tTex}}}`,
-      demoLessonId: 'demo-keq',
-    };
-  }
-
-  const K = parsePos(keqK);
-  if (!K) return { ok: false, msg: '请输入大于 0 的标准平衡常数 K⊖（如 100 或 1.76e-5）' };
-  const dgKj = math.evaluate('(-8.3145 * T * log(K)) / 1000', { T, K });
-  const kTex = rawNumToLatex(keqK);
-  return {
-    ok: true,
-    mainLatex: `$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} = ${dgKj.toFixed(3)}\\ \\mathrm{kJ\\cdot mol^{-1}}$`,
-    subLatex: `$\\text{由}\\ \\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} = -RT\\ln K^{\\ominus}\\ (T = ${tTex}\\ \\mathrm{K})\\ \\text{精确求得}$`,
-    stepLatex: `$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} = -8.3145\\times ${tTex}\\times \\ln\\left(${kTex}\\right)\\times 10^{-3} = ${dgKj.toFixed(3)}\\ \\mathrm{kJ\\cdot mol^{-1}}$`,
-    calcLatex: `-\\frac{8.3145\\times ${tTex}\\times \\ln\\left(${kTex}\\right)}{1000}`,
-    demoLessonId: 'demo-keq',
-  };
 }
 
 /**
@@ -496,26 +392,23 @@ export function compileSurfaceFn(rawExpr) {
 
 /**
  * 内置 5 套所见即所得实时虚拟手指演示题库
- * 每个 step.key 对应 FloatingCalculator 大按键上的 data-calc-key
  */
 export const CALC_DEMO_LESSONS = [
   {
     id: 'demo-ph',
     title: 'pH 计算',
-    badge: '酸碱平衡',
+    badge: '水溶液化学',
     angleMode: 'deg',
-    problemLatex: '求 $0.0025\\ \\mathrm{mol\\cdot L^{-1}}$ 强酸溶液的 $\\mathrm{pH} = -\\lg\\,c(\\ce{H^+})$',
+    problemLatex: '求 $0.01\\ \\mathrm{mol\\cdot L^{-1}}$ 强酸溶液的 $\\mathrm{pH} = -\\log\\,c(\\ce{H^+})$',
     steps: [
       { key: 'AC', caption: '先按 AC 清空公式框，准备输入印刷版 pH 公式。' },
-      { key: '-', caption: '按负号 −，因为 pH 定义为氢离子浓度的负常用对数。' },
-      { key: 'log', caption: '点击 log 键，直接生成所见即所得的 lg(□)，光标自动落在括号里。' },
-      { key: '0', caption: '输入浓度 0.0025 mol·L⁻¹：先按 0。' },
+      { key: '-', caption: '按负号 −，pH 定义为氢离子浓度的负常用对数。' },
+      { key: 'log', caption: '点 log 键，直接生成所见即所得的 log(□)，光标自动落在括号内。' },
+      { key: '0', caption: '输入浓度 0.01 mol·L⁻¹：先按 0。' },
       { key: '.', caption: '按小数点。' },
-      { key: '0', caption: '输入第一位小数 0。' },
-      { key: '0', caption: '输入第二位小数 0。' },
-      { key: '2', caption: '输入数字 2。' },
-      { key: '5', caption: '输入数字 5，下方实时算出结果 2.6021！' },
-      { key: '=', caption: '按 = 确认，结果写入印刷版历史记录，随时可点回填。' },
+      { key: '0', caption: '输入 0。' },
+      { key: '1', caption: '输入 1，下方实时算出结果 pH = 2！' },
+      { key: '=', caption: '按 = 确认，写入历史记录，随时可点回填。' },
     ],
     practice: {
       promptLatex: '换你来试试：求 $0.005\\ \\mathrm{mol\\cdot L^{-1}}$ 盐酸溶液的 $\\mathrm{pH}$（保留 2 位小数）',
@@ -532,23 +425,23 @@ export const CALC_DEMO_LESSONS = [
     angleMode: 'deg',
     problemLatex: '$25\\ ^\\circ\\mathrm{C}$ 时 $E^{\\ominus}(\\ce{Fe^3+/Fe^2+}) = 0.771\\ \\mathrm{V}$，$c(\\ce{Fe^3+})/c(\\ce{Fe^2+}) = 10$，求 $E$',
     steps: [
-      { key: 'AC', caption: '清空屏幕，代入能斯特方程 E = E° + (0.0592/n)·lg(Ox/Red)。' },
-      { key: '0', caption: '输入标准电极电势 E° = 0.771 V。' },
+      { key: 'AC', caption: '清空屏幕，代入能斯特方程 E = E⊖ + (0.0592/z)·lg(Ox/Red)。' },
+      { key: '0', caption: '输入标准电极电势 E⊖ = 0.771 V。' },
       { key: '.', caption: '按小数点。' },
       { key: '7', caption: '输入 7。' },
       { key: '7', caption: '输入 7。' },
       { key: '1', caption: '输入 1，完成 0.771。' },
       { key: '+', caption: '按 + 号，加上能斯特修正项。' },
-      { key: '0', caption: '电子数 n = 1，直接输入 0.0592。' },
+      { key: '0', caption: '转移电子数 z = 1，输入 0.0592。' },
       { key: '.', caption: '按小数点。' },
       { key: '0', caption: '输入 0。' },
       { key: '5', caption: '输入 5。' },
       { key: '9', caption: '输入 9。' },
       { key: '2', caption: '输入 2。' },
       { key: '*', caption: '按 × 号。' },
-      { key: 'log', caption: '按 log 键生成 lg(□)，填入氧化态与还原态浓度比 10。' },
+      { key: 'log', caption: '按 log 键生成 log(□)，填入浓度比 10。' },
       { key: '1', caption: '输入 1。' },
-      { key: '0', caption: '输入 0（lg 10 = 1）。' },
+      { key: '0', caption: '输入 0（log 10 = 1）。' },
       { key: '=', caption: '按 = 得出 E = 0.8302 V，氧化态浓度增大使电极电势升高！' },
     ],
     practice: {
@@ -562,14 +455,14 @@ export const CALC_DEMO_LESSONS = [
   {
     id: 'demo-keq',
     title: '平衡常数 K⊖',
-    badge: '热力学',
+    badge: '反应原理',
     angleMode: 'deg',
     problemLatex: '已知 $298.15\\ \\mathrm{K}$ 时 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} = -5.708\\ \\mathrm{kJ\\cdot mol^{-1}}$，求 $K^{\\ominus} = e^{-\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}/(RT)}$',
     steps: [
       { key: 'AC', caption: '清空屏幕，用所见即所得的指数与真分数一步算出 K⊖。' },
       { key: 'exp', caption: '点击 eˣ 键，光标自动跳进右上角指数框！' },
-      { key: 'frac', caption: '在指数里点 a/b 分数键，不用自己拼一堆括号！' },
-      { key: '5', caption: '分子填 −ΔG⊖ = 5708 J·mol⁻¹（注意 kJ 化为 J）。' },
+      { key: 'frac', caption: '在指数里点 a/b 真分数键，不用手打一堆括号！' },
+      { key: '5', caption: '分子填 −ΔG⊖ = 5708 J·mol⁻¹（kJ 化为 J）。' },
       { key: '7', caption: '输入 7。' },
       { key: '0', caption: '输入 0。' },
       { key: '8', caption: '输入 8。' },
@@ -600,9 +493,9 @@ export const CALC_DEMO_LESSONS = [
     angleMode: 'deg',
     problemLatex: '求 $0.1\\ \\mathrm{mol\\cdot L^{-1}}$ 醋酸（$K_{\\mathrm{a}}^{\\ominus}=1.76\\times 10^{-5}$）的 $\\mathrm{pH} = -\\lg\\sqrt{K_{\\mathrm{a}}^{\\ominus}\\cdot c}$',
     steps: [
-      { key: 'AC', caption: '清空屏幕，直接用所见即所得的 lg + √ 算弱酸 pH。' },
+      { key: 'AC', caption: '清空屏幕，直接用所见即所得的 log + √ 算弱酸 pH。' },
       { key: '-', caption: '先按负号 −。' },
-      { key: 'log', caption: '按 log 键插入 lg(□)。' },
+      { key: 'log', caption: '按 log 键插入 log(□)。' },
       { key: 'sqrt', caption: '在括号内直接按 √ 键，自动画出课本根号！' },
       { key: '1', caption: '输入醋酸 Ka⊖ = 1.76×10⁻⁵：先按 1。' },
       { key: '.', caption: '按小数点。' },

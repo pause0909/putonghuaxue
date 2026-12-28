@@ -17,12 +17,12 @@ function ensureMathLiveConfig() {
 
 /**
  * 基于 MathLive (<math-field>) 的所见即所得公式输入框：
- * - 分数、根号、上标、指数、对数、括号全可视化呈现与光标编辑，告别手打代码
+ * - 分数、根号、上标、指数、对数、括号全可视化呈现与光标编辑，零代码感
  * - 禁用 MathLive 自带虚拟键盘，配合外层大按键一屏操作（手机单手友好、电脑物理键盘直打）
- * - 使用打包在 public/mathlive-fonts 的本地 KaTeX woff2 字体，微信与离线同样 0 404
+ * - 使用本地 public/mathlive-fonts 的 KaTeX woff2 字体，微信与离线 0 404
  */
 const MathLiveField = forwardRef(function MathLiveField(
-  { value = '', onChange, onEnter, placeholder = '点下方按键或直接输入公式', disabled = false },
+  { value = '', onChange, onEnter, placeholder = '点按键或键盘输入公式…', disabled = false },
   ref
 ) {
   const hostRef = useRef(null);
@@ -45,7 +45,6 @@ const MathLiveField = forwardRef(function MathLiveField(
     mf.setAttribute('aria-label', '所见即所得数学公式输入区');
     mf.setAttribute('math-virtual-keyboard-policy', 'manual');
 
-    // 移动端点击公式框调整光标位置时不弹出系统软键盘，避免遮住大按键
     const isCoarsePointer =
       typeof window !== 'undefined' &&
       (window.matchMedia?.('(pointer: coarse)')?.matches || window.innerWidth <= 640);
@@ -53,7 +52,6 @@ const MathLiveField = forwardRef(function MathLiveField(
       mf.setAttribute('inputmode', 'none');
     }
 
-    // 必须先挂载进 DOM（触发 connectedCallback），再配置实例属性与初始值，否则 MathLive 会抛 "Mathfield not mounted"
     host.innerHTML = '';
     host.appendChild(mf);
 
@@ -63,12 +61,15 @@ const MathLiveField = forwardRef(function MathLiveField(
       mf.smartSuperscript = true;
       mf.removeExtraneousParentheses = false;
       mf.menuItems = [];
+      // 键盘直打 log(0.01) / lg(0.01) / ln(2) / pi / sqrt 时保持干净的课本印刷函数名，绝不强行重复插括号
       mf.inlineShortcuts = {
         ...mf.inlineShortcuts,
-        lg: '\\lg\\left(#@\\right)',
-        log: '\\lg\\left(#@\\right)',
-        ln: '\\ln\\left(#@\\right)',
-        sqrt: '\\sqrt{#@}',
+        log: '\\log',
+        lg: '\\lg',
+        ln: '\\ln',
+        sin: '\\sin',
+        cos: '\\cos',
+        tan: '\\tan',
         pi: '\\pi',
         ANS: '\\mathrm{ANS}',
         ans: '\\mathrm{ANS}',
@@ -78,7 +79,7 @@ const MathLiveField = forwardRef(function MathLiveField(
         lastValueRef.current = value;
       }
     } catch {
-      // 兜底：若极少数环境延迟升级 custom element，交由后续 sync effect 补写
+      // 兜底由下方 sync effect 补写
     }
 
     const handleInput = () => {
@@ -90,6 +91,7 @@ const MathLiveField = forwardRef(function MathLiveField(
     const handleKeyDown = (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
+        e.stopPropagation();
         onEnterRef.current?.();
       }
     };
@@ -107,7 +109,7 @@ const MathLiveField = forwardRef(function MathLiveField(
     };
   }, []);
 
-  // 同步外部变更（如历史回填、附录填入、清空 AC）
+  // 同步外部变更（历史回填、附录填入、清空 AC、模式切换）
   useEffect(() => {
     const mf = mfRef.current;
     if (!mf) return;
@@ -130,10 +132,11 @@ const MathLiveField = forwardRef(function MathLiveField(
       insert(snippet, options = {}) {
         const mf = mfRef.current;
         if (!mf) return '';
+        const hasPlaceholder = /#0|#\?/.test(snippet);
         mf.insert(snippet, {
           focus: false,
           insertionMode: 'replaceSelection',
-          selectionMode: 'placeholder',
+          selectionMode: hasPlaceholder ? 'placeholder' : 'after',
           ...options,
         });
         const next = mf.value || '';

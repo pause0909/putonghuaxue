@@ -91,6 +91,8 @@ export default defineConfig({
           'orbital-data',
           'hybrid-engine',
           'mol3d-data',
+          'chem-templates',
+          'katex-vendor',
         ];
         return deps.filter((d) => !blocked.some((name) => d.includes(name)));
       },
@@ -98,6 +100,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          if (id.includes('node_modules/katex')) return 'katex-vendor';
           if (id.includes('node_modules/three')) return 'three-vendor';
           if (id.includes('node_modules/mathlive')) return 'mathlive-vendor';
           if (id.includes('node_modules/mathjs')) return 'math-vendor';
@@ -112,6 +115,7 @@ export default defineConfig({
           if (id.includes('/src/components/orbital/orbitalData') || id.includes('\\src\\components\\orbital\\orbitalData')) return 'orbital-data';
           if (id.includes('/src/components/hybrid/hybridEngine') || id.includes('\\src\\components\\hybrid\\hybridEngine')) return 'hybrid-engine';
           if (id.includes('/src/components/mol3d/molecules') || id.includes('\\src\\components\\mol3d\\molecules')) return 'mol3d-data';
+          if (id.includes('/src/components/tools/chemTemplates') || id.includes('\\src\\components\\tools\\chemTemplates')) return 'chem-templates';
           return undefined;
         },
       },

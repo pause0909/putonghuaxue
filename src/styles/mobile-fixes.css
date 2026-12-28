@@ -1005,12 +1005,109 @@ html[data-search-active="1"] [data-anim-type] * {
   }
 
   .calc-float-panel {
-    right: 10px;
-    left: 10px;
+    right: 8px;
+    left: 8px;
     width: auto;
-    max-width: calc(100vw - 20px);
-    bottom: calc(var(--bottom-nav-h) + 64px + env(safe-area-inset-bottom, 0px));
-    max-height: calc(100vh - var(--bottom-nav-h) - 86px);
+    max-width: calc(100vw - 16px);
+    bottom: calc(var(--bottom-nav-h) + 60px + env(safe-area-inset-bottom, 0px));
+    max-height: calc(100vh - var(--bottom-nav-h) - 74px);
+    background: #0b1122 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  html[data-theme="light"] .calc-float-panel {
+    background: #FFFFFF !important;
+  }
+
+  .calc-header {
+    padding: 8px 11px !important;
+  }
+
+  .calc-mode-bar {
+    padding: 6px 8px !important;
+    gap: 4px !important;
+  }
+
+  .calc-mode-pill {
+    padding: 6px 3px !important;
+    font-size: 11.5px !important;
+    gap: 3px !important;
+  }
+
+  .calc-tab-full {
+    display: none;
+  }
+
+  .calc-tab-short {
+    display: inline;
+  }
+
+  .calc-pill-count {
+    min-width: 16px;
+    height: 15px;
+    padding: 0 4px;
+    font-size: 10px;
+  }
+
+  .calc-body {
+    padding: 8px 10px 10px !important;
+    gap: 6px !important;
+  }
+
+  .calc-screen {
+    padding: 8px 10px !important;
+    gap: 5px !important;
+  }
+
+  .calc-mf-shell {
+    min-height: 44px !important;
+  }
+
+  .calc-aux-key {
+    min-height: 28px !important;
+  }
+
+  .calc-keypad {
+    gap: 5px !important;
+  }
+
+  .calc-key {
+    min-height: 44px !important;
+  }
+
+  /* 手机端模板选择紧凑单行横向滚动，把首屏留给公式、输入框和代入过程结果 */
+  .chem-tpl-list {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 5px !important;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  .chem-tpl-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chem-tpl-chip {
+    flex: 0 0 auto !important;
+    padding: 5px 9px !important;
+    font-size: 11.5px !important;
+  }
+
+  .chem-tpl-grid,
+  .chem-tpl-grid.is-dense-4col {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  .chem-tpl-formula-math .katex {
+    font-size: 0.9em !important;
+  }
+
+  .chem-tpl-step-math .katex {
+    font-size: 0.86em !important;
   }
 }
 
@@ -1052,8 +1149,18 @@ html[data-search-active="1"] [data-anim-type] * {
     font-size: 18px !important;
   }
   .calc-mode-pill {
-    padding: 6px 9px !important;
-    font-size: 11.5px !important;
+    padding: 5px 2px !important;
+    font-size: 11px !important;
+  }
+  .calc-mode-pill svg {
+    width: 11px;
+    height: 11px;
+  }
+  .chem-ch-num {
+    font-size: 9.5px !important;
+  }
+  .chem-ch-tag {
+    font-size: 10.5px !important;
   }
 }
 
