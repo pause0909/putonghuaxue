@@ -2,7 +2,7 @@
 
 # 普通化学（第七版）前五章 · 批注目录与习题精讲手账
 
-**基于 Vite + React 的交互式复习站：批注目录、分步例题、109 道课后习题逐题解析，外加 Three.js 3D 分子实验室。**
+**基于 React + Vite 的交互式复习站：章节总览与子目录、概念卡与 B 站小节讲解、FSRS 记忆、109 道课后习题逐题解析，外加 Three.js 3D 分子实验室。**
 
 [![在线体验](https://img.shields.io/badge/在线体验-GitHub%20Pages-2ea44f?style=flat-square&logo=github)](https://pause0909.github.io/putonghuaxue/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
@@ -11,126 +11,99 @@
 [![Three.js](https://img.shields.io/badge/Three.js-3D%20分子实验室-000000?style=flat-square&logo=threedotjs&logoColor=white)](#功能特性)
 [![GitHub Pages 部署](https://github.com/pause0909/putonghuaxue/actions/workflows/deploy.yml/badge.svg)](https://github.com/pause0909/putonghuaxue/actions/workflows/deploy.yml)
 
-[在线体验](https://pause0909.github.io/putonghuaxue/) · [腾讯云备用（微信可直接点开）](https://starlit-noel-d5gio0km718f7d5ed-1497923111.tcloudbaseapp.com/putonghuaxue/) · [报告勘误](../../issues/new?template=errata.md)
-
 </div>
 
----
+## 在线链接
+
+| 入口 | 链接 | 说明 |
+| --- | --- | --- |
+| 🌐 在线体验（主站） | <https://pause0909.github.io/putonghuaxue/> | GitHub Pages 部署，推送 `main` 后自动更新 |
+| ☁️ 腾讯云备用 | <https://starlit-noel-d5gio0km718f5ed-1497923111.tcloudbaseapp.com/putonghuaxue/> | 微信内可直接点开 |
+| 🐙 源码仓库 | <https://github.com/pause0909/putonghuaxue> | 本仓库 |
+| 📝 报告勘误 | [新建 Issue（勘误模板）](../../issues/new?template=errata.md) | 题目、解析或数据有误时请走这里 |
 
 ## 界面预览
 
-<!-- TODO: 将真实界面截图放入 docs/screenshot.png 后，取消下一行注释。 -->
+<!-- TODO: 将真实界面截图放入 docs/screenshot.png 后，取消下一行注释；请勿使用示意图冒充真实截图。 -->
 <!-- ![界面截图](docs/screenshot.png) -->
-
-> 📸 界面截图待补充：截图文件尚未入库，此处为占位；可先通过上方「在线体验」查看实际界面。
 
 ## 功能特性
 
 - ✨ **启动动画**：打开站点时的入场动画，营造沉浸式复习氛围
-- 🎬 **概念动画演示**：抽象化学概念以动画分步演示，帮助理解原理与过程
+- 🗂️ **章节总览 / 子目录**：五章总览入口，每章带子目录导航，批注、例题与习题按节定位、题号速跳
+- 🃏 **概念卡 + B 站小节讲解**：核心概念做成概念卡片，并配 B 站小节讲解视频，讲解可全屏观看
 - 🧠 **FSRS 记忆系统**：基于 FSRS 间隔重复算法安排复习节奏，按遗忘曲线推送到期内容
-- 📚 **五章批注目录**：浙江大学《普通化学（第七版）》第一至第五章批注版总目录，题号速跳，附书末附录常数速查
+- 📚 **五章批注目录**：浙江大学《普通化学（第七版）》第一至第五章批注版总目录，附书末附录常数速查
 - ✏️ **分步带做例题**：典型例题分步讲解 + 变式复练
-- 📝 **109 道课后习题逐题解析**：含勘误核对，复习刷题一站搞定
-- 🧪 **3D 分子实验室（Three.js）**：H₂O、CO₂、CH₄、NH₃、BF₃、PCl₅、SF₆ 七个分子球棍模型，拖动旋转、滚轮/双指缩放，附键角、VSEPR 几何构型与杂化说明
+- 📝 **109 道课后习题逐题解析**：含勘误核对；做题无需先选题，进入即可直接开始
+- 🧪 **3D 分子实验室（Three.js）**：H₂O、CO₂、CH₄、NH₃、BF₃、PCl₅、SF₆ 七个分子球棍模型，拖动旋转、滚轮 / 双指缩放，附键角、VSEPR 几何构型与杂化说明
 - 🔎 **附录数据搜索**：书末附录常数与数据可快速检索速查
 - 🧮 **悬浮科学计算器**：页面内悬浮科学计算器，刷题计算不用切应用
-- 📈 **自动留存学习进度**：学习进度自动保存于浏览器 localStorage，刷新或下次打开可继续，支持备份导出/导入
-- 📱 **移动端友好**：响应式布局，手机、电脑、微信内均可打开
+- 💾 **学习进度自动留存**：进度与记录保存在浏览器本地，关掉页面再打开可继续
+- 🌗 **深浅双主题**：深色 / 浅色主题一键切换
 
 ## 章节目录
 
-### 第 1 章 热化学
+| 章 | 主题 | 内容要点 |
+| --- | --- | --- |
+| 第一章 | 化学反应中的质量关系和能量关系 | 反应进度、焓变、盖斯定律、标准摩尔生成焓 |
+| 第二章 | 化学反应的方向、速率和限度 | 熵变、吉布斯自由能、化学平衡、反应速率 |
+| 第三章 | 酸碱反应与沉淀反应 | 酸碱理论、缓冲溶液、溶度积 |
+| 第四章 | 氧化还原反应与应用电化学 | 原电池、电极电势、能斯特方程、电解 |
+| 第五章 | 原子结构与元素周期律 | 核外电子排布、元素周期律、化学键与分子构型 |
 
-1.1 热化学概述 · 1.2 反应热与焓 · 1.3 能源的合理利用
-
-### 第 2 章 化学反应的基本原理
-
-2.1 化学反应的方向和吉布斯函数 · 2.2 化学反应的限度和化学平衡 · 2.3 化学反应速率 · 2.4 环境化学和绿色化学
-
-### 第 3 章 水溶液化学
-
-3.1 溶液的通性 · 3.2 酸碱解离平衡 · 3.3 难溶电解质的多相离子平衡 · 3.4 水的净化与废水处理
-
-### 第 4 章 电化学与金属腐蚀
-
-4.1 原电池 · 4.2 电极电势 · 4.3 电动势与电极电势的应用 · 4.4 化学电源 · 4.5 电解 · 4.6 金属的腐蚀及防护
-
-### 第 5 章 物质结构基础
-
-5.1 原子结构的近代概念 · 5.2 多电子原子的电子分布方式和周期系 · 5.3 分子结构 · 5.4 价键理论 · 5.5 晶体结构 · 5.6 分子间作用与离子间作用 · 5.7 晶体缺陷
+> 章节范围为《普通化学（第七版）》前五章；每章在站内有总览页与子目录，可按节进入概念卡、讲解与习题。
 
 ## 快速开始
 
-### 在线体验
-
-| 入口 | 链接 | 说明 |
-| --- | --- | --- |
-| GitHub Pages | https://pause0909.github.io/putonghuaxue/ | 主站 |
-| 腾讯云 | https://starlit-noel-d5gio0km718f7d5ed-1497923111.tcloudbaseapp.com/putonghuaxue/ | 备用，微信内可直接点开 |
-
-### 本地运行
-
-本项目是 Vite + React 工程，本地运行需先安装依赖：
+环境要求：Node.js（建议使用当前 LTS 版本）与 npm。
 
 ```bash
 git clone https://github.com/pause0909/putonghuaxue.git
 cd putonghuaxue
-npm install
-npm run dev
+npm install   # 安装依赖
+npm run dev   # 本地开发（Vite 开发服务器）
+npm run build # 生产构建，产物输出到 dist/
 ```
-
-然后打开终端提示的本地地址（默认 http://localhost:5173/ ）。
-
-构建生产版本：
-
-```bash
-npm run build
-```
-
-构建产物输出到 `dist/`，推送到 `main` 分支后由 GitHub Actions 自动部署到 GitHub Pages。
 
 ## 项目结构
 
 ```text
 putonghuaxue/
 ├── .github/
-│   ├── ISSUE_TEMPLATE/errata.md   # 勘误 Issue 模板
-│   └── workflows/deploy.yml       # GitHub Pages 部署工作流
+│   ├── ISSUE_TEMPLATE/      # Issue 模板（勘误 / Bug / 功能建议）
+│   └── workflows/deploy.yml # GitHub Actions 自动部署到 Pages
 ├── src/
-│   ├── components/                # 通用组件（启动动画、概念动画、3D 分子、计算器等）
-│   ├── data/                      # 章节、习题与附录数据
-│   ├── memory/                    # FSRS 记忆系统
-│   ├── pages/                     # 页面组件
-│   ├── utils/                     # 工具函数（留存、搜索、备份等）
-│   ├── App.jsx                    # 应用入口组件
-│   ├── index.css                  # 全局样式
-│   └── main.jsx                   # 渲染入口
-├── CONTRIBUTING.md                # 参与贡献指南
-├── LICENSE                        # MIT 许可证
-├── README.md
-├── index.html                     # Vite 入口页面
+│   ├── components/          # 界面组件
+│   ├── data/                # 章节、习题与附录数据
+│   ├── memory/              # FSRS 记忆系统
+│   ├── App.jsx              # 应用入口组件
+│   └── main.jsx             # 渲染入口
+├── index.html
+├── vite.config.js
 ├── package.json
-└── vite.config.js                 # Vite 配置
+├── CONTRIBUTING.md          # 贡献指南
+└── LICENSE                  # MIT 许可证
 ```
 
 ## 技术栈
 
-- **React**：组件化构建交互式复习界面
-- **Vite**：本地开发服务器与生产构建
-- **Three.js**：3D 分子实验室球棍模型渲染
-- **GitHub Actions + GitHub Pages**：推送后自动构建并部署上线
+- **前端框架**：React + Vite
+- **3D 渲染**：Three.js（分子实验室球棍模型）
+- **记忆算法**：FSRS 间隔重复
+- **部署**：GitHub Actions + GitHub Pages（推送 `main` 自动构建部署，另有腾讯云备用镜像）
 
 ## 参与贡献
 
-发现解析错误、符号问题或有更好的解法，欢迎提 [Issue](../../issues/new?template=errata.md) 勘误或直接发 Pull Request，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+欢迎提交勘误、补充解析或改进界面。开始前请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)：内容类问题请用[勘误模板](../../issues/new?template=errata.md)新建 Issue，功能问题请用 Bug / 功能建议模板；提交代码前请确保 `npm run build` 通过。
 
 ## 许可证
 
-本项目采用 [MIT](LICENSE) 许可证。
+本项目基于 [MIT License](LICENSE) 开源。
 
 ## 作者
 
-**龚显贡（PAUSE）· 南京财经大学**
+**龚显贡（PAUSE）** · 南京财经大学
 
-本站由龚显贡（PAUSE）亲手制作。内容为个人学习整理，仅供复习参考，请以教材与任课教师讲授为准。
+- GitHub：[@pause0909](https://github.com/pause0909)
+- 姊妹站：[无机化学复习实验室](https://github.com/pause0909/wujihuaxue)（[在线体验](https://pause0909.github.io/wujihuaxue/)）
