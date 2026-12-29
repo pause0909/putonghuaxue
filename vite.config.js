@@ -100,6 +100,7 @@ export default defineConfig({
           'library-glossary',
           'exam-guide-data',
           'mock-paper-',
+          'splash-intro',
         ];
         return deps.filter((d) => !blocked.some((name) => d.includes(name)));
       },
@@ -107,6 +108,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          if (id.includes('SplashIntro') || id.includes('splash.css')) return 'splash-intro';
           if (id.includes('node_modules/katex')) return 'katex-vendor';
           if (id.includes('node_modules/three')) return 'three-vendor';
           if (id.includes('node_modules/mathlive')) return 'mathlive-vendor';

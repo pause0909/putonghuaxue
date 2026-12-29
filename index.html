@@ -148,7 +148,6 @@
     })();
   </script>
   <!-- First-paint theme & splash guard (zero flash on load/refresh) -->
-  <!-- Splash pattern adapted from free-gsap-effects loading-screen-counter (MIT, Copyright (c) 2026 GSAP Vault) -->
   <style>
     html[data-theme="dark"],
     html[data-theme="dark"] body {
@@ -163,17 +162,22 @@
     }
     html[data-splash="loading"] {
       overflow: hidden;
-      background: #FAF8F3;
     }
-    html[data-splash="loading"] body {
-      background: #FAF8F3;
+    html[data-theme="light"][data-splash="loading"],
+    html[data-theme="light"][data-splash="loading"] body,
+    html[data-theme="light"][data-splash="loading"] body::before {
+      background: #F5F3EC;
+    }
+    html[data-theme="dark"][data-splash="loading"],
+    html[data-theme="dark"][data-splash="loading"] body,
+    html[data-theme="dark"][data-splash="loading"] body::before {
+      background: #0C101B;
     }
     html[data-splash="loading"] body::before {
       content: "";
       position: fixed;
       inset: 0;
-      z-index: 9998;
-      background: #FAF8F3;
+      z-index: 2147482999;
       pointer-events: none;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -211,7 +215,7 @@
       if (!reduced && !played) {
         window.setTimeout(function () {
           if (html.dataset.splash === 'loading') html.dataset.splash = 'done';
-        }, 4000);
+        }, 2400);
       }
     })(document.documentElement);
   </script>

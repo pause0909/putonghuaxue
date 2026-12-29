@@ -1,8 +1,7 @@
 /*
- * Claude-style Launch Intro Curtain
- * Reveal-handoff pattern adapted from free-gsap-effects (loading-screen-counter)
- * Source: https://github.com/jaydickinson/free-gsap-effects
- * License: MIT — Copyright (c) 2026 GSAP Vault (gsapvault.com)
+ * Editorial Figma-Canvas Launch Intro for Putonghuaxue
+ * Inspired by the drafting-paper & Figma selection aesthetic of winc.si
+ * Pure GPU-composited CSS animations (transform / opacity / desktop-only blur), zero layout reflow.
  */
 
 html[data-splash="loading"],
@@ -10,154 +9,578 @@ html[data-splash="running"] {
   overflow: hidden;
 }
 
-/* Prevent CSS keyframe entry from fighting GSAP card handoff during splash */
-html[data-splash="loading"] .home-view.rb-page-enter,
-html[data-splash="running"] .home-view.rb-page-enter {
-  animation: none !important;
-}
+.winc-splash {
+  --ws-bg: #F5F3EC;
+  --ws-rail-line: rgba(24, 24, 23, 0.085);
+  --ws-rail-border: rgba(24, 24, 23, 0.11);
+  --ws-kicker: #6E6B64;
+  --ws-title: #181817;
+  --ws-desc: #56544E;
+  --ws-hint: rgba(86, 84, 78, 0.56);
+  --ws-figma-blue: #0D99FF;
+  --ws-figma-tint: rgba(13, 153, 255, 0.036);
+  --ws-handle-bg: #FFFFFF;
+  --ws-cursor-stroke: #FFFFFF;
+  --ws-emblem-shadow: drop-shadow(0 18px 28px rgba(13, 153, 255, 0.2));
 
-.claude-splash {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 2147483000;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px 24px env(safe-area-inset-bottom, 24px);
-  background-color: #FAF8F3;
-  background-image: radial-gradient(
-    ellipse 70% 55% at 50% 42%,
-    rgba(193, 95, 60, 0.045) 0%,
-    rgba(250, 248, 243, 0) 72%
-  );
-  color: #1C1917;
+  padding: 28px 92px calc(28px + env(safe-area-inset-bottom, 0px));
+  background-color: var(--ws-bg);
+  color: var(--ws-title);
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
-  will-change: transform;
   touch-action: manipulation;
-  box-shadow: 0 24px 60px rgba(15, 12, 10, 0.24);
+  overflow: hidden;
+  contain: layout style paint;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.claude-splash-stage {
+/* Dark theme matching original dark mode */
+html[data-theme="dark"] .winc-splash {
+  --ws-bg: #0C101B;
+  --ws-rail-line: rgba(226, 232, 240, 0.075);
+  --ws-rail-border: rgba(226, 232, 240, 0.13);
+  --ws-kicker: #9AA3B8;
+  --ws-title: #F5F3EC;
+  --ws-desc: #B6BFD2;
+  --ws-hint: rgba(182, 191, 210, 0.56);
+  --ws-figma-blue: #0D99FF;
+  --ws-figma-tint: rgba(13, 153, 255, 0.085);
+  --ws-handle-bg: #FFFFFF;
+  --ws-cursor-stroke: #0C101B;
+  --ws-emblem-shadow: drop-shadow(0 18px 32px rgba(13, 153, 255, 0.28));
+}
+
+.winc-splash--exiting {
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, -14px, 0);
+}
+
+.winc-splash--skipping {
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.16s ease-out;
+}
+
+/* Pure CSS 45° diagonal hatched drafting rails (zero images) */
+.winc-splash-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 72px;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 6px,
+    var(--ws-rail-line) 6px 7px
+  );
+}
+
+.winc-splash-rail--left {
+  left: 0;
+  border-right: 1px solid var(--ws-rail-border);
+}
+
+.winc-splash-rail--right {
+  right: 0;
+  border-left: 1px solid var(--ws-rail-border);
+}
+
+/* Centered editorial column */
+.winc-splash-stage {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  max-width: 90vw;
+  width: fit-content;
+  max-width: min(560px, 100%);
 }
 
-/* Minimal SVG molecule emblem above the serif title */
-.claude-splash-mol-wrap {
-  position: relative;
-  width: 64px;
-  height: 64px;
-  margin-bottom: 22px;
+/* Geometric folded-facet SVG emblem (appears first, then shrinks & fades out) */
+.winc-splash-emblem-pos {
+  position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
-}
-
-.claude-splash-mol-svg {
-  width: 64px;
-  height: 64px;
-  overflow: visible;
-  will-change: transform, opacity;
-}
-
-/* Five scatter dots anchored to molecule center, flying via GPU transform */
-.claude-splash-dots-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
   pointer-events: none;
-  overflow: hidden;
+  z-index: 4;
 }
 
-.claude-splash-dot {
-  position: fixed;
-  width: 9px;
-  height: 9px;
-  margin-left: -4.5px;
-  margin-top: -4.5px;
-  border-radius: 999px;
-  background: #C15F3C;
-  box-shadow: 0 0 0 2px rgba(193, 95, 60, 0.16);
+.winc-splash-emblem {
+  width: 124px;
+  height: 124px;
   opacity: 0;
   will-change: transform, opacity;
+  filter: var(--ws-emblem-shadow);
+  animation: wincEmblemLife 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
 
-.claude-splash-title {
-  margin: 0;
-  display: inline-flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.12em;
+.winc-splash--lite .winc-splash-emblem {
+  filter: none;
+}
+
+/* Kicker: author name appears strictly ONCE across the entire site */
+html[data-theme] .winc-splash p.winc-splash-kicker,
+.winc-splash p.winc-splash-kicker {
+  margin: 0 0 22px;
   font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
-  font-size: clamp(2.35rem, 6.4vw, 3.85rem);
-  font-weight: 600;
-  line-height: 1.18;
-  letter-spacing: 0.06em;
-  color: #1C1917;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  padding-left: 0.16em;
+  color: var(--ws-kicker);
+  opacity: 0;
+  will-change: transform, opacity, filter;
+  animation: wincFocusKicker 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
 }
 
-.claude-splash-char {
+/* Figma selection box wrapper */
+.winc-figma-box {
+  position: relative;
   display: inline-block;
-  padding: 0.04em 0.01em;
-  opacity: 0;
-  will-change: transform, opacity;
+  max-width: 100%;
 }
 
-.claude-splash-sub {
-  margin: 14px 0 0;
-  font-family: "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: clamp(0.9rem, 2.3vw, 1.04rem);
+.winc-figma-box--desc {
+  margin-top: 44px;
+}
+
+/* Book-cover serif display title — isolated from global theme h1 overrides */
+html[data-theme] .winc-splash h1.winc-splash-title,
+.winc-splash h1.winc-splash-title {
+  margin: 0;
+  padding: 6px 20px 6px calc(20px + 0.14em);
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
   font-weight: 400;
-  letter-spacing: 0.18em;
-  color: #57534E;
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-.claude-splash-author {
-  margin: 9px 0 0;
-  font-family: "Songti SC", "STSong", "Noto Serif SC", "PingFang SC", serif;
-  font-size: clamp(0.75rem, 1.85vw, 0.86rem);
-  font-weight: 400;
+  line-height: 1.15;
   letter-spacing: 0.14em;
-  color: rgba(87, 83, 78, 0.78);
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-.claude-splash-rule {
-  width: min(196px, 52vw);
-  height: 1.5px;
-  margin: 15px 0 0;
-  border-radius: 999px;
-  background: #C15F3C;
-  transform-origin: left center;
-  transform: scaleX(0);
-  will-change: transform;
-}
-
-.claude-splash-hint {
-  position: absolute;
-  bottom: max(22px, env(safe-area-inset-bottom, 22px));
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: "PingFang SC", "Microsoft YaHei UI", sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  color: rgba(87, 83, 78, 0.56);
+  color: var(--ws-title);
   white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity, filter;
+  animation: wincFocusTitle 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.29s both;
+}
+
+/* 3-line centered editorial subtitle */
+html[data-theme] .winc-splash p.winc-splash-desc,
+.winc-splash p.winc-splash-desc {
+  margin: 0;
+  padding: 10px 18px;
+  width: min(520px, calc(100vw - 44px));
+  max-width: 100%;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+  font-size: clamp(0.86rem, 3.85vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--ws-desc);
+  opacity: 0;
+  will-change: transform, opacity, filter;
+  animation: wincFocusDesc 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+
+.winc-desc-line {
+  display: block;
+}
+
+/* Low-end / mobile auto-degradation: remove blur filter pass, use crisp GPU fade-slide */
+.winc-splash--lite p.winc-splash-kicker,
+.winc-splash--lite h1.winc-splash-title,
+.winc-splash--lite p.winc-splash-desc {
+  will-change: transform, opacity;
+  filter: none !important;
+  animation-name: wincLiteIn;
+}
+
+/* Figma blue selection frame + 8 square handles (overlay so zero layout shift) */
+.winc-box-chrome {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--ws-figma-blue);
+  background: var(--ws-figma-tint);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.winc-figma-box--title .winc-box-chrome {
+  animation: wincBoxSelect 0.2s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
+}
+
+.winc-figma-box--desc .winc-box-chrome {
+  animation: wincBoxSelect 0.2s cubic-bezier(0.22, 1, 0.36, 1) 0.72s both;
+}
+
+.winc-handle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--ws-handle-bg);
+  border: 1px solid var(--ws-figma-blue);
+  border-radius: 1px;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+}
+
+.winc-handle--tl { top: 0; left: 0; }
+.winc-handle--tc { top: 0; left: 50%; }
+.winc-handle--tr { top: 0; left: 100%; }
+.winc-handle--ml { top: 50%; left: 0; }
+.winc-handle--mr { top: 50%; left: 100%; }
+.winc-handle--bl { top: 100%; left: 0; }
+.winc-handle--bc { top: 100%; left: 50%; }
+.winc-handle--br { top: 100%; left: 100%; }
+
+/* Figma blue dimension pill centered beneath selection frame */
+.winc-dim-pill {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 7px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 7px;
+  border-radius: 3px;
+  background: var(--ws-figma-blue);
+  color: #FFFFFF;
+  font-family: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.winc-figma-box--title .winc-dim-pill {
+  animation: wincPillIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) 0.66s both;
+}
+
+.winc-figma-box--desc .winc-dim-pill {
+  animation: wincPillIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) 0.78s both;
+}
+
+/* Multiplayer collaborator cursors & name tags — all fully settled by 1040ms */
+.winc-cursor {
+  position: absolute;
+  display: inline-flex;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.winc-cursor-arrow {
+  width: 14px;
+  height: 16px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.winc-cursor-badge {
+  margin-top: 10px;
+  margin-left: -2px;
+  padding: 3px 7px;
+  border-radius: 4px 999px 999px 999px;
+  color: #FFFFFF;
+  font-family: "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+}
+
+.winc-cursor--1 {
+  top: 26px;
+  left: -58px;
+  animation: wincCursorIn1 0.2s cubic-bezier(0.22, 1, 0.36, 1) 0.76s both;
+}
+
+.winc-cursor--2 {
+  top: 72px;
+  right: -66px;
+  animation: wincCursorIn2 0.2s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both;
+}
+
+.winc-cursor--3 {
+  bottom: -36px;
+  right: -42px;
+  animation: wincCursorIn3 0.2s cubic-bezier(0.22, 1, 0.36, 1) 0.84s both;
+}
+
+/* Subtle bottom skip hint */
+.winc-splash-hint {
+  position: absolute;
+  bottom: max(20px, env(safe-area-inset-bottom, 20px));
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  font-family: "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--ws-hint);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  animation: wincHintIn 0.26s ease-out 0.48s both;
+}
+
+/* Keyframes: strictly GPU-composited properties only (zero layout reflow) */
+@keyframes wincEmblemLife {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.88);
+  }
+  38% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0) scale(0.54);
+  }
+}
+
+@keyframes wincFocusKicker {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes wincFocusTitle {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10px, 18px, 0);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes wincFocusDesc {
+  0% {
+    opacity: 0;
+    transform: translate3d(10px, 16px, 0);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes wincLiteIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes wincBoxSelect {
+  0% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes wincPillIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -4px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes wincCursorIn1 {
+  0% {
+    opacity: 0;
+    transform: translate3d(-14px, -10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes wincCursorIn2 {
+  0% {
+    opacity: 0;
+    transform: translate3d(14px, -8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes wincCursorIn3 {
+  0% {
+    opacity: 0;
+    transform: translate3d(12px, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes wincHintIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Tablet breakpoint */
+@media (max-width: 960px) {
+  .winc-splash {
+    padding-left: 56px;
+    padding-right: 56px;
+  }
+
+  .winc-splash-rail {
+    width: 40px;
+  }
+
+  .winc-cursor--1 {
+    left: -18px;
+    top: -4px;
+  }
+
+  .winc-cursor--2 {
+    right: -20px;
+    top: 64px;
+  }
+
+  .winc-cursor--3 {
+    right: -12px;
+    bottom: -36px;
+  }
+}
+
+/* Mobile breakpoint: narrow/hide hatch rails, fluid clamp sizing, safe cursor zones */
+@media (max-width: 640px) {
+  .winc-splash {
+    padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .winc-splash-rail {
+    width: 12px;
+  }
+
+  .winc-splash-emblem {
+    width: 92px;
+    height: 92px;
+  }
+
+  .winc-splash-stage {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  html[data-theme] .winc-splash p.winc-splash-kicker,
+  .winc-splash p.winc-splash-kicker {
+    margin-bottom: 20px;
+    font-size: 13px;
+  }
+
+  html[data-theme] .winc-splash h1.winc-splash-title,
+  .winc-splash h1.winc-splash-title {
+    padding: 5px 14px 5px calc(14px + 0.12em);
+    letter-spacing: 0.12em;
+  }
+
+  .winc-figma-box--desc {
+    margin-top: 38px;
+    width: 100%;
+  }
+
+  html[data-theme] .winc-splash p.winc-splash-desc,
+  .winc-splash p.winc-splash-desc {
+    width: 100%;
+    padding: 9px 10px;
+    line-height: 1.55;
+    letter-spacing: 0.015em;
+  }
+
+  /* Keep cursors strictly outside text & dimension pills on narrow screens */
+  .winc-cursor--1 {
+    top: -6px;
+    left: 4px;
+  }
+
+  .winc-cursor--2 {
+    top: -6px;
+    right: 4px;
+  }
+
+  .winc-cursor--3 {
+    bottom: -44px;
+    right: 4px;
+  }
+
+  .winc-cursor-badge {
+    font-size: 10px;
+    padding: 2.5px 6px;
+  }
+}
+
+@media (max-width: 420px) {
+  .winc-splash-rail {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .claude-splash,
-  .claude-splash-dots-layer {
+  .winc-splash {
     display: none !important;
   }
 }

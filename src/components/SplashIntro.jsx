@@ -1,21 +1,31 @@
 /**
- * Claude-style Launch Intro for Putonghuaxue
- *
- * Engine: GSAP (https://github.com/greensock/GSAP) + @gsap/react (useGSAP)
- * Curtain-reveal & staggered page handoff pattern adapted from:
- *   free-gsap-effects — loading-screen-counter
- *   https://github.com/jaydickinson/free-gsap-effects
- *   MIT License — Copyright (c) 2026 GSAP Vault (gsapvault.com)
+ * Editorial Figma-Canvas Launch Intro for Putonghuaxue
+ * Inspired by the warm drafting-paper & Figma selection aesthetic of winc.si.
+ * Pure GPU-composited CSS animations (no GSAP / Three.js / image assets),
+ * auto-degrades blur on mobile & low-end devices, and completes within 1.7s.
  */
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import './splash.css';
 
-gsap.registerPlugin(useGSAP);
-
 const SPLASH_PLAYED_KEY = 'pt_splash_played_session_v1';
+
+// Total duration strictly inside 1.2s–1.8s (including cold-boot budget cap):
+// 0.00–0.56s emblem intro -> recede, 0.24–0.72s text focus-in,
+// 0.60–1.04s Figma boxes + pills + cursors, 1.26s start exit, 1.50s unmount.
+const EXIT_START_MS = 1260;
+const TOTAL_DONE_MS = 1500;
+const MAX_WALL_FROM_NAV_MS = 1720;
+const MIN_DISPLAY_MS = 1200;
+const SKIP_DONE_MS = 160;
+
+const HANDLES = ['tl', 'tc', 'tr', 'ml', 'mr', 'bl', 'bc', 'br'];
+
+const COLLABORATORS = [
+  { id: 1, label: '复习中', color: '#E05A47' },
+  { id: 2, label: 'H₂O', color: '#2E9E6B' },
+  { id: 3, label: 'sp³', color: '#7C5CE6' },
+];
 
 function hasPlayedSplash() {
   try {
@@ -35,20 +45,6 @@ function markSplashPlayed() {
   }
 }
 
-const TITLE_CHARS = ['普', '通', '化', '学'];
-
-// 5 outer atoms on a regular pentagon (radius 21 in 64x64 viewBox), echoing 5 chapters
-const RING_RADIUS = 21;
-const PENTAGON_NODES = Array.from({ length: 5 }, (_, i) => {
-  const angle = ((-90 + i * 72) * Math.PI) / 180;
-  return {
-    dx: Math.cos(angle) * RING_RADIUS,
-    dy: Math.sin(angle) * RING_RADIUS,
-    cx: 32 + Math.cos(angle) * RING_RADIUS,
-    cy: 32 + Math.sin(angle) * RING_RADIUS,
-  };
-});
-
 function prefersReducedMotion() {
   return (
     typeof window !== 'undefined' &&
@@ -57,460 +53,289 @@ function prefersReducedMotion() {
   );
 }
 
-function getRevealTargets() {
-  const homeTargets = Array.from(
-    document.querySelectorAll('.home-view .home-hero, .home-view .entry-card, .home-view .chapter-card')
-  );
-  if (homeTargets.length > 0) return homeTargets;
-  const fallback = document.querySelector('.layered-main');
-  return fallback ? [fallback] : [];
+function shouldUseLiteMode() {
+  if (typeof window === 'undefined') return true;
+  const isNarrowOrTouch =
+    window.innerWidth <= 768 ||
+    (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  const lowCores =
+    typeof navigator !== 'undefined' &&
+    typeof navigator.hardwareConcurrency === 'number' &&
+    navigator.hardwareConcurrency <= 4;
+  const lowMemory =
+    typeof navigator !== 'undefined' &&
+    typeof navigator.deviceMemory === 'number' &&
+    navigator.deviceMemory <= 4;
+  const saveData =
+    typeof navigator !== 'undefined' &&
+    navigator.connection &&
+    navigator.connection.saveData === true;
+  return Boolean(isNarrowOrTouch || lowCores || lowMemory || saveData);
 }
 
-function computeDotDestinations(originX, originY) {
-  const vw = window.innerWidth || 390;
-  const vh = window.innerHeight || 844;
-  const cards = Array.from(document.querySelectorAll('.chapter-cards-grid .chapter-card'));
+function FoldedFlaskEmblem() {
+  return (
+    <svg
+      className="winc-splash-emblem"
+      viewBox="0 0 120 120"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="wsFacetLight" x1="28" y1="14" x2="72" y2="66" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#99F6FF" />
+          <stop offset="100%" stopColor="#38BDF8" />
+        </linearGradient>
+        <linearGradient id="wsFacetMid" x1="48" y1="22" x2="88" y2="92" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#38BDF8" />
+          <stop offset="55%" stopColor="#0D99FF" />
+          <stop offset="100%" stopColor="#1D4ED8" />
+        </linearGradient>
+        <linearGradient id="wsFacetDeep" x1="58" y1="54" x2="96" y2="104" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#1D4ED8" />
+          <stop offset="100%" stopColor="#1E3A8A" />
+        </linearGradient>
+        <linearGradient id="wsFacetAqua" x1="24" y1="62" x2="64" y2="104" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#67E8F9" />
+          <stop offset="100%" stopColor="#0284C7" />
+        </linearGradient>
+        <radialGradient id="wsFloorShadow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#0F172A" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#0F172A" stopOpacity="0" />
+        </radialGradient>
+      </defs>
 
-  if (cards.length >= 5) {
-    const firstRect = cards[0].getBoundingClientRect();
-    const cardsNearViewport = firstRect.top < vh * 1.35;
+      {/* Soft grounded shadow (pure vector, zero GPU filter pass) */}
+      <ellipse cx="60" cy="110" rx="34" ry="5.5" fill="url(#wsFloorShadow)" />
 
-    if (cardsNearViewport) {
-      return cards.slice(0, 5).map((card, i) => {
-        const rect = card.getBoundingClientRect();
-        // Clamp vertically into viewport lower band if card lies below fold on short screens
-        const targetX = rect.left + rect.width / 2;
-        const rawY = rect.top + Math.min(rect.height / 2, 76);
-        const targetY =
-          rawY <= vh - 24
-            ? rawY
-            : Math.min(vh - 38, originY + 150 + (i % 3) * 28);
-        return {
-          dx: targetX - originX,
-          dy: targetY - originY,
-        };
-      });
-    }
-  }
+      {/* Folded geometric flask neck */}
+      <polygon points="48,14 60,14 60,36 49,38" fill="url(#wsFacetLight)" />
+      <polygon points="60,14 72,14 71,38 60,36" fill="url(#wsFacetMid)" />
+      <polygon points="45,14 75,14 72,19 48,19" fill="#BAE6FD" fillOpacity="0.88" />
 
-  // Graceful fallback arc toward lower card grid zone (e.g., mobile fold or non-home resume)
-  const spread = Math.min(vw * 0.72, 520);
-  return PENTAGON_NODES.map((_, i) => {
-    const t = i / 4 - 0.5;
-    return {
-      dx: t * spread,
-      dy: Math.min(vh * 0.34, 240) + Math.abs(t) * 28,
-    };
-  });
+      {/* Upper left & right folded body facets */}
+      <polygon points="49,38 60,36 60,64 26,86" fill="url(#wsFacetLight)" />
+      <polygon points="60,36 71,38 94,86 60,64" fill="url(#wsFacetMid)" />
+
+      {/* Lower left & right folded prism liquid planes */}
+      <polygon points="26,86 60,64 60,102 32,102" fill="url(#wsFacetAqua)" />
+      <polygon points="60,64 94,86 88,102 60,102" fill="url(#wsFacetDeep)" />
+
+      {/* Inner crystalline tetrahedral core facet */}
+      <polygon
+        points="60,48 76,76 60,86 44,76"
+        fill="#E0F2FE"
+        fillOpacity="0.24"
+        stroke="#FFFFFF"
+        strokeOpacity="0.45"
+        strokeWidth="0.9"
+      />
+      {/* Crisp origami fold ridges */}
+      <path
+        d="M60 14V102M49 38L60 64L71 38M26 86L60 64L94 86"
+        stroke="#FFFFFF"
+        strokeOpacity="0.42"
+        strokeWidth="0.95"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function FigmaSelectionChrome({ dimText }) {
+  return (
+    <>
+      <span className="winc-box-chrome" aria-hidden="true">
+        {HANDLES.map((pos) => (
+          <span key={pos} className={`winc-handle winc-handle--${pos}`} />
+        ))}
+      </span>
+      <span className="winc-dim-pill" aria-hidden="true">
+        {dimText}
+      </span>
+    </>
+  );
+}
+
+function CollaboratorCursor({ id, label, color }) {
+  return (
+    <span className={`winc-cursor winc-cursor--${id}`} aria-hidden="true">
+      <svg
+        className="winc-cursor-arrow"
+        viewBox="0 0 16 18"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M1.5 1.5L13.5 7.4L7.9 9.2L5.5 15.2L1.5 1.5Z"
+          fill={color}
+          stroke="var(--ws-cursor-stroke)"
+          strokeWidth="1.35"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <span className="winc-cursor-badge" style={{ backgroundColor: color }}>
+        {label}
+      </span>
+    </span>
+  );
 }
 
 export default function SplashIntro() {
   const [mounted, setMounted] = useState(() => !prefersReducedMotion() && !hasPlayedSplash());
-  const rootRef = useRef(null);
-  const curtainRef = useRef(null);
-  const molWrapRef = useRef(null);
-  const molSvgRef = useRef(null);
-  const dotsRef = useRef([]);
-  const tlRef = useRef(null);
-  const revealTargetsRef = useRef([]);
+  const [phase, setPhase] = useState('running'); // 'running' | 'exiting' | 'skipping'
+  const [liteMode] = useState(() => shouldUseLiteMode());
+  const [dims, setDims] = useState({ title: '340 × 86', desc: '520 × 110' });
+
+  const titleBoxRef = useRef(null);
+  const descBoxRef = useRef(null);
+  const timersRef = useRef([]);
   const finishedRef = useRef(false);
+
+  const clearTimers = useCallback(() => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+  }, []);
 
   const finalize = useCallback(() => {
     if (finishedRef.current) return;
     finishedRef.current = true;
+    clearTimers();
     markSplashPlayed();
     document.documentElement.dataset.splash = 'done';
-    if (revealTargetsRef.current.length) {
-      gsap.set(revealTargetsRef.current, { clearProps: 'transform,opacity,willChange' });
-    }
     setMounted(false);
-  }, []);
-
-  // 不阻塞搜索与计算器：监听外部关闭事件或 `/` 快捷键立即收起启动层
-  useEffect(() => {
-    if (!mounted) return undefined;
-    const onDismiss = () => finalize();
-    const onKey = (e) => {
-      if (e.key === '/' || e.key === 'Escape') {
-        finalize();
-      }
-    };
-    window.addEventListener('app:dismiss-splash', onDismiss);
-    window.addEventListener('keydown', onKey);
-    return () => {
-      window.removeEventListener('app:dismiss-splash', onDismiss);
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [mounted, finalize]);
+  }, [clearTimers]);
 
   const handleSkip = useCallback(() => {
     if (finishedRef.current) return;
-    if (tlRef.current) {
-      tlRef.current.kill();
-      tlRef.current = null;
+    clearTimers();
+    setPhase('skipping');
+    const id = window.setTimeout(finalize, SKIP_DONE_MS);
+    timersRef.current.push(id);
+  }, [clearTimers, finalize]);
+
+  // Measure actual rendered box dimensions ONCE before first paint (zero reflow during animation)
+  useLayoutEffect(() => {
+    if (!mounted) return;
+    const tEl = titleBoxRef.current;
+    const dEl = descBoxRef.current;
+    if (!tEl || !dEl) return;
+    const tw = Math.round(tEl.offsetWidth);
+    const th = Math.round(tEl.offsetHeight);
+    const dw = Math.round(dEl.offsetWidth);
+    const dh = Math.round(dEl.offsetHeight);
+    if (tw > 0 && th > 0 && dw > 0 && dh > 0) {
+      setDims({
+        title: `${tw} × ${th}`,
+        desc: `${dw} × ${dh}`,
+      });
+    }
+  }, [mounted]);
+
+  // Timeline scheduler & skip/dismiss listeners
+  useEffect(() => {
+    if (!mounted) {
+      document.documentElement.dataset.splash = 'done';
+      return undefined;
     }
 
-    const targets = revealTargetsRef.current;
-    const curtain = curtainRef.current;
-    const dots = dotsRef.current.filter(Boolean);
-
-    if (dots.length) {
-      gsap.killTweensOf(dots);
-      gsap.set(dots, { opacity: 0 });
-    }
-
-    if (!curtain) {
+    if (prefersReducedMotion()) {
       finalize();
-      return;
+      return undefined;
     }
 
-    const skipTl = gsap.timeline({ onComplete: finalize });
-    skipTl.to(
-      curtain,
-      {
-        yPercent: -100,
-        duration: 0.24,
-        ease: 'expo.out',
-      },
-      0
+    document.documentElement.dataset.splash = 'running';
+
+    // Cap total wall-clock time from navigation start <= 1.72s (strictly within 1.8s)
+    const elapsedSinceNav = typeof performance !== 'undefined' ? performance.now() : 0;
+    const totalMs = Math.max(
+      MIN_DISPLAY_MS,
+      Math.min(TOTAL_DONE_MS, Math.round(MAX_WALL_FROM_NAV_MS - elapsedSinceNav))
     );
+    const exitMs = Math.max(1020, Math.min(EXIT_START_MS, totalMs - 240));
 
-    if (targets.length) {
-      skipTl.to(
-        targets,
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.24,
-          stagger: 0.015,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity,willChange',
-        },
-        0.04
-      );
-    }
-  }, [finalize]);
+    const exitId = window.setTimeout(() => {
+      if (!finishedRef.current) setPhase('exiting');
+    }, exitMs);
+    const doneId = window.setTimeout(finalize, totalMs);
+    timersRef.current.push(exitId, doneId);
 
-  useGSAP(
-    () => {
-      if (!mounted) {
-        document.documentElement.dataset.splash = 'done';
-        return;
-      }
-
-      if (prefersReducedMotion()) {
+    const onDismiss = () => finalize();
+    const onKeyDown = (e) => {
+      if (e.key === '/') {
         finalize();
-        return;
+      } else if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        handleSkip();
       }
+    };
 
-      document.documentElement.dataset.splash = 'running';
+    window.addEventListener('app:dismiss-splash', onDismiss);
+    window.addEventListener('keydown', onKeyDown);
 
-      const curtain = curtainRef.current;
-      const molWrap = molWrapRef.current;
-      const molSvg = molSvgRef.current;
-      const dots = dotsRef.current.filter(Boolean);
-      const targets = getRevealTargets();
-      revealTargetsRef.current = targets;
-
-      // Prepare underlying overview cards for seamless post-curtain reveal (no flash)
-      if (targets.length) {
-        gsap.set(targets, { y: 22, opacity: 0, willChange: 'transform,opacity' });
-      }
-
-      // Position the 5 scatter dots at the SVG molecule's exact viewport center
-      const molRect = molWrap
-        ? molWrap.getBoundingClientRect()
-        : { left: window.innerWidth / 2 - 32, top: window.innerHeight * 0.36, width: 64, height: 64 };
-      const originX = molRect.left + molRect.width / 2;
-      const originY = molRect.top + molRect.height / 2;
-      const destinations = computeDotDestinations(originX, originY);
-
-      dots.forEach((dot, i) => {
-        const node = PENTAGON_NODES[i];
-        gsap.set(dot, {
-          left: originX,
-          top: originY,
-          x: node.dx,
-          y: node.dy,
-          scale: 0.72,
-          opacity: 0,
-        });
-      });
-
-      const onKeyDown = (e) => {
-        if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
-          e.preventDefault();
-          handleSkip();
-        }
-      };
-      window.addEventListener('keydown', onKeyDown);
-
-      // Total splash timeline: ~1.65s (strictly within 1.2s–1.8s)
-      const tl = gsap.timeline({
-        onComplete: finalize,
-      });
-      tlRef.current = tl;
-
-      // 1. Serif title "普通化学" fades in and rises char-by-char (power3.out, 80ms stagger)
-      tl.fromTo(
-        '.claude-splash-char',
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.46,
-          stagger: 0.08,
-          ease: 'power3.out',
-        },
-        0.04
-      );
-
-      // 3a. Minimal SVG molecule gently fades in and completes one full 360° rotation
-      tl.fromTo(
-        molSvg,
-        { opacity: 0, scale: 0.84, rotation: 0, transformOrigin: '50% 50%' },
-        {
-          opacity: 1,
-          scale: 1,
-          duration: 0.34,
-          ease: 'power2.out',
-        },
-        0.04
-      );
-      tl.to(
-        molSvg,
-        {
-          rotation: 360,
-          duration: 0.72,
-          ease: 'power2.inOut',
-          transformOrigin: '50% 50%',
-        },
-        0.06
-      );
-
-      // 2. Subtitle & author credit fade in, followed by terracotta #C15F3C hairline growing left -> right
-      tl.fromTo(
-        '.claude-splash-sub',
-        { y: 10, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.36,
-          ease: 'power3.out',
-        },
-        0.26
-      );
-      tl.fromTo(
-        '.claude-splash-author',
-        { y: 8, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.34,
-          ease: 'power3.out',
-        },
-        0.34
-      );
-      tl.to(
-        '.claude-splash-rule',
-        {
-          scaleX: 1,
-          duration: 0.4,
-          ease: 'power3.out',
-        },
-        0.38
-      );
-
-      // 3b. Molecule dissolves into 5 terracotta dots that glide toward the 5 chapter card positions
-      tl.to(
-        molSvg,
-        {
-          opacity: 0,
-          scale: 0.4,
-          duration: 0.18,
-          ease: 'power2.in',
-        },
-        0.72
-      );
-
-      dots.forEach((dot, i) => {
-        const dest = destinations[i];
-        const startAt = 0.72 + i * 0.025;
-        tl.to(
-          dot,
-          {
-            opacity: 1,
-            scale: 1,
-            duration: 0.09,
-            ease: 'power2.out',
-          },
-          startAt
-        );
-        tl.to(
-          dot,
-          {
-            x: dest.dx,
-            y: dest.dy,
-            scale: 0.65,
-            duration: 0.4,
-            ease: 'power3.inOut',
-          },
-          startAt + 0.02
-        );
-        tl.to(
-          dot,
-          {
-            opacity: 0,
-            scale: 0.25,
-            duration: 0.12,
-            ease: 'power2.in',
-          },
-          startAt + 0.34
-        );
-      });
-
-      // 4. Curtain glides upward (expo.out) while overview cards stagger smoothly into place
-      tl.to(
-        '.claude-splash-stage, .claude-splash-hint',
-        {
-          y: -14,
-          opacity: 0,
-          duration: 0.24,
-          ease: 'power2.in',
-        },
-        0.96
-      );
-
-      tl.set(curtain, { pointerEvents: 'none' }, 1.04);
-
-      tl.to(
-        curtain,
-        {
-          yPercent: -100,
-          duration: 0.54,
-          ease: 'expo.out',
-        },
-        1.04
-      );
-
-      if (targets.length) {
-        tl.to(
-          targets,
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.4,
-            stagger: 0.024,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity,willChange',
-          },
-          1.1
-        );
-      }
-
-      return () => {
-        window.removeEventListener('keydown', onKeyDown);
-        if (targets.length) {
-          gsap.set(targets, { clearProps: 'transform,opacity,willChange' });
-        }
-      };
-    },
-    { scope: rootRef, dependencies: [mounted] }
-  );
+    return () => {
+      clearTimers();
+      window.removeEventListener('app:dismiss-splash', onDismiss);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mounted, finalize, handleSkip, clearTimers]);
 
   if (!mounted) return null;
 
+  const rootClasses = [
+    'winc-splash',
+    liteMode ? 'winc-splash--lite' : '',
+    phase === 'exiting' ? 'winc-splash--exiting' : '',
+    phase === 'skipping' ? 'winc-splash--skipping' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <div ref={rootRef}>
-      <div
-        ref={curtainRef}
-        className="claude-splash"
-        role="button"
-        tabIndex={0}
-        aria-label="普通化学启动动画，点击任意处跳过"
-        onClick={handleSkip}
-      >
-        <div className="claude-splash-stage">
-          <div ref={molWrapRef} className="claude-splash-mol-wrap" aria-hidden="true">
-            <svg
-              ref={molSvgRef}
-              className="claude-splash-mol-svg"
-              viewBox="0 0 64 64"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              {/* Subtle orbital ring */}
-              <circle
-                cx="32"
-                cy="32"
-                r={RING_RADIUS}
-                stroke="#C15F3C"
-                strokeOpacity="0.22"
-                strokeWidth="1"
-                strokeDasharray="2.5 3.5"
-              />
-              {/* Five radial covalent bonds */}
-              {PENTAGON_NODES.map((n, idx) => (
-                <line
-                  key={`b-${idx}`}
-                  x1="32"
-                  y1="32"
-                  x2={n.cx}
-                  y2={n.cy}
-                  stroke="#A89F94"
-                  strokeWidth="1.25"
-                  strokeLinecap="round"
-                />
-              ))}
-              {/* Central terracotta nucleus */}
-              <circle cx="32" cy="32" r="5.6" fill="#C15F3C" />
-              <circle cx="30.4" cy="30.4" r="1.5" fill="#FAF8F3" fillOpacity="0.65" />
-              {/* Five outer ligand nodes */}
-              {PENTAGON_NODES.map((n, idx) => (
-                <circle
-                  key={`a-${idx}`}
-                  cx={n.cx}
-                  cy={n.cy}
-                  r="3.2"
-                  fill={idx === 0 ? '#C15F3C' : '#292524'}
-                  stroke="#FAF8F3"
-                  strokeWidth="1.1"
-                />
-              ))}
-            </svg>
-          </div>
+    <div
+      className={rootClasses}
+      role="button"
+      tabIndex={0}
+      aria-label="普通化学启动界面，点击任意处跳过"
+      onClick={handleSkip}
+    >
+      {/* Left & Right 45° hatched architectural drafting bands */}
+      <div className="winc-splash-rail winc-splash-rail--left" aria-hidden="true" />
+      <div className="winc-splash-rail winc-splash-rail--right" aria-hidden="true" />
 
-          <h1 className="claude-splash-title" aria-label="普通化学">
-            {TITLE_CHARS.map((ch, i) => (
-              <span key={i} className="claude-splash-char">
-                {ch}
-              </span>
-            ))}
-          </h1>
+      {/* Opening geometric folded-facet emblem */}
+      <div className="winc-splash-emblem-pos" aria-hidden="true">
+        <FoldedFlaskEmblem />
+      </div>
 
-          <p className="claude-splash-sub">前五章 · 批注与习题精讲</p>
-          <p className="claude-splash-author">龚显贡（PAUSE）· 南京财经大学</p>
+      {/* Centered editorial single-column stack */}
+      <div className="winc-splash-stage">
+        <p className="winc-splash-kicker">龚显贡</p>
 
-          <div className="claude-splash-rule" aria-hidden="true" />
+        <div ref={titleBoxRef} className="winc-figma-box winc-figma-box--title">
+          <h1 className="winc-splash-title">普通化学</h1>
+          <FigmaSelectionChrome dimText={dims.title} />
         </div>
 
-        <span className="claude-splash-hint" aria-hidden="true">
-          轻触任意处跳过
-        </span>
-      </div>
+        <div ref={descBoxRef} className="winc-figma-box winc-figma-box--desc">
+          <p className="winc-splash-desc">
+            <span className="winc-desc-line">第 1–5 章核心概念、例题与习题精讲，</span>
+            <span className="winc-desc-line">集成全站题库、模拟考试与 FSRS 记忆，</span>
+            <span className="winc-desc-line">热力学、酸碱、电化学与物质结构全覆盖。</span>
+          </p>
+          <FigmaSelectionChrome dimText={dims.desc} />
+        </div>
 
-      {/* Independent scatter-dot layer so dots glide across the curtain cleanly */}
-      <div className="claude-splash-dots-layer" aria-hidden="true">
-        {PENTAGON_NODES.map((_, i) => (
-          <span
-            key={i}
-            className="claude-splash-dot"
-            ref={(el) => {
-              dotsRef.current[i] = el;
-            }}
-          />
+        {/* Multiplayer collaborator cursors & badges */}
+        {COLLABORATORS.map((c) => (
+          <CollaboratorCursor key={c.id} id={c.id} label={c.label} color={c.color} />
         ))}
       </div>
+
+      <span className="winc-splash-hint" aria-hidden="true">
+        轻触任意处跳过
+      </span>
     </div>
   );
 }
