@@ -1527,6 +1527,19 @@ html[data-theme="light"] .quiz-source-desc {
   color: var(--ink-2);
 }
 
+html[data-theme="light"] .quiz-parent-problem-box {
+  background: var(--claude-paper);
+  border-color: #E8E0D5;
+}
+
+html[data-theme="light"] .quiz-parent-problem-kicker {
+  color: var(--accent-text);
+}
+
+html[data-theme="light"] .quiz-parent-problem-body {
+  color: var(--ink-1);
+}
+
 html[data-theme="light"] .quiz-trophy-badge {
   background: rgba(217, 119, 87, 0.12);
   border-color: rgba(217, 119, 87, 0.34);

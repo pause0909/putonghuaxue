@@ -586,22 +586,14 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                   ))}
                 </div>
                 {playbackRate !== 1 ? (
-                  <a
-                    href={biliWatchUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bili-rate-jump-btn"
-                    data-bili-fs-rate-jump={conceptId}
-                    onClick={handleExternalClick}
-                  >
-                    <ExternalLink size={12} strokeWidth={2.3} />
-                    <span>以 {playbackRate}x 去B站 {formatSec(watchedSec)} 播</span>
-                  </a>
+                  <span className="bili-fs-foot-note" data-bili-fs-rate-status={conceptId}>
+                    已记住 <strong>{playbackRate}x</strong> · 站内播放器右下角「倍速」可直接切换 ·{' '}
+                    {isTouch ? '点右上角退出全屏' : 'ESC 退出全屏'}
+                  </span>
                 ) : (
                   <span className="bili-fs-foot-note">
-                    {isTouch
-                      ? '手机端 B 站外链受限，选倍速可直达 B 站对应时间点'
-                      : '电脑端也可直接点播放器右下角「倍速」菜单 · ESC 退出全屏'}
+                    站内横屏全屏播放 · 可在播放器右下角切换倍速 ·{' '}
+                    {isTouch ? '点右上角退出全屏' : 'ESC 退出全屏'}
                   </span>
                 )}
               </div>
@@ -783,7 +775,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
             </div>
           </div>
 
-          {/* 站内倍速控制条（自动留存偏好，受跨域限制时提供清晰说明 + 一键跳 B 站当前时间点替代） */}
+          {/* 站内倍速控制条（全站持久化偏好 + 纯站内提示，不跳出站外；仅微信受限时提供兜底） */}
           <div className="bili-rate-bar" data-bili-rate-bar={conceptId}>
             <div className="bili-rate-group" role="group" aria-label="视频播放倍速选择">
               <span className="bili-rate-label">
@@ -805,23 +797,22 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
             {playbackRate !== 1 && rateNoticeVisible && (
               <div className="bili-rate-notice" data-bili-rate-notice={conceptId}>
                 <span className="bili-rate-notice-text">
-                  已记住 <strong>{playbackRate}x</strong> 偏好。B 站外链 iframe 因同源安全策略与官方未开放倍速接口，无法由父页脚本直调速率：
-                  {isTouch
-                    ? '手机端建议点右侧跳 B 站从当前秒数倍速续播。'
-                    : '电脑端可直接在上方播放器右下角点「倍速」菜单切换，或点右侧跳 B 站续播。'}
+                  已记住 <strong>{playbackRate}x</strong> 偏好（已向播放器同步）。若跨域 iframe 限制未自动变速，直接在当前站内视频右下角「倍速」点选 <strong>{playbackRate}x</strong> 即可，无需跳出本站。
                 </span>
                 <div className="bili-rate-notice-actions">
-                  <a
-                    href={biliWatchUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bili-rate-jump-btn"
-                    data-bili-rate-jump={conceptId}
-                    onClick={handleExternalClick}
-                  >
-                    <ExternalLink size={12} strokeWidth={2.3} />
-                    <span>以 {playbackRate}x 去B站 {formatSec(watchedSec)} 播</span>
-                  </a>
+                  {isWeChat && (
+                    <a
+                      href={biliWatchUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bili-rate-jump-btn"
+                      data-bili-rate-jump={conceptId}
+                      onClick={handleExternalClick}
+                    >
+                      <ExternalLink size={12} strokeWidth={2.3} />
+                      <span>微信兜底去B站</span>
+                    </a>
+                  )}
                   <button
                     type="button"
                     className="bili-rate-dismiss-btn"

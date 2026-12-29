@@ -1204,7 +1204,7 @@
   font-weight: 600;
 }
 
-/* 虚拟手指/光标（在面板内部绝对定位或全屏 fixed 定位） */
+/* 虚拟手指/光标（高层级 fixed 定位，始终浮在悬浮计算器面板之上） */
 .demo-virtual-cursor {
   position: fixed;
   width: 32px;
@@ -1212,8 +1212,8 @@
   margin-left: -6px;
   margin-top: -4px;
   pointer-events: none;
-  z-index: 1200;
-  transition: left 360ms cubic-bezier(0.22, 1, 0.36, 1), top 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+  z-index: 2147480000 !important;
+  transition: left 340ms cubic-bezier(0.22, 1, 0.36, 1), top 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
 }
 

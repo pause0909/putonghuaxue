@@ -1,1 +1,2064 @@
-[{"id":"qb_ch2_014","chapterId":"ch2","sectionId":"2.4","conceptId":"2.4_c0","type":"single","difficulty":"basic","source":"期末试题题库(130道) P4","stem":"人们十分重视高层大气中的臭氧，这是由于它具有（  ）","options":["A. 漂白作用","B. 毒性","C. 消毒作用","D. 吸收紫外线"],"answer":"D","explain":"平流层臭氧层能够强烈吸收太阳短波紫外线，保护地球生物免受紫外辐射伤害。","uncertain":false,"uncertainReason":"","tags":["臭氧层","大气环境化学"]},{"id":"qb_ch2_049","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c2","type":"single","difficulty":"medium","source":"期末试题题库(130道) P11","stem":"在一个密闭容器中，反应 $a\\ce{A(g)} + b\\ce{B(g)} \\rightleftharpoons c\\ce{C(g)} + d\\ce{D(g)} + Q$ 已达到平衡，如果升高温度或降低压强，$\\ce{C(g)}$ 的物质的量都增大，试判断下列各组结论正确的是（  ）","options":["A. $a + b < c + d$，$Q < 0$","B. $a + b > c + d$，$Q < 0$","C. $a + b < c + d$，$Q > 0$","D. $a + b = c + d$，$Q > 0$"],"answer":"A","explain":"升温平衡向吸热方向（正向）移动，说明正反应吸热即 $Q < 0$；降压平衡向气体分子数增多方向（正向）移动，说明 $a + b < c + d$。","uncertain":false,"uncertainReason":"","tags":["平衡移动","吕·查德里原理"]},{"id":"qb_ch2_050","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c3","type":"single","difficulty":"basic","source":"期末试题题库(130道) P12","stem":"催化剂通过改变反应历程来加速反应速率，这是由于（  ）","options":["A. 增大碰撞频率","B. 增大平衡常数值","C. 减小速率常数值","D. 降低反应活化能"],"answer":"D","explain":"催化剂提供新的低活化能反应途径，增大活化分子百分数，从而显著提高反应速率。","uncertain":false,"uncertainReason":"","tags":["催化剂","活化能"]},{"id":"qb_ch2_052","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c0","type":"single","difficulty":"basic","source":"期末试题题库(130道) P12","stem":"下列因素中与化学反应速率无关的是（  ）","options":["A. 催化剂","B. 浓度","C. 温度","D. 时间"],"answer":"D","explain":"浓度、温度、催化剂均影响反应速率；时间本身不是影响反应速率的物理化学因素。","uncertain":false,"uncertainReason":"","tags":["反应速率","影响因素"]},{"id":"qb_ch2_053","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c0","type":"single","difficulty":"basic","source":"期末试题题库(130道) P12","stem":"对于反应 $m\\ce{A} + n\\ce{B} \\longrightarrow p\\ce{C} + q\\ce{D}$，反应速率关系 $v_{\\mathrm{A}} : v_{\\mathrm{B}} : v_{\\mathrm{C}} : v_{\\mathrm{D}} = 1 : 3 : 2 : 1$，则 $m : n : p : q =$（  ）","options":["A. $1 : \\frac{1}{3} : \\frac{1}{2} : 1$","B. $1 : 3 : 2 : 1$","C. $3 : 1 : 2 : 3$","D. $6 : 2 : 3 : 6$"],"answer":"B","explain":"同一反应中各物种的速率之比等于其化学计量数之比，故 $m : n : p : q = 1 : 3 : 2 : 1$。","uncertain":false,"uncertainReason":"","tags":["反应速率","化学计量数"]},{"id":"qb_ch2_058","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c0","type":"single","difficulty":"basic","source":"期末试题题库(130道) P13","stem":"以下平衡不属于化学平衡的是（  ）","options":["A. 酸碱电离平衡","B. 沉淀溶解平衡和配位平衡","C. 常温下水的蒸发与凝结平衡","D. $\\ce{N2 + 3H2 <=> 2NH3}$"],"answer":"C","explain":"水的蒸发与凝结属于物理相变平衡，不涉及化学键断裂与新物质生成，不属于化学平衡。","uncertain":false,"uncertainReason":"","tags":["化学平衡","相平衡"]},{"id":"qb_ch2_064","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c2","type":"single","difficulty":"basic","source":"期末试题题库(130道) P15","stem":"不能使化学平衡发生移动的是（  ）","options":["A. 浓度","B. 压力","C. 温度","D. 催化剂"],"answer":"D","explain":"催化剂同等程度改变正、逆反应速率，不改变化学平衡状态，不能使平衡移动。","uncertain":false,"uncertainReason":"","tags":["平衡移动","催化剂"]},{"id":"qb_ch2_080","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c0","type":"single","difficulty":"basic","source":"期末试题题库(130道) P19","stem":"关于化学反应速率的说法正确的是（  ）","options":["A. 化学反应速率可表示可逆反应进行的程度","B. 化学反应速率是指一定时间内，任何一种反应物浓度的减少或任何一种生成物浓度的增加","C. 对于任何化学反应来说，反应速率越快，反应现象就越明显","D. 根据反应速率的大小可知化学反应进行的相对快慢"],"answer":"D","explain":"反应速率衡量反应进行的快慢，不表示限度；浓度变化应除以时间间隔与化学计量数，且高速反应未必有明显宏观现象。","uncertain":false,"uncertainReason":"","tags":["反应速率","基本概念"]},{"id":"qb_ch2_097","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c0","type":"multi","difficulty":"basic","source":"期末试题题库(130道) P24","stem":"影响化学反应速率的因素是（  ）","options":["A. 浓度","B. 温度","C. 压强（有气体参与的反应）","D. 催化剂"],"answer":["A","B","C","D"],"explain":"浓度、温度、压强（对气体反应相当于改变浓度）和催化剂均能改变化学反应速率。","uncertain":false,"uncertainReason":"","tags":["反应速率","影响因素"]},{"id":"qb_ch2_102","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c3","type":"multi","difficulty":"basic","source":"期末试题题库(130道) P25","stem":"催化剂加速反应速率是由于（  ）","options":["A. 增大碰撞频率","B. 改变反应历程","C. 减小速率常数值","D. 降低反应活化能"],"answer":["B","D"],"explain":"催化剂通过改变反应历程、降低反应活化能来增大速率常数，从而加快反应。","uncertain":false,"uncertainReason":"","tags":["催化剂","活化能"]},{"id":"qb_ch2_130","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c0","type":"fill","difficulty":"basic","source":"无机化学试题库(24页) P4","stem":"在氨合成的催化反应中，某温度下该反应的反应速率测量结果为 $\\frac{\\Delta c(\\ce{NH3})}{\\Delta t} = 2.0\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}\\cdot s^{-1}}$：如果以 $-\\frac{\\Delta c(\\ce{N2})}{\\Delta t}$ 表示反应速率，其值为 ____ $\\mathrm{mol\\cdot L^{-1}\\cdot s^{-1}}$；若以 $-\\frac{\\Delta c(\\ce{H2})}{\\Delta t}$ 表示，则为 ____ $\\mathrm{mol\\cdot L^{-1}\\cdot s^{-1}}$。","options":[],"answer":"","explain":"原扫描件第一空参考答案漏印负号（实印为 $1.0\\times 10^4$，按计量比 $1:3:2$ 应为 $1.0\\times 10^{-4}$），第二空印为 $3.0\\times 10^{-4}$，因原答案漏符号故标记存疑。","uncertain":true,"uncertainReason":"原扫描件第一空参考答案指数漏印负号（实印 1.0×10^4）","tags":["反应速率","化学计量数"]},{"id":"qb_ch2_131","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c0","type":"fill","difficulty":"medium","source":"无机化学试题库(24页) P4","stem":"反应 $\\ce{2NO(g) + Cl2(g) -> 2NOCl(l)}$ 在 $-10\\ ^\\circ\\mathrm{C}$ 下的反应速率实验数据为：实验1：$c(\\ce{NO}) = 0.10$，$c(\\ce{Cl2}) = 0.10$，$r = 0.18$；实验2：$c(\\ce{NO}) = 0.10$，$c(\\ce{Cl2}) = 0.20$，$r = 0.36$；实验3：$c(\\ce{NO}) = 0.20$，$c(\\ce{Cl2}) = 0.20$，$r = 1.45$（浓度单位 $\\mathrm{mol\\cdot L^{-1}}$，速率单位 $\\mathrm{mol\\cdot L^{-1}\\cdot min^{-1}}$）。推断 $\\ce{NO}$ 的反应级数为 ____，$\\ce{Cl2}$ 的反应级数为 ____，$-10\\ ^\\circ\\mathrm{C}$ 下该反应的速率系数 $k =$ ____。","options":[],"answer":"$2$；$1$；$180\\ \\mathrm{L^2\\cdot mol^{-2}\\cdot min^{-1}}$","explain":"由实验 1、2 知 $c(\\ce{Cl2})$ 加倍速率加倍，为 $1$ 级；由实验 2、3 知 $c(\\ce{NO})$ 加倍速率增为 $4$ 倍，为 $2$ 级；代入实验 1 得 $k = 0.18/(0.10^2\\times 0.10) = 180\\ \\mathrm{L^2\\cdot mol^{-2}\\cdot min^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["初始速率法","反应级数","速率系数"]},{"id":"qb_ch2_132","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c0","type":"fill","difficulty":"basic","source":"无机化学试题库(24页) P5","stem":"对于 ____ 反应，某物种的反应级数一定等于该物种在反应方程式中的系数。通常，反应速率系数随温度升高而 ____，$k$ 与物种浓度 ____，$k$ 的单位取决于 ____。若某反应的速率系数的单位是 $\\mathrm{s^{-1}}$，则该反应为 ____ 级反应。","options":[],"answer":"元；增大；无关；反应级数；$1$","explain":"质量作用定律仅适用于基元（元）反应；速率系数 $k$ 仅与反应本性、温度、催化剂有关，与浓度无关；一级反应 $k$ 的量纲为时间倒数。","uncertain":false,"uncertainReason":"","tags":["基元反应","质量作用定律","速率系数"]},{"id":"qb_ch2_133","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c0","type":"fill","difficulty":"basic","source":"无机化学试题库(24页) P5","stem":"反应 $\\ce{A(g) + 2B(g) -> C(g)}$ 的速率方程为 $r = k c(\\ce{A})\\cdot c(\\ce{B})$。该反应为 ____ 级反应，$k$ 的单位是 ____。当只有 $\\ce{B}$ 的浓度增加 $2$ 倍时，反应速率将增大 ____ 倍；当反应容器的体积增大到原来的 $3$ 倍时，反应速率将 ____ 倍。","options":[],"answer":"$2$；$\\mathrm{mol^{-1}\\cdot L\\cdot s^{-1}}$；$3$；降低 $9$","explain":"总级数 $= 1+1 = 2$；$\\ce{B}$ 浓度“增加 2 倍”即变为原来的 $3$ 倍，速率变为原来的 $3$ 倍；体积增大至 $3$ 倍时 $\\ce{A}$、$\\ce{B}$ 浓度均降为 $1/3$，速率降为原来的 $1/9$。","uncertain":false,"uncertainReason":"","tags":["反应级数","速率方程"]},{"id":"qb_ch2_134","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c1","type":"fill","difficulty":"medium","source":"无机化学试题库(24页) P5","stem":"某一级反应的半衰期 $t_{1/2} = 2.50\\ \\mathrm{h}$，则该反应的速率系数 $k =$ ____ $\\mathrm{s^{-1}}$；若此反应中物种 $\\ce{A}$ 的浓度降低至初始浓度的 $25\\%$，则所需时间为 ____。","options":[],"answer":"$7.7\\times 10^{-5}$；$1.8\\times 10^{4}\\ \\mathrm{s}$","explain":"$k = \\ln 2 / t_{1/2} = 0.693 / (2.50\\times 3600) = 7.7\\times 10^{-5}\\ \\mathrm{s^{-1}}$；浓度降至 $25\\%$ 需经历 $2$ 个半衰期，即 $5.00\\ \\mathrm{h} = 1.8\\times 10^4\\ \\mathrm{s}$。","uncertain":false,"uncertainReason":"","tags":["一级反应","半衰期"]},{"id":"qb_ch2_135","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c3","type":"fill","difficulty":"basic","source":"无机化学试题库(24页) P5","stem":"催化剂能加快反应速率的主要原因是 ____ 反应活化能，使活化分子分数 ____。","options":[],"answer":"降低了；增大","explain":"催化剂改变反应历程，降低反应活化能 $E_{\\mathrm{a}}$，从而显著提高活化分子百分数。","uncertain":false,"uncertainReason":"","tags":["催化剂","活化能"]},{"id":"qb_ch2_136","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c0","type":"fill","difficulty":"basic","source":"无机化学试题库(24页) P5","stem":"如果某反应的速率方程为 $r = k c(\\ce{A})[c(\\ce{B})]^{3/2}$，则该反应一定 ____ 元反应。在复合反应中，中间产物的能量比相关元反应中活化络合物的能量 ____。","options":[],"answer":"不是；低","explain":"基元反应的反应级数必为正整数，出现分数级数 $3/2$ 必为复合反应；中间产物位于势能面极小值，其能量低于过渡态（活化络合物）的势垒峰值。","uncertain":false,"uncertainReason":"","tags":["复合反应","活化络合物"]},{"id":"qb_ch2_137","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c0","type":"single","difficulty":"basic","source":"无机化学试题库(24页) P5","stem":"某反应的速率方程为 $r = k[c(\\ce{A})]^x[c(\\ce{B})]^y$。当仅 $c(\\ce{A})$ 减少 $50\\%$ 时，$r$ 降低至原来的 $1/4$；当仅 $c(\\ce{B})$ 增大到 $2$ 倍时，$r$ 增加到 $1.41$ 倍；则 $x, y$ 分别为（  ）","options":["A. $x = 0.5, y = 1$","B. $x = 2, y = 0.7$","C. $x = 2, y = 0.5$","D. $x = 2, y = 1.41$"],"answer":"C","explain":"$(1/2)^x = 1/4 \\Rightarrow x = 2$；$2^y = 1.41 \\approx \\sqrt{2} \\Rightarrow y = 0.5$。","uncertain":false,"uncertainReason":"","tags":["速率方程","反应级数"]},{"id":"qb_ch2_138","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c2","type":"single","difficulty":"basic","source":"无机化学试题库(24页) P5","stem":"下列叙述中正确的是（  ）","options":["A. 在复合反应中，反应级数与反应分子数必定相等","B. 通常，反应活化能越小，反应速率系数越大，反应越快","C. 加入催化剂，使 $E_{\\mathrm{a(正)}}$ 和 $E_{\\mathrm{a(逆)}}$ 减小相同倍数","D. 反应温度升高，活化分子分数降低，反应加快"],"answer":"B","explain":"复合反应中级数与计量数一般不等；催化剂使正、逆活化能降低相同数值（非相同倍数）；升温使活化分子分数增大；仅 B 正确。","uncertain":false,"uncertainReason":"","tags":["活化能","催化剂","温度效应"]},{"id":"qb_ch2_139","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c0","type":"single","difficulty":"basic","source":"无机化学试题库(24页) P5","stem":"增大反应物浓度，使反应加快的原因是（  ）","options":["A. 分子总数增大","B. 活化分子分数增大","C. 反应级数增大","D. 单位体积内活化分子总数增加"],"answer":"D","explain":"恒温下增大浓度不改变活化分子百分数，但使单位体积内分子总数及活化分子总数成比例增加，有效碰撞频率增大。","uncertain":false,"uncertainReason":"","tags":["碰撞理论","浓度效应"]},{"id":"qb_ch2_140","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c2","type":"single","difficulty":"medium","source":"无机化学试题库(24页) P5","stem":"升高同样温度，一般化学反应速率增大倍数较多的是（  ）","options":["A. 吸热反应","B. 放热反应","C. $E_{\\mathrm{a}}$ 较大的反应","D. $E_{\\mathrm{a}}$ 较小的反应"],"answer":"C","explain":"由阿伦尼乌斯公式 $\\ln(k_2/k_1) = \\frac{E_{\\mathrm{a}}}{R}(\\frac{1}{T_1} - \\frac{1}{T_2})$，温度变化相同时，活化能 $E_{\\mathrm{a}}$ 越大的反应 $k_2/k_1$ 越大。","uncertain":false,"uncertainReason":"","tags":["阿伦尼乌斯公式","活化能"]},{"id":"qb_ch2_141","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c2","type":"single","difficulty":"medium","source":"无机化学试题库(24页) P6","stem":"生物化学家常定义 $Q_{10} = k(37\\ ^\\circ\\mathrm{C}) / k(27\\ ^\\circ\\mathrm{C})$；当 $Q_{10} = 2.5$ 时，相应反应的活化能 $E_{\\mathrm{a}} =$（  ）","options":["A. $71\\ \\mathrm{kJ\\cdot mol^{-1}}$","B. $31\\ \\mathrm{kJ\\cdot mol^{-1}}$","C. $8.5\\ \\mathrm{kJ\\cdot mol^{-1}}$","D. $85\\ \\mathrm{kJ\\cdot mol^{-1}}$"],"answer":"A","explain":"由 $E_{\\mathrm{a}} = R\\ln(2.5) / (\\frac{1}{300.15} - \\frac{1}{310.15}) \\approx 7.09\\times 10^4\\ \\mathrm{J\\cdot mol^{-1}} \\approx 71\\ \\mathrm{kJ\\cdot mol^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["阿伦尼乌斯公式","活化能计算"]},{"id":"qb_ch2_142","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c2","type":"calc","difficulty":"medium","source":"无机化学试题库(24页) P6","stem":"已知环丙烷异构化反应 $\\text{环丙烷} \\longrightarrow \\ce{CH2=CHCH3}$ 的活化能 $E_{\\mathrm{a}} = 271\\ \\mathrm{kJ\\cdot mol^{-1}}$，指前因子 $k_0 = 1.0\\times 10^{15}\\ \\mathrm{s^{-1}}$。该反应为几级反应？计算 $250\\ ^\\circ\\mathrm{C}$ 下反应速率系数 $k_1$，再根据 $k_1$ 计算 $350\\ ^\\circ\\mathrm{C}$ 下的反应速率系数 $k_2$。","options":[],"answer":"反应级数为 $1$；$k_1 = 8.6\\times 10^{-13}\\ \\mathrm{s^{-1}}$；$k_2 = 1.9\\times 10^{-8}\\ \\mathrm{s^{-1}}$","explain":"由 $k_0$ 单位 $\\mathrm{s^{-1}}$ 判断为一级反应；代 $k_1 = k_0\\exp[-E_{\\mathrm{a}}/(RT_1)]$（$T_1 = 523.15\\ \\mathrm{K}$）得 $8.6\\times 10^{-13}\\ \\mathrm{s^{-1}}$；再由 $\\ln(k_2/k_1) = \\frac{E_{\\mathrm{a}}}{R}(\\frac{1}{T_1} - \\frac{1}{T_2})$（$T_2 = 623.15\\ \\mathrm{K}$）得 $k_2 = 1.9\\times 10^{-8}\\ \\mathrm{s^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["阿伦尼乌斯公式","一级反应"]},{"id":"qb_ch2_143","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c2","type":"fill","difficulty":"basic","source":"无机化学试题库(24页) P6","stem":"可逆反应 $\\ce{Cl2(g) + 3F2(g) <=> 2ClF3(g)}$ 的 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}(298\\ \\mathrm{K}) = -326.4\\ \\mathrm{kJ\\cdot mol^{-1}}$，为提高 $\\ce{F2(g)}$ 的转化率，应采用 ____ 压 ____ 温的反应条件；当定温定容、系统组成一定时，加入 $\\ce{He(g)}$，$\\alpha(\\ce{F2})$ 将 ____。","options":[],"answer":"高；低；不变","explain":"该反应为放热且气体分子数减少的反应，高压、低温利于平衡正向移动；定温定容通入惰性气体不改变各组分分压，转化率不变。","uncertain":false,"uncertainReason":"","tags":["平衡移动","吕·查德里原理"]},{"id":"qb_ch2_144","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c2","type":"fill","difficulty":"basic","source":"无机化学试题库(24页) P6","stem":"已知反应 $\\ce{CO(g) + 2H2(g) <=> CH3OH(g)}$ 的 $K^{\\ominus}(523\\ \\mathrm{K}) = 2.33\\times 10^{-3}$，$K^{\\ominus}(548\\ \\mathrm{K}) = 5.42\\times 10^{-4}$，则该反应是 ____ 热反应。当平衡后将系统容积压缩增大压力时，平衡向 ____ 反应方向移动；加入催化剂后平衡将 ____。","options":[],"answer":"放；正；不移动","explain":"温度升高 $K^{\\ominus}$ 减小，说明正反应放热；压缩体积增压使平衡向气体分子数减少（正向）移动；催化剂不使平衡移动。","uncertain":false,"uncertainReason":"","tags":["标准平衡常数","平衡移动"]},{"id":"qb_ch2_145","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c2","type":"fill","difficulty":"medium","source":"无机化学试题库(24页) P6","stem":"对于吸热可逆反应来说，温度升高时，其反应速率系数 $k_{\\text{正}}$ 将 ____，$k_{\\text{逆}}$ 将 ____，标准平衡常数 $K^{\\ominus}$ 将 ____，该反应的 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}$ 将 ____。","options":[],"answer":"增大；增大；增大；变小","explain":"升温使正、逆速率系数均增大；吸热反应升温 $K^{\\ominus}$ 增大，由 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} = -RT\\ln K^{\\ominus}$ 知其值变小（更负）。","uncertain":false,"uncertainReason":"","tags":["温度对平衡的影响","吉布斯函数"]},{"id":"qb_ch2_146","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c2","type":"fill","difficulty":"medium","source":"无机化学试题库(24页) P6","stem":"在密闭容器中加热分解足量的 $\\ce{NaHCO3(s)}$，使其在较高温度下分解为 $\\ce{Na2CO3(s)}$、$\\ce{H2O(g)}$ 和 $\\ce{CO2(g)}$。当反应达到平衡后，系统中共有 ____ 个相；若将系统中的 $\\ce{Na2CO3(s)}$ 除去一部分，但仍保持分解平衡时的温度和压力，平衡将 ____；若将系统中的 $\\ce{NaHCO3(s)}$ 全部除去，其他条件不变时，系统处于 ____ 状态。","options":[],"answer":"$3$；不移动；非平衡","explain":"两纯固相与一混合气相共 $3$ 相；纯固体不影响平衡商，故除去部分 $\\ce{Na2CO3(s)}$ 平衡不移动；但若完全除去某一平衡物种，系统不再维持原分解平衡。","uncertain":false,"uncertainReason":"","tags":["多相化学平衡","平衡移动"]},{"id":"qb_ch2_147","chapterId":"ch2","sectionId":"2.1","conceptId":"2.1_c0","type":"fill","difficulty":"basic","source":"无机化学试题库(24页) P6","stem":"反应 $\\ce{N2(g) + O2(g) -> 2NO(g)}$ 是一个熵 ____ 的反应，在 $298\\ \\mathrm{K}$ 下，$\\ce{N2(g)}$、$\\ce{O2(g)}$、$\\ce{NO(g)}$ 三者的标准摩尔熵 $S_{\\mathrm{m}}^{\\ominus}$ 由小到大的顺序为 ____。","options":[],"answer":"增加；$\\ce{N2} < \\ce{O2} < \\ce{NO}$","explain":"异核双原子分子 $\\ce{NO}$ 对称性低于同核双原子分子，且相对分子质量 $\\ce{N2}(28) < \\ce{NO}(30) < \\ce{O2}(32)$，综合对称性与电子简并度得 $S_{\\mathrm{m}}^{\\ominus}(\\ce{N2}) < S_{\\mathrm{m}}^{\\ominus}(\\ce{O2}) < S_{\\mathrm{m}}^{\\ominus}(\\ce{NO})$，故反应熵增。","uncertain":false,"uncertainReason":"","tags":["标准摩尔熵","熵变"]},{"id":"qb_ch2_148","chapterId":"ch2","sectionId":"2.1","conceptId":"2.1_c2","type":"fill","difficulty":"medium","source":"无机化学试题库(24页) P7","stem":"在相同温度下，如果反应 A 的 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m},1}^{\\ominus} < 0$，反应 B 的 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m},2}^{\\ominus} < 0$，并且 $|\\Delta_{\\mathrm{r}}G_{\\mathrm{m},1}^{\\ominus}| = 0.5|\\Delta_{\\mathrm{r}}G_{\\mathrm{m},2}^{\\ominus}|$，则 $K_1^{\\ominus}$ 和 $K_2^{\\ominus}$ 的关系为 ____。","options":[],"answer":"$K_1^{\\ominus} = (K_2^{\\ominus})^{1/2}$","explain":"由 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} = -RT\\ln K^{\\ominus}$，当 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m},1}^{\\ominus} = 0.5\\Delta_{\\mathrm{r}}G_{\\mathrm{m},2}^{\\ominus}$ 时，$\\ln K_1^{\\ominus} = 0.5\\ln K_2^{\\ominus}$，即 $K_1^{\\ominus} = (K_2^{\\ominus})^{1/2}$。","uncertain":false,"uncertainReason":"","tags":["吉布斯函数","标准平衡常数"]},{"id":"qb_ch2_149","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c1","type":"fill","difficulty":"medium","source":"无机化学试题库(24页) P7","stem":"已知在一定温度下下列反应及其标准平衡常数：\n① $\\ce{4HCl(g) + O2(g) <=> 2Cl2(g) + 2H2O(g)}$，$K_1^{\\ominus}$\n② $\\ce{2HCl(g) + \\frac{1}{2}O2(g) <=> Cl2(g) + H2O(g)}$，$K_2^{\\ominus}$\n③ $\\ce{\\frac{1}{2}Cl2(g) + \\frac{1}{2}H2O(g) <=> HCl(g) + \\frac{1}{4}O2(g)}$，$K_3^{\\ominus}$\n则 $K_1^{\\ominus}$、$K_2^{\\ominus}$、$K_3^{\\ominus}$ 之间的关系是 ____。如果在某密闭容器中加入 $8.0\\ \\mathrm{mol}\\ \\ce{HCl(g)}$ 和 $2.0\\ \\mathrm{mol}\\ \\ce{O2(g)}$，分别按上述三个反应方程式计算平衡组成，最终计算结果将 ____。若在相同温度下，同一容器中由 $4.0\\ \\mathrm{mol}\\ \\ce{HCl(g)}$、$1.0\\ \\mathrm{mol}\\ \\ce{O2(g)}$、$2.0\\ \\mathrm{mol}\\ \\ce{Cl2(g)}$ 和 $2.0\\ \\mathrm{mol}\\ \\ce{H2O(g)}$ 混合，平衡组成与前一种情况相比将 ____。","options":[],"answer":"$K_1^{\\ominus} = (K_2^{\\ominus})^2 = (K_3^{\\ominus})^{-4}$；完全相同；不改变","explain":"反应① $= 2\\times$② $= -4\\times$③，故 $K_1^{\\ominus} = (K_2^{\\ominus})^2 = (K_3^{\\ominus})^{-4}$；化学平衡与方程式写法及始态方向无关（等效平衡）。","uncertain":false,"uncertainReason":"","tags":["多重平衡规则","等效平衡"]},{"id":"qb_ch2_150","chapterId":"ch2","sectionId":"2.1","conceptId":"2.1_c2","type":"fill","difficulty":"hard","source":"无机化学试题库(24页) P7","stem":"已知 $298\\ \\mathrm{K}$ 下，$\\Delta_{\\mathrm{f}}G_{\\mathrm{m}}^{\\ominus}(\\ce{I2}, \\mathrm{g}) = 19.327\\ \\mathrm{kJ\\cdot mol^{-1}}$，$\\Delta_{\\mathrm{f}}G_{\\mathrm{m}}^{\\ominus}(\\ce{H2O}, \\mathrm{l}) = -237.129\\ \\mathrm{kJ\\cdot mol^{-1}}$，$\\Delta_{\\mathrm{f}}G_{\\mathrm{m}}^{\\ominus}(\\ce{H2O}, \\mathrm{g}) = -228.572\\ \\mathrm{kJ\\cdot mol^{-1}}$。推算 $298\\ \\mathrm{K}$ 下碘的饱和蒸气压为 ____ $\\mathrm{kPa}$，水的饱和蒸气压为 ____ $\\mathrm{kPa}$。确定碘升华时，$\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ ____ $0$，$\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus}$ ____ $0$。","options":[],"answer":"$4.09\\times 10^{-2}$；$3.16$；$>$；$>$","explain":"由相变 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} = -RT\\ln(p/p^{\\ominus})$，$\\ce{I2}$ 升华 $\\Delta G^{\\ominus} = 19.327\\ \\mathrm{kJ\\cdot mol^{-1}}$ 得 $p = 4.09\\times 10^{-2}\\ \\mathrm{kPa}$；$\\ce{H2O}$ 气化 $\\Delta G^{\\ominus} = 8.557\\ \\mathrm{kJ\\cdot mol^{-1}}$ 得 $p = 3.16\\ \\mathrm{kPa}$；升华吸热且熵增。","uncertain":false,"uncertainReason":"","tags":["吉布斯函数","饱和蒸气压"]},{"id":"qb_ch2_151","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c0","type":"single","difficulty":"medium","source":"无机化学试题库(24页) P7","stem":"在一定温度下，将 $1.0\\ \\mathrm{mol}\\ \\ce{N2O4(g)}$ 放入一密闭容器中，当反应 $\\ce{N2O4(g) <=> 2NO2(g)}$ 达到平衡时，容器内有 $0.8\\ \\mathrm{mol}\\ \\ce{NO2}$，气体总压为 $100.0\\ \\mathrm{kPa}$，则该反应的 $K^{\\ominus}$ 为（  ）","options":["A. $0.76$","B. $1.3$","C. $0.67$","D. $4.0$"],"answer":"A","explain":"平衡时 $n(\\ce{NO2}) = 0.8\\ \\mathrm{mol}$，$n(\\ce{N2O4}) = 0.6\\ \\mathrm{mol}$，$n_{\\text{总}} = 1.4\\ \\mathrm{mol}$；总压等于 $p^{\\ominus}$，故 $K^{\\ominus} = (0.8/1.4)^2 / (0.6/1.4) = 0.64/(0.6\\times 1.4) = 0.76$。","uncertain":false,"uncertainReason":"","tags":["标准平衡常数","平衡计算"]},{"id":"qb_ch2_152","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c1","type":"single","difficulty":"basic","source":"无机化学试题库(24页) P7","stem":"已知下列反应及其标准平衡常数：\n① $\\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$，$K_1^{\\ominus}$\n② $\\ce{CO(g) + H2O(g) <=> CO2(g) + H2(g)}$，$K_2^{\\ominus}$\n③ $\\ce{C(s) + 2H2O(g) <=> CO2(g) + 2H2(g)}$，$K_3^{\\ominus}$\n④ $\\ce{C(s) + CO2(g) <=> 2CO(g)}$，$K_4^{\\ominus}$\n试确定下列关系式中错误的是（  ）","options":["A. $K_3^{\\ominus} = K_1^{\\ominus}K_2^{\\ominus}$","B. $K_4^{\\ominus} = K_1^{\\ominus}/K_2^{\\ominus}$","C. $K_1^{\\ominus} = K_3^{\\ominus}/K_2^{\\ominus}$","D. $K_2^{\\ominus} = K_3^{\\ominus}/K_4^{\\ominus}$"],"answer":"D","explain":"③ $=$ ① $+$ ② $\\Rightarrow K_3^{\\ominus} = K_1^{\\ominus}K_2^{\\ominus}$；④ $=$ ① $-$ ② $\\Rightarrow K_4^{\\ominus} = K_1^{\\ominus}/K_2^{\\ominus}$；故 $K_3^{\\ominus}/K_4^{\\ominus} = (K_2^{\\ominus})^2 \\neq K_2^{\\ominus}$，D 错误。","uncertain":false,"uncertainReason":"","tags":["多重平衡规则"]},{"id":"qb_ch2_153","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c0","type":"single","difficulty":"medium","source":"无机化学试题库(24页) P7","stem":"在 $21.8\\ ^\\circ\\mathrm{C}$ 时，反应 $\\ce{NH4HS(s) <=> NH3(g) + H2S(g)}$ 的标准平衡常数 $K^{\\ominus} = 0.070$，平衡混合气体的总压是（  ）","options":["A. $7.0\\ \\mathrm{kPa}$","B. $26\\ \\mathrm{kPa}$","C. $53\\ \\mathrm{kPa}$","D. $0.26\\ \\mathrm{kPa}$"],"answer":"C","explain":"设平衡时 $p(\\ce{NH3}) = p(\\ce{H2S}) = p_1$，则 $(p_1/p^{\\ominus})^2 = 0.070 \\Rightarrow p_1 = \\sqrt{0.070}\\times 100 = 26.5\\ \\mathrm{kPa}$，总压 $p = 2p_1 \\approx 53\\ \\mathrm{kPa}$。","uncertain":false,"uncertainReason":"","tags":["标准平衡常数","分解压"]},{"id":"qb_ch2_154","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c2","type":"single","difficulty":"basic","source":"无机化学试题库(24页) P8","stem":"在某容器中，反应 $\\ce{Sn(s) + 2Cl2(g) <=> SnCl4(g)}$ 的 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} < 0$，反应达到平衡后，为提高 $\\ce{SnCl4(g)}$ 的生成量，应采取下列措施中的（  ）","options":["A. 升高温度","B. 压缩减小体积","C. 增加 $\\ce{Sn(s)}$ 的量","D. 通入氮气"],"answer":"B","explain":"该反应气体分子数减少（$\\Delta n_{\\mathrm{g}} = -1$），压缩减小体积（增大压力）可使平衡正向移动，提高 $\\ce{SnCl4(g)}$ 产率。","uncertain":false,"uncertainReason":"","tags":["平衡移动","压力效应"]},{"id":"qb_ch2_155","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c0","type":"single","difficulty":"basic","source":"《无机化学》题库及答案 P70","stem":"反应 $\\ce{MnO2(s) + 4H+(aq) + 2Cl-(aq) <=> Mn^{2+}(aq) + Cl2(g) + 2H2O(l)}$ 的标准平衡常数表达式为（ ）。","options":["A. $K^{\\ominus} = \\frac{c(\\ce{Mn^{2+}})p(\\ce{Cl2})}{c^4(\\ce{H+})c^2(\\ce{Cl-})}$（未除以标准态）","B. $K^{\\ominus} = \\frac{[c(\\ce{Mn^{2+}})/c^{\\ominus}][p(\\ce{Cl2})/p^{\\ominus}]}{[c(\\ce{H+})/c^{\\ominus}]^4[c(\\ce{Cl-})/c^{\\ominus}]^2}$","C. $K^{\\ominus} = \\frac{c(\\ce{Mn^{2+}})p(\\ce{Cl2})}{c(\\ce{MnO2})c^4(\\ce{H+})c^2(\\ce{Cl-})}$","D. $K^{\\ominus} = \\frac{[c(\\ce{Mn^{2+}})/c^{\\ominus}][p(\\ce{Cl2})/p^{\\ominus}][c(\\ce{H2O})/c^{\\ominus}]^2}{[c(\\ce{H+})/c^{\\ominus}]^4[c(\\ce{Cl-})/c^{\\ominus}]^2}$"],"answer":"B","explain":"标准平衡常数是无量纲量，纯固体 $\\ce{MnO2(s)}$ 和纯溶剂 $\\ce{H2O(l)}$ 不写入表达式，气体用 $p/p^{\\ominus}$、溶质离子用 $c/c^{\\ominus}$ 表示。","uncertain":false,"uncertainReason":"","tags":["标准平衡常数表达式"]},{"id":"qb_ch2_156","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c2","type":"single","difficulty":"medium","source":"无机化学试题库(24页) P8","stem":"某可逆反应的 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} < 0$，当温度升高时，下列叙述中正确的是（  ）","options":["A. 正反应速率系数增大，逆反应速率系数减小，$K^{\\ominus}$ 增大","B. 逆反应速率系数增大，正反应速率系数减小，$K^{\\ominus}$ 减小","C. 正反应速率系数减小，逆反应速率系数增大，$K^{\\ominus}$ 增大","D. 正反应速率系数增大的倍数比逆反应速率系数增大的倍数小"],"answer":"D","explain":"升温时正、逆速率系数均增大；放热反应 $E_{\\mathrm{a(正)}} < E_{\\mathrm{a(逆)}}$，故升温使 $k_{\\text{逆}}$ 增幅大于 $k_{\\text{正}}$，$K^{\\ominus} = k_{\\text{正}}/k_{\\text{逆}}$ 减小。","uncertain":false,"uncertainReason":"","tags":["平衡移动","活化能","速率常数"]},{"id":"qb_ch2_157","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c0","type":"single","difficulty":"medium","source":"无机化学试题库(24页) P8","stem":"某容器中加入相同物质的量的 $\\ce{NO}$ 和 $\\ce{Cl2}$，在一定温度下发生反应：$\\ce{NO(g) + \\frac{1}{2}Cl2(g) <=> NOCl(g)}$。平衡时，各物种分压的结论肯定错误的是（  ）","options":["A. $p(\\ce{NO}) = p(\\ce{Cl2})$","B. $p(\\ce{NO}) = p(\\ce{NOCl})$","C. $p(\\ce{NO}) < p(\\ce{Cl2})$","D. $p(\\ce{NO}) > p(\\ce{NOCl})$"],"answer":"A","explain":"起始 $n(\\ce{NO}) = n(\\ce{Cl2})$，反应中 $\\ce{NO}$ 的消耗量始终是 $\\ce{Cl2}$ 的 $2$ 倍，平衡时必有 $n(\\ce{NO}) < n(\\ce{Cl2})$，即 $p(\\ce{NO}) < p(\\ce{Cl2})$，不可能相等。","uncertain":false,"uncertainReason":"","tags":["化学平衡组成","化学计量"]},{"id":"qb_ch2_159","chapterId":"ch2","sectionId":"2.1","conceptId":"2.1_c2","type":"single","difficulty":"basic","source":"无机化学试题库(24页) P8","stem":"下列热力学函数的数值等于零的是（  ）","options":["A. $S_{\\mathrm{m}}^{\\ominus}(\\ce{O2}, \\mathrm{g}, 298\\ \\mathrm{K})$","B. $\\Delta_{\\mathrm{f}}G_{\\mathrm{m}}^{\\ominus}(\\ce{I2}, \\mathrm{g}, 298\\ \\mathrm{K})$","C. $\\Delta_{\\mathrm{f}}G_{\\mathrm{m}}^{\\ominus}(\\ce{P4}, \\mathrm{s}, 298\\ \\mathrm{K})$","D. $\\Delta_{\\mathrm{f}}G_{\\mathrm{m}}^{\\ominus}(\\text{金刚石}, \\mathrm{s}, 298\\ \\mathrm{K})$"],"answer":"C","explain":"绝对熵在 $298\\ \\mathrm{K}$ 不为零；$\\ce{I2}$ 参考态为固态、$\\ce{C}$ 参考态为石墨；热力学规定白磷 $\\ce{P4(s)}$ 为磷的参考态，其 $\\Delta_{\\mathrm{f}}G_{\\mathrm{m}}^{\\ominus} = 0$。","uncertain":false,"uncertainReason":"","tags":["标准摩尔生成吉布斯函数"]},{"id":"qb_ch2_160","chapterId":"ch2","sectionId":"2.1","conceptId":"2.1_c2","type":"single","difficulty":"basic","source":"无机化学试题库(24页) P9","stem":"反应 $\\ce{MgCO3(s) <=> MgO(s) + CO2(g)}$ 在高温下正向自发进行，其逆反应在 $298\\ \\mathrm{K}$ 时为自发的，则逆反应的 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 与 $\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus}$ 是（  ）","options":["A. $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} > 0$，$\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus} > 0$","B. $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} < 0$，$\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus} > 0$","C. $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} > 0$，$\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus} < 0$","D. $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} < 0$，$\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus} < 0$"],"answer":"D","explain":"正反应高温自发需 $\\Delta H > 0, \\Delta S > 0$；故逆反应为放热且熵减过程，即 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} < 0, \\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus} < 0$。","uncertain":false,"uncertainReason":"","tags":["吉布斯判据","自发性"]},{"id":"qb_ch2_161","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c0","type":"calc","difficulty":"medium","source":"无机化学试题库(24页) P9","stem":"$454\\ \\mathrm{K}$ 时，反应 $\\ce{3Al2Cl6(g) <=> 2Al3Cl9(g)}$ 的 $K^{\\ominus} = 1.04\\times 10^{-4}$。在一密闭容器中充有 $\\ce{Al2Cl6}$ 和 $\\ce{Al3Cl9}$ 两种气体，$p(\\ce{Al2Cl6}) = 47.3\\ \\mathrm{kPa}$，$p(\\ce{Al3Cl9}) = 1.02\\ \\mathrm{kPa}$。计算反应商 $Q$，判断反应在 $454\\ \\mathrm{K}$ 下向何方向进行，以及 $p(\\ce{Al3Cl9})$ 是增大还是减小。","options":[],"answer":"$Q = 9.83\\times 10^{-4}$；逆向进行；$p(\\ce{Al3Cl9})$ 减小","explain":"$Q = \\frac{(p(\\ce{Al3Cl9})/p^{\\ominus})^2}{(p(\\ce{Al2Cl6})/p^{\\ominus})^3} = \\frac{(0.0102)^2}{(0.473)^3} = 9.83\\times 10^{-4} > K^{\\ominus}$，反应逆向进行，$p(\\ce{Al3Cl9})$ 减小。","uncertain":false,"uncertainReason":"","tags":["反应商判据","平衡方向"]},{"id":"qb_ch2_162","chapterId":"ch2","sectionId":"2.1","conceptId":"2.1_c2","type":"calc","difficulty":"medium","source":"无机化学试题库(24页) P9","stem":"一氧化氮可以破坏臭氧层，其反应是：$\\ce{NO(g) + O3(g) <=> NO2(g) + O2(g)}$，该反应的标准平衡常数 $K^{\\ominus}(298\\ \\mathrm{K}) = 6.1\\times 10^{34}$。假定高层大气中的 $\\ce{NO}$、$\\ce{O3}$ 和 $\\ce{O2}$ 的初始分压分别为 $5.0\\times 10^{-6}\\ \\mathrm{kPa}$、$2.5\\times 10^{-6}\\ \\mathrm{kPa}$ 和 $5.0\\ \\mathrm{kPa}$，计算 $298\\ \\mathrm{K}$ 下 $\\ce{O3}$ 的平衡分压和该反应的 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}(298\\ \\mathrm{K})$。","options":[],"answer":"$p(\\ce{O3}) = 8.2\\times 10^{-35}\\ \\mathrm{kPa}$；$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}(298\\ \\mathrm{K}) = -198.4\\ \\mathrm{kJ\\cdot mol^{-1}}$","explain":"因 $K^{\\ominus}$ 极大，$\\ce{O3}$ 几乎完全与 $\\ce{NO}$ 反应：平衡时 $p(\\ce{NO}) \\approx 2.5\\times 10^{-6}\\ \\mathrm{kPa}$，$p(\\ce{NO2}) \\approx 2.5\\times 10^{-6}\\ \\mathrm{kPa}$，$p(\\ce{O2}) \\approx 5.0\\ \\mathrm{kPa}$，故 $p(\\ce{O3}) = \\frac{p(\\ce{NO2})p(\\ce{O2})}{K^{\\ominus}p(\\ce{NO})} = 8.2\\times 10^{-35}\\ \\mathrm{kPa}$；$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} = -RT\\ln K^{\\ominus} = -198.4\\ \\mathrm{kJ\\cdot mol^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["平衡分压","标准吉布斯函数变"]},{"id":"qb_ch2_163","chapterId":"ch2","sectionId":"2.1","conceptId":"2.1_c2","type":"calc","difficulty":"medium","source":"无机化学试题库(24页) P9","stem":"已知反应 $\\ce{2CuO(s) <=> Cu2O(s) + \\frac{1}{2}O2(g)}$（注：原扫描件态符误印为气态）的 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}(300\\ \\mathrm{K}) = 112.7\\ \\mathrm{kJ\\cdot mol^{-1}}$，$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}(400\\ \\mathrm{K}) = 101.6\\ \\mathrm{kJ\\cdot mol^{-1}}$。计算 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 和 $\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus}$（假定二者不随温度变化）；当 $p(\\ce{O2}) = 100\\ \\mathrm{kPa}$ 时，该反应能自发进行的最低温度是多少？","options":[],"answer":"$\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} = 146.0\\ \\mathrm{kJ\\cdot mol^{-1}}$；$\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus} = 111.0\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$；最低温度 $1315\\ \\mathrm{K}$","explain":"由 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} = \\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} - T\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus}$ 联立两温度得 $\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus} = (112.7-101.6)/100 = 0.1110\\ \\mathrm{kJ\\cdot mol^{-1}\\cdot K^{-1}} = 111.0\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$，$\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} = 146.0\\ \\mathrm{kJ\\cdot mol^{-1}}$；转变温度 $T_{\\text{转}} = \\Delta H/\\Delta S = 1315\\ \\mathrm{K}$。","uncertain":false,"uncertainReason":"","tags":["吉布斯-亥姆霍兹","转变温度"]},{"id":"qb_ch2_331","chapterId":"ch2","sectionId":"2.1","conceptId":"2.1_c2","type":"tf","difficulty":"medium","source":"大学《无机化学》复习题含答案 P17","stem":"如果某反应的 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus} > 0$，则该反应不一定不能自发进行。","options":["正确","错误"],"answer":"正确","explain":"$\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus} > 0$ 只说明在标准态下反应不能正向自发；非标准态下 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}} = \\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus} + RT\\ln Q$，当 $Q$ 足够小使 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}} < 0$ 时反应仍可正向自发进行。","uncertain":false,"uncertainReason":"","tags":["吉布斯函数","非标准态判据"]},{"id":"qb_ch2_332","chapterId":"ch2","sectionId":"2.1","conceptId":"2.1_c2","type":"tf","difficulty":"medium","source":"大学《无机化学》复习题含答案 P17","stem":"任何一个反应不论在什么浓度（或分压）条件下进行，该反应的 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}$ 总是等于生成物的标准摩尔生成吉布斯函数之和减去反应物的标准摩尔生成吉布斯函数之和。","options":["正确","错误"],"answer":"正确","explain":"标准摩尔反应吉布斯函数 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}$ 仅由给定温度下的标准态定义决定，与反应实际所处的非标准浓度或分压无关，恒满足 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus} = \\sum \\nu_{\\mathrm{B}} \\Delta_{\\mathrm{f}} G_{\\mathrm{m}}^{\\ominus}(\\mathrm{B})$。","uncertain":false,"uncertainReason":"","tags":["标准摩尔生成吉布斯函数"]},{"id":"qb_ch2_333","chapterId":"ch2","sectionId":"2.1","conceptId":"2.1_c2","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P17","stem":"设计出来的某反应，如果 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus} > 0$，则表示这个反应无论如何是无法进行的。","options":["正确","错误"],"answer":"错误","explain":"可通过改变温度、调节反应物/产物分压或浓度（减小 $Q$），或通过电解等外界做非体积功的方式使反应发生。","uncertain":false,"uncertainReason":"","tags":["自发性判据","吉布斯函数"]},{"id":"qb_ch2_334","chapterId":"ch2","sectionId":"2.1","conceptId":"2.1_c2","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P17","stem":"如果一反应的 $\\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus}$ 和 $\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus}$ 都是负值，表示这个反应无论如何是无法进行的。","options":["正确","错误"],"answer":"错误","explain":"由 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus} = \\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus} - T\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus}$，当 $\\Delta H < 0$ 且 $\\Delta S < 0$ 时，在低温下 $|\\Delta H| > |T\\Delta S|$，可使 $\\Delta G < 0$ 而自发进行。","uncertain":false,"uncertainReason":"","tags":["吉布斯-亥姆霍兹方程","温度对自发性影响"]},{"id":"qb_ch2_335","chapterId":"ch2","sectionId":"2.1","conceptId":"2.1_c2","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P17","stem":"化学反应的发生常伴有热效应，通常放热反应都是自发的。","options":["正确","错误"],"answer":"错误","explain":"等温等压无非体积功时反应自发性由 $\\Delta G = \\Delta H - T\\Delta S < 0$ 决定，并非仅由 $\\Delta H < 0$ 决定；若 $\\Delta H < 0$ 但 $\\Delta S < 0$ 且温度较高时，反应为非自发。","uncertain":false,"uncertainReason":"","tags":["自发性判据","焓变与熵变"]},{"id":"qb_ch2_339","chapterId":"ch2","sectionId":"2.1","conceptId":"2.1_c2","type":"single","difficulty":"basic","source":"大学《无机化学》复习题含答案 P18","stem":"在 $298.15\\ \\mathrm{K}$ 标准态下，下列哪一种物质的标准摩尔生成吉布斯函数 $\\Delta_{\\mathrm{f}} G_{\\mathrm{m}}^{\\ominus}$ 为零？（ ）","options":["A. $\\ce{Br2(g)}$","B. $\\ce{Br^-(aq)}$","C. $\\ce{Br2(l)}$","D. $\\ce{Br2(aq)}$"],"answer":"","explain":"热力学规定 $298.15\\ \\mathrm{K}$ 下最稳定单质的 $\\Delta_{\\mathrm{f}} G_{\\mathrm{m}}^{\\ominus} = 0$，溴在常温常压下的最稳定单质聚集态为液态。（原扫描件该节选择题参考答案行缺失，按规范不代填标准答案。）","uncertain":true,"uncertainReason":"原扫描件第五章选择题参考答案行缺失待核对","tags":["标准摩尔生成吉布斯函数","参考单质"]},{"id":"qb_ch2_340","chapterId":"ch2","sectionId":"2.1","conceptId":"2.1_c0","type":"single","difficulty":"medium","source":"大学《无机化学》复习题含答案 P18","stem":"室温下，下列哪一正向反应的熵变 $\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus}$ 数值最大？（不必查表）（ ）","options":["A. $\\ce{CO2(g)} \\rightarrow \\ce{C(s)} + \\ce{O2(g)}$","B. $2\\ce{SO3(g)} \\rightarrow 2\\ce{SO2(g)} + \\ce{O2(g)}$","C. $\\ce{CaSO4\\cdot 2H2O(s)} \\rightarrow \\ce{CaSO4(s)} + 2\\ce{H2O(l)}$","D. $2\\ce{NH3(g)} \\rightarrow 3\\ce{H2(g)} + \\ce{N2(g)}$"],"answer":"","explain":"气体分子数净增越多（$\\Delta\\nu_{\\mathrm{g}}$ 越大），反应熵增越显著。（原扫描件该节选择题参考答案行缺失，按规范不代填标准答案。）","uncertain":true,"uncertainReason":"原扫描件第五章选择题参考答案行缺失待核对","tags":["熵变估算","气体分子数变化"]},{"id":"qb_ch2_341","chapterId":"ch2","sectionId":"2.1","conceptId":"2.1_c1","type":"fill","difficulty":"basic","source":"大学《无机化学》复习题含答案 P18","stem":"一个正在自发进行的化学反应，随着反应的进行，反应物的吉布斯自由能必然 ______，而生成物的吉布斯自由能 ______，当达到 ______ 时，宏观上反应就不再向一个方向进行了。","options":[],"answer":"减小；增加；平衡","explain":"反应进行使反应物消耗、生成物增多，直到系统总吉布斯函数达到极小值（$\\Delta_{\\mathrm{r}} G_{\\mathrm{m}} = 0$）而建立化学平衡。","uncertain":false,"uncertainReason":"","tags":["吉布斯函数","化学平衡"]},{"id":"qb_ch2_342","chapterId":"ch2","sectionId":"2.1","conceptId":"2.1_c0","type":"fill","difficulty":"basic","source":"大学《无机化学》复习题含答案 P18","stem":"熵是一个 ______ 性质的状态函数；标准摩尔熵规定为 ______，其单位是 ______；稳定单质的标准摩尔熵 ______（填“为零”或“不为零”）。","options":[],"answer":"广度；在标准压力下 $1\\ \\mathrm{mol}$ 物质的熵值；$\\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$；不为零","explain":"熵具有加和性（广度性质）；根据热力学第三定律，纯物质完美晶体在 $0\\ \\mathrm{K}$ 时熵为零，故常温下稳定单质标准摩尔熵均大于零。","uncertain":false,"uncertainReason":"","tags":["标准摩尔熵","热力学第三定律"]},{"id":"qb_ch2_343","chapterId":"ch2","sectionId":"2.1","conceptId":"2.1_c0","type":"fill","difficulty":"basic","source":"大学《无机化学》复习题含答案 P18","stem":"对于 ______ 体系，自发过程的熵一定是增加的。","options":[],"answer":"孤立","explain":"热力学第二定律的熵增原理指出：孤立体系中一切自发过程必朝熵增加的方向进行（$\\Delta S_{\\text{孤立}} > 0$）。","uncertain":false,"uncertainReason":"","tags":["熵增原理","孤立体系"]},{"id":"qb_ch2_345","chapterId":"ch2","sectionId":"2.1","conceptId":"2.1_c2","type":"fill","difficulty":"basic","source":"大学《无机化学》复习题含答案 P18","stem":"对于放热、熵 ______（填“增加”或“减小”）的反应，在任何温度下一定是自发的。","options":[],"answer":"增加","explain":"当 $\\Delta H < 0$ 且 $\\Delta S > 0$ 时，任何温度下都有 $\\Delta G = \\Delta H - T\\Delta S < 0$，反应恒能自发进行。","uncertain":false,"uncertainReason":"","tags":["自发性判据"]},{"id":"qb_ch2_348","chapterId":"ch2","sectionId":"2.1","conceptId":"2.1_c2","type":"calc","difficulty":"medium","source":"大学《无机化学》复习题含答案 P19","stem":"对于分解反应 $\\ce{CaCO3(s)} \\rightarrow \\ce{CaO(s)} + \\ce{CO2(g)}$，已知 $298\\ \\mathrm{K}$ 时的热力学数据：$\\Delta_{\\mathrm{f}} G_{\\mathrm{m}}^{\\ominus}(\\mathrm{kJ\\cdot mol^{-1}})$：$\\ce{CaCO3(s)}$ 为 $-1128.0$，$\\ce{CaO(s)}$ 为 $-604.2$，$\\ce{CO2(g)}$ 为 $-394.4$；$\\Delta_{\\mathrm{f}} H_{\\mathrm{m}}^{\\ominus}(\\mathrm{kJ\\cdot mol^{-1}})$：$\\ce{CaCO3(s)}$ 为 $-1206.9$，$\\ce{CaO(s)}$ 为 $-635.1$，$\\ce{CO2(g)}$ 为 $-393.5$；$S_{\\mathrm{m}}^{\\ominus}(\\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}})$：$\\ce{CaCO3(s)}$ 为 $92.9$，$\\ce{CaO(s)}$ 为 $39.7$，$\\ce{CO2(g)}$ 为 $213.6$。求：(1) $298\\ \\mathrm{K}$ 标准态下的 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}$，说明该反应能否自发进行；(2) 上述条件下逆反应的 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}$；(3) 标态下上述正反应自发发生的最低温度。","options":[],"answer":"(1) $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus} = +129.4\\ \\mathrm{kJ\\cdot mol^{-1}}$，不能自发进行；(2) 逆反应 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus} = -129.4\\ \\mathrm{kJ\\cdot mol^{-1}}$；(3) $T > 1112\\ \\mathrm{K}$。","explain":"(1) $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus} = (-604.2) + (-394.4) - (-1128.0) = +129.4\\ \\mathrm{kJ\\cdot mol^{-1}} > 0$，故标态下不能正向自发；(2) 逆反应变号为 $-129.4\\ \\mathrm{kJ\\cdot mol^{-1}}$；(3) $\\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus} = -635.1 - 393.5 - (-1206.9) = +178.3\\ \\mathrm{kJ\\cdot mol^{-1}}$，$\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus} = 39.7 + 213.6 - 92.9 = 160.4\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$，令 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}(T) \\approx \\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus} - T\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus} = 0$，得转变温度 $T = \\frac{178.3\\times 10^3}{160.4} \\approx 1112\\ \\mathrm{K}$。","uncertain":false,"uncertainReason":"","tags":["吉布斯函数计算","转变温度","碳酸钙分解"]},{"id":"qb_ch2_349","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c0","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P20","stem":"任何一个可逆的化学反应，当达到平衡时各反应物和生成物的浓度都相等并等于常数。","options":["正确","错误"],"answer":"错误","explain":"化学平衡时各组分浓度保持恒定不变，但彼此并不要求相等，且平衡浓度取决于初始投料，并非固定常数（只有平衡常数 $K$ 在恒温下为常数）。","uncertain":false,"uncertainReason":"","tags":["化学平衡特征"]},{"id":"qb_ch2_350","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c0","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P20","stem":"反应 $2\\ce{A(g)} + \\ce{B(g)} \\rightleftharpoons 2\\ce{C(g)}$（$\\Delta H < 0$），由于 $K_c = \\frac{[\\ce{C}]^2}{[\\ce{A}]^2[\\ce{B}]}$，随着反应的进行，$\\ce{A}$ 和 $\\ce{B}$ 的浓度减少，故平衡常数 $K$ 增大。","options":["正确","错误"],"answer":"错误","explain":"平衡常数 $K$ 只是温度的函数，与反应物、生成物浓度变化无关。","uncertain":false,"uncertainReason":"","tags":["平衡常数","温度依赖性"]},{"id":"qb_ch2_351","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c0","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P20","stem":"平衡常数是正、逆反应在平衡时的常数，不管是正反应还是逆反应，平衡常数只有一个。","options":["正确","错误"],"answer":"错误","explain":"逆反应的平衡常数与正反应的平衡常数互为倒数（$K_{\\text{逆}} = 1/K_{\\text{正}}$），且反应方程式计量系数变化时平衡常数也随之变为相应幂次。","uncertain":false,"uncertainReason":"","tags":["平衡常数","多重平衡"]},{"id":"qb_ch2_352","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c2","type":"tf","difficulty":"medium","source":"大学《无机化学》复习题含答案 P20","stem":"反应物浓度增加越多，该反应物的转化率也总是越高，变成产物也越完全。","options":["正确","错误"],"answer":"错误","explain":"增大某一种反应物的浓度可提高另一种反应物的转化率，但该反应物自身的转化率反而降低。","uncertain":false,"uncertainReason":"","tags":["平衡移动","转化率"]},{"id":"qb_ch2_353","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c2","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P20","stem":"一个反应如果是放热反应，当温度升高时表示补充了能量，因而有利于这个反应继续正向进行。","options":["正确","错误"],"answer":"错误","explain":"根据吕·查德里原理，升高温度使平衡向吸热方向移动；对放热反应而言，升温使平衡逆向移动、平衡常数减小。","uncertain":false,"uncertainReason":"","tags":["吕·查德里原理","温度对平衡影响"]},{"id":"qb_ch2_354","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c2","type":"tf","difficulty":"medium","source":"大学《无机化学》复习题含答案 P20","stem":"工业生产三氧化硫通常在较高温度下使二氧化硫氧化，升高温度的目的并不是为了提高平衡转化率。","options":["正确","错误"],"answer":"正确","explain":"$2\\ce{SO2(g)} + \\ce{O2(g)} \\rightleftharpoons 2\\ce{SO3(g)}$ 是放热反应，升温会降低平衡转化率；工业上采用约 $450\\ ^\\circ\\mathrm{C}$ 是为了保证催化剂活性和足够的反应速率。","uncertain":false,"uncertainReason":"","tags":["工业合成条件","热力学与动力学权衡"]},{"id":"qb_ch2_355","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c1","type":"fill","difficulty":"basic","source":"大学《无机化学》复习题含答案 P21","stem":"已知反应 $\\ce{C(s)} + 2\\ce{H2O(g)} \\rightleftharpoons \\ce{CO2(g)} + 2\\ce{H2(g)}$ 的平衡常数 $K_p = A$，用 $A$ 表示下列各反应的平衡常数 $K_p$：(1) $\\ce{CO2(g)} + 2\\ce{H2(g)} \\rightleftharpoons \\ce{C(s)} + 2\\ce{H2O(g)}$，$K_p =$ ______；(2) $\\frac{1}{2}\\ce{C(s)} + \\ce{H2O(g)} \\rightleftharpoons \\frac{1}{2}\\ce{CO2(g)} + \\ce{H2(g)}$，$K_p =$ ______；(3) $2\\ce{C(s)} + 4\\ce{H2O(g)} \\rightleftharpoons 2\\ce{CO2(g)} + 4\\ce{H2(g)}$，$K_p =$ ______。","options":[],"answer":"$1/A$；$A^{1/2}$；$A^2$","explain":"反应逆写时平衡常数取倒数；化学计量数乘以系数 $n$ 时平衡常数变为原来的 $n$ 次方。","uncertain":false,"uncertainReason":"","tags":["多重平衡规则","平衡常数换算"]},{"id":"qb_ch2_356","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c0","type":"fill","difficulty":"basic","source":"大学《无机化学》复习题含答案 P21","stem":"某一温度下，反应的 $K_p$ 越 ______（或小），反应进行得越 ______（或不完全）。通常情况下，若反应的 $K_p$ 大于 ______，则反应可认为基本完全；若 $K_p$ 小于 ______，可认为反应基本不发生。","options":[],"answer":"大；完全；$10^7$；$10^{-7}$","explain":"平衡常数定量衡量反应进行的限度，一般经验判据以 $K > 10^7$ 视为正向基本完全、$K < 10^{-7}$ 视为正向基本不发生。","uncertain":false,"uncertainReason":"","tags":["化学反应限度","平衡常数"]},{"id":"qb_ch2_357","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c2","type":"calc","difficulty":"medium","source":"大学《无机化学》复习题含答案 P21","stem":"化学平衡发生移动时，其平衡常数是否一定改变？若化学平衡的平衡常数发生改变，平衡是否一定发生移动？","options":[],"answer":"平衡移动时，平衡常数不一定改变：因为对一定反应而言 $K$ 仅是温度的函数，恒温下改变浓度或总压引起的平衡移动不改变 $K$；只有温度改变引起的平衡移动才改变 $K$。反之，若平衡常数发生改变，说明温度已变、原有平衡被破坏（$Q \\neq K_{\\text{新}}$），因此化学平衡一定发生移动。","explain":"抓住“$K$ 仅是温度的函数”及“$Q$ 与 $K$ 相对大小决定平衡移动方向”即可严密回答两问。","uncertain":false,"uncertainReason":"","tags":["化学平衡移动","平衡常数"]},{"id":"qb_ch2_358","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c0","type":"calc","difficulty":"hard","source":"大学《无机化学》复习题含答案 P22","stem":"在 $273\\ ^\\circ\\mathrm{C}$ 时，向真空容器中引入五氯化磷，平衡时容器总压力为 $1\\ \\mathrm{atm}$，测得混合气体密度为 $2.48\\ \\mathrm{g\\cdot L^{-1}}$。试计算反应 $\\ce{PCl5(g)} \\rightleftharpoons \\ce{PCl3(g)} + \\ce{Cl2(g)}$ 的 $K_p$、$K_c$ 及各平衡物质的分压。","options":[],"answer":"$p(\\ce{Cl2}) = p(\\ce{PCl3}) = 0.47\\ \\mathrm{atm}$，$p(\\ce{PCl5}) = 0.06\\ \\mathrm{atm}$；$K_p = 3.3\\ \\mathrm{atm}$（注：精确值约 $3.68\\ \\mathrm{atm}$，原书答 $3.3\\ \\mathrm{atm}$），$K_c = 0.074\\ \\mathrm{mol\\cdot L^{-1}}$。","explain":"混合气体平均摩尔质量 $\\bar{M} = \\frac{\\rho RT}{p} = \\frac{2.48\\times 0.08206\\times 546.15}{1} \\approx 111.1\\ \\mathrm{g\\cdot mol^{-1}}$。由 $M(\\ce{PCl5}) = 208.2\\ \\mathrm{g\\cdot mol^{-1}}$ 及解离度 $\\alpha$ 满足 $\\bar{M} = \\frac{M}{1+\\alpha}$，解得 $\\alpha \\approx 0.874$，各分压 $p(\\ce{PCl3}) = p(\\ce{Cl2}) = \\frac{\\alpha}{1+\\alpha}p \\approx 0.47\\ \\mathrm{atm}$，$p(\\ce{PCl5}) \\approx 0.06\\ \\mathrm{atm}$，由此求得 $K_p$ 与 $K_c = K_p / (RT)$。","uncertain":false,"uncertainReason":"","tags":["平衡分压","解离度","平衡常数计算"]},{"id":"qb_ch2_359","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c0","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P22","stem":"非基元反应（复合反应）中，反应速率由最慢的反应步骤决定。","options":["正确","错误"],"answer":"正确","explain":"对于由多个连续基元步骤组成的复合反应，总反应速率受控于速率最慢的一步，称为速率决定步骤（决速步）。","uncertain":false,"uncertainReason":"","tags":["决速步","反应机理"]},{"id":"qb_ch2_360","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c2","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P22","stem":"反应的活化能越大，在一定的温度下，反应速率也越快。","options":["正确","错误"],"answer":"错误","explain":"由阿伦尼乌斯方程 $k = A\\mathrm{e}^{-E_{\\mathrm{a}}/(RT)}$，活化能 $E_{\\mathrm{a}}$ 越大，活化分子分数越小，一定温度下反应速率越慢。","uncertain":false,"uncertainReason":"","tags":["活化能","反应速率"]},{"id":"qb_ch2_361","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c3","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P22","stem":"凡是活化能大的反应，只能在高温下进行。","options":["正确","错误"],"answer":"错误","explain":"除了升高温度，还可以通过选用合适催化剂改变反应途径、显著降低活化能，或采用光引发等手段使反应在较低温度下顺利进行。","uncertain":false,"uncertainReason":"","tags":["活化能","催化剂"]},{"id":"qb_ch2_362","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c0","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P22","stem":"测定反应速率的主要问题是确定一定数量反应物消耗或产物生成所需的时间。","options":["正确","错误"],"answer":"正确","explain":"化学反应速率定义为单位时间内反应物或生成物浓度的变化量，因此实验测定的核心是追踪浓度随时间的变化。","uncertain":false,"uncertainReason":"","tags":["反应速率测定"]},{"id":"qb_ch2_363","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c2","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P22","stem":"一般情况下，不管是放热反应还是吸热反应，温度升高，反应速率总是相应增大。","options":["正确","错误"],"answer":"正确","explain":"一般基元反应的活化能 $E_{\\mathrm{a}} > 0$，升高温度使活化分子百分数显著增加，因此无论正反应吸热还是放热，反应速率常数均增大。","uncertain":false,"uncertainReason":"","tags":["温度对速率影响","活化能"]},{"id":"qb_ch2_364","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c2","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P22","stem":"温度升高，分子间的碰撞频率也增加，这是温度对反应速率影响的主要原因。","options":["正确","错误"],"answer":"错误","explain":"升温引起碰撞频率增加只占极小比例（$\\propto T^{1/2}$），温度显著加快反应速率的主要原因是活化分子百分数呈指数级增加（$\\propto \\mathrm{e}^{-E_{\\mathrm{a}}/(RT)}$）。","uncertain":false,"uncertainReason":"","tags":["碰撞理论","活化分子分数"]},{"id":"qb_ch2_365","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c2","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P23","stem":"某反应体系的温度一定时，当反应物的一部分活化分子全部反应后，反应就停止。","options":["正确","错误"],"answer":"错误","explain":"一定温度下分子间不断碰撞交换能量，始终维持玻尔兹曼能量分布，活化分子消耗后会迅速得到补充，反应不会因此停止。","uncertain":false,"uncertainReason":"","tags":["活化分子","能量分布"]},{"id":"qb_ch2_366","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c2","type":"tf","difficulty":"medium","source":"大学《无机化学》复习题含答案 P23","stem":"有极少数反应（如碳在某一温度范围内的氧化），当温度升高时反应速率降低，表示在这样条件下反应的活化能为零。","options":["正确","错误"],"answer":"错误","explain":"升温速率反而降低对应的表观活化能为负值（$E_{\\mathrm{a}} < 0$，通常源于前置放热快速平衡等复合机理），而不是零。","uncertain":false,"uncertainReason":"","tags":["表观活化能","温度效应"]},{"id":"qb_ch2_367","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c0","type":"single","difficulty":"basic","source":"大学《无机化学》复习题含答案 P23","stem":"$\\ce{H2O2}$ 的分解反应为 $\\ce{H2O2(aq)} \\rightarrow \\ce{H2O(l)} + \\frac{1}{2}\\ce{O2(g)}$，下列表示的瞬时反应速率中，按原题参考答案正确的是（ ）。","options":["A. $\\frac{\\mathrm{d}c(\\ce{H2O2})}{\\mathrm{d}t}$","B. $-\\frac{\\mathrm{d}c(\\ce{H2O})}{\\mathrm{d}t}$","C. $-\\frac{\\mathrm{d}c(\\ce{O2})}{2\\mathrm{d}t}$","D. $\\frac{\\mathrm{d}c(\\ce{O2})}{2\\mathrm{d}t}$"],"answer":"D","explain":"产物 $\\ce{O2}$ 浓度随时间增大，故导数前应为正号；A 缺少负号，B、C 对生成物加了负号均为负值，故原题选 D（注：按严格化学计量数定义，$v = -\\frac{\\mathrm{d}c(\\ce{H2O2})}{\\mathrm{d}t} = 2\\frac{\\mathrm{d}c(\\ce{O2})}{\\mathrm{d}t}$，原卷 D 项系数排印为 $\\frac{1}{2}$）。","uncertain":false,"uncertainReason":"","tags":["瞬时反应速率"]},{"id":"qb_ch2_368","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c0","type":"single","difficulty":"medium","source":"大学《无机化学》复习题含答案 P23","stem":"反应 $\\ce{X} + \\ce{Y} \\rightarrow \\ce{Z}$ 的速率方程为 $v = k[\\ce{X}]^2[\\ce{Y}]^{1/2}$，若 $\\ce{X}$ 与 $\\ce{Y}$ 的浓度都增大到原来的 $4$ 倍，则反应速率将增大到原来的多少倍？（ ）","options":["A. $4$","B. $8$","C. $16$","D. $32$"],"answer":"D","explain":"$\\frac{v'}{v} = 4^2 \\times 4^{1/2} = 16 \\times 2 = 32$ 倍。","uncertain":false,"uncertainReason":"","tags":["速率方程","反应级数"]},{"id":"qb_ch2_369","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c2","type":"single","difficulty":"basic","source":"大学《无机化学》复习题含答案 P23","stem":"已知某一反应 $\\ce{A} + \\ce{B} \\rightarrow \\ce{C}$ 的正反应活化能 $E_{\\text{正}} = 50\\ \\mathrm{kJ\\cdot mol^{-1}}$，则该反应的逆反应活化能 $E_{\\text{逆}}$ 为（ ）。","options":["A. $= 50\\ \\mathrm{kJ\\cdot mol^{-1}}$","B. $< 50\\ \\mathrm{kJ\\cdot mol^{-1}}$","C. $> 50\\ \\mathrm{kJ\\cdot mol^{-1}}$","D. 无法确定"],"answer":"D","explain":"由 $\\Delta_{\\mathrm{r}} H_{\\mathrm{m}} = E_{\\text{正}} - E_{\\text{逆}}$，在未知反应是吸热还是放热的情况下，无法确定 $E_{\\text{逆}}$ 与 $E_{\\text{正}}$ 的大小关系。","uncertain":false,"uncertainReason":"","tags":["活化能","反应热"]},{"id":"qb_ch2_370","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c2","type":"single","difficulty":"basic","source":"大学《无机化学》复习题含答案 P23","stem":"提高温度可增加反应速率的主要原因是（ ）。","options":["A. 增加了活化分子的百分数","B. 降低了反应的活化能","C. 增加了反应物分子间的碰撞频率","D. 使活化配合物的分解速率增加"],"answer":"A","explain":"温度升高几乎不改变活化能，但使具有足够能量的活化分子百分数呈指数增长，从而显著加快反应速率。","uncertain":false,"uncertainReason":"","tags":["温度效应","活化分子百分数"]},{"id":"qb_ch2_371","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c3","type":"single","difficulty":"basic","source":"大学《无机化学》复习题含答案 P23","stem":"催化剂加快反应速率的最直接原因是（ ）。","options":["A. 催化剂参与化学反应","B. 改变了化学反应的历程","C. 降低了反应的活化能","D. 提高了活化分子百分数"],"answer":"C","explain":"催化剂通过改变反应历程开辟一条活化能更低的新途径，降低活化能是其加快反应速率的核心原因（参考答案选 C）。","uncertain":false,"uncertainReason":"","tags":["催化剂","活化能"]},{"id":"qb_ch2_372","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c0","type":"single","difficulty":"basic","source":"大学《无机化学》复习题含答案 P23","stem":"反应速率常数 $k$ 是一个（ ）。","options":["A. 无量纲的参数","B. 量纲恒为 $\\mathrm{mol\\cdot L^{-1}\\cdot s^{-1}}$ 的参数","C. 量纲恒为 $\\mathrm{mol^2\\cdot L^{-2}\\cdot s^{-1}}$ 的参数","D. 量纲随反应级数而定的参数"],"answer":"D","explain":"对总级数为 $n$ 的反应，$k$ 的量纲为 $(\\text{浓度})^{1-n}\\cdot(\\text{时间})^{-1}$，因此 $k$ 的量纲不固定，取决于反应总级数。","uncertain":false,"uncertainReason":"","tags":["速率常数","反应级数"]},{"id":"qb_ch2_373","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c2","type":"single","difficulty":"basic","source":"大学《无机化学》复习题含答案 P23","stem":"$\\ce{A} \\rightleftharpoons \\ce{B} + \\ce{C}$ 是吸热的可逆基元反应，正反应的活化能为 $E_{\\text{正}}$，逆反应的活化能为 $E_{\\text{逆}}$，则（ ）。","options":["A. $E_{\\text{正}} < E_{\\text{逆}}$","B. $E_{\\text{正}} > E_{\\text{逆}}$","C. $E_{\\text{正}} = E_{\\text{逆}}$","D. 三种都可能"],"answer":"B","explain":"吸热反应 $\\Delta_{\\mathrm{r}} H_{\\mathrm{m}} = E_{\\text{正}} - E_{\\text{逆}} > 0$，因此必然有 $E_{\\text{正}} > E_{\\text{逆}}$。","uncertain":false,"uncertainReason":"","tags":["吸热反应","正逆活化能"]},{"id":"qb_ch2_374","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c3","type":"calc","difficulty":"basic","source":"大学《无机化学》复习题含答案 P23","stem":"催化剂能改变反应速率，但不能影响化学平衡，为什么？","options":[],"answer":"催化剂通过改变反应历程降低反应的活化能从而加快反应速率；但催化剂以同等幅度降低正、逆反应的活化能，使正、逆反应速率常数同倍数增大，且不能改变反应的始态和终态（$\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}$ 与 $K^{\\ominus}$ 不变），因此只能缩短达到平衡的时间，不能改变化学平衡状态。","explain":"化学平衡由热力学状态函数 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}$ 决定，催化剂只改变动力学途径而不改变始终态能量差。","uncertain":false,"uncertainReason":"","tags":["催化剂","化学平衡"]},{"id":"qb_ch2_449","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c2","type":"single","difficulty":"basic","source":"《无机化学》题库及答案 P50","stem":"下列关于化学反应速率的叙述中，正确的是（ ）。","options":["A. 在复合反应中，反应级数与反应分子数必定相等","B. 通常，反应活化能越小，反应速率常数越大，反应越快","C. 加入催化剂，使 $E_{\\mathrm{a},\\text{正}}$ 和 $E_{\\mathrm{a},\\text{逆}}$ 减小相同倍数","D. 反应温度升高，活化分子分数降低，反应加快"],"answer":"B","explain":"复合反应级数由实验确定，不一定等于计量数；催化剂使正逆活化能降低相同数值（而非相同倍数）；升温使活化分子分数增大；故仅 B 正确。","uncertain":false,"uncertainReason":"","tags":["活化能","反应速率常数"]},{"id":"qb_ch2_450","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c0","type":"single","difficulty":"basic","source":"《无机化学》题库及答案 P50","stem":"增大反应物浓度，使反应速率加快的原因是（ ）。","options":["A. 分子总数增大","B. 活化分子分数增大","C. 反应级数增大","D. 单位体积内活化分子总数增加"],"answer":"D","explain":"恒温下增大反应物浓度不改变活化分子百分数，但使单位体积内的分子总数和活化分子总数成比例增加，有效碰撞频率升高。","uncertain":false,"uncertainReason":"","tags":["碰撞理论","浓度效应"]},{"id":"qb_ch2_451","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c0","type":"fill","difficulty":"basic","source":"《无机化学》题库及答案 P49","stem":"对于 ______ 反应，某物质的反应级数一定等于该物质在反应方程式中的系数。通常，反应速率系数 $k$ 随温度升高而 ______，$k$ 与物质浓度 ______，$k$ 的单位取决于 ______。若某反应的速率系数单位是 $\\mathrm{s^{-1}}$，则该反应为 ______ 级反应。","options":[],"answer":"基元（元）；增大；无关；反应级数；一","explain":"质量作用定律直接适用于基元反应；速率系数 $k$ 取决于温度和催化剂而与浓度无关，一级反应 $k$ 的单位为时间倒数 $\\mathrm{s^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["基元反应","质量作用定律","反应级数"]},{"id":"qb_ch2_452","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c0","type":"fill","difficulty":"medium","source":"《无机化学》题库及答案 P49","stem":"反应 $\\ce{A(g)} + 2\\ce{B(g)} \\rightarrow \\ce{C(g)}$ 的速率方程为 $r = k c(\\ce{A}) c(\\ce{B})$。该反应为 ______ 级反应，$k$ 的单位是 ______（时间取 $\\mathrm{s}$）；当只将 $\\ce{B}$ 的浓度变为原来的 $2$ 倍时，反应速率将变为原来的 ______ 倍；当反应容器的体积变为原来的 $3$ 倍时，反应速率将变为原来的 ______ 倍。","options":[],"answer":"二；$\\mathrm{mol^{-1}\\cdot L\\cdot s^{-1}}$；$2$；$1/9$","explain":"总级数 $1+1=2$；二级反应 $k$ 单位为 $\\mathrm{mol^{-1}\\cdot L\\cdot s^{-1}}$；容器体积扩大至 $3$ 倍使 $\\ce{A}$、$\\ce{B}$ 浓度均降为 $1/3$，故速率变为 $(1/3)\\times(1/3) = 1/9$。","uncertain":false,"uncertainReason":"","tags":["二级反应","速率方程"]},{"id":"qb_ch2_453","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c1","type":"fill","difficulty":"medium","source":"《无机化学》题库及答案 P49","stem":"某一级反应的半衰期 $t_{1/2} = 2.50\\ \\mathrm{h}$（原题注：按答案 $k = 7.7\\times 10^{-5}\\ \\mathrm{s^{-1}}$ 反推 $t_{1/2} = 9000\\ \\mathrm{s} = 2.50\\ \\mathrm{h}$），则该反应的速率系数 $k =$ ______ $\\mathrm{s^{-1}}$；若此反应中物质 $\\ce{A}$ 的浓度降低至初始浓度的 $25\\%$，则所需时间为 ______ $\\mathrm{s}$。","options":[],"answer":"$7.7\\times 10^{-5}$；$1.80\\times 10^4$","explain":"一级反应 $k = \\frac{\\ln 2}{t_{1/2}} = \\frac{0.693}{2.50\\times 3600} = 7.7\\times 10^{-5}\\ \\mathrm{s^{-1}}$；浓度降至 $25\\% = (1/2)^2$ 需经历 $2$ 个半衰期，即 $t = 2 \\times 9000 = 1.80\\times 10^4\\ \\mathrm{s}$。","uncertain":false,"uncertainReason":"","tags":["一级反应","半衰期"]},{"id":"qb_ch2_454","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c3","type":"fill","difficulty":"basic","source":"《无机化学》题库及答案 P49","stem":"催化剂能加快反应速率的主要原因是 ______ 了反应活化能，使活化分子分数 ______。","options":[],"answer":"降低；增大","explain":"催化剂改变反应途径、降低活化能，从而显著提高活化分子百分数。","uncertain":false,"uncertainReason":"","tags":["催化剂","活化能"]},{"id":"qb_ch2_455","chapterId":"ch2","sectionId":"2.3","conceptId":"2.3_c2","type":"calc","difficulty":"hard","source":"《无机化学》题库及答案 P50","stem":"已知环丙烷异构化反应 $\\text{环丙烷} \\rightarrow \\ce{CH2=CHCH3}$ 的活化能 $E_{\\mathrm{a}} = 271\\ \\mathrm{kJ\\cdot mol^{-1}}$，指前因子 $A = 1.0\\times 10^{15}\\ \\mathrm{s^{-1}}$。该反应为几级反应？计算 $250\\ ^\\circ\\mathrm{C}$ 下的反应速率系数 $k_1$，再计算 $350\\ ^\\circ\\mathrm{C}$ 下的反应速率系数 $k_2$。","options":[],"answer":"反应级数为 $1$ 级；$k_1(250\\ ^\\circ\\mathrm{C}) = 8.6\\times 10^{-13}\\ \\mathrm{s^{-1}}$，$k_2(350\\ ^\\circ\\mathrm{C}) = 1.9\\times 10^{-8}\\ \\mathrm{s^{-1}}$。","explain":"由 $A$ 的单位 $\\mathrm{s^{-1}}$ 与 $k$ 相同知该反应为一级反应。由 $k = A\\exp\\left(-\\frac{E_{\\mathrm{a}}}{RT}\\right)$，$T_1 = 523.15\\ \\mathrm{K}$ 时 $k_1 = 1.0\\times 10^{15}\\exp\\left(-\\frac{271000}{8.314\\times 523.15}\\right) \\approx 8.6\\times 10^{-13}\\ \\mathrm{s^{-1}}$；$T_2 = 623.15\\ \\mathrm{K}$ 时 $k_2 \\approx 1.9\\times 10^{-8}\\ \\mathrm{s^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["阿伦尼乌斯方程","一级反应"]},{"id":"qb_ch2_456","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c0","type":"single","difficulty":"medium","source":"《无机化学》题库及答案 P70","stem":"在一定温度下，将 $1.0\\ \\mathrm{mol}\\ \\ce{N2O4(g)}$ 放入密闭容器中，当反应 $\\ce{N2O4(g)} \\rightleftharpoons 2\\ce{NO2(g)}$ 达到平衡时，容器内有 $0.8\\ \\mathrm{mol}\\ \\ce{NO2}$，气体总压为 $100\\ \\mathrm{kPa}$，则该反应的标准平衡常数 $K^{\\ominus}$ 为（ ）。","options":["A. $0.76$","B. $1.3$","C. $0.67$","D. $4.0$"],"answer":"A","explain":"平衡时 $n(\\ce{NO2}) = 0.8\\ \\mathrm{mol}$，$n(\\ce{N2O4}) = 1.0 - 0.4 = 0.6\\ \\mathrm{mol}$，$n_{\\text{总}} = 1.4\\ \\mathrm{mol}$；因为总压 $p = p^{\\ominus} = 100\\ \\mathrm{kPa}$，故 $K^{\\ominus} = \\frac{(0.8/1.4)^2}{0.6/1.4} = \\frac{0.64}{0.84} = 0.76$。","uncertain":false,"uncertainReason":"","tags":["标准平衡常数计算"]},{"id":"qb_ch2_457","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c0","type":"single","difficulty":"medium","source":"《无机化学》题库及答案 P70","stem":"在 $21.8\\ ^\\circ\\mathrm{C}$ 时，分解反应 $\\ce{NH4HS(s)} \\rightleftharpoons \\ce{NH3(g)} + \\ce{H2S(g)}$ 的标准平衡常数 $K^{\\ominus} = 0.070$，则平衡混合气体的总压约为（ ）。","options":["A. $7.0\\ \\mathrm{kPa}$","B. $26\\ \\mathrm{kPa}$","C. $53\\ \\mathrm{kPa}$","D. $0.26\\ \\mathrm{kPa}$"],"answer":"C","explain":"设平衡总压为 $p$，则 $p(\\ce{NH3}) = p(\\ce{H2S}) = \\frac{p}{2}$，$K^{\\ominus} = \\left(\\frac{p/2}{p^{\\ominus}}\\right)^2 = 0.070$，解得 $\\frac{p}{2} = \\sqrt{0.070}\\times 100 = 26.5\\ \\mathrm{kPa}$，故 $p \\approx 53\\ \\mathrm{kPa}$。","uncertain":false,"uncertainReason":"","tags":["多相平衡","分解总压"]},{"id":"qb_ch2_458","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c2","type":"single","difficulty":"basic","source":"《无机化学》题库及答案 P70","stem":"在某容器中，反应 $\\ce{Sn(s)} + 2\\ce{Cl2(g)} \\rightleftharpoons \\ce{SnCl4(g)}$ 的 $\\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus} < 0$。反应达到平衡后，为提高 $\\ce{SnCl4(g)}$ 的生成量，应采取的措施是（ ）。","options":["A. 升高温度","B. 压缩减小容器体积","C. 增加 $\\ce{Sn(s)}$ 的量","D. 恒容通入惰性气体氮气"],"answer":"B","explain":"该反应正向气体分子数减少（$2\\to 1$）且放热，压缩减小体积（增大压力）使平衡右移；升温左移；增加纯固体量或恒容充惰气不影响平衡。","uncertain":false,"uncertainReason":"","tags":["平衡移动","吕·查德里原理"]},{"id":"qb_ch2_459","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c0","type":"single","difficulty":"medium","source":"《无机化学》题库及答案 P71","stem":"某容器中初始加入等物质的量的 $\\ce{NO}$ 和 $\\ce{Cl2}$，在一定温度下发生反应 $\\ce{NO(g)} + \\frac{1}{2}\\ce{Cl2(g)} \\rightleftharpoons \\ce{NOCl(g)}$。达到平衡时，下列关于各物质分压的结论肯定错误的是（ ）。","options":["A. $p(\\ce{NO}) = p(\\ce{Cl2})$","B. $p(\\ce{NO}) = p(\\ce{NOCl})$","C. $p(\\ce{Cl2}) > p(\\ce{NO})$","D. $p(\\ce{NOCl}) = p(\\ce{Cl2})$"],"answer":"A","explain":"设初始物质的量均为 $n_0$、转化的 $\\ce{NO}$ 为 $x$ ($x>0$)，则平衡时 $n(\\ce{NO}) = n_0 - x$，$n(\\ce{Cl2}) = n_0 - 0.5x$，必有 $p(\\ce{Cl2}) > p(\\ce{NO})$，绝不可能 $p(\\ce{NO}) = p(\\ce{Cl2})$。","uncertain":false,"uncertainReason":"","tags":["平衡组成分析"]},{"id":"qb_ch2_460","chapterId":"ch2","sectionId":"2.2","conceptId":"2.2_c0","type":"calc","difficulty":"medium","source":"《无机化学》题库及答案 P71","stem":"$454\\ \\mathrm{K}$ 时，反应 $3\\ce{Al2Cl6(g)} \\rightleftharpoons 2\\ce{Al3Cl9(g)}$ 的 $K^{\\ominus} = 1.0\\times 10^{-4}$。在一密闭容器中充有 $\\ce{Al2Cl6}$ 和 $\\ce{Al3Cl9}$ 两种气体，$p(\\ce{Al2Cl6}) = 47.3\\ \\mathrm{kPa}$，$p(\\ce{Al3Cl9}) = 1.02\\ \\mathrm{kPa}$。计算反应商 $Q$，判断反应在 $454\\ \\mathrm{K}$ 下向何方向进行，以及 $p(\\ce{Al3Cl9})$ 是增大还是减小。","options":[],"answer":"$Q = 9.83\\times 10^{-4} > K^{\\ominus}$，反应向逆方向进行，$p(\\ce{Al3Cl9})$ 将减小。","explain":"$Q = \\frac{[p(\\ce{Al3Cl9})/p^{\\ominus}]^2}{[p(\\ce{Al2Cl6})/p^{\\ominus}]^3} = \\frac{(1.02/100)^2}{(47.3/100)^3} = \\frac{1.0404\\times 10^{-4}}{0.1058} = 9.83\\times 10^{-4} > K^{\\ominus} = 1.0\\times 10^{-4}$，故反应逆向自发进行，生成物分压 $p(\\ce{Al3Cl9})$ 减小。","uncertain":false,"uncertainReason":"","tags":["反应商判据","平衡方向"]},{"id":"qb_ch2_461","chapterId":"ch2","sectionId":"2.4","conceptId":"2.4_c0","type":"calc","difficulty":"hard","source":"《无机化学》题库及答案 P71","stem":"一氧化氮可以破坏臭氧层，反应为 $\\ce{NO(g)} + \\ce{O3(g)} \\rightleftharpoons \\ce{NO2(g)} + \\ce{O2(g)}$，其 $K^{\\ominus}(298.15\\ \\mathrm{K}) = 6.1\\times 10^{34}$。假定高层大气中 $\\ce{NO}$、$\\ce{O3}$ 和 $\\ce{O2}$ 的初始分压分别为 $5.0\\times 10^{-6}\\ \\mathrm{kPa}$、$2.5\\times 10^{-6}\\ \\mathrm{kPa}$ 和 $5.0\\ \\mathrm{kPa}$，计算 $298.15\\ \\mathrm{K}$ 下 $\\ce{O3}$ 的平衡分压和该反应的 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}(298.15\\ \\mathrm{K})$。","options":[],"answer":"$p_{\\text{平衡}}(\\ce{O3}) = 8.2\\times 10^{-35}\\ \\mathrm{kPa}$，$\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}(298.15\\ \\mathrm{K}) = -198.5\\ \\mathrm{kJ\\cdot mol^{-1}}$。","explain":"因 $K^{\\ominus}$ 极大，反应几乎完全向右，平衡时 $p(\\ce{NO}) \\approx (5.0-2.5)\\times 10^{-6} = 2.5\\times 10^{-6}\\ \\mathrm{kPa}$，$p(\\ce{NO2}) \\approx 2.5\\times 10^{-6}\\ \\mathrm{kPa}$，$p(\\ce{O2}) \\approx 5.0\\ \\mathrm{kPa}$，由 $K^{\\ominus} = \\frac{p(\\ce{NO2})p(\\ce{O2})}{p(\\ce{NO})p(\\ce{O3})}$ 得 $p(\\ce{O3}) = \\frac{5.0}{6.1\\times 10^{34}} = 8.2\\times 10^{-35}\\ \\mathrm{kPa}$；$\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus} = -RT\\ln K^{\\ominus} = -8.314\\times 298.15\\times \\ln(6.1\\times 10^{34}) = -198.5\\ \\mathrm{kJ\\cdot mol^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["臭氧层破坏","平衡常数与吉布斯函数"]},{"id":"qb_ch2_462","chapterId":"ch2","sectionId":"2.1","conceptId":"2.1_c2","type":"calc","difficulty":"hard","source":"《无机化学》题库及答案 P71","stem":"已知反应 $2\\ce{CuO(s)} \\rightleftharpoons \\ce{Cu2O(s)} + \\frac{1}{2}\\ce{O2(g)}$ 的 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}(300\\ \\mathrm{K}) = 112.7\\ \\mathrm{kJ\\cdot mol^{-1}}$，$\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}(400\\ \\mathrm{K}) = 101.6\\ \\mathrm{kJ\\cdot mol^{-1}}$。假定 $\\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus}$ 与 $\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus}$ 不随温度变化，计算 $\\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus}$ 和 $\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus}$；当 $p(\\ce{O2}) = 100\\ \\mathrm{kPa}$ 时，该反应能自发进行的最低温度是多少？","options":[],"answer":"$\\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus} = 146.0\\ \\mathrm{kJ\\cdot mol^{-1}}$，$\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus} = 111.0\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$，最低分解温度 $T = 1315\\ \\mathrm{K}$。","explain":"联立 $\\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus} - 300\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus} = 112.7$ 与 $\\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus} - 400\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus} = 101.6$，两式相减得 $100\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus} = 11.1\\ \\mathrm{kJ\\cdot mol^{-1}}$，即 $\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus} = 111.0\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$，代回得 $\\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus} = 146.0\\ \\mathrm{kJ\\cdot mol^{-1}}$；标态下最低温度 $T = \\frac{146.0\\times 10^3}{111.0} \\approx 1315\\ \\mathrm{K}$。","uncertain":false,"uncertainReason":"","tags":["吉布斯-亥姆霍兹方程","转变温度"]}]
+[
+  {
+    "id": "qb_ch2_014",
+    "chapterId": "ch2",
+    "sectionId": "2.4",
+    "conceptId": "2.4_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P4",
+    "stem": "人们十分重视高层大气中的臭氧，这是由于它具有（  ）",
+    "options": [
+      "A. 漂白作用",
+      "B. 毒性",
+      "C. 消毒作用",
+      "D. 吸收紫外线"
+    ],
+    "answer": "D",
+    "explain": "平流层臭氧层能够强烈吸收太阳短波紫外线，保护地球生物免受紫外辐射伤害。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "臭氧层",
+      "大气环境化学"
+    ]
+  },
+  {
+    "id": "qb_ch2_049",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c2",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "期末试题题库(130道) P11",
+    "stem": "在一个密闭容器中，反应 $a\\ce{A(g)} + b\\ce{B(g)} \\rightleftharpoons c\\ce{C(g)} + d\\ce{D(g)} + Q$ 已达到平衡，如果升高温度或降低压强，$\\ce{C(g)}$ 的物质的量都增大，试判断下列各组结论正确的是（  ）",
+    "options": [
+      "A. $a + b < c + d$，$Q < 0$",
+      "B. $a + b > c + d$，$Q < 0$",
+      "C. $a + b < c + d$，$Q > 0$",
+      "D. $a + b = c + d$，$Q > 0$"
+    ],
+    "answer": "A",
+    "explain": "升温平衡向吸热方向（正向）移动，说明正反应吸热即 $Q < 0$；降压平衡向气体分子数增多方向（正向）移动，说明 $a + b < c + d$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "平衡移动",
+      "吕·查德里原理"
+    ]
+  },
+  {
+    "id": "qb_ch2_050",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c3",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P12",
+    "stem": "催化剂通过改变反应历程来加速反应速率，这是由于（  ）",
+    "options": [
+      "A. 增大碰撞频率",
+      "B. 增大平衡常数值",
+      "C. 减小速率常数值",
+      "D. 降低反应活化能"
+    ],
+    "answer": "D",
+    "explain": "催化剂提供新的低活化能反应途径，增大活化分子百分数，从而显著提高反应速率。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "催化剂",
+      "活化能"
+    ]
+  },
+  {
+    "id": "qb_ch2_052",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P12",
+    "stem": "下列因素中与化学反应速率无关的是（  ）",
+    "options": [
+      "A. 催化剂",
+      "B. 浓度",
+      "C. 温度",
+      "D. 时间"
+    ],
+    "answer": "D",
+    "explain": "浓度、温度、催化剂均影响反应速率；时间本身不是影响反应速率的物理化学因素。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "反应速率",
+      "影响因素"
+    ]
+  },
+  {
+    "id": "qb_ch2_053",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P12",
+    "stem": "对于反应 $m\\ce{A} + n\\ce{B} \\longrightarrow p\\ce{C} + q\\ce{D}$，反应速率关系 $v_{\\mathrm{A}} : v_{\\mathrm{B}} : v_{\\mathrm{C}} : v_{\\mathrm{D}} = 1 : 3 : 2 : 1$，则 $m : n : p : q =$（  ）",
+    "options": [
+      "A. $1 : \\frac{1}{3} : \\frac{1}{2} : 1$",
+      "B. $1 : 3 : 2 : 1$",
+      "C. $3 : 1 : 2 : 3$",
+      "D. $6 : 2 : 3 : 6$"
+    ],
+    "answer": "B",
+    "explain": "同一反应中各物种的速率之比等于其化学计量数之比，故 $m : n : p : q = 1 : 3 : 2 : 1$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "反应速率",
+      "化学计量数"
+    ]
+  },
+  {
+    "id": "qb_ch2_058",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P13",
+    "stem": "以下平衡不属于化学平衡的是（  ）",
+    "options": [
+      "A. 酸碱电离平衡",
+      "B. 沉淀溶解平衡和配位平衡",
+      "C. 常温下水的蒸发与凝结平衡",
+      "D. $\\ce{N2 + 3H2 <=> 2NH3}$"
+    ],
+    "answer": "C",
+    "explain": "水的蒸发与凝结属于物理相变平衡，不涉及化学键断裂与新物质生成，不属于化学平衡。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "化学平衡",
+      "相平衡"
+    ]
+  },
+  {
+    "id": "qb_ch2_064",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c2",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P15",
+    "stem": "不能使化学平衡发生移动的是（  ）",
+    "options": [
+      "A. 浓度",
+      "B. 压力",
+      "C. 温度",
+      "D. 催化剂"
+    ],
+    "answer": "D",
+    "explain": "催化剂同等程度改变正、逆反应速率，不改变化学平衡状态，不能使平衡移动。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "平衡移动",
+      "催化剂"
+    ]
+  },
+  {
+    "id": "qb_ch2_080",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P19",
+    "stem": "关于化学反应速率的说法正确的是（  ）",
+    "options": [
+      "A. 化学反应速率可表示可逆反应进行的程度",
+      "B. 化学反应速率是指一定时间内，任何一种反应物浓度的减少或任何一种生成物浓度的增加",
+      "C. 对于任何化学反应来说，反应速率越快，反应现象就越明显",
+      "D. 根据反应速率的大小可知化学反应进行的相对快慢"
+    ],
+    "answer": "D",
+    "explain": "反应速率衡量反应进行的快慢，不表示限度；浓度变化应除以时间间隔与化学计量数，且高速反应未必有明显宏观现象。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "反应速率",
+      "基本概念"
+    ]
+  },
+  {
+    "id": "qb_ch2_097",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c0",
+    "type": "multi",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P24",
+    "stem": "影响化学反应速率的因素是（  ）",
+    "options": [
+      "A. 浓度",
+      "B. 温度",
+      "C. 压强（有气体参与的反应）",
+      "D. 催化剂"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explain": "浓度、温度、压强（对气体反应相当于改变浓度）和催化剂均能改变化学反应速率。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "反应速率",
+      "影响因素"
+    ]
+  },
+  {
+    "id": "qb_ch2_102",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c3",
+    "type": "multi",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P25",
+    "stem": "催化剂加速反应速率是由于（  ）",
+    "options": [
+      "A. 增大碰撞频率",
+      "B. 改变反应历程",
+      "C. 减小速率常数值",
+      "D. 降低反应活化能"
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "explain": "催化剂通过改变反应历程、降低反应活化能来增大速率常数，从而加快反应。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "催化剂",
+      "活化能"
+    ]
+  },
+  {
+    "id": "qb_ch2_130",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c0",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P4",
+    "stem": "在氨合成的催化反应中，某温度下该反应的反应速率测量结果为 $\\frac{\\Delta c(\\ce{NH3})}{\\Delta t} = 2.0\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}\\cdot s^{-1}}$：如果以 $-\\frac{\\Delta c(\\ce{N2})}{\\Delta t}$ 表示反应速率，其值为 ____ $\\mathrm{mol\\cdot L^{-1}\\cdot s^{-1}}$；若以 $-\\frac{\\Delta c(\\ce{H2})}{\\Delta t}$ 表示，则为 ____ $\\mathrm{mol\\cdot L^{-1}\\cdot s^{-1}}$。",
+    "options": [],
+    "answer": "$1.0\\times 10^{-4}$；$3.0\\times 10^{-4}$",
+    "explain": "合成氨反应 $\\ce{N2 + 3H2 <=> 2NH3}$ 中，各物质反应速率之比等于化学计量数之比：$-\\frac{\\Delta c(\\ce{N2})}{\\Delta t} = \\frac{1}{2}\\frac{\\Delta c(\\ce{NH3})}{\\Delta t} = 1.0\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}\\cdot s^{-1}}$；$-\\frac{\\Delta c(\\ce{H2})}{\\Delta t} = \\frac{3}{2}\\frac{\\Delta c(\\ce{NH3})}{\\Delta t} = 3.0\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}\\cdot s^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "反应速率",
+      "化学计量数"
+    ]
+  },
+  {
+    "id": "qb_ch2_131",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c0",
+    "type": "fill",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P4",
+    "stem": "反应 $\\ce{2NO(g) + Cl2(g) -> 2NOCl(l)}$ 在 $-10\\ ^\\circ\\mathrm{C}$ 下的反应速率实验数据为：实验1：$c(\\ce{NO}) = 0.10$，$c(\\ce{Cl2}) = 0.10$，$r = 0.18$；实验2：$c(\\ce{NO}) = 0.10$，$c(\\ce{Cl2}) = 0.20$，$r = 0.36$；实验3：$c(\\ce{NO}) = 0.20$，$c(\\ce{Cl2}) = 0.20$，$r = 1.45$（浓度单位 $\\mathrm{mol\\cdot L^{-1}}$，速率单位 $\\mathrm{mol\\cdot L^{-1}\\cdot min^{-1}}$）。推断 $\\ce{NO}$ 的反应级数为 ____，$\\ce{Cl2}$ 的反应级数为 ____，$-10\\ ^\\circ\\mathrm{C}$ 下该反应的速率系数 $k =$ ____。",
+    "options": [],
+    "answer": "$2$；$1$；$180\\ \\mathrm{L^2\\cdot mol^{-2}\\cdot min^{-1}}$",
+    "explain": "由实验 1、2 知 $c(\\ce{Cl2})$ 加倍速率加倍，为 $1$ 级；由实验 2、3 知 $c(\\ce{NO})$ 加倍速率增为 $4$ 倍，为 $2$ 级；代入实验 1 得 $k = 0.18/(0.10^2\\times 0.10) = 180\\ \\mathrm{L^2\\cdot mol^{-2}\\cdot min^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "初始速率法",
+      "反应级数",
+      "速率系数"
+    ]
+  },
+  {
+    "id": "qb_ch2_132",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c0",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P5",
+    "stem": "对于 ____ 反应，某物种的反应级数一定等于该物种在反应方程式中的系数。通常，反应速率系数随温度升高而 ____，$k$ 与物种浓度 ____，$k$ 的单位取决于 ____。若某反应的速率系数的单位是 $\\mathrm{s^{-1}}$，则该反应为 ____ 级反应。",
+    "options": [],
+    "answer": "元；增大；无关；反应级数；$1$",
+    "explain": "质量作用定律仅适用于基元（元）反应；速率系数 $k$ 仅与反应本性、温度、催化剂有关，与浓度无关；一级反应 $k$ 的量纲为时间倒数。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "基元反应",
+      "质量作用定律",
+      "速率系数"
+    ]
+  },
+  {
+    "id": "qb_ch2_133",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c0",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P5",
+    "stem": "反应 $\\ce{A(g) + 2B(g) -> C(g)}$ 的速率方程为 $r = k c(\\ce{A})\\cdot c(\\ce{B})$。该反应为 ____ 级反应，$k$ 的单位是 ____。当只有 $\\ce{B}$ 的浓度增加 $2$ 倍时，反应速率将增大 ____ 倍；当反应容器的体积增大到原来的 $3$ 倍时，反应速率将 ____ 倍。",
+    "options": [],
+    "answer": "$2$；$\\mathrm{mol^{-1}\\cdot L\\cdot s^{-1}}$；$3$；降低 $9$",
+    "explain": "总级数 $= 1+1 = 2$；$\\ce{B}$ 浓度“增加 2 倍”即变为原来的 $3$ 倍，速率变为原来的 $3$ 倍；体积增大至 $3$ 倍时 $\\ce{A}$、$\\ce{B}$ 浓度均降为 $1/3$，速率降为原来的 $1/9$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "反应级数",
+      "速率方程"
+    ]
+  },
+  {
+    "id": "qb_ch2_134",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c1",
+    "type": "fill",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P5",
+    "stem": "某一级反应的半衰期 $t_{1/2} = 2.50\\ \\mathrm{h}$，则该反应的速率系数 $k =$ ____ $\\mathrm{s^{-1}}$；若此反应中物种 $\\ce{A}$ 的浓度降低至初始浓度的 $25\\%$，则所需时间为 ____。",
+    "options": [],
+    "answer": "$7.7\\times 10^{-5}$；$1.8\\times 10^{4}\\ \\mathrm{s}$",
+    "explain": "$k = \\ln 2 / t_{1/2} = 0.693 / (2.50\\times 3600) = 7.7\\times 10^{-5}\\ \\mathrm{s^{-1}}$；浓度降至 $25\\%$ 需经历 $2$ 个半衰期，即 $5.00\\ \\mathrm{h} = 1.8\\times 10^4\\ \\mathrm{s}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "一级反应",
+      "半衰期"
+    ]
+  },
+  {
+    "id": "qb_ch2_135",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c3",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P5",
+    "stem": "催化剂能加快反应速率的主要原因是 ____ 反应活化能，使活化分子分数 ____。",
+    "options": [],
+    "answer": "降低了；增大",
+    "explain": "催化剂改变反应历程，降低反应活化能 $E_{\\mathrm{a}}$，从而显著提高活化分子百分数。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "催化剂",
+      "活化能"
+    ]
+  },
+  {
+    "id": "qb_ch2_136",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c0",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P5",
+    "stem": "如果某反应的速率方程为 $r = k c(\\ce{A})[c(\\ce{B})]^{3/2}$，则该反应一定 ____ 元反应。在复合反应中，中间产物的能量比相关元反应中活化络合物的能量 ____。",
+    "options": [],
+    "answer": "不是；低",
+    "explain": "基元反应的反应级数必为正整数，出现分数级数 $3/2$ 必为复合反应；中间产物位于势能面极小值，其能量低于过渡态（活化络合物）的势垒峰值。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "复合反应",
+      "活化络合物"
+    ]
+  },
+  {
+    "id": "qb_ch2_137",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P5",
+    "stem": "某反应的速率方程为 $r = k[c(\\ce{A})]^x[c(\\ce{B})]^y$。当仅 $c(\\ce{A})$ 减少 $50\\%$ 时，$r$ 降低至原来的 $1/4$；当仅 $c(\\ce{B})$ 增大到 $2$ 倍时，$r$ 增加到 $1.41$ 倍；则 $x, y$ 分别为（  ）",
+    "options": [
+      "A. $x = 0.5, y = 1$",
+      "B. $x = 2, y = 0.7$",
+      "C. $x = 2, y = 0.5$",
+      "D. $x = 2, y = 1.41$"
+    ],
+    "answer": "C",
+    "explain": "$(1/2)^x = 1/4 \\Rightarrow x = 2$；$2^y = 1.41 \\approx \\sqrt{2} \\Rightarrow y = 0.5$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "速率方程",
+      "反应级数"
+    ]
+  },
+  {
+    "id": "qb_ch2_138",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c2",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P5",
+    "stem": "下列叙述中正确的是（  ）",
+    "options": [
+      "A. 在复合反应中，反应级数与反应分子数必定相等",
+      "B. 通常，反应活化能越小，反应速率系数越大，反应越快",
+      "C. 加入催化剂，使 $E_{\\mathrm{a(正)}}$ 和 $E_{\\mathrm{a(逆)}}$ 减小相同倍数",
+      "D. 反应温度升高，活化分子分数降低，反应加快"
+    ],
+    "answer": "B",
+    "explain": "复合反应中级数与计量数一般不等；催化剂使正、逆活化能降低相同数值（非相同倍数）；升温使活化分子分数增大；仅 B 正确。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "活化能",
+      "催化剂",
+      "温度效应"
+    ]
+  },
+  {
+    "id": "qb_ch2_139",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P5",
+    "stem": "增大反应物浓度，使反应加快的原因是（  ）",
+    "options": [
+      "A. 分子总数增大",
+      "B. 活化分子分数增大",
+      "C. 反应级数增大",
+      "D. 单位体积内活化分子总数增加"
+    ],
+    "answer": "D",
+    "explain": "恒温下增大浓度不改变活化分子百分数，但使单位体积内分子总数及活化分子总数成比例增加，有效碰撞频率增大。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "碰撞理论",
+      "浓度效应"
+    ]
+  },
+  {
+    "id": "qb_ch2_140",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c2",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P5",
+    "stem": "升高同样温度，一般化学反应速率增大倍数较多的是（  ）",
+    "options": [
+      "A. 吸热反应",
+      "B. 放热反应",
+      "C. $E_{\\mathrm{a}}$ 较大的反应",
+      "D. $E_{\\mathrm{a}}$ 较小的反应"
+    ],
+    "answer": "C",
+    "explain": "由阿伦尼乌斯公式 $\\ln(k_2/k_1) = \\frac{E_{\\mathrm{a}}}{R}(\\frac{1}{T_1} - \\frac{1}{T_2})$，温度变化相同时，活化能 $E_{\\mathrm{a}}$ 越大的反应 $k_2/k_1$ 越大。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "阿伦尼乌斯公式",
+      "活化能"
+    ]
+  },
+  {
+    "id": "qb_ch2_141",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c2",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P6",
+    "stem": "生物化学家常定义 $Q_{10} = k(37\\ ^\\circ\\mathrm{C}) / k(27\\ ^\\circ\\mathrm{C})$；当 $Q_{10} = 2.5$ 时，相应反应的活化能 $E_{\\mathrm{a}} =$（  ）",
+    "options": [
+      "A. $71\\ \\mathrm{kJ\\cdot mol^{-1}}$",
+      "B. $31\\ \\mathrm{kJ\\cdot mol^{-1}}$",
+      "C. $8.5\\ \\mathrm{kJ\\cdot mol^{-1}}$",
+      "D. $85\\ \\mathrm{kJ\\cdot mol^{-1}}$"
+    ],
+    "answer": "A",
+    "explain": "由 $E_{\\mathrm{a}} = R\\ln(2.5) / (\\frac{1}{300.15} - \\frac{1}{310.15}) \\approx 7.09\\times 10^4\\ \\mathrm{J\\cdot mol^{-1}} \\approx 71\\ \\mathrm{kJ\\cdot mol^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "阿伦尼乌斯公式",
+      "活化能计算"
+    ]
+  },
+  {
+    "id": "qb_ch2_142",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c2",
+    "type": "calc",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P6",
+    "stem": "已知环丙烷异构化反应 $\\text{环丙烷} \\longrightarrow \\ce{CH2=CHCH3}$ 的活化能 $E_{\\mathrm{a}} = 271\\ \\mathrm{kJ\\cdot mol^{-1}}$，指前因子 $k_0 = 1.0\\times 10^{15}\\ \\mathrm{s^{-1}}$。该反应为几级反应？计算 $250\\ ^\\circ\\mathrm{C}$ 下反应速率系数 $k_1$，再根据 $k_1$ 计算 $350\\ ^\\circ\\mathrm{C}$ 下的反应速率系数 $k_2$。",
+    "options": [],
+    "answer": "反应级数为 $1$；$k_1 = 8.6\\times 10^{-13}\\ \\mathrm{s^{-1}}$；$k_2 = 1.9\\times 10^{-8}\\ \\mathrm{s^{-1}}$",
+    "explain": "由 $k_0$ 单位 $\\mathrm{s^{-1}}$ 判断为一级反应；代 $k_1 = k_0\\exp[-E_{\\mathrm{a}}/(RT_1)]$（$T_1 = 523.15\\ \\mathrm{K}$）得 $8.6\\times 10^{-13}\\ \\mathrm{s^{-1}}$；再由 $\\ln(k_2/k_1) = \\frac{E_{\\mathrm{a}}}{R}(\\frac{1}{T_1} - \\frac{1}{T_2})$（$T_2 = 623.15\\ \\mathrm{K}$）得 $k_2 = 1.9\\times 10^{-8}\\ \\mathrm{s^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "阿伦尼乌斯公式",
+      "一级反应"
+    ]
+  },
+  {
+    "id": "qb_ch2_143",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c2",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P6",
+    "stem": "可逆反应 $\\ce{Cl2(g) + 3F2(g) <=> 2ClF3(g)}$ 的 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}(298\\ \\mathrm{K}) = -326.4\\ \\mathrm{kJ\\cdot mol^{-1}}$，为提高 $\\ce{F2(g)}$ 的转化率，应采用 ____ 压 ____ 温的反应条件；当定温定容、系统组成一定时，加入 $\\ce{He(g)}$，$\\alpha(\\ce{F2})$ 将 ____。",
+    "options": [],
+    "answer": "高；低；不变",
+    "explain": "该反应为放热且气体分子数减少的反应，高压、低温利于平衡正向移动；定温定容通入惰性气体不改变各组分分压，转化率不变。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "平衡移动",
+      "吕·查德里原理"
+    ]
+  },
+  {
+    "id": "qb_ch2_144",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c2",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P6",
+    "stem": "已知反应 $\\ce{CO(g) + 2H2(g) <=> CH3OH(g)}$ 的 $K^{\\ominus}(523\\ \\mathrm{K}) = 2.33\\times 10^{-3}$，$K^{\\ominus}(548\\ \\mathrm{K}) = 5.42\\times 10^{-4}$，则该反应是 ____ 热反应。当平衡后将系统容积压缩增大压力时，平衡向 ____ 反应方向移动；加入催化剂后平衡将 ____。",
+    "options": [],
+    "answer": "放；正；不移动",
+    "explain": "温度升高 $K^{\\ominus}$ 减小，说明正反应放热；压缩体积增压使平衡向气体分子数减少（正向）移动；催化剂不使平衡移动。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "标准平衡常数",
+      "平衡移动"
+    ]
+  },
+  {
+    "id": "qb_ch2_145",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c2",
+    "type": "fill",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P6",
+    "stem": "对于吸热可逆反应来说，温度升高时，其反应速率系数 $k_{\\text{正}}$ 将 ____，$k_{\\text{逆}}$ 将 ____，标准平衡常数 $K^{\\ominus}$ 将 ____，该反应的 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}$ 将 ____。",
+    "options": [],
+    "answer": "增大；增大；增大；变小",
+    "explain": "升温使正、逆速率系数均增大；吸热反应升温 $K^{\\ominus}$ 增大，由 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} = -RT\\ln K^{\\ominus}$ 知其值变小（更负）。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "温度对平衡的影响",
+      "吉布斯函数"
+    ]
+  },
+  {
+    "id": "qb_ch2_146",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c2",
+    "type": "fill",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P6",
+    "stem": "在密闭容器中加热分解足量的 $\\ce{NaHCO3(s)}$，使其在较高温度下分解为 $\\ce{Na2CO3(s)}$、$\\ce{H2O(g)}$ 和 $\\ce{CO2(g)}$。当反应达到平衡后，系统中共有 ____ 个相；若将系统中的 $\\ce{Na2CO3(s)}$ 除去一部分，但仍保持分解平衡时的温度和压力，平衡将 ____；若将系统中的 $\\ce{NaHCO3(s)}$ 全部除去，其他条件不变时，系统处于 ____ 状态。",
+    "options": [],
+    "answer": "$3$；不移动；非平衡",
+    "explain": "两纯固相与一混合气相共 $3$ 相；纯固体不影响平衡商，故除去部分 $\\ce{Na2CO3(s)}$ 平衡不移动；但若完全除去某一平衡物种，系统不再维持原分解平衡。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "多相化学平衡",
+      "平衡移动"
+    ]
+  },
+  {
+    "id": "qb_ch2_147",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "conceptId": "2.1_c0",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P6",
+    "stem": "反应 $\\ce{N2(g) + O2(g) -> 2NO(g)}$ 是一个熵 ____ 的反应，在 $298\\ \\mathrm{K}$ 下，$\\ce{N2(g)}$、$\\ce{O2(g)}$、$\\ce{NO(g)}$ 三者的标准摩尔熵 $S_{\\mathrm{m}}^{\\ominus}$ 由小到大的顺序为 ____。",
+    "options": [],
+    "answer": "增加；$\\ce{N2} < \\ce{O2} < \\ce{NO}$",
+    "explain": "异核双原子分子 $\\ce{NO}$ 对称性低于同核双原子分子，且相对分子质量 $\\ce{N2}(28) < \\ce{NO}(30) < \\ce{O2}(32)$，综合对称性与电子简并度得 $S_{\\mathrm{m}}^{\\ominus}(\\ce{N2}) < S_{\\mathrm{m}}^{\\ominus}(\\ce{O2}) < S_{\\mathrm{m}}^{\\ominus}(\\ce{NO})$，故反应熵增。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "标准摩尔熵",
+      "熵变"
+    ]
+  },
+  {
+    "id": "qb_ch2_148",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "conceptId": "2.1_c2",
+    "type": "fill",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P7",
+    "stem": "在相同温度下，如果反应 A 的 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m},1}^{\\ominus} < 0$，反应 B 的 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m},2}^{\\ominus} < 0$，并且 $|\\Delta_{\\mathrm{r}}G_{\\mathrm{m},1}^{\\ominus}| = 0.5|\\Delta_{\\mathrm{r}}G_{\\mathrm{m},2}^{\\ominus}|$，则 $K_1^{\\ominus}$ 和 $K_2^{\\ominus}$ 的关系为 ____。",
+    "options": [],
+    "answer": "$K_1^{\\ominus} = (K_2^{\\ominus})^{1/2}$",
+    "explain": "由 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} = -RT\\ln K^{\\ominus}$，当 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m},1}^{\\ominus} = 0.5\\Delta_{\\mathrm{r}}G_{\\mathrm{m},2}^{\\ominus}$ 时，$\\ln K_1^{\\ominus} = 0.5\\ln K_2^{\\ominus}$，即 $K_1^{\\ominus} = (K_2^{\\ominus})^{1/2}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "吉布斯函数",
+      "标准平衡常数"
+    ]
+  },
+  {
+    "id": "qb_ch2_149",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c1",
+    "type": "fill",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P7",
+    "stem": "已知在一定温度下下列反应及其标准平衡常数：\n① $\\ce{4HCl(g) + O2(g) <=> 2Cl2(g) + 2H2O(g)}$，$K_1^{\\ominus}$\n② $\\ce{2HCl(g) + \\frac{1}{2}O2(g) <=> Cl2(g) + H2O(g)}$，$K_2^{\\ominus}$\n③ $\\ce{\\frac{1}{2}Cl2(g) + \\frac{1}{2}H2O(g) <=> HCl(g) + \\frac{1}{4}O2(g)}$，$K_3^{\\ominus}$\n则 $K_1^{\\ominus}$、$K_2^{\\ominus}$、$K_3^{\\ominus}$ 之间的关系是 ____。如果在某密闭容器中加入 $8.0\\ \\mathrm{mol}\\ \\ce{HCl(g)}$ 和 $2.0\\ \\mathrm{mol}\\ \\ce{O2(g)}$，分别按上述三个反应方程式计算平衡组成，最终计算结果将 ____。若在相同温度下，同一容器中由 $4.0\\ \\mathrm{mol}\\ \\ce{HCl(g)}$、$1.0\\ \\mathrm{mol}\\ \\ce{O2(g)}$、$2.0\\ \\mathrm{mol}\\ \\ce{Cl2(g)}$ 和 $2.0\\ \\mathrm{mol}\\ \\ce{H2O(g)}$ 混合，平衡组成与前一种情况相比将 ____。",
+    "options": [],
+    "answer": "$K_1^{\\ominus} = (K_2^{\\ominus})^2 = (K_3^{\\ominus})^{-4}$；完全相同；不改变",
+    "explain": "反应① $= 2\\times$② $= -4\\times$③，故 $K_1^{\\ominus} = (K_2^{\\ominus})^2 = (K_3^{\\ominus})^{-4}$；化学平衡与方程式写法及始态方向无关（等效平衡）。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "多重平衡规则",
+      "等效平衡"
+    ]
+  },
+  {
+    "id": "qb_ch2_150",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "conceptId": "2.1_c2",
+    "type": "fill",
+    "difficulty": "hard",
+    "source": "无机化学试题库(24页) P7",
+    "stem": "已知 $298\\ \\mathrm{K}$ 下，$\\Delta_{\\mathrm{f}}G_{\\mathrm{m}}^{\\ominus}(\\ce{I2}, \\mathrm{g}) = 19.327\\ \\mathrm{kJ\\cdot mol^{-1}}$，$\\Delta_{\\mathrm{f}}G_{\\mathrm{m}}^{\\ominus}(\\ce{H2O}, \\mathrm{l}) = -237.129\\ \\mathrm{kJ\\cdot mol^{-1}}$，$\\Delta_{\\mathrm{f}}G_{\\mathrm{m}}^{\\ominus}(\\ce{H2O}, \\mathrm{g}) = -228.572\\ \\mathrm{kJ\\cdot mol^{-1}}$。推算 $298\\ \\mathrm{K}$ 下碘的饱和蒸气压为 ____ $\\mathrm{kPa}$，水的饱和蒸气压为 ____ $\\mathrm{kPa}$。确定碘升华时，$\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ ____ $0$，$\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus}$ ____ $0$。",
+    "options": [],
+    "answer": "$4.09\\times 10^{-2}$；$3.16$；$>$；$>$",
+    "explain": "由相变 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} = -RT\\ln(p/p^{\\ominus})$，$\\ce{I2}$ 升华 $\\Delta G^{\\ominus} = 19.327\\ \\mathrm{kJ\\cdot mol^{-1}}$ 得 $p = 4.09\\times 10^{-2}\\ \\mathrm{kPa}$；$\\ce{H2O}$ 气化 $\\Delta G^{\\ominus} = 8.557\\ \\mathrm{kJ\\cdot mol^{-1}}$ 得 $p = 3.16\\ \\mathrm{kPa}$；升华吸热且熵增。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "吉布斯函数",
+      "饱和蒸气压"
+    ]
+  },
+  {
+    "id": "qb_ch2_151",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c0",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P7",
+    "stem": "在一定温度下，将 $1.0\\ \\mathrm{mol}\\ \\ce{N2O4(g)}$ 放入一密闭容器中，当反应 $\\ce{N2O4(g) <=> 2NO2(g)}$ 达到平衡时，容器内有 $0.8\\ \\mathrm{mol}\\ \\ce{NO2}$，气体总压为 $100.0\\ \\mathrm{kPa}$，则该反应的 $K^{\\ominus}$ 为（  ）",
+    "options": [
+      "A. $0.76$",
+      "B. $1.3$",
+      "C. $0.67$",
+      "D. $4.0$"
+    ],
+    "answer": "A",
+    "explain": "平衡时 $n(\\ce{NO2}) = 0.8\\ \\mathrm{mol}$，$n(\\ce{N2O4}) = 0.6\\ \\mathrm{mol}$，$n_{\\text{总}} = 1.4\\ \\mathrm{mol}$；总压等于 $p^{\\ominus}$，故 $K^{\\ominus} = (0.8/1.4)^2 / (0.6/1.4) = 0.64/(0.6\\times 1.4) = 0.76$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "标准平衡常数",
+      "平衡计算"
+    ]
+  },
+  {
+    "id": "qb_ch2_152",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P7",
+    "stem": "已知下列反应及其标准平衡常数：\n① $\\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$，$K_1^{\\ominus}$\n② $\\ce{CO(g) + H2O(g) <=> CO2(g) + H2(g)}$，$K_2^{\\ominus}$\n③ $\\ce{C(s) + 2H2O(g) <=> CO2(g) + 2H2(g)}$，$K_3^{\\ominus}$\n④ $\\ce{C(s) + CO2(g) <=> 2CO(g)}$，$K_4^{\\ominus}$\n试确定下列关系式中错误的是（  ）",
+    "options": [
+      "A. $K_3^{\\ominus} = K_1^{\\ominus}K_2^{\\ominus}$",
+      "B. $K_4^{\\ominus} = K_1^{\\ominus}/K_2^{\\ominus}$",
+      "C. $K_1^{\\ominus} = K_3^{\\ominus}/K_2^{\\ominus}$",
+      "D. $K_2^{\\ominus} = K_3^{\\ominus}/K_4^{\\ominus}$"
+    ],
+    "answer": "D",
+    "explain": "③ $=$ ① $+$ ② $\\Rightarrow K_3^{\\ominus} = K_1^{\\ominus}K_2^{\\ominus}$；④ $=$ ① $-$ ② $\\Rightarrow K_4^{\\ominus} = K_1^{\\ominus}/K_2^{\\ominus}$；故 $K_3^{\\ominus}/K_4^{\\ominus} = (K_2^{\\ominus})^2 \\neq K_2^{\\ominus}$，D 错误。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "多重平衡规则"
+    ]
+  },
+  {
+    "id": "qb_ch2_153",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c0",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P7",
+    "stem": "在 $21.8\\ ^\\circ\\mathrm{C}$ 时，反应 $\\ce{NH4HS(s) <=> NH3(g) + H2S(g)}$ 的标准平衡常数 $K^{\\ominus} = 0.070$，平衡混合气体的总压是（  ）",
+    "options": [
+      "A. $7.0\\ \\mathrm{kPa}$",
+      "B. $26\\ \\mathrm{kPa}$",
+      "C. $53\\ \\mathrm{kPa}$",
+      "D. $0.26\\ \\mathrm{kPa}$"
+    ],
+    "answer": "C",
+    "explain": "设平衡时 $p(\\ce{NH3}) = p(\\ce{H2S}) = p_1$，则 $(p_1/p^{\\ominus})^2 = 0.070 \\Rightarrow p_1 = \\sqrt{0.070}\\times 100 = 26.5\\ \\mathrm{kPa}$，总压 $p = 2p_1 \\approx 53\\ \\mathrm{kPa}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "标准平衡常数",
+      "分解压"
+    ]
+  },
+  {
+    "id": "qb_ch2_154",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c2",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P8",
+    "stem": "在某容器中，反应 $\\ce{Sn(s) + 2Cl2(g) <=> SnCl4(g)}$ 的 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} < 0$，反应达到平衡后，为提高 $\\ce{SnCl4(g)}$ 的生成量，应采取下列措施中的（  ）",
+    "options": [
+      "A. 升高温度",
+      "B. 压缩减小体积",
+      "C. 增加 $\\ce{Sn(s)}$ 的量",
+      "D. 通入氮气"
+    ],
+    "answer": "B",
+    "explain": "该反应气体分子数减少（$\\Delta n_{\\mathrm{g}} = -1$），压缩减小体积（增大压力）可使平衡正向移动，提高 $\\ce{SnCl4(g)}$ 产率。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "平衡移动",
+      "压力效应"
+    ]
+  },
+  {
+    "id": "qb_ch2_155",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "《无机化学》题库及答案 P70",
+    "stem": "反应 $\\ce{MnO2(s) + 4H+(aq) + 2Cl-(aq) <=> Mn^{2+}(aq) + Cl2(g) + 2H2O(l)}$ 的标准平衡常数表达式为（ ）。",
+    "options": [
+      "A. $K^{\\ominus} = \\frac{c(\\ce{Mn^{2+}})p(\\ce{Cl2})}{c^4(\\ce{H+})c^2(\\ce{Cl-})}$（未除以标准态）",
+      "B. $K^{\\ominus} = \\frac{[c(\\ce{Mn^{2+}})/c^{\\ominus}][p(\\ce{Cl2})/p^{\\ominus}]}{[c(\\ce{H+})/c^{\\ominus}]^4[c(\\ce{Cl-})/c^{\\ominus}]^2}$",
+      "C. $K^{\\ominus} = \\frac{c(\\ce{Mn^{2+}})p(\\ce{Cl2})}{c(\\ce{MnO2})c^4(\\ce{H+})c^2(\\ce{Cl-})}$",
+      "D. $K^{\\ominus} = \\frac{[c(\\ce{Mn^{2+}})/c^{\\ominus}][p(\\ce{Cl2})/p^{\\ominus}][c(\\ce{H2O})/c^{\\ominus}]^2}{[c(\\ce{H+})/c^{\\ominus}]^4[c(\\ce{Cl-})/c^{\\ominus}]^2}$"
+    ],
+    "answer": "B",
+    "explain": "标准平衡常数是无量纲量，纯固体 $\\ce{MnO2(s)}$ 和纯溶剂 $\\ce{H2O(l)}$ 不写入表达式，气体用 $p/p^{\\ominus}$、溶质离子用 $c/c^{\\ominus}$ 表示。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "标准平衡常数表达式"
+    ]
+  },
+  {
+    "id": "qb_ch2_156",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c2",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P8",
+    "stem": "某可逆反应的 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} < 0$，当温度升高时，下列叙述中正确的是（  ）",
+    "options": [
+      "A. 正反应速率系数增大，逆反应速率系数减小，$K^{\\ominus}$ 增大",
+      "B. 逆反应速率系数增大，正反应速率系数减小，$K^{\\ominus}$ 减小",
+      "C. 正反应速率系数减小，逆反应速率系数增大，$K^{\\ominus}$ 增大",
+      "D. 正反应速率系数增大的倍数比逆反应速率系数增大的倍数小"
+    ],
+    "answer": "D",
+    "explain": "升温时正、逆速率系数均增大；放热反应 $E_{\\mathrm{a(正)}} < E_{\\mathrm{a(逆)}}$，故升温使 $k_{\\text{逆}}$ 增幅大于 $k_{\\text{正}}$，$K^{\\ominus} = k_{\\text{正}}/k_{\\text{逆}}$ 减小。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "平衡移动",
+      "活化能",
+      "速率常数"
+    ]
+  },
+  {
+    "id": "qb_ch2_157",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c0",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P8",
+    "stem": "某容器中加入相同物质的量的 $\\ce{NO}$ 和 $\\ce{Cl2}$，在一定温度下发生反应：$\\ce{NO(g) + \\frac{1}{2}Cl2(g) <=> NOCl(g)}$。平衡时，各物种分压的结论肯定错误的是（  ）",
+    "options": [
+      "A. $p(\\ce{NO}) = p(\\ce{Cl2})$",
+      "B. $p(\\ce{NO}) = p(\\ce{NOCl})$",
+      "C. $p(\\ce{NO}) < p(\\ce{Cl2})$",
+      "D. $p(\\ce{NO}) > p(\\ce{NOCl})$"
+    ],
+    "answer": "A",
+    "explain": "起始 $n(\\ce{NO}) = n(\\ce{Cl2})$，反应中 $\\ce{NO}$ 的消耗量始终是 $\\ce{Cl2}$ 的 $2$ 倍，平衡时必有 $n(\\ce{NO}) < n(\\ce{Cl2})$，即 $p(\\ce{NO}) < p(\\ce{Cl2})$，不可能相等。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "化学平衡组成",
+      "化学计量"
+    ]
+  },
+  {
+    "id": "qb_ch2_159",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "conceptId": "2.1_c2",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P8",
+    "stem": "下列热力学函数的数值等于零的是（  ）",
+    "options": [
+      "A. $S_{\\mathrm{m}}^{\\ominus}(\\ce{O2}, \\mathrm{g}, 298\\ \\mathrm{K})$",
+      "B. $\\Delta_{\\mathrm{f}}G_{\\mathrm{m}}^{\\ominus}(\\ce{I2}, \\mathrm{g}, 298\\ \\mathrm{K})$",
+      "C. $\\Delta_{\\mathrm{f}}G_{\\mathrm{m}}^{\\ominus}(\\ce{P4}, \\mathrm{s}, 298\\ \\mathrm{K})$",
+      "D. $\\Delta_{\\mathrm{f}}G_{\\mathrm{m}}^{\\ominus}(\\text{金刚石}, \\mathrm{s}, 298\\ \\mathrm{K})$"
+    ],
+    "answer": "C",
+    "explain": "绝对熵在 $298\\ \\mathrm{K}$ 不为零；$\\ce{I2}$ 参考态为固态、$\\ce{C}$ 参考态为石墨；热力学规定白磷 $\\ce{P4(s)}$ 为磷的参考态，其 $\\Delta_{\\mathrm{f}}G_{\\mathrm{m}}^{\\ominus} = 0$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "标准摩尔生成吉布斯函数"
+    ]
+  },
+  {
+    "id": "qb_ch2_160",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "conceptId": "2.1_c2",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P9",
+    "stem": "反应 $\\ce{MgCO3(s) <=> MgO(s) + CO2(g)}$ 在高温下正向自发进行，其逆反应在 $298\\ \\mathrm{K}$ 时为自发的，则逆反应的 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 与 $\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus}$ 是（  ）",
+    "options": [
+      "A. $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} > 0$，$\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus} > 0$",
+      "B. $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} < 0$，$\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus} > 0$",
+      "C. $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} > 0$，$\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus} < 0$",
+      "D. $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} < 0$，$\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus} < 0$"
+    ],
+    "answer": "D",
+    "explain": "正反应高温自发需 $\\Delta H > 0, \\Delta S > 0$；故逆反应为放热且熵减过程，即 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} < 0, \\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus} < 0$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "吉布斯判据",
+      "自发性"
+    ]
+  },
+  {
+    "id": "qb_ch2_161",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c0",
+    "type": "calc",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P9",
+    "stem": "$454\\ \\mathrm{K}$ 时，反应 $\\ce{3Al2Cl6(g) <=> 2Al3Cl9(g)}$ 的 $K^{\\ominus} = 1.04\\times 10^{-4}$。在一密闭容器中充有 $\\ce{Al2Cl6}$ 和 $\\ce{Al3Cl9}$ 两种气体，$p(\\ce{Al2Cl6}) = 47.3\\ \\mathrm{kPa}$，$p(\\ce{Al3Cl9}) = 1.02\\ \\mathrm{kPa}$。计算反应商 $Q$，判断反应在 $454\\ \\mathrm{K}$ 下向何方向进行，以及 $p(\\ce{Al3Cl9})$ 是增大还是减小。",
+    "options": [],
+    "answer": "$Q = 9.83\\times 10^{-4}$；逆向进行；$p(\\ce{Al3Cl9})$ 减小",
+    "explain": "$Q = \\frac{(p(\\ce{Al3Cl9})/p^{\\ominus})^2}{(p(\\ce{Al2Cl6})/p^{\\ominus})^3} = \\frac{(0.0102)^2}{(0.473)^3} = 9.83\\times 10^{-4} > K^{\\ominus}$，反应逆向进行，$p(\\ce{Al3Cl9})$ 减小。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "反应商判据",
+      "平衡方向"
+    ]
+  },
+  {
+    "id": "qb_ch2_162",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "conceptId": "2.1_c2",
+    "type": "calc",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P9",
+    "stem": "一氧化氮可以破坏臭氧层，其反应是：$\\ce{NO(g) + O3(g) <=> NO2(g) + O2(g)}$，该反应的标准平衡常数 $K^{\\ominus}(298\\ \\mathrm{K}) = 6.1\\times 10^{34}$。假定高层大气中的 $\\ce{NO}$、$\\ce{O3}$ 和 $\\ce{O2}$ 的初始分压分别为 $5.0\\times 10^{-6}\\ \\mathrm{kPa}$、$2.5\\times 10^{-6}\\ \\mathrm{kPa}$ 和 $5.0\\ \\mathrm{kPa}$，计算 $298\\ \\mathrm{K}$ 下 $\\ce{O3}$ 的平衡分压和该反应的 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}(298\\ \\mathrm{K})$。",
+    "options": [],
+    "answer": "$p(\\ce{O3}) = 8.2\\times 10^{-35}\\ \\mathrm{kPa}$；$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}(298\\ \\mathrm{K}) = -198.4\\ \\mathrm{kJ\\cdot mol^{-1}}$",
+    "explain": "因 $K^{\\ominus}$ 极大，$\\ce{O3}$ 几乎完全与 $\\ce{NO}$ 反应：平衡时 $p(\\ce{NO}) \\approx 2.5\\times 10^{-6}\\ \\mathrm{kPa}$，$p(\\ce{NO2}) \\approx 2.5\\times 10^{-6}\\ \\mathrm{kPa}$，$p(\\ce{O2}) \\approx 5.0\\ \\mathrm{kPa}$，故 $p(\\ce{O3}) = \\frac{p(\\ce{NO2})p(\\ce{O2})}{K^{\\ominus}p(\\ce{NO})} = 8.2\\times 10^{-35}\\ \\mathrm{kPa}$；$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} = -RT\\ln K^{\\ominus} = -198.4\\ \\mathrm{kJ\\cdot mol^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "平衡分压",
+      "标准吉布斯函数变"
+    ]
+  },
+  {
+    "id": "qb_ch2_163",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "conceptId": "2.1_c2",
+    "type": "calc",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P9",
+    "stem": "已知反应 $\\ce{2CuO(s) <=> Cu2O(s) + \\frac{1}{2}O2(g)}$（注：原扫描件态符误印为气态）的 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}(300\\ \\mathrm{K}) = 112.7\\ \\mathrm{kJ\\cdot mol^{-1}}$，$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}(400\\ \\mathrm{K}) = 101.6\\ \\mathrm{kJ\\cdot mol^{-1}}$。计算 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 和 $\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus}$（假定二者不随温度变化）；当 $p(\\ce{O2}) = 100\\ \\mathrm{kPa}$ 时，该反应能自发进行的最低温度是多少？",
+    "options": [],
+    "answer": "$\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} = 146.0\\ \\mathrm{kJ\\cdot mol^{-1}}$；$\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus} = 111.0\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$；最低温度 $1315\\ \\mathrm{K}$",
+    "explain": "由 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} = \\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} - T\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus}$ 联立两温度得 $\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus} = (112.7-101.6)/100 = 0.1110\\ \\mathrm{kJ\\cdot mol^{-1}\\cdot K^{-1}} = 111.0\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$，$\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} = 146.0\\ \\mathrm{kJ\\cdot mol^{-1}}$；转变温度 $T_{\\text{转}} = \\Delta H/\\Delta S = 1315\\ \\mathrm{K}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "吉布斯-亥姆霍兹",
+      "转变温度"
+    ]
+  },
+  {
+    "id": "qb_ch2_331",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "conceptId": "2.1_c2",
+    "type": "tf",
+    "difficulty": "medium",
+    "source": "大学《无机化学》复习题含答案 P17",
+    "stem": "如果某反应的 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus} > 0$，则该反应不一定不能自发进行。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "正确",
+    "explain": "$\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus} > 0$ 只说明在标准态下反应不能正向自发；非标准态下 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}} = \\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus} + RT\\ln Q$，当 $Q$ 足够小使 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}} < 0$ 时反应仍可正向自发进行。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "吉布斯函数",
+      "非标准态判据"
+    ]
+  },
+  {
+    "id": "qb_ch2_332",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "conceptId": "2.1_c2",
+    "type": "tf",
+    "difficulty": "medium",
+    "source": "大学《无机化学》复习题含答案 P17",
+    "stem": "任何一个反应不论在什么浓度（或分压）条件下进行，该反应的 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}$ 总是等于生成物的标准摩尔生成吉布斯函数之和减去反应物的标准摩尔生成吉布斯函数之和。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "正确",
+    "explain": "标准摩尔反应吉布斯函数 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}$ 仅由给定温度下的标准态定义决定，与反应实际所处的非标准浓度或分压无关，恒满足 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus} = \\sum \\nu_{\\mathrm{B}} \\Delta_{\\mathrm{f}} G_{\\mathrm{m}}^{\\ominus}(\\mathrm{B})$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "标准摩尔生成吉布斯函数"
+    ]
+  },
+  {
+    "id": "qb_ch2_333",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "conceptId": "2.1_c2",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P17",
+    "stem": "设计出来的某反应，如果 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus} > 0$，则表示这个反应无论如何是无法进行的。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "错误",
+    "explain": "可通过改变温度、调节反应物/产物分压或浓度（减小 $Q$），或通过电解等外界做非体积功的方式使反应发生。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "自发性判据",
+      "吉布斯函数"
+    ]
+  },
+  {
+    "id": "qb_ch2_334",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "conceptId": "2.1_c2",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P17",
+    "stem": "如果一反应的 $\\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus}$ 和 $\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus}$ 都是负值，表示这个反应无论如何是无法进行的。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "错误",
+    "explain": "由 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus} = \\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus} - T\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus}$，当 $\\Delta H < 0$ 且 $\\Delta S < 0$ 时，在低温下 $|\\Delta H| > |T\\Delta S|$，可使 $\\Delta G < 0$ 而自发进行。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "吉布斯-亥姆霍兹方程",
+      "温度对自发性影响"
+    ]
+  },
+  {
+    "id": "qb_ch2_335",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "conceptId": "2.1_c2",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P17",
+    "stem": "化学反应的发生常伴有热效应，通常放热反应都是自发的。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "错误",
+    "explain": "等温等压无非体积功时反应自发性由 $\\Delta G = \\Delta H - T\\Delta S < 0$ 决定，并非仅由 $\\Delta H < 0$ 决定；若 $\\Delta H < 0$ 但 $\\Delta S < 0$ 且温度较高时，反应为非自发。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "自发性判据",
+      "焓变与熵变"
+    ]
+  },
+  {
+    "id": "qb_ch2_339",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "conceptId": "2.1_c2",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P18",
+    "stem": "在 $298.15\\ \\mathrm{K}$ 标准态下，下列哪一种物质的标准摩尔生成吉布斯函数 $\\Delta_{\\mathrm{f}} G_{\\mathrm{m}}^{\\ominus}$ 为零？（ ）",
+    "options": [
+      "A. $\\ce{Br2(g)}$",
+      "B. $\\ce{Br^-(aq)}$",
+      "C. $\\ce{Br2(l)}$",
+      "D. $\\ce{Br2(aq)}$"
+    ],
+    "answer": "C",
+    "explain": "在 $298.15\\ \\mathrm{K}$ 标准态下，最稳定单质参考态的标准摩尔生成吉布斯函数为零；溴在室温常压下为液态，故 $\\Delta_{\\mathrm{f}}G_{\\mathrm{m}}^{\\ominus}(\\ce{Br2},\\mathrm{l}) = 0$，选 C。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "标准摩尔生成吉布斯函数",
+      "参考单质"
+    ]
+  },
+  {
+    "id": "qb_ch2_340",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "conceptId": "2.1_c0",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "大学《无机化学》复习题含答案 P18",
+    "stem": "室温下，下列哪一正向反应的熵变 $\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus}$ 数值最大？（不必查表）（ ）",
+    "options": [
+      "A. $\\ce{CO2(g)} \\rightarrow \\ce{C(s)} + \\ce{O2(g)}$",
+      "B. $2\\ce{SO3(g)} \\rightarrow 2\\ce{SO2(g)} + \\ce{O2(g)}$",
+      "C. $\\ce{CaSO4\\cdot 2H2O(s)} \\rightarrow \\ce{CaSO4(s)} + 2\\ce{H2O(l)}$",
+      "D. $2\\ce{NH3(g)} \\rightarrow 3\\ce{H2(g)} + \\ce{N2(g)}$"
+    ],
+    "answer": "D",
+    "explain": "气态物质摩尔熵远大于凝聚态，正向反应熵变大小主要看气体分子数增量 $\\Delta n_{\\mathrm{g}}$：A 项 $\\Delta n_{\\mathrm{g}}=0$，B 项 $+1$，C 项 $0$，D 项 $2\\ce{NH3(g)} \\to 3\\ce{H2(g)} + \\ce{N2(g)}$ 中 $\\Delta n_{\\mathrm{g}} = (3+1)-2 = +2$ 最大，故选 D。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "熵变估算",
+      "气体分子数变化"
+    ]
+  },
+  {
+    "id": "qb_ch2_341",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "conceptId": "2.1_c1",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P18",
+    "stem": "一个正在自发进行的化学反应，随着反应的进行，反应物的吉布斯自由能必然 ______，而生成物的吉布斯自由能 ______，当达到 ______ 时，宏观上反应就不再向一个方向进行了。",
+    "options": [],
+    "answer": "减小；增加；平衡",
+    "explain": "反应进行使反应物消耗、生成物增多，直到系统总吉布斯函数达到极小值（$\\Delta_{\\mathrm{r}} G_{\\mathrm{m}} = 0$）而建立化学平衡。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "吉布斯函数",
+      "化学平衡"
+    ]
+  },
+  {
+    "id": "qb_ch2_342",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "conceptId": "2.1_c0",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P18",
+    "stem": "熵是一个 ______ 性质的状态函数；标准摩尔熵规定为 ______，其单位是 ______；稳定单质的标准摩尔熵 ______（填“为零”或“不为零”）。",
+    "options": [],
+    "answer": "广度；在标准压力下 $1\\ \\mathrm{mol}$ 物质的熵值；$\\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$；不为零",
+    "explain": "熵具有加和性（广度性质）；根据热力学第三定律，纯物质完美晶体在 $0\\ \\mathrm{K}$ 时熵为零，故常温下稳定单质标准摩尔熵均大于零。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "标准摩尔熵",
+      "热力学第三定律"
+    ]
+  },
+  {
+    "id": "qb_ch2_343",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "conceptId": "2.1_c0",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P18",
+    "stem": "对于 ______ 体系，自发过程的熵一定是增加的。",
+    "options": [],
+    "answer": "孤立",
+    "explain": "热力学第二定律的熵增原理指出：孤立体系中一切自发过程必朝熵增加的方向进行（$\\Delta S_{\\text{孤立}} > 0$）。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "熵增原理",
+      "孤立体系"
+    ]
+  },
+  {
+    "id": "qb_ch2_345",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "conceptId": "2.1_c2",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P18",
+    "stem": "对于放热、熵 ______（填“增加”或“减小”）的反应，在任何温度下一定是自发的。",
+    "options": [],
+    "answer": "增加",
+    "explain": "当 $\\Delta H < 0$ 且 $\\Delta S > 0$ 时，任何温度下都有 $\\Delta G = \\Delta H - T\\Delta S < 0$，反应恒能自发进行。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "自发性判据"
+    ]
+  },
+  {
+    "id": "qb_ch2_348",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "conceptId": "2.1_c2",
+    "type": "calc",
+    "difficulty": "medium",
+    "source": "大学《无机化学》复习题含答案 P19",
+    "stem": "对于分解反应 $\\ce{CaCO3(s)} \\rightarrow \\ce{CaO(s)} + \\ce{CO2(g)}$，已知 $298\\ \\mathrm{K}$ 时的热力学数据：$\\Delta_{\\mathrm{f}} G_{\\mathrm{m}}^{\\ominus}(\\mathrm{kJ\\cdot mol^{-1}})$：$\\ce{CaCO3(s)}$ 为 $-1128.0$，$\\ce{CaO(s)}$ 为 $-604.2$，$\\ce{CO2(g)}$ 为 $-394.4$；$\\Delta_{\\mathrm{f}} H_{\\mathrm{m}}^{\\ominus}(\\mathrm{kJ\\cdot mol^{-1}})$：$\\ce{CaCO3(s)}$ 为 $-1206.9$，$\\ce{CaO(s)}$ 为 $-635.1$，$\\ce{CO2(g)}$ 为 $-393.5$；$S_{\\mathrm{m}}^{\\ominus}(\\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}})$：$\\ce{CaCO3(s)}$ 为 $92.9$，$\\ce{CaO(s)}$ 为 $39.7$，$\\ce{CO2(g)}$ 为 $213.6$。求：(1) $298\\ \\mathrm{K}$ 标准态下的 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}$，说明该反应能否自发进行；(2) 上述条件下逆反应的 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}$；(3) 标态下上述正反应自发发生的最低温度。",
+    "options": [],
+    "answer": "(1) $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus} = +129.4\\ \\mathrm{kJ\\cdot mol^{-1}}$，不能自发进行；(2) 逆反应 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus} = -129.4\\ \\mathrm{kJ\\cdot mol^{-1}}$；(3) $T > 1112\\ \\mathrm{K}$。",
+    "explain": "(1) $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus} = (-604.2) + (-394.4) - (-1128.0) = +129.4\\ \\mathrm{kJ\\cdot mol^{-1}} > 0$，故标态下不能正向自发；(2) 逆反应变号为 $-129.4\\ \\mathrm{kJ\\cdot mol^{-1}}$；(3) $\\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus} = -635.1 - 393.5 - (-1206.9) = +178.3\\ \\mathrm{kJ\\cdot mol^{-1}}$，$\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus} = 39.7 + 213.6 - 92.9 = 160.4\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$，令 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}(T) \\approx \\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus} - T\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus} = 0$，得转变温度 $T = \\frac{178.3\\times 10^3}{160.4} \\approx 1112\\ \\mathrm{K}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "吉布斯函数计算",
+      "转变温度",
+      "碳酸钙分解"
+    ]
+  },
+  {
+    "id": "qb_ch2_349",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c0",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P20",
+    "stem": "任何一个可逆的化学反应，当达到平衡时各反应物和生成物的浓度都相等并等于常数。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "错误",
+    "explain": "化学平衡时各组分浓度保持恒定不变，但彼此并不要求相等，且平衡浓度取决于初始投料，并非固定常数（只有平衡常数 $K$ 在恒温下为常数）。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "化学平衡特征"
+    ]
+  },
+  {
+    "id": "qb_ch2_350",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c0",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P20",
+    "stem": "反应 $2\\ce{A(g)} + \\ce{B(g)} \\rightleftharpoons 2\\ce{C(g)}$（$\\Delta H < 0$），由于 $K_c = \\frac{[\\ce{C}]^2}{[\\ce{A}]^2[\\ce{B}]}$，随着反应的进行，$\\ce{A}$ 和 $\\ce{B}$ 的浓度减少，故平衡常数 $K$ 增大。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "错误",
+    "explain": "平衡常数 $K$ 只是温度的函数，与反应物、生成物浓度变化无关。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "平衡常数",
+      "温度依赖性"
+    ]
+  },
+  {
+    "id": "qb_ch2_351",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c0",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P20",
+    "stem": "平衡常数是正、逆反应在平衡时的常数，不管是正反应还是逆反应，平衡常数只有一个。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "错误",
+    "explain": "逆反应的平衡常数与正反应的平衡常数互为倒数（$K_{\\text{逆}} = 1/K_{\\text{正}}$），且反应方程式计量系数变化时平衡常数也随之变为相应幂次。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "平衡常数",
+      "多重平衡"
+    ]
+  },
+  {
+    "id": "qb_ch2_352",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c2",
+    "type": "tf",
+    "difficulty": "medium",
+    "source": "大学《无机化学》复习题含答案 P20",
+    "stem": "反应物浓度增加越多，该反应物的转化率也总是越高，变成产物也越完全。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "错误",
+    "explain": "增大某一种反应物的浓度可提高另一种反应物的转化率，但该反应物自身的转化率反而降低。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "平衡移动",
+      "转化率"
+    ]
+  },
+  {
+    "id": "qb_ch2_353",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c2",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P20",
+    "stem": "一个反应如果是放热反应，当温度升高时表示补充了能量，因而有利于这个反应继续正向进行。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "错误",
+    "explain": "根据吕·查德里原理，升高温度使平衡向吸热方向移动；对放热反应而言，升温使平衡逆向移动、平衡常数减小。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "吕·查德里原理",
+      "温度对平衡影响"
+    ]
+  },
+  {
+    "id": "qb_ch2_354",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c2",
+    "type": "tf",
+    "difficulty": "medium",
+    "source": "大学《无机化学》复习题含答案 P20",
+    "stem": "工业生产三氧化硫通常在较高温度下使二氧化硫氧化，升高温度的目的并不是为了提高平衡转化率。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "正确",
+    "explain": "$2\\ce{SO2(g)} + \\ce{O2(g)} \\rightleftharpoons 2\\ce{SO3(g)}$ 是放热反应，升温会降低平衡转化率；工业上采用约 $450\\ ^\\circ\\mathrm{C}$ 是为了保证催化剂活性和足够的反应速率。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "工业合成条件",
+      "热力学与动力学权衡"
+    ]
+  },
+  {
+    "id": "qb_ch2_355",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c1",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P21",
+    "stem": "已知反应 $\\ce{C(s)} + 2\\ce{H2O(g)} \\rightleftharpoons \\ce{CO2(g)} + 2\\ce{H2(g)}$ 的平衡常数 $K_p = A$，用 $A$ 表示下列各反应的平衡常数 $K_p$：(1) $\\ce{CO2(g)} + 2\\ce{H2(g)} \\rightleftharpoons \\ce{C(s)} + 2\\ce{H2O(g)}$，$K_p =$ ______；(2) $\\frac{1}{2}\\ce{C(s)} + \\ce{H2O(g)} \\rightleftharpoons \\frac{1}{2}\\ce{CO2(g)} + \\ce{H2(g)}$，$K_p =$ ______；(3) $2\\ce{C(s)} + 4\\ce{H2O(g)} \\rightleftharpoons 2\\ce{CO2(g)} + 4\\ce{H2(g)}$，$K_p =$ ______。",
+    "options": [],
+    "answer": "$1/A$；$A^{1/2}$；$A^2$",
+    "explain": "反应逆写时平衡常数取倒数；化学计量数乘以系数 $n$ 时平衡常数变为原来的 $n$ 次方。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "多重平衡规则",
+      "平衡常数换算"
+    ]
+  },
+  {
+    "id": "qb_ch2_356",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c0",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P21",
+    "stem": "某一温度下，反应的 $K_p$ 越 ______（或小），反应进行得越 ______（或不完全）。通常情况下，若反应的 $K_p$ 大于 ______，则反应可认为基本完全；若 $K_p$ 小于 ______，可认为反应基本不发生。",
+    "options": [],
+    "answer": "大；完全；$10^7$；$10^{-7}$",
+    "explain": "平衡常数定量衡量反应进行的限度，一般经验判据以 $K > 10^7$ 视为正向基本完全、$K < 10^{-7}$ 视为正向基本不发生。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "化学反应限度",
+      "平衡常数"
+    ]
+  },
+  {
+    "id": "qb_ch2_357",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c2",
+    "type": "calc",
+    "difficulty": "medium",
+    "source": "大学《无机化学》复习题含答案 P21",
+    "stem": "化学平衡发生移动时，其平衡常数是否一定改变？若化学平衡的平衡常数发生改变，平衡是否一定发生移动？",
+    "options": [],
+    "answer": "平衡移动时，平衡常数不一定改变：因为对一定反应而言 $K$ 仅是温度的函数，恒温下改变浓度或总压引起的平衡移动不改变 $K$；只有温度改变引起的平衡移动才改变 $K$。反之，若平衡常数发生改变，说明温度已变、原有平衡被破坏（$Q \\neq K_{\\text{新}}$），因此化学平衡一定发生移动。",
+    "explain": "抓住“$K$ 仅是温度的函数”及“$Q$ 与 $K$ 相对大小决定平衡移动方向”即可严密回答两问。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "化学平衡移动",
+      "平衡常数"
+    ]
+  },
+  {
+    "id": "qb_ch2_358",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c0",
+    "type": "calc",
+    "difficulty": "hard",
+    "source": "大学《无机化学》复习题含答案 P22",
+    "stem": "在 $273\\ ^\\circ\\mathrm{C}$ 时，向真空容器中引入五氯化磷，平衡时容器总压力为 $1\\ \\mathrm{atm}$，测得混合气体密度为 $2.48\\ \\mathrm{g\\cdot L^{-1}}$。试计算反应 $\\ce{PCl5(g)} \\rightleftharpoons \\ce{PCl3(g)} + \\ce{Cl2(g)}$ 的 $K_p$、$K_c$ 及各平衡物质的分压。",
+    "options": [],
+    "answer": "$p(\\ce{Cl2}) = p(\\ce{PCl3}) = 0.47\\ \\mathrm{atm}$，$p(\\ce{PCl5}) = 0.06\\ \\mathrm{atm}$；$K_p = 3.3\\ \\mathrm{atm}$（注：精确值约 $3.68\\ \\mathrm{atm}$，原书答 $3.3\\ \\mathrm{atm}$），$K_c = 0.074\\ \\mathrm{mol\\cdot L^{-1}}$。",
+    "explain": "混合气体平均摩尔质量 $\\bar{M} = \\frac{\\rho RT}{p} = \\frac{2.48\\times 0.08206\\times 546.15}{1} \\approx 111.1\\ \\mathrm{g\\cdot mol^{-1}}$。由 $M(\\ce{PCl5}) = 208.2\\ \\mathrm{g\\cdot mol^{-1}}$ 及解离度 $\\alpha$ 满足 $\\bar{M} = \\frac{M}{1+\\alpha}$，解得 $\\alpha \\approx 0.874$，各分压 $p(\\ce{PCl3}) = p(\\ce{Cl2}) = \\frac{\\alpha}{1+\\alpha}p \\approx 0.47\\ \\mathrm{atm}$，$p(\\ce{PCl5}) \\approx 0.06\\ \\mathrm{atm}$，由此求得 $K_p$ 与 $K_c = K_p / (RT)$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "平衡分压",
+      "解离度",
+      "平衡常数计算"
+    ]
+  },
+  {
+    "id": "qb_ch2_359",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c0",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P22",
+    "stem": "非基元反应（复合反应）中，反应速率由最慢的反应步骤决定。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "正确",
+    "explain": "对于由多个连续基元步骤组成的复合反应，总反应速率受控于速率最慢的一步，称为速率决定步骤（决速步）。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "决速步",
+      "反应机理"
+    ]
+  },
+  {
+    "id": "qb_ch2_360",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c2",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P22",
+    "stem": "反应的活化能越大，在一定的温度下，反应速率也越快。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "错误",
+    "explain": "由阿伦尼乌斯方程 $k = A\\mathrm{e}^{-E_{\\mathrm{a}}/(RT)}$，活化能 $E_{\\mathrm{a}}$ 越大，活化分子分数越小，一定温度下反应速率越慢。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "活化能",
+      "反应速率"
+    ]
+  },
+  {
+    "id": "qb_ch2_361",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c3",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P22",
+    "stem": "凡是活化能大的反应，只能在高温下进行。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "错误",
+    "explain": "除了升高温度，还可以通过选用合适催化剂改变反应途径、显著降低活化能，或采用光引发等手段使反应在较低温度下顺利进行。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "活化能",
+      "催化剂"
+    ]
+  },
+  {
+    "id": "qb_ch2_362",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c0",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P22",
+    "stem": "测定反应速率的主要问题是确定一定数量反应物消耗或产物生成所需的时间。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "正确",
+    "explain": "化学反应速率定义为单位时间内反应物或生成物浓度的变化量，因此实验测定的核心是追踪浓度随时间的变化。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "反应速率测定"
+    ]
+  },
+  {
+    "id": "qb_ch2_363",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c2",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P22",
+    "stem": "一般情况下，不管是放热反应还是吸热反应，温度升高，反应速率总是相应增大。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "正确",
+    "explain": "一般基元反应的活化能 $E_{\\mathrm{a}} > 0$，升高温度使活化分子百分数显著增加，因此无论正反应吸热还是放热，反应速率常数均增大。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "温度对速率影响",
+      "活化能"
+    ]
+  },
+  {
+    "id": "qb_ch2_364",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c2",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P22",
+    "stem": "温度升高，分子间的碰撞频率也增加，这是温度对反应速率影响的主要原因。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "错误",
+    "explain": "升温引起碰撞频率增加只占极小比例（$\\propto T^{1/2}$），温度显著加快反应速率的主要原因是活化分子百分数呈指数级增加（$\\propto \\mathrm{e}^{-E_{\\mathrm{a}}/(RT)}$）。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "碰撞理论",
+      "活化分子分数"
+    ]
+  },
+  {
+    "id": "qb_ch2_365",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c2",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P23",
+    "stem": "某反应体系的温度一定时，当反应物的一部分活化分子全部反应后，反应就停止。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "错误",
+    "explain": "一定温度下分子间不断碰撞交换能量，始终维持玻尔兹曼能量分布，活化分子消耗后会迅速得到补充，反应不会因此停止。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "活化分子",
+      "能量分布"
+    ]
+  },
+  {
+    "id": "qb_ch2_366",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c2",
+    "type": "tf",
+    "difficulty": "medium",
+    "source": "大学《无机化学》复习题含答案 P23",
+    "stem": "有极少数反应（如碳在某一温度范围内的氧化），当温度升高时反应速率降低，表示在这样条件下反应的活化能为零。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "错误",
+    "explain": "升温速率反而降低对应的表观活化能为负值（$E_{\\mathrm{a}} < 0$，通常源于前置放热快速平衡等复合机理），而不是零。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "表观活化能",
+      "温度效应"
+    ]
+  },
+  {
+    "id": "qb_ch2_367",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P23",
+    "stem": "$\\ce{H2O2}$ 的分解反应为 $\\ce{H2O2(aq)} \\rightarrow \\ce{H2O(l)} + \\frac{1}{2}\\ce{O2(g)}$，下列表示的瞬时反应速率中，按原题参考答案正确的是（ ）。",
+    "options": [
+      "A. $\\frac{\\mathrm{d}c(\\ce{H2O2})}{\\mathrm{d}t}$",
+      "B. $-\\frac{\\mathrm{d}c(\\ce{H2O})}{\\mathrm{d}t}$",
+      "C. $-\\frac{\\mathrm{d}c(\\ce{O2})}{2\\mathrm{d}t}$",
+      "D. $\\frac{\\mathrm{d}c(\\ce{O2})}{2\\mathrm{d}t}$"
+    ],
+    "answer": "D",
+    "explain": "产物 $\\ce{O2}$ 浓度随时间增大，故导数前应为正号；A 缺少负号，B、C 对生成物加了负号均为负值，故原题选 D（注：按严格化学计量数定义，$v = -\\frac{\\mathrm{d}c(\\ce{H2O2})}{\\mathrm{d}t} = 2\\frac{\\mathrm{d}c(\\ce{O2})}{\\mathrm{d}t}$，原卷 D 项系数排印为 $\\frac{1}{2}$）。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "瞬时反应速率"
+    ]
+  },
+  {
+    "id": "qb_ch2_368",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c0",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "大学《无机化学》复习题含答案 P23",
+    "stem": "反应 $\\ce{X} + \\ce{Y} \\rightarrow \\ce{Z}$ 的速率方程为 $v = k[\\ce{X}]^2[\\ce{Y}]^{1/2}$，若 $\\ce{X}$ 与 $\\ce{Y}$ 的浓度都增大到原来的 $4$ 倍，则反应速率将增大到原来的多少倍？（ ）",
+    "options": [
+      "A. $4$",
+      "B. $8$",
+      "C. $16$",
+      "D. $32$"
+    ],
+    "answer": "D",
+    "explain": "$\\frac{v'}{v} = 4^2 \\times 4^{1/2} = 16 \\times 2 = 32$ 倍。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "速率方程",
+      "反应级数"
+    ]
+  },
+  {
+    "id": "qb_ch2_369",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c2",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P23",
+    "stem": "已知某一反应 $\\ce{A} + \\ce{B} \\rightarrow \\ce{C}$ 的正反应活化能 $E_{\\text{正}} = 50\\ \\mathrm{kJ\\cdot mol^{-1}}$，则该反应的逆反应活化能 $E_{\\text{逆}}$ 为（ ）。",
+    "options": [
+      "A. $= 50\\ \\mathrm{kJ\\cdot mol^{-1}}$",
+      "B. $< 50\\ \\mathrm{kJ\\cdot mol^{-1}}$",
+      "C. $> 50\\ \\mathrm{kJ\\cdot mol^{-1}}$",
+      "D. 无法确定"
+    ],
+    "answer": "D",
+    "explain": "由 $\\Delta_{\\mathrm{r}} H_{\\mathrm{m}} = E_{\\text{正}} - E_{\\text{逆}}$，在未知反应是吸热还是放热的情况下，无法确定 $E_{\\text{逆}}$ 与 $E_{\\text{正}}$ 的大小关系。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "活化能",
+      "反应热"
+    ]
+  },
+  {
+    "id": "qb_ch2_370",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c2",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P23",
+    "stem": "提高温度可增加反应速率的主要原因是（ ）。",
+    "options": [
+      "A. 增加了活化分子的百分数",
+      "B. 降低了反应的活化能",
+      "C. 增加了反应物分子间的碰撞频率",
+      "D. 使活化配合物的分解速率增加"
+    ],
+    "answer": "A",
+    "explain": "温度升高几乎不改变活化能，但使具有足够能量的活化分子百分数呈指数增长，从而显著加快反应速率。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "温度效应",
+      "活化分子百分数"
+    ]
+  },
+  {
+    "id": "qb_ch2_371",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c3",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P23",
+    "stem": "催化剂加快反应速率的最直接原因是（ ）。",
+    "options": [
+      "A. 催化剂参与化学反应",
+      "B. 改变了化学反应的历程",
+      "C. 降低了反应的活化能",
+      "D. 提高了活化分子百分数"
+    ],
+    "answer": "C",
+    "explain": "催化剂通过改变反应历程开辟一条活化能更低的新途径，降低活化能是其加快反应速率的核心原因（参考答案选 C）。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "催化剂",
+      "活化能"
+    ]
+  },
+  {
+    "id": "qb_ch2_372",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P23",
+    "stem": "反应速率常数 $k$ 是一个（ ）。",
+    "options": [
+      "A. 无量纲的参数",
+      "B. 量纲恒为 $\\mathrm{mol\\cdot L^{-1}\\cdot s^{-1}}$ 的参数",
+      "C. 量纲恒为 $\\mathrm{mol^2\\cdot L^{-2}\\cdot s^{-1}}$ 的参数",
+      "D. 量纲随反应级数而定的参数"
+    ],
+    "answer": "D",
+    "explain": "对总级数为 $n$ 的反应，$k$ 的量纲为 $(\\text{浓度})^{1-n}\\cdot(\\text{时间})^{-1}$，因此 $k$ 的量纲不固定，取决于反应总级数。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "速率常数",
+      "反应级数"
+    ]
+  },
+  {
+    "id": "qb_ch2_373",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c2",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P23",
+    "stem": "$\\ce{A} \\rightleftharpoons \\ce{B} + \\ce{C}$ 是吸热的可逆基元反应，正反应的活化能为 $E_{\\text{正}}$，逆反应的活化能为 $E_{\\text{逆}}$，则（ ）。",
+    "options": [
+      "A. $E_{\\text{正}} < E_{\\text{逆}}$",
+      "B. $E_{\\text{正}} > E_{\\text{逆}}$",
+      "C. $E_{\\text{正}} = E_{\\text{逆}}$",
+      "D. 三种都可能"
+    ],
+    "answer": "B",
+    "explain": "吸热反应 $\\Delta_{\\mathrm{r}} H_{\\mathrm{m}} = E_{\\text{正}} - E_{\\text{逆}} > 0$，因此必然有 $E_{\\text{正}} > E_{\\text{逆}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "吸热反应",
+      "正逆活化能"
+    ]
+  },
+  {
+    "id": "qb_ch2_374",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c3",
+    "type": "calc",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P23",
+    "stem": "催化剂能改变反应速率，但不能影响化学平衡，为什么？",
+    "options": [],
+    "answer": "催化剂通过改变反应历程降低反应的活化能从而加快反应速率；但催化剂以同等幅度降低正、逆反应的活化能，使正、逆反应速率常数同倍数增大，且不能改变反应的始态和终态（$\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}$ 与 $K^{\\ominus}$ 不变），因此只能缩短达到平衡的时间，不能改变化学平衡状态。",
+    "explain": "化学平衡由热力学状态函数 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}$ 决定，催化剂只改变动力学途径而不改变始终态能量差。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "催化剂",
+      "化学平衡"
+    ]
+  },
+  {
+    "id": "qb_ch2_449",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c2",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "《无机化学》题库及答案 P50",
+    "stem": "下列关于化学反应速率的叙述中，正确的是（ ）。",
+    "options": [
+      "A. 在复合反应中，反应级数与反应分子数必定相等",
+      "B. 通常，反应活化能越小，反应速率常数越大，反应越快",
+      "C. 加入催化剂，使 $E_{\\mathrm{a},\\text{正}}$ 和 $E_{\\mathrm{a},\\text{逆}}$ 减小相同倍数",
+      "D. 反应温度升高，活化分子分数降低，反应加快"
+    ],
+    "answer": "B",
+    "explain": "复合反应级数由实验确定，不一定等于计量数；催化剂使正逆活化能降低相同数值（而非相同倍数）；升温使活化分子分数增大；故仅 B 正确。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "活化能",
+      "反应速率常数"
+    ]
+  },
+  {
+    "id": "qb_ch2_450",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "《无机化学》题库及答案 P50",
+    "stem": "增大反应物浓度，使反应速率加快的原因是（ ）。",
+    "options": [
+      "A. 分子总数增大",
+      "B. 活化分子分数增大",
+      "C. 反应级数增大",
+      "D. 单位体积内活化分子总数增加"
+    ],
+    "answer": "D",
+    "explain": "恒温下增大反应物浓度不改变活化分子百分数，但使单位体积内的分子总数和活化分子总数成比例增加，有效碰撞频率升高。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "碰撞理论",
+      "浓度效应"
+    ]
+  },
+  {
+    "id": "qb_ch2_451",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c0",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "《无机化学》题库及答案 P49",
+    "stem": "对于 ______ 反应，某物质的反应级数一定等于该物质在反应方程式中的系数。通常，反应速率系数 $k$ 随温度升高而 ______，$k$ 与物质浓度 ______，$k$ 的单位取决于 ______。若某反应的速率系数单位是 $\\mathrm{s^{-1}}$，则该反应为 ______ 级反应。",
+    "options": [],
+    "answer": "基元（元）；增大；无关；反应级数；一",
+    "explain": "质量作用定律直接适用于基元反应；速率系数 $k$ 取决于温度和催化剂而与浓度无关，一级反应 $k$ 的单位为时间倒数 $\\mathrm{s^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "基元反应",
+      "质量作用定律",
+      "反应级数"
+    ]
+  },
+  {
+    "id": "qb_ch2_452",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c0",
+    "type": "fill",
+    "difficulty": "medium",
+    "source": "《无机化学》题库及答案 P49",
+    "stem": "反应 $\\ce{A(g)} + 2\\ce{B(g)} \\rightarrow \\ce{C(g)}$ 的速率方程为 $r = k c(\\ce{A}) c(\\ce{B})$。该反应为 ______ 级反应，$k$ 的单位是 ______（时间取 $\\mathrm{s}$）；当只将 $\\ce{B}$ 的浓度变为原来的 $2$ 倍时，反应速率将变为原来的 ______ 倍；当反应容器的体积变为原来的 $3$ 倍时，反应速率将变为原来的 ______ 倍。",
+    "options": [],
+    "answer": "二；$\\mathrm{mol^{-1}\\cdot L\\cdot s^{-1}}$；$2$；$1/9$",
+    "explain": "总级数 $1+1=2$；二级反应 $k$ 单位为 $\\mathrm{mol^{-1}\\cdot L\\cdot s^{-1}}$；容器体积扩大至 $3$ 倍使 $\\ce{A}$、$\\ce{B}$ 浓度均降为 $1/3$，故速率变为 $(1/3)\\times(1/3) = 1/9$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "二级反应",
+      "速率方程"
+    ]
+  },
+  {
+    "id": "qb_ch2_453",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c1",
+    "type": "fill",
+    "difficulty": "medium",
+    "source": "《无机化学》题库及答案 P49",
+    "stem": "某一级反应的半衰期 $t_{1/2} = 2.50\\ \\mathrm{h}$（原题注：按答案 $k = 7.7\\times 10^{-5}\\ \\mathrm{s^{-1}}$ 反推 $t_{1/2} = 9000\\ \\mathrm{s} = 2.50\\ \\mathrm{h}$），则该反应的速率系数 $k =$ ______ $\\mathrm{s^{-1}}$；若此反应中物质 $\\ce{A}$ 的浓度降低至初始浓度的 $25\\%$，则所需时间为 ______ $\\mathrm{s}$。",
+    "options": [],
+    "answer": "$7.7\\times 10^{-5}$；$1.80\\times 10^4$",
+    "explain": "一级反应 $k = \\frac{\\ln 2}{t_{1/2}} = \\frac{0.693}{2.50\\times 3600} = 7.7\\times 10^{-5}\\ \\mathrm{s^{-1}}$；浓度降至 $25\\% = (1/2)^2$ 需经历 $2$ 个半衰期，即 $t = 2 \\times 9000 = 1.80\\times 10^4\\ \\mathrm{s}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "一级反应",
+      "半衰期"
+    ]
+  },
+  {
+    "id": "qb_ch2_454",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c3",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "《无机化学》题库及答案 P49",
+    "stem": "催化剂能加快反应速率的主要原因是 ______ 了反应活化能，使活化分子分数 ______。",
+    "options": [],
+    "answer": "降低；增大",
+    "explain": "催化剂改变反应途径、降低活化能，从而显著提高活化分子百分数。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "催化剂",
+      "活化能"
+    ]
+  },
+  {
+    "id": "qb_ch2_455",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "conceptId": "2.3_c2",
+    "type": "calc",
+    "difficulty": "hard",
+    "source": "《无机化学》题库及答案 P50",
+    "stem": "已知环丙烷异构化反应 $\\text{环丙烷} \\rightarrow \\ce{CH2=CHCH3}$ 的活化能 $E_{\\mathrm{a}} = 271\\ \\mathrm{kJ\\cdot mol^{-1}}$，指前因子 $A = 1.0\\times 10^{15}\\ \\mathrm{s^{-1}}$。该反应为几级反应？计算 $250\\ ^\\circ\\mathrm{C}$ 下的反应速率系数 $k_1$，再计算 $350\\ ^\\circ\\mathrm{C}$ 下的反应速率系数 $k_2$。",
+    "options": [],
+    "answer": "反应级数为 $1$ 级；$k_1(250\\ ^\\circ\\mathrm{C}) = 8.6\\times 10^{-13}\\ \\mathrm{s^{-1}}$，$k_2(350\\ ^\\circ\\mathrm{C}) = 1.9\\times 10^{-8}\\ \\mathrm{s^{-1}}$。",
+    "explain": "由 $A$ 的单位 $\\mathrm{s^{-1}}$ 与 $k$ 相同知该反应为一级反应。由 $k = A\\exp\\left(-\\frac{E_{\\mathrm{a}}}{RT}\\right)$，$T_1 = 523.15\\ \\mathrm{K}$ 时 $k_1 = 1.0\\times 10^{15}\\exp\\left(-\\frac{271000}{8.314\\times 523.15}\\right) \\approx 8.6\\times 10^{-13}\\ \\mathrm{s^{-1}}$；$T_2 = 623.15\\ \\mathrm{K}$ 时 $k_2 \\approx 1.9\\times 10^{-8}\\ \\mathrm{s^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "阿伦尼乌斯方程",
+      "一级反应"
+    ]
+  },
+  {
+    "id": "qb_ch2_456",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c0",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "《无机化学》题库及答案 P70",
+    "stem": "在一定温度下，将 $1.0\\ \\mathrm{mol}\\ \\ce{N2O4(g)}$ 放入密闭容器中，当反应 $\\ce{N2O4(g)} \\rightleftharpoons 2\\ce{NO2(g)}$ 达到平衡时，容器内有 $0.8\\ \\mathrm{mol}\\ \\ce{NO2}$，气体总压为 $100\\ \\mathrm{kPa}$，则该反应的标准平衡常数 $K^{\\ominus}$ 为（ ）。",
+    "options": [
+      "A. $0.76$",
+      "B. $1.3$",
+      "C. $0.67$",
+      "D. $4.0$"
+    ],
+    "answer": "A",
+    "explain": "平衡时 $n(\\ce{NO2}) = 0.8\\ \\mathrm{mol}$，$n(\\ce{N2O4}) = 1.0 - 0.4 = 0.6\\ \\mathrm{mol}$，$n_{\\text{总}} = 1.4\\ \\mathrm{mol}$；因为总压 $p = p^{\\ominus} = 100\\ \\mathrm{kPa}$，故 $K^{\\ominus} = \\frac{(0.8/1.4)^2}{0.6/1.4} = \\frac{0.64}{0.84} = 0.76$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "标准平衡常数计算"
+    ]
+  },
+  {
+    "id": "qb_ch2_457",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c0",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "《无机化学》题库及答案 P70",
+    "stem": "在 $21.8\\ ^\\circ\\mathrm{C}$ 时，分解反应 $\\ce{NH4HS(s)} \\rightleftharpoons \\ce{NH3(g)} + \\ce{H2S(g)}$ 的标准平衡常数 $K^{\\ominus} = 0.070$，则平衡混合气体的总压约为（ ）。",
+    "options": [
+      "A. $7.0\\ \\mathrm{kPa}$",
+      "B. $26\\ \\mathrm{kPa}$",
+      "C. $53\\ \\mathrm{kPa}$",
+      "D. $0.26\\ \\mathrm{kPa}$"
+    ],
+    "answer": "C",
+    "explain": "设平衡总压为 $p$，则 $p(\\ce{NH3}) = p(\\ce{H2S}) = \\frac{p}{2}$，$K^{\\ominus} = \\left(\\frac{p/2}{p^{\\ominus}}\\right)^2 = 0.070$，解得 $\\frac{p}{2} = \\sqrt{0.070}\\times 100 = 26.5\\ \\mathrm{kPa}$，故 $p \\approx 53\\ \\mathrm{kPa}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "多相平衡",
+      "分解总压"
+    ]
+  },
+  {
+    "id": "qb_ch2_458",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c2",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "《无机化学》题库及答案 P70",
+    "stem": "在某容器中，反应 $\\ce{Sn(s)} + 2\\ce{Cl2(g)} \\rightleftharpoons \\ce{SnCl4(g)}$ 的 $\\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus} < 0$。反应达到平衡后，为提高 $\\ce{SnCl4(g)}$ 的生成量，应采取的措施是（ ）。",
+    "options": [
+      "A. 升高温度",
+      "B. 压缩减小容器体积",
+      "C. 增加 $\\ce{Sn(s)}$ 的量",
+      "D. 恒容通入惰性气体氮气"
+    ],
+    "answer": "B",
+    "explain": "该反应正向气体分子数减少（$2\\to 1$）且放热，压缩减小体积（增大压力）使平衡右移；升温左移；增加纯固体量或恒容充惰气不影响平衡。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "平衡移动",
+      "吕·查德里原理"
+    ]
+  },
+  {
+    "id": "qb_ch2_459",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c0",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "《无机化学》题库及答案 P71",
+    "stem": "某容器中初始加入等物质的量的 $\\ce{NO}$ 和 $\\ce{Cl2}$，在一定温度下发生反应 $\\ce{NO(g)} + \\frac{1}{2}\\ce{Cl2(g)} \\rightleftharpoons \\ce{NOCl(g)}$。达到平衡时，下列关于各物质分压的结论肯定错误的是（ ）。",
+    "options": [
+      "A. $p(\\ce{NO}) = p(\\ce{Cl2})$",
+      "B. $p(\\ce{NO}) = p(\\ce{NOCl})$",
+      "C. $p(\\ce{Cl2}) > p(\\ce{NO})$",
+      "D. $p(\\ce{NOCl}) = p(\\ce{Cl2})$"
+    ],
+    "answer": "A",
+    "explain": "设初始物质的量均为 $n_0$、转化的 $\\ce{NO}$ 为 $x$ ($x>0$)，则平衡时 $n(\\ce{NO}) = n_0 - x$，$n(\\ce{Cl2}) = n_0 - 0.5x$，必有 $p(\\ce{Cl2}) > p(\\ce{NO})$，绝不可能 $p(\\ce{NO}) = p(\\ce{Cl2})$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "平衡组成分析"
+    ]
+  },
+  {
+    "id": "qb_ch2_460",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "conceptId": "2.2_c0",
+    "type": "calc",
+    "difficulty": "medium",
+    "source": "《无机化学》题库及答案 P71",
+    "stem": "$454\\ \\mathrm{K}$ 时，反应 $3\\ce{Al2Cl6(g)} \\rightleftharpoons 2\\ce{Al3Cl9(g)}$ 的 $K^{\\ominus} = 1.0\\times 10^{-4}$。在一密闭容器中充有 $\\ce{Al2Cl6}$ 和 $\\ce{Al3Cl9}$ 两种气体，$p(\\ce{Al2Cl6}) = 47.3\\ \\mathrm{kPa}$，$p(\\ce{Al3Cl9}) = 1.02\\ \\mathrm{kPa}$。计算反应商 $Q$，判断反应在 $454\\ \\mathrm{K}$ 下向何方向进行，以及 $p(\\ce{Al3Cl9})$ 是增大还是减小。",
+    "options": [],
+    "answer": "$Q = 9.83\\times 10^{-4} > K^{\\ominus}$，反应向逆方向进行，$p(\\ce{Al3Cl9})$ 将减小。",
+    "explain": "$Q = \\frac{[p(\\ce{Al3Cl9})/p^{\\ominus}]^2}{[p(\\ce{Al2Cl6})/p^{\\ominus}]^3} = \\frac{(1.02/100)^2}{(47.3/100)^3} = \\frac{1.0404\\times 10^{-4}}{0.1058} = 9.83\\times 10^{-4} > K^{\\ominus} = 1.0\\times 10^{-4}$，故反应逆向自发进行，生成物分压 $p(\\ce{Al3Cl9})$ 减小。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "反应商判据",
+      "平衡方向"
+    ]
+  },
+  {
+    "id": "qb_ch2_461",
+    "chapterId": "ch2",
+    "sectionId": "2.4",
+    "conceptId": "2.4_c0",
+    "type": "calc",
+    "difficulty": "hard",
+    "source": "《无机化学》题库及答案 P71",
+    "stem": "一氧化氮可以破坏臭氧层，反应为 $\\ce{NO(g)} + \\ce{O3(g)} \\rightleftharpoons \\ce{NO2(g)} + \\ce{O2(g)}$，其 $K^{\\ominus}(298.15\\ \\mathrm{K}) = 6.1\\times 10^{34}$。假定高层大气中 $\\ce{NO}$、$\\ce{O3}$ 和 $\\ce{O2}$ 的初始分压分别为 $5.0\\times 10^{-6}\\ \\mathrm{kPa}$、$2.5\\times 10^{-6}\\ \\mathrm{kPa}$ 和 $5.0\\ \\mathrm{kPa}$，计算 $298.15\\ \\mathrm{K}$ 下 $\\ce{O3}$ 的平衡分压和该反应的 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}(298.15\\ \\mathrm{K})$。",
+    "options": [],
+    "answer": "$p_{\\text{平衡}}(\\ce{O3}) = 8.2\\times 10^{-35}\\ \\mathrm{kPa}$，$\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}(298.15\\ \\mathrm{K}) = -198.5\\ \\mathrm{kJ\\cdot mol^{-1}}$。",
+    "explain": "因 $K^{\\ominus}$ 极大，反应几乎完全向右，平衡时 $p(\\ce{NO}) \\approx (5.0-2.5)\\times 10^{-6} = 2.5\\times 10^{-6}\\ \\mathrm{kPa}$，$p(\\ce{NO2}) \\approx 2.5\\times 10^{-6}\\ \\mathrm{kPa}$，$p(\\ce{O2}) \\approx 5.0\\ \\mathrm{kPa}$，由 $K^{\\ominus} = \\frac{p(\\ce{NO2})p(\\ce{O2})}{p(\\ce{NO})p(\\ce{O3})}$ 得 $p(\\ce{O3}) = \\frac{5.0}{6.1\\times 10^{34}} = 8.2\\times 10^{-35}\\ \\mathrm{kPa}$；$\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus} = -RT\\ln K^{\\ominus} = -8.314\\times 298.15\\times \\ln(6.1\\times 10^{34}) = -198.5\\ \\mathrm{kJ\\cdot mol^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "臭氧层破坏",
+      "平衡常数与吉布斯函数"
+    ]
+  },
+  {
+    "id": "qb_ch2_462",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "conceptId": "2.1_c2",
+    "type": "calc",
+    "difficulty": "hard",
+    "source": "《无机化学》题库及答案 P71",
+    "stem": "已知反应 $2\\ce{CuO(s)} \\rightleftharpoons \\ce{Cu2O(s)} + \\frac{1}{2}\\ce{O2(g)}$ 的 $\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}(300\\ \\mathrm{K}) = 112.7\\ \\mathrm{kJ\\cdot mol^{-1}}$，$\\Delta_{\\mathrm{r}} G_{\\mathrm{m}}^{\\ominus}(400\\ \\mathrm{K}) = 101.6\\ \\mathrm{kJ\\cdot mol^{-1}}$。假定 $\\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus}$ 与 $\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus}$ 不随温度变化，计算 $\\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus}$ 和 $\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus}$；当 $p(\\ce{O2}) = 100\\ \\mathrm{kPa}$ 时，该反应能自发进行的最低温度是多少？",
+    "options": [],
+    "answer": "$\\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus} = 146.0\\ \\mathrm{kJ\\cdot mol^{-1}}$，$\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus} = 111.0\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$，最低分解温度 $T = 1315\\ \\mathrm{K}$。",
+    "explain": "联立 $\\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus} - 300\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus} = 112.7$ 与 $\\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus} - 400\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus} = 101.6$，两式相减得 $100\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus} = 11.1\\ \\mathrm{kJ\\cdot mol^{-1}}$，即 $\\Delta_{\\mathrm{r}} S_{\\mathrm{m}}^{\\ominus} = 111.0\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$，代回得 $\\Delta_{\\mathrm{r}} H_{\\mathrm{m}}^{\\ominus} = 146.0\\ \\mathrm{kJ\\cdot mol^{-1}}$；标态下最低温度 $T = \\frac{146.0\\times 10^3}{111.0} \\approx 1315\\ \\mathrm{K}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "吉布斯-亥姆霍兹方程",
+      "转变温度"
+    ]
+  }
+]

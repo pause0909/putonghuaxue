@@ -11,22 +11,22 @@ export const LIBRARY_CHAPTERS = [
 ];
 
 export const LIBRARY_META = {
-  "totalQuestions": 500,
+  "totalQuestions": 492,
   "questionsByChapter": {
-    "ch1": 53,
+    "ch1": 52,
     "ch2": 95,
-    "ch3": 126,
-    "ch4": 67,
-    "ch5": 159
+    "ch3": 125,
+    "ch4": 64,
+    "ch5": 156
   },
   "questionsByType": {
-    "single": 230,
+    "single": 223,
     "multi": 24,
     "tf": 69,
-    "fill": 127,
+    "fill": 126,
     "calc": 50
   },
-  "uncertainQuestions": 21,
+  "uncertainQuestions": 0,
   "totalPdfNotes": 58,
   "totalNotesMerged": 108,
   "notesByChapter": {

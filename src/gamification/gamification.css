@@ -17,6 +17,41 @@
   max-width: min(320px, calc(100vw - 32px));
 }
 
+@media (max-width: 640px) {
+  .gf-hud-root {
+    top: calc(var(--topbar-h, 52px) + 4px);
+    left: 8px;
+    right: 8px;
+    max-width: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .gf-xp-float,
+  .gf-combo-pill {
+    padding: 3px 9px;
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .gf-milestone-banner {
+    padding: 4px 10px;
+    font-size: 11px;
+    border-radius: 999px;
+    gap: 5px;
+    opacity: 0.94;
+  }
+
+  .gf-encourage-toast {
+    padding: 5px 10px;
+    font-size: 11px;
+    border-radius: 10px;
+  }
+}
+
 /* 将系统 Toast 顶置居中，彻底与右侧游戏化飘字错开，零重叠 */
 .dawn-toast-stack {
   left: 50% !important;

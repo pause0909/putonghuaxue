@@ -872,6 +872,54 @@
   word-break: break-word;
 }
 
+/* 母题分步题干固定背景卡（双主题清晰可读） */
+.quiz-parent-problem-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quiz-parent-problem-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-text-hi);
+}
+
+.quiz-parent-problem-body {
+  font-size: 0.92em;
+  line-height: 1.72;
+  color: var(--ink-2);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.quiz-parent-problem-body .katex,
+.quiz-single-prompt .katex {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: -0.14em;
+}
+
+@media (max-width: 480px) {
+  .quiz-parent-problem-body .katex,
+  .quiz-single-prompt .katex {
+    display: inline-block;
+    font-size: 0.86em;
+    max-width: 100%;
+  }
+
+  .quiz-playing-shell {
+    padding-bottom: calc(var(--bottom-nav-h, 64px) + 74px);
+  }
+}
+
 .quiz-source-desc .katex {
   font-size: 0.98em;
 }

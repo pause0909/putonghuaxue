@@ -1,13 +1,15 @@
-import { ArrowLeft, FlaskConical, Search, Settings } from 'lucide-react';
+import { ArrowLeft, FlaskConical, Search, Settings, Volume2, VolumeX } from 'lucide-react';
 
 /**
  * 极简移动优先顶栏：
- * 左侧标题（子页带返回按钮）+ 右侧设置与搜索图标按钮。
+ * 左侧标题（子页带返回按钮）+ 右侧静音开关、设置与搜索图标按钮。
  */
 export default function TopNav({
   title = '普通化学',
   subtitle = '',
   canGoBack = false,
+  soundMuted = false,
+  onToggleSoundMuted,
   onGoBack,
   onGoHome,
   onOpenSearch,
@@ -46,6 +48,24 @@ export default function TopNav({
         </div>
 
         <div className="minimal-topbar-actions">
+          {typeof onToggleSoundMuted === 'function' && (
+            <button
+              type="button"
+              id="btnTopSoundToggle"
+              className={`minimal-icon-btn ${soundMuted ? 'is-muted' : ''}`}
+              aria-label={soundMuted ? '开启答题音效' : '静音答题音效'}
+              aria-pressed={!soundMuted}
+              title={soundMuted ? '音效已静音（点击开启）' : '答题音效已开启（点击静音）'}
+              onClick={onToggleSoundMuted}
+            >
+              {soundMuted ? (
+                <VolumeX size={18} strokeWidth={2.1} />
+              ) : (
+                <Volume2 size={18} strokeWidth={2.1} />
+              )}
+            </button>
+          )}
+
           <button
             type="button"
             id="btnOpenSettings"

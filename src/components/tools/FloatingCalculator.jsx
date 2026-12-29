@@ -309,6 +309,10 @@ export default function FloatingCalculator({
   const demoPausedRef = useRef(demoPaused);
   const demoSpeedRef = useRef(demoSpeed);
   const demoCancelRef = useRef(false);
+  const demoRunningRef = useRef(false);
+  const demoProgrammaticRef = useRef(false);
+  const demoRunIdRef = useRef(0);
+  const applyCalcKeyRef = useRef(null);
   const exprRef = useRef(localExpr);
   const ansRef = useRef(ans);
   const historyRef = useRef(history);
@@ -326,7 +330,9 @@ export default function FloatingCalculator({
   );
 
   const stopDemo = useCallback(() => {
+    demoRunIdRef.current += 1;
     demoCancelRef.current = true;
+    demoRunningRef.current = false;
     setDemoRunning(false);
     setDemoPaused(false);
     setDemoTargetKey(null);
@@ -433,22 +439,31 @@ export default function FloatingCalculator({
   // 执行单个按键（真人点击、物理键盘代理、虚拟手指演示共用）
   const applyCalcKey = useCallback(
     (keyId, { fromDemo = false } = {}) => {
-      if (!fromDemo && demoRunning) {
+      if (!fromDemo && demoRunningRef.current) {
         stopDemo();
       }
       const mf = mathFieldRef.current;
 
+      const runWithDemoGuard = (fn) => {
+        if (fromDemo) demoProgrammaticRef.current = true;
+        try {
+          return fn();
+        } finally {
+          if (fromDemo) demoProgrammaticRef.current = false;
+        }
+      };
+
       if (keyId === 'AC') {
         exprRef.current = '';
         setLocalExpr('');
-        if (mf) mf.clear();
+        if (mf) runWithDemoGuard(() => mf.clear());
         schedulePersistExpr('', true);
         return;
       }
 
       if (keyId === 'BS') {
         if (mf) {
-          const next = mf.executeCommand('deleteBackward');
+          const next = runWithDemoGuard(() => mf.executeCommand('deleteBackward'));
           exprRef.current = next;
           setLocalExpr(next);
           schedulePersistExpr(next);
@@ -462,12 +477,12 @@ export default function FloatingCalculator({
       }
 
       if (keyId === 'LEFT') {
-        mf?.executeCommand('moveToPreviousChar');
+        runWithDemoGuard(() => mf?.executeCommand('moveToPreviousChar'));
         return;
       }
 
       if (keyId === 'RIGHT') {
-        mf?.executeCommand('moveToNextChar');
+        runWithDemoGuard(() => mf?.executeCommand('moveToNextChar'));
         return;
       }
 
@@ -504,7 +519,7 @@ export default function FloatingCalculator({
       const def = ALL_KEY_MAP[keyId];
       const snippet = def ? def.snippet : keyId;
       if (mf && snippet) {
-        const next = mf.insert(snippet);
+        const next = runWithDemoGuard(() => mf.insert(snippet));
         exprRef.current = next;
         setLocalExpr(next);
         schedulePersistExpr(next);
@@ -515,8 +530,10 @@ export default function FloatingCalculator({
         schedulePersistExpr(fallback);
       }
     },
-    [demoRunning, onUpdateTools, schedulePersistExpr, stopDemo]
+    [onUpdateTools, schedulePersistExpr, stopDemo]
   );
+
+  applyCalcKeyRef.current = applyCalcKey;
 
   // 全局快捷键（C / Ctrl+K / Escape）+ 面板打开时直接敲物理键盘无缝输入
   useEffect(() => {
@@ -625,27 +642,30 @@ export default function FloatingCalculator({
     window.addEventListener('pointerup', onUp);
   };
 
-  // 演示协程
-  const sleepDemo = async (ms) => {
-    const stepMs = 35;
+  // 演示协程（单调 runId 隔离，切换例题/重播零竞态）
+  const sleepDemo = async (ms, runId) => {
+    const stepMs = 30;
     let elapsed = 0;
     while (elapsed < ms) {
-      if (demoCancelRef.current) return false;
+      if (demoCancelRef.current || demoRunIdRef.current !== runId) return false;
       if (!demoPausedRef.current) {
         elapsed += stepMs * demoSpeedRef.current;
       }
       await new Promise((r) => setTimeout(r, stepMs));
     }
-    return !demoCancelRef.current;
+    return !demoCancelRef.current && demoRunIdRef.current === runId;
   };
 
   const startDemoLesson = async (lessonId) => {
     const lesson = CALC_DEMO_LESSONS.find((l) => l.id === lessonId) || CALC_DEMO_LESSONS[0];
+    const runId = ++demoRunIdRef.current;
     demoCancelRef.current = false;
+    demoRunningRef.current = true;
     setDemoLessonId(lesson.id);
     setDemoRunning(true);
     setDemoPaused(false);
     setDemoFinishedId(null);
+    setDemoStepIdx(-1);
     setHistoryOpen(false);
     setTryInput('');
     onUpdateTools({
@@ -653,16 +673,23 @@ export default function FloatingCalculator({
       calcAngleMode: lesson.angleMode || 'deg',
     });
 
-    await sleepDemo(240);
+    if (!(await sleepDemo(220, runId))) return;
+    // 若从 3D / 化学模板切换而来，等待 MathLiveField 完成挂载后再按键
+    let waitMf = 0;
+    while (!mathFieldRef.current && waitMf < 600) {
+      if (!(await sleepDemo(40, runId))) return;
+      waitMf += 40;
+    }
 
     for (let i = 0; i < lesson.steps.length; i += 1) {
-      if (demoCancelRef.current) break;
+      if (demoCancelRef.current || demoRunIdRef.current !== runId) break;
       const st = lesson.steps[i];
       setDemoStepIdx(i);
       setDemoTargetKey(st.key);
 
       const btnEl = panelRef.current?.querySelector(`[data-calc-key="${CSS.escape(st.key)}"]`);
       if (btnEl) {
+        btnEl.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
         const rect = btnEl.getBoundingClientRect();
         setCursorPos({
           x: rect.left + rect.width * 0.55,
@@ -672,20 +699,21 @@ export default function FloatingCalculator({
         });
       }
 
-      if (!(await sleepDemo(420))) break;
+      if (!(await sleepDemo(380, runId))) break;
 
       setCursorPos((p) => ({ ...p, pressing: true }));
       setDemoPressedKey(st.key);
-      applyCalcKey(st.key, { fromDemo: true });
+      applyCalcKeyRef.current?.(st.key, { fromDemo: true });
 
-      if (!(await sleepDemo(180))) break;
+      if (!(await sleepDemo(180, runId))) break;
       setCursorPos((p) => ({ ...p, pressing: false }));
       setDemoPressedKey(null);
 
-      if (!(await sleepDemo(st.key === '=' ? 850 : 240))) break;
+      if (!(await sleepDemo(st.key === '=' ? 780 : 210, runId))) break;
     }
 
-    if (!demoCancelRef.current) {
+    if (!demoCancelRef.current && demoRunIdRef.current === runId) {
+      demoRunningRef.current = false;
       setDemoRunning(false);
       setDemoTargetKey(null);
       setDemoPressedKey(null);
@@ -845,6 +873,18 @@ export default function FloatingCalculator({
           style={panelStyle}
           role="dialog"
           aria-label="悬浮科学计算器"
+          onPointerDownCapture={(e) => {
+            if (!demoRunningRef.current) return;
+            if (
+              e.target.closest('.demo-control-bar') ||
+              e.target.closest('.calc-header') ||
+              e.target.closest('.calc-mode-bar')
+            ) {
+              return;
+            }
+            stopDemo();
+            onUpdateTools({ calcTab: 'calc' });
+          }}
         >
           {/* 可拖动标题栏 */}
           <div className="calc-header" onPointerDown={handleHeaderPointerDown}>
@@ -1041,8 +1081,11 @@ export default function FloatingCalculator({
                     <MathLiveField
                       ref={mathFieldRef}
                       value={localExpr}
-                      onChange={(nextLatex) => {
-                        if (demoRunning) stopDemo();
+                      onChange={(nextLatex, isUserInput = true) => {
+                        if (isUserInput && demoRunningRef.current && !demoProgrammaticRef.current) {
+                          stopDemo();
+                          onUpdateTools({ calcTab: 'calc' });
+                        }
                         exprRef.current = nextLatex;
                         setLocalExpr(nextLatex);
                         schedulePersistExpr(nextLatex);

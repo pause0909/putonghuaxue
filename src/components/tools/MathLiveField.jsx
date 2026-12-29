@@ -30,6 +30,7 @@ const MathLiveField = forwardRef(function MathLiveField(
   const onChangeRef = useRef(onChange);
   const onEnterRef = useRef(onEnter);
   const lastValueRef = useRef(value);
+  const suppressInputUntilRef = useRef(0);
   const [ready, setReady] = useState(false);
 
   onChangeRef.current = onChange;
@@ -84,8 +85,16 @@ const MathLiveField = forwardRef(function MathLiveField(
 
     const handleInput = () => {
       const stdLatex = mf.value || '';
+      if (performance.now() < suppressInputUntilRef.current && stdLatex === lastValueRef.current) {
+        return;
+      }
+      if (performance.now() < suppressInputUntilRef.current) {
+        lastValueRef.current = stdLatex;
+        onChangeRef.current?.(stdLatex, false);
+        return;
+      }
       lastValueRef.current = stdLatex;
-      onChangeRef.current?.(stdLatex);
+      onChangeRef.current?.(stdLatex, true);
     };
 
     const handleKeyDown = (e) => {
@@ -132,6 +141,7 @@ const MathLiveField = forwardRef(function MathLiveField(
       insert(snippet, options = {}) {
         const mf = mfRef.current;
         if (!mf) return '';
+        suppressInputUntilRef.current = performance.now() + 120;
         const hasPlaceholder = /#0|#\?/.test(snippet);
         mf.insert(snippet, {
           focus: false,
@@ -141,33 +151,36 @@ const MathLiveField = forwardRef(function MathLiveField(
         });
         const next = mf.value || '';
         lastValueRef.current = next;
-        onChangeRef.current?.(next);
+        onChangeRef.current?.(next, false);
         return next;
       },
       executeCommand(cmd) {
         const mf = mfRef.current;
         if (!mf) return '';
+        suppressInputUntilRef.current = performance.now() + 120;
         mf.executeCommand(cmd);
         const next = mf.value || '';
         lastValueRef.current = next;
-        onChangeRef.current?.(next);
+        onChangeRef.current?.(next, false);
         return next;
       },
       clear() {
         const mf = mfRef.current;
         if (!mf) return;
+        suppressInputUntilRef.current = performance.now() + 120;
         mf.setValue('', { silenceNotifications: true });
         lastValueRef.current = '';
-        onChangeRef.current?.('');
+        onChangeRef.current?.('', false);
       },
       setLatex(latex) {
         const mf = mfRef.current;
         const next = latex || '';
+        suppressInputUntilRef.current = performance.now() + 120;
         lastValueRef.current = next;
         if (mf) {
           mf.setValue(next, { silenceNotifications: true });
         }
-        onChangeRef.current?.(next);
+        onChangeRef.current?.(next, false);
       },
       getLatex() {
         return mfRef.current?.value || lastValueRef.current || '';

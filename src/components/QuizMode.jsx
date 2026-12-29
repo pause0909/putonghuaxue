@@ -82,6 +82,8 @@ function buildAllQuestions(courseData) {
             exerciseId: null,
             sourceLabel: `${stripChemToPlain(ex.title)} · ${stripChemToPlain(st.stepTitle)}`,
             sourceHtml: `${ex.title} · ${st.stepTitle}`,
+            parentLabel: `${v.label || '母题原题'}（第 ${sIdx + 1}/${v.steps.length} 步）`,
+            parentProblem: v.problem || '',
             prompt: st.prompt,
             options: st.options.map((o, i) => ({
               key: String(i),
@@ -581,6 +583,17 @@ export default function QuizMode({
                       dangerouslySetInnerHTML={html(q.sourceHtml || q.sourceLabel)}
                     />
                   )}
+                  {q.parentProblem && (
+                    <div className="quiz-parent-problem-box" style={{ marginBottom: 8 }}>
+                      <div className="quiz-parent-problem-kicker">
+                        母题完整题干 · {q.parentLabel || '分步背景'}
+                      </div>
+                      <div
+                        className="quiz-parent-problem-body"
+                        dangerouslySetInnerHTML={html(q.parentProblem)}
+                      />
+                    </div>
+                  )}
                   <div className="subitem-text" dangerouslySetInnerHTML={html(q.prompt)} />
                   <div className="subitem-explain is-wrong">
                     <strong>正确答案：</strong>
@@ -670,6 +683,18 @@ export default function QuizMode({
               className="quiz-source-desc"
               dangerouslySetInnerHTML={html(currentQ.sourceHtml || currentQ.sourceLabel)}
             />
+          )}
+
+          {currentQ.parentProblem && (
+            <div className="quiz-parent-problem-box" id="quizParentProblemBox">
+              <div className="quiz-parent-problem-kicker">
+                母题完整题干 · {currentQ.parentLabel || '分步背景'}
+              </div>
+              <div
+                className="quiz-parent-problem-body"
+                dangerouslySetInnerHTML={html(currentQ.parentProblem)}
+              />
+            </div>
           )}
 
           <div className="quiz-single-prompt" dangerouslySetInnerHTML={html(currentQ.prompt)} />

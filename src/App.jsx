@@ -36,7 +36,13 @@ import {
   loadGameState,
   saveGameState,
 } from './gamification/gamificationStore';
-import { loadSoundMuted, playGameSound, saveSoundMuted } from './gamification/soundFx';
+import {
+  installAudioUnlock,
+  loadSoundMuted,
+  playGameSound,
+  saveSoundMuted,
+  unlockAudioContext,
+} from './gamification/soundFx';
 import GameFeedbackOverlay from './gamification/GameFeedbackOverlay';
 import { applyFontScale, FONT_SCALE_OPTIONS, loadSavedFontScale } from './utils/fontScale';
 import {
@@ -241,11 +247,14 @@ export default function App() {
 
   const soundMutedRef = useRef(soundMuted);
   soundMutedRef.current = soundMuted;
+  const gameStateRef = useRef(gameState);
+  gameStateRef.current = gameState;
 
   useEffect(() => {
     applyTheme(theme, { animate: false });
     applyFontScale(fontScale);
-  }, []); // sync initial DOM attribute & font-scale once on mount
+    installAudioUnlock();
+  }, []); // sync initial DOM attribute, font-scale & Web Audio unlock once on mount
 
   const openFullSearch = useCallback(() => {
     window.dispatchEvent(new Event('app:dismiss-splash'));
@@ -365,39 +374,52 @@ export default function App() {
   );
 
   const handleToggleSoundMuted = useCallback(() => {
-    setSoundMuted((prev) => {
-      const next = !prev;
-      saveSoundMuted(next);
-      soundMutedRef.current = next;
-      pushToast(next ? '答题反馈音效已静音' : '答题反馈音效已开启', 'info');
-      return next;
-    });
+    const next = !soundMutedRef.current;
+    saveSoundMuted(next);
+    soundMutedRef.current = next;
+    setSoundMuted(next);
+    if (!next) {
+      unlockAudioContext();
+      playGameSound('correct', false);
+    }
+    pushToast(next ? '答题反馈音效已静音' : '答题反馈音效已开启', 'info');
   }, [pushToast]);
 
   const handlePracticeFeedback = useCallback(
     ({ questionId, chapterId, isCorrect, isWrongReview = false, wrongMeta = null }) => {
-      let computedFeedback = null;
-      setGameState((prev) => {
-        const res = applyPracticeAnswer(prev, {
-          questionId,
-          chapterId,
-          isCorrect,
-          isWrongReview,
-        });
-        saveGameState(res.nextState);
-        computedFeedback = res.feedback;
-        return res.nextState;
+      const res = applyPracticeAnswer(gameStateRef.current, {
+        questionId,
+        chapterId,
+        isCorrect,
+        isWrongReview,
       });
+      gameStateRef.current = res.nextState;
+      saveGameState(res.nextState);
+      setGameState(res.nextState);
 
+      const computedFeedback = res.feedback;
       if (computedFeedback) {
         setGameEvent(computedFeedback);
         const muted = soundMutedRef.current;
         if (computedFeedback.isCorrect) {
-          if (computedFeedback.newlyUnlocked?.length > 0) playGameSound('achievement', muted);
-          else if (computedFeedback.isRevenge) playGameSound('revenge', muted);
-          else if (computedFeedback.combo >= 10 && computedFeedback.combo % 10 === 0) playGameSound('combo10', muted);
-          else if (computedFeedback.combo === 5) playGameSound('combo5', muted);
-          else playGameSound('correct', muted);
+          const hasAch = (computedFeedback.newlyUnlocked || []).length > 0;
+          if (computedFeedback.isRevenge) {
+            playGameSound('revenge', muted);
+            if (hasAch) window.setTimeout(() => playGameSound('achievement', soundMutedRef.current), 260);
+          } else if (computedFeedback.combo >= 10 && computedFeedback.combo % 10 === 0) {
+            playGameSound('combo10', muted, { combo: computedFeedback.combo });
+            if (hasAch) window.setTimeout(() => playGameSound('achievement', soundMutedRef.current), 280);
+          } else if (computedFeedback.combo === 5) {
+            playGameSound('combo5', muted, { combo: 5 });
+            if (hasAch) window.setTimeout(() => playGameSound('achievement', soundMutedRef.current), 260);
+          } else if (computedFeedback.combo >= 2) {
+            playGameSound('combo', muted, { combo: computedFeedback.combo });
+            if (hasAch) window.setTimeout(() => playGameSound('achievement', soundMutedRef.current), 220);
+          } else if (hasAch) {
+            playGameSound('achievement', muted);
+          } else {
+            playGameSound('correct', muted);
+          }
         } else {
           playGameSound('wrong', muted);
         }
@@ -429,22 +451,21 @@ export default function App() {
         saveMustDoDone(nextMap);
         const stats = getMustDoStats(nextMap);
         if (nextChecked) {
-          setGameState((gPrev) => {
-            const res = applyMustDoProgress(gPrev, { checked: true, percent: stats.percent });
-            saveGameState(res.nextState);
-            setGameEvent({
-              id: `md-${Date.now()}`,
-              isCorrect: true,
-              xpGained: res.xpGained,
-              combo: res.nextState.combo,
-              newlyUnlocked: res.newlyUnlocked,
-            });
-            playGameSound(
-              res.newlyUnlocked?.length > 0 ? 'achievement' : 'correct',
-              soundMutedRef.current
-            );
-            return res.nextState;
+          const res = applyMustDoProgress(gameStateRef.current, { checked: true, percent: stats.percent });
+          gameStateRef.current = res.nextState;
+          saveGameState(res.nextState);
+          setGameState(res.nextState);
+          setGameEvent({
+            id: `md-${Date.now()}`,
+            isCorrect: true,
+            xpGained: res.xpGained,
+            combo: res.nextState.combo,
+            newlyUnlocked: res.newlyUnlocked,
           });
+          playGameSound(
+            res.newlyUnlocked?.length > 0 ? 'achievement' : 'correct',
+            soundMutedRef.current
+          );
         }
         return nextMap;
       });
@@ -454,32 +475,35 @@ export default function App() {
 
   const handleFinishMockExam = useCallback(
     ({ paperId, paperTitle, score, calcScore, chapterScores, wrongItems = [] }) => {
-      let resultMeta = { delta: null, xpGained: 30 };
-      setGameState((prev) => {
-        const res = applyMockExamResult(prev, {
-          paperId,
-          paperTitle,
-          score,
-          calcScore,
-          chapterScores,
-        });
-        saveGameState(res.nextState);
-        resultMeta = { delta: res.delta, xpGained: res.xpGained };
-        if (res.newlyUnlocked?.length > 0) {
-          setGameEvent({
-            id: `ex-${Date.now()}`,
-            isCorrect: true,
-            xpGained: res.xpGained,
-            combo: res.nextState.combo,
-            newlyUnlocked: res.newlyUnlocked,
-          });
-        }
-        return res.nextState;
+      const res = applyMockExamResult(gameStateRef.current, {
+        paperId,
+        paperTitle,
+        score,
+        calcScore,
+        chapterScores,
       });
+      gameStateRef.current = res.nextState;
+      saveGameState(res.nextState);
+      setGameState(res.nextState);
+
+      const resultMeta = { delta: res.delta, xpGained: res.xpGained };
+      if (res.newlyUnlocked?.length > 0) {
+        setGameEvent({
+          id: `ex-${Date.now()}`,
+          isCorrect: true,
+          xpGained: res.xpGained,
+          combo: res.nextState.combo,
+          newlyUnlocked: res.newlyUnlocked,
+        });
+      }
 
       const muted = soundMutedRef.current;
       if (score >= 80) playGameSound('examAce', muted);
       else if (score >= 60) playGameSound('examPass', muted);
+      else playGameSound('examDone', muted);
+      if (res.newlyUnlocked?.length > 0) {
+        window.setTimeout(() => playGameSound('achievement', soundMutedRef.current), 420);
+      }
 
       // 自动同步本卷错题进 FSRS 记忆系统
       if (wrongItems.length > 0) {
@@ -1127,6 +1151,17 @@ export default function App() {
   };
 
   const handlePickOption = (recKey, variant, sIdx, oIdx) => {
+    const existing = state.exampleProgress?.[recKey]?.picked?.[sIdx];
+    if (existing === undefined) {
+      const step = variant?.steps?.[sIdx];
+      if (step) {
+        handlePracticeFeedback({
+          questionId: `exstep_${recKey}_s${sIdx}`,
+          chapterId: chapter?.id || state.chapterId || 'ch1',
+          isCorrect: oIdx === step.correctIndex,
+        });
+      }
+    }
     setState((prev) => {
       const prevRec = prev.exampleProgress?.[recKey] || { unlocked: 0, solved: {}, picked: {} };
       if (prevRec.picked?.[sIdx] !== undefined) return prev;
@@ -1187,6 +1222,11 @@ export default function App() {
       } else {
         isWrong = normalizeChoice(pickedVal) !== normalizeChoice(sub.answer);
       }
+      handlePracticeFeedback({
+        questionId: `sub_${key}`,
+        chapterId: chapter.id,
+        isCorrect: !isWrong,
+      });
       if (isWrong) {
         pushWrongToMemory({
           cardId: `wrong_${key}`,
@@ -1429,6 +1469,8 @@ export default function App() {
           title={topBarMeta.title}
           subtitle={topBarMeta.subtitle}
           canGoBack={view !== 'home'}
+          soundMuted={soundMuted}
+          onToggleSoundMuted={handleToggleSoundMuted}
           onGoBack={navigateBack}
           onGoHome={jumpHome}
           onOpenSearch={openFullSearch}

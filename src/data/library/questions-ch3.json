@@ -1,1 +1,2828 @@
-[{"id":"qb_ch3_003","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","type":"single","difficulty":"basic","source":"期末试题题库(130道) P1","stem":"不是共轭酸碱对的一组物质是（  ）","options":["A. $\\ce{NH3}$，$\\ce{NH4+}$","B. $\\ce{NaOH}$，$\\ce{Na+}$","C. $\\ce{HS-}$，$\\ce{S^{2-}}$","D. $\\ce{H2O}$，$\\ce{OH-}$"],"answer":"B","explain":"共轭酸碱对之间仅相差一个质子（$\\ce{H+}$），$\\ce{NaOH}$ 与 $\\ce{Na+}$ 相差一个 $\\ce{OH-}$，不是共轭酸碱对。","uncertain":false,"uncertainReason":"","tags":["共轭酸碱对","酸碱质子理论"]},{"id":"qb_ch3_004","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c1","type":"single","difficulty":"basic","source":"期末试题题库(130道) P2","stem":"$2\\ \\mathrm{mol}\\ \\ce{MgCl2}$ 和 $1\\ \\mathrm{mol}\\ \\ce{AlCl3}$ 中，$\\ce{Cl-}$ 的物质的量之比为（  ）","options":["A. $3:2$","B. $2:3$","C. $4:3$","D. $3:4$"],"answer":"C","explain":"$2\\ \\mathrm{mol}\\ \\ce{MgCl2}$ 含 $4\\ \\mathrm{mol}\\ \\ce{Cl-}$，$1\\ \\mathrm{mol}\\ \\ce{AlCl3}$ 含 $3\\ \\mathrm{mol}\\ \\ce{Cl-}$，物质的量之比为 $4:3$。","uncertain":false,"uncertainReason":"","tags":["物质的量","电解质解离"]},{"id":"qb_ch3_005","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","type":"single","difficulty":"basic","source":"期末试题题库(130道) P2","stem":"物质的量浓度的单位是（  ）","options":["A. $\\mathrm{mol\\cdot L^{-1}}$","B. $\\mathrm{g\\cdot L^{-1}}$","C. $1$","D. $\\mathrm{g\\cdot mol^{-1}}$"],"answer":"A","explain":"物质的量浓度定义为溶质的物质的量除以溶液体积，常用单位为 $\\mathrm{mol\\cdot L^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["物质的量浓度","溶液组成"]},{"id":"qb_ch3_006","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c1","type":"single","difficulty":"basic","source":"期末试题题库(130道) P2","stem":"下列溶液中渗透压最大的是（  ）","options":["A. $0.1\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{AlCl3}$","B. $0.1\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{CaCl2}$","C. $0.1\\ \\mathrm{mol\\cdot L^{-1}}$ 葡萄糖（$\\ce{C6H12O6}$）","D. $0.1\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{NaCl}$"],"answer":"A","explain":"由 $\\Pi = icRT$，同温同浓度下，$\\ce{AlCl3}$ 完全解离产生 $4$ 个离子（$i\\approx 4$），渗透浓度最大，故渗透压最大。","uncertain":false,"uncertainReason":"","tags":["渗透压","依数性"]},{"id":"qb_ch3_007","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","type":"single","difficulty":"basic","source":"期末试题题库(130道) P2","stem":"下列说法正确的是（  ）","options":["A. $\\ce{NaCl}$ 的质量浓度是 $0.1\\ \\mathrm{mol\\cdot L^{-1}}$","B. 水的摩尔质量是 $18$","C. $1\\ \\mathrm{mol}\\ \\ce{H2}$ 的质量是 $2\\ \\mathrm{g}$","D. $1\\ \\mathrm{mol}\\ \\ce{O}$ 的质量是 $32\\ \\mathrm{g}$"],"answer":"C","explain":"质量浓度单位应为 $\\mathrm{g\\cdot L^{-1}}$；摩尔质量须带单位 $\\mathrm{g\\cdot mol^{-1}}$；$1\\ \\mathrm{mol}\\ \\ce{O}$ 原子质量为 $16\\ \\mathrm{g}$；$1\\ \\mathrm{mol}\\ \\ce{H2}$ 质量为 $2\\ \\mathrm{g}$。","uncertain":false,"uncertainReason":"","tags":["摩尔质量","质量浓度"]},{"id":"qb_ch3_009","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","type":"single","difficulty":"basic","source":"期末试题题库(130道) P3","stem":"将 $12.5\\ \\mathrm{g}$ 葡萄糖溶于水，配成 $250\\ \\mathrm{mL}$ 溶液，该溶液的质量浓度为（  ）","options":["A. $25\\ \\mathrm{g\\cdot L^{-1}}$","B. $5.0\\ \\mathrm{g\\cdot L^{-1}}$","C. $50\\ \\mathrm{g\\cdot L^{-1}}$","D. $0.025\\ \\mathrm{g\\cdot L^{-1}}$"],"answer":"C","explain":"$\\rho_{\\mathrm{B}} = m_{\\mathrm{B}}/V = 12.5\\ \\mathrm{g} / 0.250\\ \\mathrm{L} = 50\\ \\mathrm{g\\cdot L^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["质量浓度","溶液配制"]},{"id":"qb_ch3_017","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","type":"single","difficulty":"basic","source":"期末试题题库(130道) P5","stem":"$\\ce{H2O}$ 的共轭碱是（  ）","options":["A. $\\ce{H+}$","B. $\\ce{OH-}$","C. $\\ce{H3O+}$","D. $\\ce{HCl}$"],"answer":"B","explain":"$\\ce{H2O}$ 给出一个质子（$\\ce{H+}$）后生成其共轭碱 $\\ce{OH-}$。","uncertain":false,"uncertainReason":"","tags":["共轭酸碱对","酸碱质子理论"]},{"id":"qb_ch3_018","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"single","difficulty":"basic","source":"期末试题题库(130道) P5","stem":"在 $298\\ \\mathrm{K}$ 时，$0.01\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{NaOH}$ 溶液中 $\\mathrm{pOH}$ 是多少（  ）","options":["A. $2$","B. $12$","C. $10$","D. $14$"],"answer":"A","explain":"$\\ce{NaOH}$ 为强碱，$c(\\ce{OH-}) = 0.01\\ \\mathrm{mol\\cdot L^{-1}} = 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$，故 $\\mathrm{pOH} = -\\lg(10^{-2}) = 2$。","uncertain":false,"uncertainReason":"","tags":["pOH","强碱溶液"]},{"id":"qb_ch3_019","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"single","difficulty":"basic","source":"期末试题题库(130道) P5","stem":"在 $298\\ \\mathrm{K}$ 时，$0.01\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{NaOH}$ 溶液中 $\\mathrm{pH}$ 是多少（  ）","options":["A. $2$","B. $12$","C. $10$","D. $14$"],"answer":"B","explain":"$298\\ \\mathrm{K}$ 时 $\\mathrm{pH} + \\mathrm{pOH} = 14$，已知 $\\mathrm{pOH} = 2$，故 $\\mathrm{pH} = 12$。","uncertain":false,"uncertainReason":"","tags":["pH计算","强碱溶液"]},{"id":"qb_ch3_032","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c2","type":"single","difficulty":"basic","source":"期末试题题库(130道) P8","stem":"下列物质不能组成缓冲对的是（  ）","options":["A. $\\ce{NaCl-HCl}$","B. $\\ce{NH4Cl-NH3\\cdot H2O}$","C. $\\ce{CH3COOH-CH3COONa}$","D. $\\ce{Na2CO3-NaHCO3}$"],"answer":"A","explain":"缓冲对需由共轭弱酸和弱碱（或其盐）组成，$\\ce{HCl}$ 为强酸，与 $\\ce{NaCl}$ 不能组成缓冲对。","uncertain":false,"uncertainReason":"","tags":["缓冲溶液","缓冲对"]},{"id":"qb_ch3_035","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"single","difficulty":"basic","source":"期末试题题库(130道) P9","stem":"下列物质中，弱电解质是（  ）","options":["A. $\\ce{NaOH}$","B. $\\ce{CH3COOH}$","C. $\\ce{KOH}$","D. $\\ce{CaCl2}$"],"answer":"B","explain":"$\\ce{CH3COOH}$ 在水溶液中部分解离，属于弱电解质；$\\ce{NaOH}$、$\\ce{KOH}$、$\\ce{CaCl2}$ 均为强电解质。","uncertain":false,"uncertainReason":"","tags":["弱电解质","酸碱解离"]},{"id":"qb_ch3_039","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"single","difficulty":"basic","source":"期末试题题库(130道) P9","stem":"$298\\ \\mathrm{K}$ 时，$0.01\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{HCl}$ 溶液中 $c(\\ce{OH-})$ 是多少（  ）","options":["A. $1.0\\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$","B. $1.0\\times 10^{-12}\\ \\mathrm{mol\\cdot L^{-1}}$","C. $1.0\\times 10^{-10}\\ \\mathrm{mol\\cdot L^{-1}}$","D. $1.0\\times 10^{-1}\\ \\mathrm{mol\\cdot L^{-1}}$"],"answer":"B","explain":"$c(\\ce{H+}) = 1.0\\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$，由 $K_{\\mathrm{w}}^{\\ominus} = 1.0\\times 10^{-14}$ 得 $c(\\ce{OH-}) = 1.0\\times 10^{-12}\\ \\mathrm{mol\\cdot L^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["水的离子积","强酸溶液"]},{"id":"qb_ch3_042","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"single","difficulty":"basic","source":"期末试题题库(130道) P10","stem":"已知成人胃液的 $\\mathrm{pH} = 1$，婴儿胃液的 $\\mathrm{pH} = 5$，成人胃液中的 $c(\\ce{H+})$ 是婴儿胃液 $c(\\ce{H+})$ 的（  ）","options":["A. $4$ 倍","B. $5$ 倍","C. $10^{-4}$ 倍","D. $10^{4}$ 倍"],"answer":"D","explain":"$\\mathrm{pH} = 1$ 时 $c(\\ce{H+}) = 10^{-1}\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pH} = 5$ 时为 $10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$，二者比值为 $10^{-1}/10^{-5} = 10^{4}$。","uncertain":false,"uncertainReason":"","tags":["pH计算","氢离子浓度"]},{"id":"qb_ch3_051","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c2","type":"single","difficulty":"basic","source":"期末试题题库(130道) P12","stem":"在醋酸溶液中加入下列物质，能发生同离子效应的是（  ）","options":["A. $\\ce{HCl}$","B. $\\ce{NaCl}$","C. $\\ce{NaOH}$","D. $\\ce{NH4Cl}$"],"answer":"A","explain":"加入 $\\ce{HCl}$ 引入大量与 $\\ce{CH3COOH}$ 相同的离子 $\\ce{H+}$，抑制醋酸解离，发生同离子效应。","uncertain":false,"uncertainReason":"","tags":["同离子效应","弱酸解离"]},{"id":"qb_ch3_054","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"single","difficulty":"basic","source":"期末试题题库(130道) P13","stem":"下列溶液酸性最强的是（  ）","options":["A. $c(\\ce{H+}) = 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$","B. $c(\\ce{H+}) = 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$","C. $c(\\ce{H+}) = 10^{-7}\\ \\mathrm{mol\\cdot L^{-1}}$","D. $c(\\ce{OH-}) = 10^{-13}\\ \\mathrm{mol\\cdot L^{-1}}$"],"answer":"D","explain":"$298\\ \\mathrm{K}$ 时 D 项 $c(\\ce{H+}) = 10^{-14}/10^{-13} = 10^{-1}\\ \\mathrm{mol\\cdot L^{-1}}$，氢离子浓度最大，酸性最强。","uncertain":false,"uncertainReason":"","tags":["溶液酸碱性","pH比较"]},{"id":"qb_ch3_057","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","type":"single","difficulty":"basic","source":"期末试题题库(130道) P13","stem":"溶液稀释前后，（  ）不变。","options":["A. 溶质的量","B. 溶液的量","C. 溶剂的量","D. 溶液的体积"],"answer":"A","explain":"稀释过程只增加溶剂，溶质的物质的量与质量保持不变。","uncertain":false,"uncertainReason":"","tags":["溶液稀释","浓度计算"]},{"id":"qb_ch3_059","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","type":"single","difficulty":"basic","source":"期末试题题库(130道) P14","stem":"溶液在稀释前后，溶液中溶质的“量”不变，“量”的含义下列表述不正确的是（  ）","options":["A. 溶质的质量","B. 溶质的体积","C. 溶液的质量","D. 溶质的物质的量"],"answer":"C","explain":"稀释时加入溶剂会使溶液总质量增大，不变的是溶质本身的量。","uncertain":false,"uncertainReason":"","tags":["溶液稀释"]},{"id":"qb_ch3_060","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","type":"single","difficulty":"medium","source":"期末试题题库(130道) P14","stem":"配制 $0.1\\ \\mathrm{mol\\cdot L^{-1}}$、$250\\ \\mathrm{mL}$ 的 $\\ce{CuSO4}$ 溶液，需称取 $\\ce{CuSO4\\cdot 5H2O}$（  ）","options":["A. $4\\ \\mathrm{g}$","B. $6.25\\ \\mathrm{g}$","C. $0.025\\ \\mathrm{g}$","D. $4.0\\ \\mathrm{g}$"],"answer":"B","explain":"所需 $n(\\ce{CuSO4\\cdot 5H2O}) = 0.1\\times 0.250 = 0.025\\ \\mathrm{mol}$，$M(\\ce{CuSO4\\cdot 5H2O}) = 250\\ \\mathrm{g\\cdot mol^{-1}}$，故 $m = 0.025\\times 250 = 6.25\\ \\mathrm{g}$。","uncertain":false,"uncertainReason":"","tags":["溶液配制","物质的量浓度"]},{"id":"qb_ch3_065","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"single","difficulty":"basic","source":"期末试题题库(130道) P15","stem":"下列物质属于弱电解质的是（  ）","options":["A. 氨水","B. 氧气","C. 氯化铵","D. 氯化钠"],"answer":"A","explain":"氨水中 $\\ce{NH3\\cdot H2O}$ 为弱碱，部分解离，属于弱电解质；$\\ce{NH4Cl}$ 与 $\\ce{NaCl}$ 为强电解质，$\\ce{O2}$ 是单质。","uncertain":false,"uncertainReason":"","tags":["弱电解质"]},{"id":"qb_ch3_066","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"single","difficulty":"basic","source":"期末试题题库(130道) P15","stem":"在 $298\\ \\mathrm{K}$ 时，$0.001\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{HCl}$ 溶液中 $c(\\ce{OH-})$ 是多少（  ）","options":["A. $1.0\\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$","B. $1.0\\times 10^{-12}\\ \\mathrm{mol\\cdot L^{-1}}$","C. $1.0\\times 10^{-11}\\ \\mathrm{mol\\cdot L^{-1}}$","D. $1.0\\times 10^{-1}\\ \\mathrm{mol\\cdot L^{-1}}$"],"answer":"C","explain":"$c(\\ce{H+}) = 1.0\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$，故 $c(\\ce{OH-}) = 1.0\\times 10^{-14}/1.0\\times 10^{-3} = 1.0\\times 10^{-11}\\ \\mathrm{mol\\cdot L^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["水的离子积","强酸溶液"]},{"id":"qb_ch3_068","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","type":"single","difficulty":"basic","source":"期末试题题库(130道) P16","stem":"$\\ce{HClO}$、$\\ce{HClO3}$、$\\ce{HClO4}$ 酸性强弱排列顺序正确的是（  ）","options":["A. $\\ce{HClO} > \\ce{HClO3} > \\ce{HClO4}$","B. $\\ce{HClO} > \\ce{HClO4} > \\ce{HClO3}$","C. $\\ce{HClO4} > \\ce{HClO} > \\ce{HClO3}$","D. $\\ce{HClO4} > \\ce{HClO3} > \\ce{HClO}$"],"answer":"D","explain":"同一元素的含氧酸，非羟基氧原子数越多（中心原子氧化值越高），$\\ce{O-H}$ 键越易断，酸性越强：$\\ce{HClO4} > \\ce{HClO3} > \\ce{HClO}$。","uncertain":false,"uncertainReason":"","tags":["含氧酸酸性","酸碱强弱"]},{"id":"qb_ch3_069","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c1","type":"single","difficulty":"basic","source":"期末试题题库(130道) P16","stem":"下列物质中，属于非电解质的是（  ）","options":["A. 葡萄糖","B. 乙酸","C. 氨水","D. 氯化钠"],"answer":"A","explain":"葡萄糖在水溶液和熔融状态下均不导电，属于非电解质。","uncertain":false,"uncertainReason":"","tags":["非电解质","溶液通性"]},{"id":"qb_ch3_070","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","type":"single","difficulty":"medium","source":"期末试题题库(130道) P16","stem":"$298\\ \\mathrm{K}$ 时，$\\ce{HCOOH}$ 溶液中 $K_{\\mathrm{a}}^{\\ominus} = 1.8\\times 10^{-4}$，则其共轭碱的 $K_{\\mathrm{b}}^{\\ominus}$ 为（  ）","options":["A. $5.56\\times 10^{-9}$","B. $5.56\\times 10^{-8}$","C. $5.56\\times 10^{-11}$","D. $5.56\\times 10^{-12}$"],"answer":"C","explain":"由共轭酸碱对关系 $K_{\\mathrm{a}}^{\\ominus}\\cdot K_{\\mathrm{b}}^{\\ominus} = K_{\\mathrm{w}}^{\\ominus} = 1.0\\times 10^{-14}$，得 $K_{\\mathrm{b}}^{\\ominus} = 1.0\\times 10^{-14}/(1.8\\times 10^{-4}) = 5.56\\times 10^{-11}$。","uncertain":false,"uncertainReason":"","tags":["共轭酸碱对","解离常数"]},{"id":"qb_ch3_071","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"single","difficulty":"basic","source":"期末试题题库(130道) P17","stem":"关于碱性溶液（$298\\ \\mathrm{K}$），下列叙述正确的是（  ）","options":["A. 只有氢离子存在","B. $c(\\ce{H+}) > 10^{-7}\\ \\mathrm{mol\\cdot L^{-1}}$","C. $c(\\ce{H+}) > c(\\ce{OH-})$","D. $\\mathrm{pH} > 7$"],"answer":"D","explain":"$298\\ \\mathrm{K}$ 时碱性溶液满足 $c(\\ce{OH-}) > c(\\ce{H+})$、$\\mathrm{pH} > 7$。","uncertain":false,"uncertainReason":"","tags":["溶液酸碱性","pH"]},{"id":"qb_ch3_072","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","type":"single","difficulty":"basic","source":"期末试题题库(130道) P17","stem":"根据酸碱质子理论，既属于酸又属于碱的物质是（  ）","options":["A. $\\ce{OH-}$","B. $\\ce{CH3COO-}$","C. $\\ce{HCl}$","D. $\\ce{H2PO}$（原卷 D 项漏印下标与电荷）"],"answer":"","explain":"原扫描件 D 选项漏印下标与电荷（实印为 H2PO，疑似应为 $\\ce{H2PO4-}$），按规范标记为存疑。","uncertain":true,"uncertainReason":"原扫描件 D 选项印刷残缺（实印为 H2PO，漏印下标与电荷）","tags":["两性物质","酸碱质子理论"]},{"id":"qb_ch3_073","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","type":"single","difficulty":"basic","source":"期末试题题库(130道) P17","stem":"根据酸碱质子理论，属于酸的是（  ）","options":["A. $\\ce{OH-}$","B. $\\ce{CH3COO-}$","C. $\\ce{HCl}$","D. $\\ce{NH3}$"],"answer":"C","explain":"能给出质子（$\\ce{H+}$）的物种称为质子酸，$\\ce{HCl}$ 是典型的质子酸。","uncertain":false,"uncertainReason":"","tags":["质子酸","酸碱质子理论"]},{"id":"qb_ch3_076","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c1","type":"single","difficulty":"basic","source":"期末试题题库(130道) P18","stem":"下列物质的量浓度相同的四种溶液，渗透压最高的是（  ）","options":["A. $\\ce{CaCl2}$","B. $\\ce{NaCl}$","C. $\\ce{KCl}$","D. $\\ce{Al2(SO4)3}$"],"answer":"D","explain":"同浓度下 $\\ce{Al2(SO4)3}$ 解离产生的总离子数最多（$i \\approx 5$），故渗透压最高。","uncertain":false,"uncertainReason":"","tags":["渗透压","电解质校正"]},{"id":"qb_ch3_081","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","type":"single","difficulty":"basic","source":"期末试题题库(130道) P19","stem":"质量浓度的单位是（  ）","options":["A. $\\mathrm{mol\\cdot L^{-1}}$","B. $\\mathrm{g\\cdot L^{-1}}$","C. $1$","D. $\\mathrm{g\\cdot mol^{-1}}$"],"answer":"B","explain":"质量浓度为溶质质量与溶液体积之比，常用单位为 $\\mathrm{g\\cdot L^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["质量浓度","物理量单位"]},{"id":"qb_ch3_083","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c2","type":"multi","difficulty":"basic","source":"期末试题题库(130道) P20","stem":"在 $\\ce{CH3COOH <=> CH3COO- + H+}$ 平衡体系中，能使电离度减小的是（  ）","options":["A. 加盐酸","B. 加氢氧化钠","C. 加乙酸钠","D. 升高温度"],"answer":["A","C"],"explain":"加盐酸引入 $\\ce{H+}$、加乙酸钠引入 $\\ce{CH3COO-}$，均产生同离子效应，使平衡左移、电离度减小。","uncertain":false,"uncertainReason":"","tags":["同离子效应","解离平衡"]},{"id":"qb_ch3_084","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"multi","difficulty":"basic","source":"期末试题题库(130道) P20","stem":"关于酸性溶液（$298\\ \\mathrm{K}$），下列叙述不正确的是（  ）","options":["A. 只有氢离子存在","B. $c(\\ce{H+}) < 10^{-7}\\ \\mathrm{mol\\cdot L^{-1}}$","C. $c(\\ce{H+}) > c(\\ce{OH-})$","D. $\\mathrm{pH} \\le 7$"],"answer":["A","B","D"],"explain":"水溶液中同时存在 $\\ce{H+}$ 与 $\\ce{OH-}$；$298\\ \\mathrm{K}$ 酸性溶液应满足 $c(\\ce{H+}) > 10^{-7}\\ \\mathrm{mol\\cdot L^{-1}}$、$c(\\ce{H+}) > c(\\ce{OH-})$ 且 $\\mathrm{pH} < 7$（$\\mathrm{pH} = 7$ 为中性），故 A、B、D 均不正确。","uncertain":false,"uncertainReason":"","tags":["酸性溶液","pH判据"]},{"id":"qb_ch3_085","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"multi","difficulty":"basic","source":"期末试题题库(130道) P20","stem":"下列哪种物质不能发生水解（  ）","options":["A. $\\ce{BaCl2}$","B. $\\ce{K2SO4}$","C. $\\ce{CH3COOH}$","D. $\\ce{FeCl3}$"],"answer":["A","B","C"],"explain":"$\\ce{BaCl2}$ 与 $\\ce{K2SO4}$ 为强酸强碱盐不水解，$\\ce{CH3COOH}$ 为弱酸发生电离而非盐类水解；$\\ce{FeCl3}$ 中 $\\ce{Fe^{3+}}$ 发生水解显酸性。","uncertain":false,"uncertainReason":"","tags":["盐类水解"]},{"id":"qb_ch3_086","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"multi","difficulty":"basic","source":"期末试题题库(130道) P20","stem":"在下列溶液中，$\\mathrm{pH} > 7$ 的是（  ）","options":["A. $\\ce{NH3\\cdot H2O}$","B. $\\ce{NH4NO3}$","C. $\\ce{NaHCO3}$","D. $\\ce{K2S}$"],"answer":["A","C","D"],"explain":"氨水显碱性，$\\ce{NaHCO3}$ 与 $\\ce{K2S}$ 为强碱弱酸盐水解显碱性；$\\ce{NH4NO3}$ 为强酸弱碱盐水解显酸性。","uncertain":false,"uncertainReason":"","tags":["盐类水解","溶液pH"]},{"id":"qb_ch3_087","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c2","type":"multi","difficulty":"medium","source":"期末试题题库(130道) P21","stem":"将下列各组溶液混合，不能发生同离子效应的是（  ）","options":["A. 在氨水中加入氢氧化钠","B. 在盐酸中加入硫酸","C. 在氨水中加入盐酸","D. 在 $\\ce{CH3COONa}$ 中加入 $\\ce{NaOH}$"],"answer":["B","C","D"],"explain":"同离子效应针对弱电解质解离平衡：A 中 $\\ce{NaOH}$ 引入 $\\ce{OH-}$ 抑制 $\\ce{NH3\\cdot H2O}$ 解离；B 为两强酸混合，C 发生酸碱中和，D 中 $\\ce{CH3COONa}$ 是强电解质（注：$\\ce{OH-}$ 抑制 $\\ce{CH3COO-}$ 水解，原卷视为非弱电解质电离的同离子效应），故原卷选 BCD。","uncertain":false,"uncertainReason":"","tags":["同离子效应"]},{"id":"qb_ch3_088","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c2","type":"multi","difficulty":"basic","source":"期末试题题库(130道) P21","stem":"下列各对物质能组成缓冲溶液的是（  ）","options":["A. $\\ce{NaCl}$、$\\ce{HCl}$","B. $\\ce{NaOH}$、$\\ce{HCl}$","C. $\\ce{CH3COONa}$、$\\ce{CH3COOH}$","D. $\\ce{NaHCO3}$、$\\ce{H2CO3}$"],"answer":["C","D"],"explain":"C、D 分别为弱酸及其共轭碱组成的缓冲对，可构成缓冲溶液。","uncertain":false,"uncertainReason":"","tags":["缓冲溶液","缓冲对"]},{"id":"qb_ch3_089","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c2","type":"multi","difficulty":"medium","source":"期末试题题库(130道) P22","stem":"下列溶液不能组成缓冲溶液的是（  ）","options":["A. $0.1\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{NH3\\cdot H2O}$ 和 $0.1\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{NaOH}$ 等体积混合","B. $0.1\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{HCl}$ 和 $0.1\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{NaCl}$ 等体积混合","C. $0.1\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{NaHCO3}$ 和 $0.1\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{H2CO3}$ 等体积混合","D. $10\\ \\mathrm{mL}\\ 0.1\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{NH3\\cdot H2O}$ 和 $10\\ \\mathrm{mL}\\ 0.1\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HNO3}$ 混合"],"answer":["A","B","D"],"explain":"A 缺共轭酸，B 为强酸加中性盐，D 恰好完全中和只剩 $\\ce{NH4NO3}$，均不能组成缓冲溶液；仅 C 含共轭酸碱对 $\\ce{H2CO3-HCO3-}$。","uncertain":false,"uncertainReason":"","tags":["缓冲溶液"]},{"id":"qb_ch3_090","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","type":"multi","difficulty":"basic","source":"期末试题题库(130道) P22","stem":"稀溶液的依数性包括（  ）","options":["A. 蒸气压下降","B. 沸点升高","C. 凝固点降低","D. 渗透压"],"answer":["A","B","C","D"],"explain":"难挥发非电解质稀溶液的四大依数性为蒸气压下降、沸点升高、凝固点降低和渗透压。","uncertain":false,"uncertainReason":"","tags":["依数性","稀溶液通性"]},{"id":"qb_ch3_092","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"multi","difficulty":"basic","source":"期末试题题库(130道) P23","stem":"下列物质属于弱电解质的是（  ）","options":["A. 盐酸","B. 氯化钠","C. 醋酸","D. 氨水"],"answer":"","explain":"原扫描件参考答案印作 BCD，但 B 项氯化钠为强电解质，存在明显印刷错误，故标记存疑。","uncertain":true,"uncertainReason":"原扫描件参考答案印为 BCD，但氯化钠为强电解质，存在勘误冲突","tags":["弱电解质"]},{"id":"qb_ch3_103","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"multi","difficulty":"basic","source":"期末试题题库(130道) P25","stem":"下列叙述正确的是（  ）","options":["A. $c(\\ce{H+})$ 越大，酸性越强，溶液的 $\\mathrm{pH}$ 越小","B. 若 $c(\\ce{H+}) = c(\\ce{OH-})$，则溶液为中性","C. 若 $c(\\ce{OH-}) = 10^{-7}\\ \\mathrm{mol\\cdot L^{-1}}$，则溶液显碱性","D. 溶液中 $c(\\ce{H+})$ 越大，则 $c(\\ce{OH-})$ 越小"],"answer":["A","B","D"],"explain":"$298\\ \\mathrm{K}$ 时 $c(\\ce{OH-}) = 10^{-7}\\ \\mathrm{mol\\cdot L^{-1}}$ 对应中性溶液（非碱性）；A、B、D 均正确。","uncertain":false,"uncertainReason":"","tags":["溶液酸碱性","pH"]},{"id":"qb_ch3_164","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","type":"fill","difficulty":"basic","source":"无机化学试题库(24页) P9","stem":"根据酸碱质子理论，$\\ce{CO3^{2-}}$ 是 ____，其共轭酸是 ____；$\\ce{H2PO4-}$ 是 ____，它的共轭酸是 ____，它的共轭碱是 ____；$\\ce{[Fe(H2O)6]^{3+}}$ 的共轭碱是 ____。在水溶液中能够存在的最强碱是 ____，最强酸是 ____；如果以液氨为溶剂，液氨溶液中的最强碱是 ____，最强酸是 ____。","options":[],"answer":"碱；$\\ce{HCO3-}$；两性物质；$\\ce{H3PO4}$；$\\ce{HPO4^{2-}}$；$\\ce{[Fe(OH)(H2O)5]^{2+}}$；$\\ce{OH-}$；$\\ce{H3O+}$；$\\ce{NH2-}$；$\\ce{NH4+}$","explain":"酸碱质子理论中共轭酸碱对相差一个 $\\ce{H+}$；拉平效应决定了水溶液中能稳定存在的最强酸碱为 $\\ce{H3O+}$、$\\ce{OH-}$，液氨中为 $\\ce{NH4+}$、$\\ce{NH2-}$。","uncertain":false,"uncertainReason":"","tags":["酸碱质子理论","拉平效应","共轭酸碱对"]},{"id":"qb_ch3_165","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"fill","difficulty":"basic","source":"无机化学试题库(24页) P9","stem":"已知 $298\\ \\mathrm{K}$ 时浓度为 $0.010\\ \\mathrm{mol\\cdot L^{-1}}$ 的某一元弱酸溶液的 $\\mathrm{pH}$ 为 $4.00$，则该酸的解离常数 $K_{\\mathrm{a}}^{\\ominus}$ 等于 ____；将该酸溶液稀释后，其 $\\mathrm{pH}$ 将 ____，解离度 $\\alpha$ 将 ____，其 $K_{\\mathrm{a}}^{\\ominus}$ 将 ____。","options":[],"answer":"$1.0\\times 10^{-6}$；变大；变大；不变","explain":"$c(\\ce{H+}) = 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$，$K_{\\mathrm{a}}^{\\ominus} \\approx c(\\ce{H+})^2/c = 10^{-8}/10^{-2} = 1.0\\times 10^{-6}$；稀释使 $c(\\ce{H+})$ 减小（$\\mathrm{pH}$ 变大）、$\\alpha$ 增大，恒温下 $K_{\\mathrm{a}}^{\\ominus}$ 不变。","uncertain":false,"uncertainReason":"","tags":["一元弱酸解离","稀释定律"]},{"id":"qb_ch3_166","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c2","type":"fill","difficulty":"basic","source":"无机化学试题库(24页) P10","stem":"在 $0.10\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HAc}$ 溶液中，浓度最大的物种（水除外）是 ____，浓度最小的物种是 ____，加入少量的 $\\ce{NH4Ac(s)}$ 后，$\\ce{HAc}$ 的解离度将 ____，这种现象叫做 ____。","options":[],"answer":"$\\ce{HAc}$；$\\ce{OH-}$；变小；同离子效应","explain":"弱酸主要以分子形式存在，酸性溶液中 $\\ce{OH-}$ 浓度最小；加入 $\\ce{NH4Ac}$ 引入 $\\ce{Ac-}$ 抑制 $\\ce{HAc}$ 解离，属同离子效应。","uncertain":false,"uncertainReason":"","tags":["同离子效应","弱酸溶液物种"]},{"id":"qb_ch3_167","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c3","type":"fill","difficulty":"basic","source":"无机化学试题库(24页) P10","stem":"在相同体积相同浓度的 $\\ce{HAc}$ 溶液和 $\\ce{HCl}$ 溶液中，所含 $c(\\ce{H+})$ ____；若用同一浓度的 $\\ce{NaOH}$ 溶液分别中和这两种酸溶液并达到化学计量点时，所消耗的 $\\ce{NaOH}$ 溶液的体积 ____，此时两溶液的 $\\mathrm{pH}$ ____，其中 $\\mathrm{pH}$ 较大的溶液是 ____。","options":[],"answer":"不相同；相等；不相等；$\\ce{HAc}$","explain":"同浓度强酸与弱酸的初始 $c(\\ce{H+})$ 不同，但总酸物质的量相同故消耗碱体积相等；计量点时 $\\ce{NaCl}$ 呈中性而 $\\ce{NaAc}$ 水解呈碱性，故 $\\ce{HAc}$ 对应计量点 $\\mathrm{pH}$ 较大。","uncertain":false,"uncertainReason":"","tags":["酸碱中和","计量点pH"]},{"id":"qb_ch3_168","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","type":"fill","difficulty":"medium","source":"无机化学试题库(24页) P10","stem":"$25\\ ^\\circ\\mathrm{C}$ 时，$K_{\\mathrm{w}}^{\\ominus} = 1.0\\times 10^{-14}$，$100\\ ^\\circ\\mathrm{C}$ 时 $K_{\\mathrm{w}}^{\\ominus} = 5.4\\times 10^{-13}$；$25\\ ^\\circ\\mathrm{C}$ 时，$K_{\\mathrm{a}}^{\\ominus}(\\ce{HAc}) = 1.8\\times 10^{-5}$，并且 $K_{\\mathrm{a}}^{\\ominus}(\\ce{HAc})$ 随温度变化基本保持不变；则 $25\\ ^\\circ\\mathrm{C}$ 时，$K_{\\mathrm{b}}^{\\ominus}(\\ce{Ac-}) =$ ____，$100\\ ^\\circ\\mathrm{C}$ 时 $K_{\\mathrm{b}}^{\\ominus}(\\ce{Ac-}) =$ ____；后者是前者的 ____ 倍。","options":[],"answer":"$5.6\\times 10^{-10}$；$3.0\\times 10^{-8}$；$54$","explain":"由 $K_{\\mathrm{b}}^{\\ominus} = K_{\\mathrm{w}}^{\\ominus}/K_{\\mathrm{a}}^{\\ominus}$：$25\\ ^\\circ\\mathrm{C}$ 为 $1.0\\times 10^{-14}/(1.8\\times 10^{-5}) = 5.6\\times 10^{-10}$，$100\\ ^\\circ\\mathrm{C}$ 为 $5.4\\times 10^{-13}/(1.8\\times 10^{-5}) = 3.0\\times 10^{-8}$，比值等于 $K_{\\mathrm{w}}^{\\ominus}$ 之比 $54$。","uncertain":false,"uncertainReason":"","tags":["共轭酸碱对","温度对水解的影响"]},{"id":"qb_ch3_169","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"fill","difficulty":"medium","source":"无机化学试题库(24页) P10","stem":"$0.10\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{Na3PO4}$ 溶液中的全部物种（水除外）有 ____，该溶液的 $\\mathrm{pH}$ ____ $7$，$c(\\ce{Na+})$ ____ $3c(\\ce{PO4^{3-}})$；$K_{\\mathrm{b1}}^{\\ominus}(\\ce{PO4^{3-}}) =$ ____。","options":[],"answer":"$\\ce{Na+}$、$\\ce{PO4^{3-}}$、$\\ce{HPO4^{2-}}$、$\\ce{H2PO4-}$、$\\ce{H3PO4}$、$\\ce{OH-}$、$\\ce{H+}$；$>$；$>$；$K_{\\mathrm{w}}^{\\ominus}/K_{\\mathrm{a3}}^{\\ominus}(\\ce{H3PO4})$","explain":"$\\ce{PO4^{3-}}$ 发生三级分布水解产生各含磷物种并使溶液显碱性，物料守恒决定 $c(\\ce{Na+}) > 3c(\\ce{PO4^{3-}})$，$\\ce{PO4^{3-}}$ 与 $\\ce{HPO4^{2-}}$ 互为共轭酸碱对。","uncertain":false,"uncertainReason":"","tags":["多元弱酸盐水解","物料守恒"]},{"id":"qb_ch3_170","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"fill","difficulty":"basic","source":"无机化学试题库(24页) P10","stem":"向 $0.10\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{NaAc}$ 溶液中加入 $1$ 滴酚酞试液，溶液呈 ____ 色；当将溶液加热至沸腾时，溶液的颜色将 ____，这是因为 ____。","options":[],"answer":"浅红；变深；温度升高水解加剧","explain":"盐类水解是中和反应的逆反应，为吸热过程，升温促使 $\\ce{Ac-}$ 水解平衡正向移动，碱性增强。","uncertain":false,"uncertainReason":"","tags":["盐类水解","温度效应"]},{"id":"qb_ch3_171","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c2","type":"fill","difficulty":"medium","source":"无机化学试题库(24页) P10","stem":"将 $50.0\\ \\mathrm{g}$ 的弱酸 $\\ce{HA}$ 溶解在水中制得 $100.0\\ \\mathrm{mL}$ 溶液。将该溶液分成两份，用 $\\ce{NaOH}$ 溶液滴定其中的一份至恰好中和，然后与另一份混合，测得溶液的 $\\mathrm{pH} = 5.30$，则该弱酸的 $K_{\\mathrm{a}}^{\\ominus} =$ ____；混合溶液中 $c(\\ce{HA})/c(\\ce{A-}) \\approx$ ____，当将混合溶液稀释 $1$ 倍后，其 $\\mathrm{pH}$ ____。如果在 $50.0\\ \\mathrm{mL}$ 稀释前的混合溶液和 $50.0\\ \\mathrm{mL}$ 稀释后的混合溶液中均加入 $1.0\\ \\mathrm{mL}\\ 0.10\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HCl}$ 溶液，前者的 $\\mathrm{pH}$ 变化比后者的 $\\mathrm{pH}$ 变化 ____。","options":[],"answer":"$5.0\\times 10^{-6}$；$1$；基本不变；小","explain":"等量 $\\ce{HA}$ 与 $\\ce{A-}$ 构成缓冲溶液，$\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}}^{\\ominus} = 5.30 \\Rightarrow K_{\\mathrm{a}}^{\\ominus} = 5.0\\times 10^{-6}$；稀释不改变缓冲比故 $\\mathrm{pH}$ 基本不变，但总浓度越大缓冲容量越大，$\\mathrm{pH}$ 变化越小。","uncertain":false,"uncertainReason":"","tags":["缓冲溶液","缓冲容量"]},{"id":"qb_ch3_172","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","type":"multi","difficulty":"medium","source":"无机化学试题库(24页) P10","stem":"以水作溶剂，对下列各组物质有区分效应的是（  ）","options":["A. $\\ce{HCl}$、$\\ce{HAc}$、$\\ce{NH3}$、$\\ce{CH3OH}$","B. $\\ce{HI}$、$\\ce{HClO4}$、$\\ce{NH4+}$、$\\ce{Ac-}$","C. $\\ce{HNO3}$、$\\ce{NaOH}$、$\\ce{Ba(OH)2}$、$\\ce{H3PO4}$","D. $\\ce{NH3}$、$\\ce{N2H4}$、$\\ce{CH3NH2}$、$\\ce{NH2OH}$"],"answer":["A","D"],"explain":"水中对强酸（如 $\\ce{HI}$、$\\ce{HClO4}$）或强碱（$\\ce{NaOH}$、$\\ce{Ba(OH)2}$）起拉平效应，而对 A、D 两组酸碱强度互异的弱酸/弱碱可区分强弱。","uncertain":false,"uncertainReason":"","tags":["区分效应","拉平效应"]},{"id":"qb_ch3_173","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"single","difficulty":"basic","source":"无机化学试题库(24页) P11","stem":"下列溶液中，$\\mathrm{pH}$ 最小的是（  ）","options":["A. $0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HCl}$","B. $0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{H2SO4}$","C. $0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HAc}$","D. $0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{H2C2O4}$"],"answer":"B","explain":"$\\ce{H2SO4}$ 为二元强酸，同浓度下解离出的 $c(\\ce{H+})$ 最大（$> 0.010\\ \\mathrm{mol\\cdot L^{-1}}$），故 $\\mathrm{pH}$ 最小。","uncertain":false,"uncertainReason":"","tags":["强酸与弱酸","pH比较"]},{"id":"qb_ch3_174","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"single","difficulty":"basic","source":"无机化学试题库(24页) P11","stem":"将 $\\mathrm{pH} = 4.00$ 的强酸溶液与 $\\mathrm{pH} = 12.00$ 的强碱溶液等体积混合，则混合溶液的 $\\mathrm{pH}$ 为（  ）","options":["A. $9.00$","B. $8.00$","C. $11.69$","D. $12.00$"],"answer":"C","explain":"混合后碱过量，$c(\\ce{OH-}) = (10^{-2} - 10^{-4})/2 = 4.95\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pOH} = 2.31$，$\\mathrm{pH} = 11.69$。","uncertain":false,"uncertainReason":"","tags":["强酸强碱混合","pH计算"]},{"id":"qb_ch3_175","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"single","difficulty":"basic","source":"无机化学试题库(24页) P11","stem":"下列溶液的浓度均为 $0.100\\ \\mathrm{mol\\cdot L^{-1}}$，其 $\\mathrm{pH}$ 最大的是（  ）","options":["A. $\\ce{Na2HPO4}$","B. $\\ce{Na2CO3}$","C. $\\ce{NaHCO3}$","D. $\\ce{Na3PO4}$"],"answer":"D","explain":"对应共轭酸的 $K_{\\mathrm{a}}^{\\ominus}$ 越小，阴离子水解碱性越强；$\\ce{HPO4^{2-}}$ 的 $K_{\\mathrm{a3}}^{\\ominus} = 4.5\\times 10^{-13}$ 最小，故 $\\ce{Na3PO4}$ 碱性最强、$\\mathrm{pH}$ 最大。","uncertain":false,"uncertainReason":"","tags":["盐类水解","pH比较"]},{"id":"qb_ch3_176","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"single","difficulty":"basic","source":"无机化学试题库(24页) P11","stem":"下列各种盐在水溶液中水解不生成沉淀的是（  ）","options":["A. $\\ce{SnCl2}$","B. $\\ce{NaNO3}$","C. $\\ce{SbCl3}$","D. $\\ce{Bi(NO3)3}$"],"answer":"B","explain":"$\\ce{NaNO3}$ 为强酸强碱盐，不水解；$\\ce{Sn^{2+}}$、$\\ce{Sb^{3+}}$、$\\ce{Bi^{3+}}$ 均易水解生成碱式盐沉淀。","uncertain":false,"uncertainReason":"","tags":["盐类水解"]},{"id":"qb_ch3_177","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c2","type":"single","difficulty":"basic","source":"无机化学试题库(24页) P11","stem":"欲配制 $\\mathrm{pH} = 9.00$ 的缓冲溶液，最好选用（  ）","options":["A. $\\ce{NaHCO3-Na2CO3}$","B. $\\ce{NH3\\cdot H2O-NH4Cl}$","C. $\\ce{NaH2PO4-Na2HPO4}$","D. $\\ce{HCOONa-HCOOH}$"],"answer":"B","explain":"选择缓冲对要求 $\\mathrm{p}K_{\\mathrm{a}}^{\\ominus} \\approx \\mathrm{pH}$，$\\ce{NH4+}$ 的 $\\mathrm{p}K_{\\mathrm{a}}^{\\ominus} = 9.25$ 最接近 $9.00$。","uncertain":false,"uncertainReason":"","tags":["缓冲溶液选择","有效缓冲范围"]},{"id":"qb_ch3_178","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","type":"single","difficulty":"basic","source":"无机化学试题库(24页) P11","stem":"对于反应 $\\ce{HC2O4-(aq) + H2O(l) <=> H2C2O4(aq) + OH-(aq)}$，其中的强酸和弱碱是（  ）","options":["A. $\\ce{H2C2O4}$ 和 $\\ce{OH-}$","B. $\\ce{H2C2O4}$ 和 $\\ce{HC2O4-}$","C. $\\ce{H2O}$ 和 $\\ce{HC2O4-}$","D. $\\ce{H2C2O4}$ 和 $\\ce{H2O}$"],"answer":"B","explain":"两对共轭酸碱为 $\\ce{H2C2O4/HC2O4-}$ 与 $\\ce{H2O/OH-}$，酸性 $\\ce{H2C2O4} > \\ce{H2O}$，碱性 $\\ce{OH-} > \\ce{HC2O4-}$，故相对较强酸为 $\\ce{H2C2O4}$、较弱碱为 $\\ce{HC2O4-}$。","uncertain":false,"uncertainReason":"","tags":["酸碱质子理论","酸碱相对强弱"]},{"id":"qb_ch3_179","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c2","type":"calc","difficulty":"medium","source":"无机化学试题库(24页) P11","stem":"将 $\\mathrm{pH}$ 为 $2.53$ 的 $\\ce{HAc}$ 溶液（$K_{\\mathrm{a}}^{\\ominus} = 1.8\\times 10^{-5}$）与 $\\mathrm{pH}$ 为 $13.00$ 的 $\\ce{NaOH}$ 溶液等体积混合后，溶液的 $\\mathrm{pH}$ 为多少？","options":[],"answer":"$\\mathrm{pH} = 4.16$","explain":"由 $\\mathrm{pH} = 2.53$ 得 $c(\\ce{H+}) = 2.95\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$，反推初始 $c(\\ce{HAc}) \\approx 0.487\\ \\mathrm{mol\\cdot L^{-1}}$；与 $0.100\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{NaOH}$ 等体积中和后得缓冲溶液，$\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}}^{\\ominus} + \\lg(0.100/0.387) = 4.16$。","uncertain":false,"uncertainReason":"","tags":["缓冲溶液计算","酸碱中和"]},{"id":"qb_ch3_180","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c2","type":"calc","difficulty":"hard","source":"无机化学试题库(24页) P11","stem":"将 $0.300\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{HCl}$、$0.250\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{Na2HPO4}$ 和 $0.250\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{NaH2PO4}$ 溶液等体积混合，求溶液中主要物种浓度（已知 $\\ce{H3PO4}$ 的 $K_{\\mathrm{a1}}^{\\ominus} = 6.7\\times 10^{-3}$，$K_{\\mathrm{a2}}^{\\ominus} = 6.2\\times 10^{-8}$，$K_{\\mathrm{a3}}^{\\ominus} = 4.5\\times 10^{-13}$）。","options":[],"answer":"$c(\\ce{Cl-}) = 0.100\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{Na+}) = 0.250\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{H+}) = 7.10\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{H3PO4}) = 0.017\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{H2PO4-}) = 0.15\\ \\mathrm{mol\\cdot L^{-1}}$","explain":"等体积混合浓度均降为 $1/3$：$0.100\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{H+}$ 先将 $0.0833\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HPO4^{2-}}$ 全部质子化为 $\\ce{H2PO4-}$，剩余 $0.0167\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{H+}$ 将部分 $\\ce{H2PO4-}$ 转化为 $\\ce{H3PO4}$，构成 $\\ce{H3PO4-H2PO4-}$ 缓冲体系，由 $K_{\\mathrm{a1}}^{\\ominus}$ 求解即得。","uncertain":false,"uncertainReason":"","tags":["多元弱酸缓冲","离子浓度计算"]},{"id":"qb_ch3_181","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c2","type":"calc","difficulty":"hard","source":"无机化学试题库(24页) P12","stem":"今有 $2.00\\ \\mathrm{L}\\ 0.100\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{Na3PO4}$ 溶液和 $2.00\\ \\mathrm{L}\\ 0.100\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{NaH2PO4}$ 溶液，仅用这两种溶液（不可再加水）来配制 $\\mathrm{pH}$ 为 $12.500$ 的缓冲溶液，最多能配制这种缓冲溶液的体积是多少？需要 $\\ce{Na3PO4}$ 和 $\\ce{NaH2PO4}$ 溶液的体积各是多少？（$K_{\\mathrm{a3}}^{\\ominus}(\\ce{H3PO4}) = 4.5\\times 10^{-13}$）","options":[],"answer":"总体积 $2.10\\ \\mathrm{L}$；需 $\\ce{Na3PO4}$ 溶液 $2.00\\ \\mathrm{L}$、$\\ce{NaH2PO4}$ 溶液 $0.101\\ \\mathrm{L}$","explain":"$\\mathrm{pH} = 12.500$ 对应 $\\ce{PO4^{3-}-HPO4^{2-}}$ 缓冲对，利用 $\\ce{PO4^{3-} + H2PO4- -> 2HPO4^{2-}}$；因需大量 $\\ce{PO4^{3-}}$，取全部 $2.00\\ \\mathrm{L}\\ \\ce{Na3PO4}$ 并计入碱式水解 $c(\\ce{OH-}) = 0.0316\\ \\mathrm{mol\\cdot L^{-1}}$ 联立缓冲公式解得需 $\\ce{NaH2PO4}$ $0.101\\ \\mathrm{L}$，总体积 $2.10\\ \\mathrm{L}$。","uncertain":false,"uncertainReason":"","tags":["缓冲溶液配制","磷酸盐体系"]},{"id":"qb_ch3_182","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c0","type":"fill","difficulty":"basic","source":"无机化学试题库(24页) P12","stem":"$\\ce{Ag2C2O4}$ 的标准溶度积常数表达式为 ____；$\\ce{La(IO3)3}$ 的标准溶度积常数表达式为 ____。","options":[],"answer":"$K_{\\mathrm{sp}}^{\\ominus}(\\ce{Ag2C2O4}) = [c(\\ce{Ag+})/c^{\\ominus}]^2[c(\\ce{C2O4^{2-}})/c^{\\ominus}]$；$K_{\\mathrm{sp}}^{\\ominus}(\\ce{La(IO3)3}) = [c(\\ce{La^{3+}})/c^{\\ominus}][c(\\ce{IO3-})/c^{\\ominus}]^3$","explain":"难溶电解质 $\\mathrm{A}_m\\mathrm{B}_n$ 的标准溶度积常数等于各离子平衡相对浓度以化学计量数为指数的乘积。","uncertain":false,"uncertainReason":"","tags":["溶度积表达式","多相离子平衡"]},{"id":"qb_ch3_183","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c2","type":"fill","difficulty":"basic","source":"无机化学试题库(24页) P12","stem":"欲使沉淀溶解，需设法降低 ____，使离子积 $J$ ____ $K_{\\mathrm{sp}}^{\\ominus}$。例如，使沉淀中的某离子生成 ____ 或 ____。","options":[],"answer":"相应离子浓度；$<$；弱电解质；配合物","explain":"依据溶度积规则，当 $J < K_{\\mathrm{sp}}^{\\ominus}$ 时沉淀溶解；常用方法包括酸溶（生成弱电解质）、氧化还原或配位溶解。","uncertain":false,"uncertainReason":"","tags":["溶度积规则","沉淀溶解"]},{"id":"qb_ch3_184","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c0","type":"fill","difficulty":"hard","source":"无机化学试题库(24页) P12","stem":"$\\ce{Mn(OH)2}$ 的 $K_{\\mathrm{sp}}^{\\ominus} = 2.1\\times 10^{-13}$，在纯水中其溶解度为 ____ $\\mathrm{mol\\cdot L^{-1}}$；$\\ce{Mn(OH)2}$ 饱和溶液的 $\\mathrm{pH}$ 为 ____；将 $0.050\\ \\mathrm{mol}\\ \\ce{Mn(OH)2(s)}$ 刚好溶解在 $0.50\\ \\mathrm{L}\\ \\ce{NH4Cl}$ 溶液中，则平衡时 $c(\\ce{NH4Cl})$ 为 ____ $\\mathrm{mol\\cdot L^{-1}}$（$K_{\\mathrm{b}}^{\\ominus}(\\ce{NH3\\cdot H2O}) = 1.8\\times 10^{-5}$）。","options":[],"answer":"$3.7\\times 10^{-5}$；$9.87$；$2.5$","explain":"$4s^3 = 2.1\\times 10^{-13} \\Rightarrow s = 3.7\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{OH-}) = 2s = 7.4\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pH} = 9.87$；由反应 $\\ce{Mn(OH)2(s) + 2NH4+ <=> Mn^{2+} + 2NH3\\cdot H2O}$ 得 $K^{\\ominus} = K_{\\mathrm{sp}}^{\\ominus}/(K_{\\mathrm{b}}^{\\ominus})^2 = 6.48\\times 10^{-4}$，平衡时 $c(\\ce{Mn^{2+}}) = 0.10$、$c(\\ce{NH3\\cdot H2O}) = 0.20$，解得 $c(\\ce{NH4+}) = 2.5\\ \\mathrm{mol\\cdot L^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["溶度积与溶解度","铵盐溶氢氧化物"]},{"id":"qb_ch3_185","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c2","type":"fill","difficulty":"basic","source":"无机化学试题库(24页) P12","stem":"在 $\\ce{AgCl}$、$\\ce{CaCO3}$、$\\ce{Fe(OH)3}$、$\\ce{MgF2}$ 这些难溶物质中，其溶解度不随 $\\mathrm{pH}$ 变化而改变的是 ____；能溶在氨水中的是 ____。","options":[],"answer":"$\\ce{AgCl}$；$\\ce{AgCl}$","explain":"$\\ce{Cl-}$ 为强酸阴离子不水解，故 $\\ce{AgCl}$ 溶解度不随 $\\mathrm{pH}$ 变化；$\\ce{Ag+}$ 与氨水生成可溶性 $\\ce{[Ag(NH3)2]+}$ 而溶解。","uncertain":false,"uncertainReason":"","tags":["沉淀溶解","酸度效应"]},{"id":"qb_ch3_186","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c0","type":"fill","difficulty":"medium","source":"无机化学试题库(24页) P13","stem":"在 $\\ce{CaCO3}$（$K_{\\mathrm{sp}}^{\\ominus} = 4.9\\times 10^{-9}$）、$\\ce{CaF2}$（$K_{\\mathrm{sp}}^{\\ominus} = 1.5\\times 10^{-10}$）、$\\ce{Ca3(PO4)2}$（$K_{\\mathrm{sp}}^{\\ominus} = 2.1\\times 10^{-33}$）的饱和溶液中，$c(\\ce{Ca^{2+}})$ 由大到小的顺序是 ____。","options":[],"answer":"$\\ce{CaF2} > \\ce{CaCO3} > \\ce{Ca3(PO4)2}$","explain":"不同类型难溶盐不能直接比 $K_{\\mathrm{sp}}^{\\ominus}$：$c(\\ce{Ca^{2+}})$ 分别为 $\\ce{CaF2}: (1.5\\times 10^{-10}/4)^{1/3} = 3.3\\times 10^{-4}$， $\\ce{CaCO3}: \\sqrt{4.9\\times 10^{-9}} = 7.0\\times 10^{-5}$， $\\ce{Ca3(PO4)2}: 3\\times (2.1\\times 10^{-33}/108)^{1/5} = 3.4\\times 10^{-7}\\ \\mathrm{mol\\cdot L^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["溶度积与溶解度"]},{"id":"qb_ch3_187","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c0","type":"fill","difficulty":"medium","source":"无机化学试题库(24页) P13","stem":"已知 $\\ce{Sn(OH)2}$、$\\ce{Al(OH)3}$、$\\ce{Ce(OH)4}$ 的 $K_{\\mathrm{sp}}^{\\ominus}$ 分别为 $5.0\\times 10^{-27}$、$1.3\\times 10^{-33}$、$2.0\\times 10^{-28}$，则它们的饱和溶液的 $\\mathrm{pH}$ 由小到大的顺序是 ____。","options":[],"answer":"$\\ce{Sn(OH)2} < \\ce{Al(OH)3} < \\ce{Ce(OH)4}$","explain":"按溶度积计算解离贡献的 $c(\\ce{OH-})$ 分别为 $2.2\\times 10^{-9}$、$7.9\\times 10^{-9}$、$3.8\\times 10^{-6}\\ \\mathrm{mol\\cdot L^{-1}}$，依次增大，故 $\\mathrm{pH}$ 顺序为 $\\ce{Sn(OH)2} < \\ce{Al(OH)3} < \\ce{Ce(OH)4}$。","uncertain":false,"uncertainReason":"","tags":["溶度积与溶解度","氢氧化物"]},{"id":"qb_ch3_188","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c2","type":"fill","difficulty":"medium","source":"无机化学试题库(24页) P13","stem":"已知 $K_{\\mathrm{sp}}^{\\ominus}(\\ce{Ag2CrO4}) = 1.1\\times 10^{-12}$，$K_{\\mathrm{sp}}^{\\ominus}(\\ce{PbCrO4}) = 2.8\\times 10^{-13}$，$K_{\\mathrm{sp}}^{\\ominus}(\\ce{CaCrO4}) = 7.1\\times 10^{-4}$。向浓度均为 $0.10\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{Ag+}$、$\\ce{Pb^{2+}}$、$\\ce{Ca^{2+}}$ 的混合溶液中滴加 $\\ce{K2CrO4}$ 稀溶液，则出现沉淀的次序为 ____。又已知 $K_{\\mathrm{sp}}^{\\ominus}(\\ce{PbI2}) = 8.4\\times 10^{-9}$，若将 $\\ce{PbCrO4}$ 沉淀转化为 $\\ce{PbI2}$ 沉淀，转化反应的离子方程式为 ____，其标准平衡常数 $K^{\\ominus} =$ ____。","options":[],"answer":"$\\ce{PbCrO4}$、$\\ce{Ag2CrO4}$、$\\ce{CaCrO4}$；$\\ce{PbCrO4(s) + 2I- <=> PbI2(s) + CrO4^{2-}}$；$3.3\\times 10^{-5}$","explain":"开始沉淀所需 $c(\\ce{CrO4^{2-}})$ 分别为 $\\ce{PbCrO4}: 2.8\\times 10^{-12}$、$\\ce{Ag2CrO4}: 1.1\\times 10^{-10}$、$\\ce{CaCrO4}: 7.1\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$，所需浓度越小越先沉淀；转化平衡常数 $K^{\\ominus} = K_{\\mathrm{sp}}^{\\ominus}(\\ce{PbCrO4})/K_{\\mathrm{sp}}^{\\ominus}(\\ce{PbI2}) = 2.8\\times 10^{-13}/(8.4\\times 10^{-9}) = 3.3\\times 10^{-5}$。","uncertain":false,"uncertainReason":"","tags":["分步沉淀","沉淀转化"]},{"id":"qb_ch3_189","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c1","type":"fill","difficulty":"basic","source":"无机化学试题库(24页) P13","stem":"同离子效应使难溶电解质的溶解度 ____；盐效应使难溶电解质的溶解度 ____。","options":[],"answer":"变小；增大","explain":"加入含相同离子的易溶电解质使溶解平衡逆移，溶解度减小；加入不含相同离子的强电解质增大离子强度，降低活度系数，使溶解度略微增大。","uncertain":false,"uncertainReason":"","tags":["同离子效应","盐效应"]},{"id":"qb_ch3_190","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c0","type":"single","difficulty":"basic","source":"无机化学试题库(24页) P13","stem":"下列叙述正确的是（  ）","options":["A. 由于 $\\ce{AgCl}$ 饱和溶液的导电性很弱，所以它是弱电解质","B. 难溶电解质离子浓度的乘积就是该物质的标准溶度积常数","C. $K_{\\mathrm{sp}}^{\\ominus}$ 大的难溶电解质，其溶解度 $s$ 也大","D. 对用水稀释后仍含有 $\\ce{AgCl(s)}$ 的溶液来说，稀释前后 $\\ce{AgCl}$ 的溶解度和它的标准溶度积常数均不改变"],"answer":"D","explain":"$\\ce{AgCl}$ 溶解部分完全解离，属强电解质；$K_{\\mathrm{sp}}^{\\ominus}$ 需用平衡浓度且带计量数幂次；不同型难溶盐不能直接用 $K_{\\mathrm{sp}}^{\\ominus}$ 比较 $s$；恒温下只要仍有固体存在，饱和溶液的 $s$ 与 $K_{\\mathrm{sp}}^{\\ominus}$ 均不变。","uncertain":false,"uncertainReason":"","tags":["溶度积概念","溶解度"]},{"id":"qb_ch3_191","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c2","type":"single","difficulty":"medium","source":"无机化学试题库(24页) P13","stem":"将 $\\ce{MnS}$ 溶解在 $\\ce{HAc-NaAc}$ 缓冲溶液中，系统的 $\\mathrm{pH}$ 将（  ）","options":["A. 不变","B. 变小","C. 变大","D. 无法预测"],"answer":"C","explain":"$\\ce{MnS(s) + 2HAc <=> Mn^{2+} + H2S + 2Ac-}$ 消耗缓冲溶液中的弱酸 $\\ce{HAc}$ 并生成共轭碱 $\\ce{Ac-}$，使 $c(\\ce{Ac-})/c(\\ce{HAc})$ 增大，故 $\\mathrm{pH}$ 变大。","uncertain":false,"uncertainReason":"","tags":["沉淀酸溶","缓冲溶液"]},{"id":"qb_ch3_192","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c2","type":"single","difficulty":"medium","source":"无机化学试题库(24页) P13","stem":"已知 $K_{\\mathrm{sp}}^{\\ominus}(\\ce{Ag2SO4}) = 1.2\\times 10^{-5}$，$K_{\\mathrm{sp}}^{\\ominus}(\\ce{AgCl}) = 1.8\\times 10^{-10}$，$K_{\\mathrm{sp}}^{\\ominus}(\\ce{BaSO4}) = 1.1\\times 10^{-10}$。将等体积的 $0.0020\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{Ag2SO4}$ 与 $2.0\\times 10^{-6}\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{BaCl2}$ 溶液混合，将（  ）","options":["A. 只生成 $\\ce{BaSO4}$ 沉淀","B. 只生成 $\\ce{AgCl}$ 沉淀","C. 同时生成 $\\ce{BaSO4}$ 和 $\\ce{AgCl}$ 沉淀","D. 有 $\\ce{Ag2SO4}$ 沉淀生成"],"answer":"C","explain":"等体积混合后 $c(\\ce{Ag+}) = 2.0\\times 10^{-3}$，$c(\\ce{SO4^{2-}}) = 1.0\\times 10^{-3}$，$c(\\ce{Ba^{2+}}) = 1.0\\times 10^{-6}$，$c(\\ce{Cl-}) = 2.0\\times 10^{-6}\\ \\mathrm{mol\\cdot L^{-1}}$。算得 $J(\\ce{BaSO4}) = 1.0\\times 10^{-9} > K_{\\mathrm{sp}}^{\\ominus}$，$J(\\ce{AgCl}) = 4.0\\times 10^{-9} > K_{\\mathrm{sp}}^{\\ominus}$，故两者同时沉淀。","uncertain":false,"uncertainReason":"","tags":["溶度积规则","沉淀生成判定"]},{"id":"qb_ch3_193","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c0","type":"single","difficulty":"basic","source":"无机化学试题库(24页) P14","stem":"已知 $K_{\\mathrm{sp}}^{\\ominus}(\\ce{Ag3PO4}) = 8.7\\times 10^{-17}$，其在水中的溶解度 $s =$（  ）","options":["A. $9.7\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$","B. $4.2\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$","C. $1.3\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$","D. $7.3\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$"],"answer":"B","explain":"$\\ce{Ag3PO4}$ 为 $\\mathrm{A}_3\\mathrm{B}$ 型，$K_{\\mathrm{sp}}^{\\ominus} = (3s)^3\\cdot s = 27s^4$，故 $s = (8.7\\times 10^{-17}/27)^{1/4} = 4.2\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["溶度积与溶解度"]},{"id":"qb_ch3_194","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c2","type":"single","difficulty":"basic","source":"无机化学试题库(24页) P14","stem":"已知 $K_{\\mathrm{sp}}^{\\ominus}(\\ce{Ag2CrO4}) = 1.1\\times 10^{-12}$，当溶液中 $c(\\ce{CrO4^{2-}}) = 6.0\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$ 时，开始生成 $\\ce{Ag2CrO4}$ 沉淀所需 $\\ce{Ag+}$ 最低浓度为（  ）","options":["A. $6.8\\times 10^{-6}\\ \\mathrm{mol\\cdot L^{-1}}$","B. $1.4\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$","C. $9.7\\times 10^{-7}\\ \\mathrm{mol\\cdot L^{-1}}$","D. $6.8\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$"],"answer":"B","explain":"$c(\\ce{Ag+}) = \\sqrt{K_{\\mathrm{sp}}^{\\ominus}/c(\\ce{CrO4^{2-}})} = \\sqrt{1.1\\times 10^{-12}/(6.0\\times 10^{-3})} = 1.4\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["溶度积规则","开始沉淀浓度"]},{"id":"qb_ch3_195","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c1","type":"single","difficulty":"basic","source":"无机化学试题库(24页) P14","stem":"$\\ce{SrCO3}$ 在下列溶液中溶解度最大的是（  ）","options":["A. $0.10\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HAc}$","B. $0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HAc}$","C. $0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{SrCl2}$","D. $1.0\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{Na2CO3}$"],"answer":"A","explain":"C、D 存在同离子效应抑制溶解；$\\ce{HAc}$ 提供 $\\ce{H+}$ 与 $\\ce{CO3^{2-}}$ 反应促进溶解，酸浓度越高促进作用越强，故选 A。","uncertain":false,"uncertainReason":"","tags":["同离子效应","酸溶沉淀"]},{"id":"qb_ch3_196","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c2","type":"single","difficulty":"medium","source":"无机化学试题库(24页) P14","stem":"有一含有 $\\ce{CaF2(s)}$（$K_{\\mathrm{sp}}^{\\ominus} = 1.5\\times 10^{-10}$）与 $\\ce{CaSO4(s)}$（$K_{\\mathrm{sp}}^{\\ominus} = 7.1\\times 10^{-5}$）的饱和溶液，其中 $c(\\ce{F-}) = 1.3\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$，则 $c(\\ce{SO4^{2-}}) =$（  ）","options":["A. $8.4\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$","B. $0.017\\ \\mathrm{mol\\cdot L^{-1}}$","C. $8.0\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$","D. $0.032\\ \\mathrm{mol\\cdot L^{-1}}$"],"answer":"C","explain":"由 $\\ce{CaF2}$ 平衡得 $c(\\ce{Ca^{2+}}) = 1.5\\times 10^{-10}/(1.3\\times 10^{-4})^2 = 8.88\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$，再由 $\\ce{CaSO4}$ 平衡得 $c(\\ce{SO4^{2-}}) = 7.1\\times 10^{-5}/(8.88\\times 10^{-3}) = 8.0\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["共存沉淀平衡","溶度积计算"]},{"id":"qb_ch3_197","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c2","type":"single","difficulty":"basic","source":"无机化学试题库(24页) P14","stem":"有关分步沉淀的下列叙述中正确的是（  ）","options":["A. 浓度积先达到溶度积的先沉淀出来","B. 沉淀时所需沉淀试剂浓度最小者先沉淀出来","C. 溶解度小的物质先沉淀出来","D. 被沉淀离子浓度大者先沉淀出来"],"answer":"B","explain":"分步沉淀次序取决于使各离子开始沉淀所需的沉淀剂最低浓度，所需沉淀剂浓度最小者最先沉淀。","uncertain":false,"uncertainReason":"","tags":["分步沉淀"]},{"id":"qb_ch3_198","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c2","type":"single","difficulty":"basic","source":"无机化学试题库(24页) P14","stem":"推断 $\\ce{Ag2SO4}$、$\\ce{AgCl}$、$\\ce{AgBr}$、$\\ce{AgI}$ 在 $\\ce{Na2S2O3}$ 溶液中溶解度最小的是（  ）","options":["A. $\\ce{Ag2SO4}$","B. $\\ce{AgI}$","C. $\\ce{AgBr}$","D. $\\ce{AgCl}$"],"answer":"B","explain":"四种银盐中 $\\ce{AgI}$ 的 $K_{\\mathrm{sp}}^{\\ominus}$ 最小（约 $8.5\\times 10^{-17}$），其在硫代硫酸钠中的配位溶解平衡常数最小，溶解度最小。","uncertain":false,"uncertainReason":"","tags":["配位溶解","溶度积比较"]},{"id":"qb_ch3_199","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c2","type":"calc","difficulty":"hard","source":"无机化学试题库(24页) P14","stem":"将 $0.20\\ \\mathrm{mol}$ 的 $\\ce{CaCl2(s)}$ 加入到 $1.0\\ \\mathrm{L}\\ \\ce{NaHCO3-Na2CO3}$ 的缓冲溶液中（$c(\\ce{HCO3-}) = c(\\ce{CO3^{2-}}) = 1.0\\ \\mathrm{mol\\cdot L^{-1}}$，忽略加入 $\\ce{CaCl2(s)}$ 后引起的体积变化）。①计算该缓冲溶液 $\\mathrm{pH}$ 的变化；②是否有 $\\ce{Ca(OH)2}$ 沉淀产生？③此时溶液中残留的 $\\ce{Ca^{2+}}$ 浓度是多少？（已知 $K_{\\mathrm{a2}}^{\\ominus}(\\ce{H2CO3}) = 4.7\\times 10^{-11}$，$K_{\\mathrm{sp}}^{\\ominus}(\\ce{Ca(OH)2}) = 4.6\\times 10^{-6}$，$K_{\\mathrm{sp}}^{\\ominus}(\\ce{CaCO3}) = 4.9\\times 10^{-9}$）。","options":[],"answer":"$\\mathrm{pH}$ 由 $10.33$ 降至 $10.23$；无 $\\ce{Ca(OH)2}$ 沉淀产生；残留 $c(\\ce{Ca^{2+}}) = 6.1\\times 10^{-9}\\ \\mathrm{mol\\cdot L^{-1}}$","explain":"加入前 $\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a2}}^{\\ominus} = 10.33$；$\\ce{Ca^{2+}}$ 与 $\\ce{CO3^{2-}}$ 生成 $\\ce{CaCO3}$ 沉淀使 $c(\\ce{CO3^{2-}})$ 降至 $0.80\\ \\mathrm{mol\\cdot L^{-1}}$，新 $\\mathrm{pH} = 10.33 + \\lg(0.80/1.0) = 10.23$；残留 $c(\\ce{Ca^{2+}}) = 4.9\\times 10^{-9}/0.80 = 6.1\\times 10^{-9}\\ \\mathrm{mol\\cdot L^{-1}}$，$J(\\ce{Ca(OH)2}) \\ll K_{\\mathrm{sp}}^{\\ominus}$，无 $\\ce{Ca(OH)2}$ 沉淀。","uncertain":false,"uncertainReason":"","tags":["沉淀与缓冲综合","溶度积规则"]},{"id":"qb_ch3_200","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c2","type":"calc","difficulty":"hard","source":"无机化学试题库(24页) P15","stem":"将 $0.120\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{AgNO3}$ 溶液与 $0.180\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{Na2HPO4}$ 溶液等体积混合。①写出相应的离子反应方程式，并计算其标准平衡常数；②计算有关离子的平衡浓度及溶液的 $\\mathrm{pH}$（已知 $K_{\\mathrm{sp}}^{\\ominus}(\\ce{Ag3PO4}) = 8.7\\times 10^{-17}$，$K_{\\mathrm{a2}}^{\\ominus}(\\ce{H3PO4}) = 6.2\\times 10^{-8}$，$K_{\\mathrm{a3}}^{\\ominus}(\\ce{H3PO4}) = 4.5\\times 10^{-13}$）。","options":[],"answer":"$\\ce{3Ag+ + 2HPO4^{2-} <=> Ag3PO4(s) + H2PO4-}$，$K^{\\ominus} = 8.3\\times 10^{10}$；$c(\\ce{Ag+}) = 4.6\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{HPO4^{2-}}) = 0.050\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{H2PO4-}) = 0.020\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pH} = 7.61$","explain":"$K^{\\ominus} = K_{\\mathrm{a3}}^{\\ominus}/(K_{\\mathrm{sp}}^{\\ominus}\\cdot K_{\\mathrm{a2}}^{\\ominus}) = 8.3\\times 10^{10}$，反应近乎完全：混合初浓 $c(\\ce{Ag+}) = 0.060$、$c(\\ce{HPO4^{2-}}) = 0.090\\ \\mathrm{mol\\cdot L^{-1}}$，反应后余 $c(\\ce{HPO4^{2-}}) = 0.050$、生成 $c(\\ce{H2PO4-}) = 0.020\\ \\mathrm{mol\\cdot L^{-1}}$，由缓冲公式得 $\\mathrm{pH} = 7.61$，再代 $K^{\\ominus}$ 求得 $c(\\ce{Ag+}) = 4.6\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["多重平衡","沉淀与酸碱综合"]},{"id":"qb_ch3_375","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P24","stem":"临床实践中，对患者输液常用 $0.9\\%$ 氯化钠溶液和 $5\\%$ 葡萄糖溶液，这是由体液的渗透压决定的。","options":["正确","错误"],"answer":"正确","explain":"$0.9\\%$ 生理盐水与 $5\\%$ 葡萄糖溶液均与人体血浆等渗，可避免红细胞发生溶血或皱缩。","uncertain":false,"uncertainReason":"","tags":["渗透压","等渗溶液"]},{"id":"qb_ch3_376","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P24","stem":"水中加入酒精（乙醇），溶液沸点高于纯水。","options":["正确","错误"],"answer":"错误","explain":"沸点升高规律适用于难挥发非电解质稀溶液；乙醇是易挥发溶质（纯乙醇沸点 $78.4\\ ^\\circ\\mathrm{C}$ 低于水），加入水中反而使混合液沸点低于纯水。","uncertain":false,"uncertainReason":"","tags":["沸点升高","稀溶液依数性条件"]},{"id":"qb_ch3_377","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c1","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P24","stem":"醋酸水溶液的凝固点比同浓度的 $\\ce{NaCl}$ 水溶液的凝固点高。","options":["正确","错误"],"answer":"正确","explain":"$\\ce{HAc}$ 为弱电解质仅部分电离，同浓度下溶质总粒子浓度远小于完全电离的强电解质 $\\ce{NaCl}$，凝固点下降幅度更小，故凝固点更高。","uncertain":false,"uncertainReason":"","tags":["凝固点降低","电解质粒子数校正"]},{"id":"qb_ch3_378","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P24","stem":"渗透压法特别适合测定大分子的摩尔质量。","options":["正确","错误"],"answer":"正确","explain":"大分子溶液摩尔浓度极低，沸点升高和凝固点降低数值微小难以准确测定，而渗透压数值大且易精确测定，因此最适合测定高分子摩尔质量。","uncertain":false,"uncertainReason":"","tags":["渗透压","大分子摩尔质量"]},{"id":"qb_ch3_379","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","type":"single","difficulty":"basic","source":"大学《无机化学》复习题含答案 P24","stem":"$0.5\\ \\mathrm{mol}$ 乙醇溶于 $36\\ \\mathrm{g}$ 水中，乙醇的摩尔分数为（ ）。","options":["A. $1/2$","B. $1/4$","C. $1/5$","D. $4/5$"],"answer":"C","explain":"$n(\\ce{H2O}) = \\frac{36}{18} = 2.0\\ \\mathrm{mol}$，故 $x(\\text{乙醇}) = \\frac{0.5}{0.5 + 2.0} = \\frac{1}{5}$。","uncertain":false,"uncertainReason":"","tags":["摩尔分数","溶液组成"]},{"id":"qb_ch3_380","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","type":"single","difficulty":"basic","source":"大学《无机化学》复习题含答案 P24","stem":"已知硫酸溶液的物质的量浓度为 $a\\ \\mathrm{mol\\cdot L^{-1}}$，密度为 $d\\ \\mathrm{g\\cdot cm^{-3}}$，则该溶液的质量分数为（ ）。","options":["A. $\\frac{1000}{98}\\cdot\\frac{a}{d}\\times 100\\%$","B. $\\frac{98}{1000}\\cdot\\frac{a}{d}\\times 100\\%$","C. $\\frac{1000}{98}\\cdot\\frac{d}{a}\\times 100\\%$","D. $\\frac{98}{1000}\\cdot\\frac{d}{a}\\times 100\\%$"],"answer":"B","explain":"取 $1\\ \\mathrm{L}$ 溶液，溶质质量为 $98a\\ \\mathrm{g}$，溶液总质量为 $1000d\\ \\mathrm{g}$，故质量分数 $w = \\frac{98a}{1000d}\\times 100\\%$。","uncertain":false,"uncertainReason":"","tags":["浓度换算"]},{"id":"qb_ch3_381","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","type":"single","difficulty":"basic","source":"大学《无机化学》复习题含答案 P24","stem":"水中加入难挥发溶质乙二醇，则溶液的（ ）。","options":["A. 蒸气压下降","B. 蒸气压上升","C. 冰点升高","D. 沸点降低"],"answer":"A","explain":"根据拉乌尔定律与稀溶液依数性，加入难挥发溶质后溶液蒸气压下降、沸点升高、凝固点（冰点）降低。","uncertain":false,"uncertainReason":"","tags":["稀溶液依数性","蒸气压下降"]},{"id":"qb_ch3_382","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","type":"single","difficulty":"medium","source":"大学《无机化学》复习题含答案 P25","stem":"溶解 $2.76\\ \\mathrm{g}$ 甘油于 $200\\ \\mathrm{g}$ 水中，测得凝固点下降 $0.278\\ \\mathrm{K}$（水的 $K_{\\mathrm{f}} = 1.86\\ \\mathrm{K\\cdot kg\\cdot mol^{-1}}$），则甘油的相对分子质量约为（ ）。","options":["A. $78$","B. $92$","C. $46$","D. $60$"],"answer":"B","explain":"由 $\\Delta T_{\\mathrm{f}} = K_{\\mathrm{f}} \\frac{m_{\\mathrm{B}}}{M_{\\mathrm{B}} m_{\\mathrm{A}}}$，得 $M_{\\mathrm{B}} = \\frac{1.86 \\times 2.76}{0.278 \\times 0.200} \\approx 92.3\\ \\mathrm{g\\cdot mol^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["凝固点降低","摩尔质量计算"]},{"id":"qb_ch3_383","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","type":"single","difficulty":"medium","source":"大学《无机化学》复习题含答案 P25","stem":"配制质量分数为 $3\\%$ 的 $\\ce{Na2CO3}$ 溶液（密度为 $1.03\\ \\mathrm{g\\cdot cm^{-3}}$）$200\\ \\mathrm{mL}$，需要 $\\ce{Na2CO3\\cdot 10H2O}$ 的质量为（ ）。","options":["A. $16.47\\ \\mathrm{g}$","B. $16.57\\ \\mathrm{g}$","C. $16.67\\ \\mathrm{g}$","D. $16.77\\ \\mathrm{g}$"],"answer":"C","explain":"所需无水 $\\ce{Na2CO3}$ 质量为 $200 \\times 1.03 \\times 3\\% = 6.18\\ \\mathrm{g}$，折合 $\\ce{Na2CO3\\cdot 10H2O}$ 质量为 $6.18 \\times \\frac{286.14}{105.99} \\approx 16.68\\ \\mathrm{g}$（选项中最近似为 $16.67\\ \\mathrm{g}$）。","uncertain":false,"uncertainReason":"","tags":["溶液配制","结晶水合物"]},{"id":"qb_ch3_384","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","type":"single","difficulty":"basic","source":"大学《无机化学》复习题含答案 P25","stem":"上题中（质量分数 $3\\%$、密度 $1.03\\ \\mathrm{g\\cdot cm^{-3}}$）$\\ce{Na2CO3}$ 溶液的物质的量浓度为（ ）。","options":["A. $0.19\\ \\mathrm{mol\\cdot L^{-1}}$","B. $0.29\\ \\mathrm{mol\\cdot L^{-1}}$","C. $0.39\\ \\mathrm{mol\\cdot L^{-1}}$","D. $0.92\\ \\mathrm{mol\\cdot L^{-1}}$"],"answer":"B","explain":"$c = \\frac{1000\\rho w}{M} = \\frac{1000 \\times 1.03 \\times 3\\%}{106} \\approx 0.29\\ \\mathrm{mol\\cdot L^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["物质的量浓度","浓度换算"]},{"id":"qb_ch3_385","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","type":"fill","difficulty":"basic","source":"大学《无机化学》复习题含答案 P25","stem":"温度越高，固体物质的溶解度 ______ 越大；______ 饱和溶液是不稳定的。","options":[],"answer":"不一定；过","explain":"多数固体溶解吸热则升温溶解度增大，但如 $\\ce{Ca(OH)2}$、$\\ce{Li2CO3}$ 等放热溶解者升温溶解度反而减小；过饱和溶液处于亚稳态，受扰动易析出晶体。","uncertain":false,"uncertainReason":"","tags":["溶解度","过饱和溶液"]},{"id":"qb_ch3_386","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P25","stem":"稀释可以使醋酸的电离度增大，因而可使其酸度增强。","options":["正确","错误"],"answer":"错误","explain":"稀释虽使弱酸电离度 $\\alpha$ 增大，但体积增大为主导，$c(\\ce{H+}) \\approx \\sqrt{c K_{\\mathrm{a}}}$ 随总浓度 $c$ 减小而降低，故溶液酸度减弱、$\\mathrm{pH}$ 升高。","uncertain":false,"uncertainReason":"","tags":["稀释定律","弱酸电离度"]},{"id":"qb_ch3_387","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c2","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P25","stem":"缓冲溶液是能完全消除外来酸碱影响的一种溶液。","options":["正确","错误"],"answer":"错误","explain":"缓冲溶液只能在加入少量强酸、强碱或适度稀释时使 $\\mathrm{pH}$ 保持基本不变，并非完全消除影响，且超过缓冲容量后 $\\mathrm{pH}$ 将发生剧变。","uncertain":false,"uncertainReason":"","tags":["缓冲溶液","缓冲容量"]},{"id":"qb_ch3_388","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P25","stem":"某些盐类的水溶液常呈现酸碱性，在一定场合可以用它来代替酸或碱使用。","options":["正确","错误"],"answer":"正确","explain":"例如 $\\ce{Na2CO3}$、$\\ce{Na3PO4}$ 水溶液因水解呈明显碱性常作洗涤碱使用，$\\ce{NH4Cl}$、$\\ce{NaHSO4}$ 水溶液呈酸性可用于除锈或调节酸度。","uncertain":false,"uncertainReason":"","tags":["盐类水解","质子酸碱"]},{"id":"qb_ch3_389","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","type":"tf","difficulty":"medium","source":"大学《无机化学》复习题含答案 P25","stem":"质子论把碱看成是质子的受体，电子论却把酸看成电子对受体。因此质子的受体就是电子对的给体，电子对受体就是质子的给体。","options":["正确","错误"],"answer":"错误","explain":"前半句成立（质子受体必具孤电子对，属于路易斯碱）；但后半句不成立，许多路易斯酸（如 $\\ce{BF3}$、$\\ce{AlCl3}$、$\\ce{Fe^{3+}}$）不含氢原子，并非质子给体。","uncertain":false,"uncertainReason":"","tags":["酸碱质子理论","酸碱电子理论"]},{"id":"qb_ch3_390","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P25","stem":"盐的水解过程就是水的自偶电离过程。","options":["正确","错误"],"answer":"错误","explain":"水的自偶电离是 $2\\ce{H2O} \\rightleftharpoons \\ce{H3O+} + \\ce{OH-}$；而盐类水解是盐中的弱酸阴离子或弱碱阳离子与水之间发生质子转移的酸碱反应。","uncertain":false,"uncertainReason":"","tags":["盐类水解","水的自偶电离"]},{"id":"qb_ch3_391","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P25","stem":"从酸碱质子理论来看，强酸弱碱盐的水溶液实际上是一种弱酸的水溶液；强碱弱酸盐的水溶液实际上是一种弱碱的水溶液。","options":["正确","错误"],"answer":"正确","explain":"例如 $\\ce{NH4Cl}$ 水溶液中起酸碱作用的是弱共轭酸 $\\ce{NH4+}$；$\\ce{NaAc}$ 水溶液中起作用的是弱共轭碱 $\\ce{Ac-}$。","uncertain":false,"uncertainReason":"","tags":["共轭酸碱对","质子理论"]},{"id":"qb_ch3_392","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","type":"single","difficulty":"medium","source":"大学《无机化学》复习题含答案 P25","stem":"$\\ce{H2O}$、$\\ce{H2Ac+}$、$\\ce{NH4+}$ 的共轭碱的碱性强弱顺序是（ ）。","options":["A. $\\ce{OH-} > \\ce{NH2-} > \\ce{Ac-}$","B. $\\ce{NH2-} > \\ce{OH-} > \\ce{Ac-}$","C. $\\ce{OH-} > \\ce{NH3} > \\ce{Ac-}$","D. $\\ce{OH-} > \\ce{NH3} > \\ce{HAc}$"],"answer":"D","explain":"$\\ce{H2O}$、$\\ce{NH4+}$、$\\ce{H2Ac+}$ 脱去一个质子后的共轭碱分别为 $\\ce{OH-}$、$\\ce{NH3}$、$\\ce{HAc}$；酸性 $\\ce{H2Ac+} > \\ce{NH4+} > \\ce{H2O}$，故共轭碱碱性 $\\ce{OH-} > \\ce{NH3} > \\ce{HAc}$。","uncertain":false,"uncertainReason":"","tags":["共轭酸碱对","酸碱强弱"]},{"id":"qb_ch3_393","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"single","difficulty":"basic","source":"大学《无机化学》复习题含答案 P26","stem":"$25\\ ^\\circ\\mathrm{C}$ 时，$10^{-8}\\ \\mathrm{mol\\cdot L^{-1}}$ 盐酸溶液的 $\\mathrm{pH}$ 值是（ ）。","options":["A. $8$","B. $7$","C. 略小于 $7$","D. 约为 $3$"],"answer":"C","explain":"极稀强酸溶液不能忽略水的自偶电离，由电荷守恒 $c(\\ce{H+}) = c(\\ce{Cl-}) + \\frac{K_{\\mathrm{w}}}{c(\\ce{H+})}$，解得 $c(\\ce{H+}) \\approx 1.05\\times 10^{-7}\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pH} \\approx 6.98$（略小于 $7$）。","uncertain":false,"uncertainReason":"","tags":["极稀强酸pH","水的自偶电离"]},{"id":"qb_ch3_394","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c2","type":"single","difficulty":"basic","source":"大学《无机化学》复习题含答案 P26","stem":"在 $298\\ \\mathrm{K}$、$100\\ \\mathrm{mL}\\ 0.10\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{HAc}$ 溶液中，加入少量固体 $\\ce{NaAc}$ 后，溶液的 $\\mathrm{pH}$ 值将（ ）。","options":["A. 升高","B. 降低","C. 不变","D. 不能判断"],"answer":"A","explain":"加入 $\\ce{NaAc}$ 增加 $\\ce{Ac-}$ 浓度，因同离子效应抑制 $\\ce{HAc}$ 电离，使 $c(\\ce{H+})$ 减小，$\\mathrm{pH}$ 升高。","uncertain":false,"uncertainReason":"","tags":["同离子效应","pH变化"]},{"id":"qb_ch3_395","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c2","type":"single","difficulty":"medium","source":"大学《无机化学》复习题含答案 P26","stem":"人的血液中，$[\\ce{H2CO3}] = 1.25\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$（含溶解 $\\ce{CO2}$），$[\\ce{HCO3-}] = 2.5\\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$。假设平衡常数在体温（$37\\ ^\\circ\\mathrm{C}$）与 $25\\ ^\\circ\\mathrm{C}$ 相同（取 $\\mathrm{p}K_{\\mathrm{a}1} = 6.37$），则按此计算的血液 $\\mathrm{pH}$ 值约为（ ）。","options":["A. $7.5$","B. $7.67$","C. $7.0$","D. $7.2$"],"answer":"B","explain":"由缓冲溶液公式 $\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}1} + \\lg\\frac{[\\ce{HCO3-}]}{[\\ce{H2CO3}]} = 6.37 + \\lg\\frac{2.5\\times 10^{-2}}{1.25\\times 10^{-3}} = 6.37 + \\lg 20 = 6.37 + 1.30 = 7.67$。","uncertain":false,"uncertainReason":"","tags":["缓冲溶液计算","血液pH"]},{"id":"qb_ch3_396","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"single","difficulty":"basic","source":"大学《无机化学》复习题含答案 P26","stem":"$\\ce{H2SO4}$ 在水溶液中（ ）。","options":["A. 电离度很大，酸度也很大","B. 氢全部电离出，酸度也很大","C. 电离度很大，酸性也很强","D. 氢全部电离出，酸性也很强"],"answer":"C","explain":"酸度取决于具体溶液的 $c(\\ce{H+})$（稀硫酸酸度可很小），而酸性是酸本身的性质；硫酸第一步完全电离、第二步部分电离（并非全部电离），总电离度很大且酸性很强。","uncertain":false,"uncertainReason":"","tags":["酸性与酸度","二元强酸"]},{"id":"qb_ch3_397","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","type":"fill","difficulty":"basic","source":"大学《无机化学》复习题含答案 P26","stem":"水能微弱电离，它既是质子酸，又是 ______；$\\ce{H3O+}$ 的共轭碱是 ______，$\\ce{OH-}$ 的共轭酸也是 ______。","options":[],"answer":"碱；$\\ce{H2O}$；$\\ce{H2O}$","explain":"水是典型的两性物质，$\\ce{H3O+}/\\ce{H2O}$ 与 $\\ce{H2O}/\\ce{OH-}$ 均为共轭酸碱对。","uncertain":false,"uncertainReason":"","tags":["两性物质","共轭酸碱对"]},{"id":"qb_ch3_398","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"fill","difficulty":"medium","source":"大学《无机化学》复习题含答案 P26","stem":"已知某温度下 $0.10\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{H2S}$ 溶液（按原题参考数据给出 $c(\\ce{H+}) = 9.4\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$ 或相应 $K_{\\mathrm{a}1}, K_{\\mathrm{a}2}$），原题参考答案给出该溶液中 $[\\ce{HS-}] =$ ______ $\\mathrm{mol\\cdot L^{-1}}$，$[\\ce{S^{2-}}] =$ ______ $\\mathrm{mol\\cdot L^{-1}}$。","options":[],"answer":"$4.2\\times 10^{-5}$；$3.7\\times 10^{-16}$","explain":"多元弱酸分步电离以第一步为主，$[\\ce{S^{2-}}] \\approx K_{\\mathrm{a}2}$（注：按原题给定参数，若第一步无外来酸时通常 $[\\ce{HS-}] \\approx [\\ce{H+}]$，本题保留原书参考答案数值供对照）。","uncertain":false,"uncertainReason":"","tags":["二元弱酸","分步电离"]},{"id":"qb_ch3_399","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c2","type":"fill","difficulty":"basic","source":"大学《无机化学》复习题含答案 P26","stem":"在弱酸 $\\ce{HA}$ 溶液中，加入不含共同离子的 ______ 能使其电离度增大，引起平衡向 ______ 方向移动，称为 ______ 效应；加入 $\\ce{H+}$ 或 $\\ce{A-}$ 能使其电离度降低，引起平衡向 ______ 方向移动，称为 ______ 效应。","options":[],"answer":"强电解质；右；盐；左；同离子","explain":"加入无关强电解质增大离子强度、降低活度系数，使电离平衡右移（盐效应）；加入共同离子则抑制电离使平衡左移（同离子效应）。","uncertain":false,"uncertainReason":"","tags":["同离子效应","盐效应"]},{"id":"qb_ch3_400","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"calc","difficulty":"medium","source":"大学《无机化学》复习题含答案 P26","stem":"有一混合酸溶液，其中 $\\ce{HF}$ 的初始浓度为 $1.0\\ \\mathrm{mol\\cdot L^{-1}}$，$\\ce{HAc}$ 的初始浓度为 $0.10\\ \\mathrm{mol\\cdot L^{-1}}$。求平衡时溶液中 $\\ce{H+}$、$\\ce{F-}$、$\\ce{Ac-}$、$\\ce{HF}$ 和 $\\ce{HAc}$ 的浓度。已知 $K_{\\mathrm{a}}(\\ce{HF}) = 3.53\\times 10^{-4}$，$K_{\\mathrm{a}}(\\ce{HAc}) = 1.76\\times 10^{-5}$。","options":[],"answer":"$[\\ce{H+}] = 0.0188\\ \\mathrm{mol\\cdot L^{-1}}$，$[\\ce{F-}] = 0.0188\\ \\mathrm{mol\\cdot L^{-1}}$，$[\\ce{Ac-}] = 9.36\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$，$[\\ce{HF}] = 0.98\\ \\mathrm{mol\\cdot L^{-1}}$，$[\\ce{HAc}] = 0.10\\ \\mathrm{mol\\cdot L^{-1}}$。","explain":"因 $c(\\ce{HF})K_{\\mathrm{a}}(\\ce{HF}) = 3.53\\times 10^{-4} \\gg c(\\ce{HAc})K_{\\mathrm{a}}(\\ce{HAc}) = 1.76\\times 10^{-6}$，溶液中的 $\\ce{H+}$ 主要由 $\\ce{HF}$ 电离提供：$[\\ce{H+}] \\approx [\\ce{F-}] \\approx \\sqrt{1.0\\times 3.53\\times 10^{-4}} = 0.0188\\ \\mathrm{mol\\cdot L^{-1}}$，$[\\ce{HF}] = 1.0 - 0.0188 \\approx 0.98\\ \\mathrm{mol\\cdot L^{-1}}$；代入 $\\ce{HAc}$ 电离平衡：$[\\ce{Ac-}] = \\frac{0.10\\times 1.76\\times 10^{-5}}{0.0188} = 9.36\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$，$[\\ce{HAc}] \\approx 0.10\\ \\mathrm{mol\\cdot L^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["混合弱酸计算","同离子效应"]},{"id":"qb_ch3_401","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c2","type":"tf","difficulty":"medium","source":"大学《无机化学》复习题含答案 P27","stem":"在混合离子溶液中，加入一种沉淀剂时，常常是溶度积小的盐首先沉淀出来。","options":["正确","错误"],"answer":"正确","explain":"注意题干用词为“常常”（非“一定”）：当两种沉淀类型相同且待沉淀离子浓度相近时，$K_{\\mathrm{sp}}$ 较小的先沉淀（严格判据是所需沉淀剂浓度最小者先沉淀）；原书参考答案判为正确。","uncertain":false,"uncertainReason":"","tags":["分步沉淀","溶度积"]},{"id":"qb_ch3_402","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c0","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P27","stem":"难溶电解质中，溶度积小的一定比溶度积大的溶解度要小。","options":["正确","错误"],"answer":"错误","explain":"只有同类型（如均为 $\\mathrm{AB}$ 型）难溶电解质才可直接用 $K_{\\mathrm{sp}}$ 大小比较溶解度 $s$；不同类型（如 $\\ce{AgCl}$ 与 $\\ce{Ag2CrO4}$）必须分别换算 $s$ 后再比较。","uncertain":false,"uncertainReason":"","tags":["溶度积与溶解度换算"]},{"id":"qb_ch3_403","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c2","type":"tf","difficulty":"basic","source":"大学《无机化学》复习题含答案 P27","stem":"沉淀是否完全的标志是被沉淀离子的残余浓度是否符合规定的某种限度（如 $< 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$），并不一定表示被沉淀离子在溶液中完全不存在。","options":["正确","错误"],"answer":"正确","explain":"难溶电解质存在沉淀溶解平衡，溶液中总有微弱残余离子，化学上通常以残留离子浓度降至 $10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$ 以下作为沉淀完全的标志。","uncertain":false,"uncertainReason":"","tags":["沉淀完全标准"]},{"id":"qb_ch3_404","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c1","type":"single","difficulty":"medium","source":"大学《无机化学》复习题含答案 P27","stem":"在 $[\\ce{Pb^{2+}}] = 0.200\\ \\mathrm{mol\\cdot L^{-1}}$ 的溶液中，每升加入 $0.201\\ \\mathrm{mol}$ 的 $\\ce{Na2SO4}$（设体积不变），留在溶液中的 $\\ce{Pb^{2+}}$ 占原量的百分率是（已知 $K_{\\mathrm{sp}}(\\ce{PbSO4}) = 1.8\\times 10^{-8}$）（ ）。","options":["A. $1\\times 10^{-3}\\%$","B. $2\\times 10^{-4}\\%$","C. $9\\times 10^{-3}\\%$","D. $2.5\\times 10^{-20}\\%$"],"answer":"C","explain":"反应后过量 $[\\ce{SO4^{2-}}] \\approx 0.201 - 0.200 = 0.001\\ \\mathrm{mol\\cdot L^{-1}}$，残留 $[\\ce{Pb^{2+}}] = \\frac{1.8\\times 10^{-8}}{0.001} = 1.8\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$，百分率为 $\\frac{1.8\\times 10^{-5}}{0.200}\\times 100\\% = 9\\times 10^{-3}\\%$。","uncertain":false,"uncertainReason":"","tags":["同离子效应","沉淀残留率"]},{"id":"qb_ch3_405","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c2","type":"calc","difficulty":"medium","source":"大学《无机化学》复习题含答案 P27","stem":"取 $0.10\\ \\mathrm{mol\\cdot L^{-1}}$ 氨水 $500\\ \\mathrm{mL}$：(1) 加入等体积的 $0.50\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{MgCl2}$ 溶液，是否有 $\\ce{Mg(OH)2}$ 沉淀产生？（已知 $K_{\\mathrm{b}}(\\ce{NH3\\cdot H2O}) = 1.78\\times 10^{-5}$，$K_{\\mathrm{sp}}(\\ce{Mg(OH)2}) = 1.8\\times 10^{-11}$）(2) 该溶液的 $\\mathrm{pH}$ 在加入 $\\ce{MgCl2}$ 后有何变化？为什么？","options":[],"answer":"(1) 有 $\\ce{Mg(OH)2}$ 沉淀生成；(2) $\\mathrm{pH}$ 减小，因为生成 $\\ce{Mg(OH)2}$ 沉淀消耗了 $\\ce{OH-}$，使溶液中 $c(\\ce{OH-})$ 减小。","explain":"等体积混合瞬间，$c(\\ce{NH3\\cdot H2O}) = 0.050\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{OH-}) \\approx \\sqrt{0.050\\times 1.78\\times 10^{-5}} = 9.43\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{Mg^{2+}}) = 0.25\\ \\mathrm{mol\\cdot L^{-1}}$，离子积 $Q_{\\mathrm{i}} = 0.25\\times (9.43\\times 10^{-4})^2 = 2.22\\times 10^{-7} > K_{\\mathrm{sp}} = 1.8\\times 10^{-11}$，故析出沉淀并使 $\\mathrm{pH}$ 降低。","uncertain":false,"uncertainReason":"","tags":["溶度积规则","氢氧化物沉淀"]},{"id":"qb_ch3_406","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c2","type":"calc","difficulty":"medium","source":"大学《无机化学》复习题含答案 P27","stem":"在 $\\ce{ZnSO4}$ 溶液中通入 $\\ce{H2S}$ 气体只出现少量白色沉淀，但若在通入 $\\ce{H2S}$ 之前加入适量固体 $\\ce{NaAc}$，则可形成大量沉淀，为什么？","options":[],"answer":"反应 $\\ce{Zn^{2+} + H2S <=> ZnS(s) + 2H+}$ 会生成 $\\ce{H+}$ 使溶液酸度增大，抑制 $\\ce{H2S}$ 电离导致 $[\\ce{S^{2-}}]$ 减小，从而抑制 $\\ce{ZnS}$ 继续沉淀；预先加入固体 $\\ce{NaAc}$ 后，$\\ce{Ac-}$ 结合生成的 $\\ce{H+}$ 形成弱酸 $\\ce{HAc}$，有效降低溶液酸度，使平衡右移生成大量 $\\ce{ZnS}$ 沉淀。","explain":"这是利用酸度控制硫化物沉淀生成与溶解的经典例子。","uncertain":false,"uncertainReason":"","tags":["硫化物沉淀","酸度控制"]},{"id":"qb_ch3_407","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c1","type":"calc","difficulty":"hard","source":"大学《无机化学》复习题含答案 P28","stem":"$\\ce{H2SO4}$ 在水溶液中第一步完全电离为 $\\ce{H+}$ 和 $\\ce{HSO4-}$，第二步电离 $\\ce{HSO4-} \\rightleftharpoons \\ce{H+} + \\ce{SO4^{2-}}$ 的 $K_{\\mathrm{a}2} = 1.0\\times 10^{-2}$。计算：(1) $0.050\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{H2SO4}$ 溶液中 $[\\ce{H3O+}]$、$[\\ce{HSO4-}]$、$[\\ce{SO4^{2-}}]$；(2) 在此溶液中 $\\ce{PbSO4}$ 的溶解度（已知 $K_{\\mathrm{sp}}(\\ce{PbSO4}) = 1.8\\times 10^{-8}$）。","options":[],"answer":"(1) $[\\ce{H3O+}] = 0.0574\\ \\mathrm{mol\\cdot L^{-1}}$，$[\\ce{HSO4-}] = 0.0426\\ \\mathrm{mol\\cdot L^{-1}}$，$[\\ce{SO4^{2-}}] = 0.0074\\ \\mathrm{mol\\cdot L^{-1}}$；(2) $s = 2.43\\times 10^{-6}\\ \\mathrm{mol\\cdot L^{-1}}$。","explain":"(1) 设第二步电离浓度为 $x$，则 $\\frac{(0.050+x)x}{0.050-x} = 0.010$，即 $x^2 + 0.060x - 0.00050 = 0$，解得 $x = 0.00741\\ \\mathrm{mol\\cdot L^{-1}}$，于是 $[\\ce{H3O+}] = 0.0574\\ \\mathrm{mol\\cdot L^{-1}}$，$[\\ce{HSO4-}] = 0.0426\\ \\mathrm{mol\\cdot L^{-1}}$，$[\\ce{SO4^{2-}}] = 0.0074\\ \\mathrm{mol\\cdot L^{-1}}$；(2) 由同离子效应，$s = [\\ce{Pb^{2+}}] = \\frac{1.8\\times 10^{-8}}{0.0074} = 2.43\\times 10^{-6}\\ \\mathrm{mol\\cdot L^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["同离子效应","硫酸二级电离","溶解度计算"]},{"id":"qb_ch3_436","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","type":"single","difficulty":"basic","source":"《无机化学》题库及答案 P24","stem":"下列现象和稀溶液的依数性无关的是（ ）。","options":["A. 冬季在汽车水箱中加入乙二醇","B. 冰盐混合物可以用作制冷剂","C. 盐碱地上植物容易枯萎","D. 人体中的体液可以自动调节 $\\mathrm{pH}$"],"answer":"D","explain":"A、B 利用凝固点降低，C 与渗透压有关，均属稀溶液依数性；D 属于缓冲溶液的酸碱平衡性质，与依数性无关。","uncertain":false,"uncertainReason":"","tags":["稀溶液依数性"]},{"id":"qb_ch3_437","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c1","type":"single","difficulty":"basic","source":"《无机化学》题库及答案 P24","stem":"下列水溶液中，沸点最高的是（ ）。","options":["A. $0.3\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{NaCl}$ 溶液","B. $0.2\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{CuSO4}$ 溶液","C. $0.2\\ \\mathrm{mol\\cdot L^{-1}}$ 蔗糖溶液","D. $0.3\\ \\mathrm{mol\\cdot L^{-1}}$ 尿素溶液"],"answer":"A","explain":"按名义粒子总浓度估算：$0.3\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{NaCl}$ 为 $0.6\\ \\mathrm{mol\\cdot L^{-1}}$，大于 $0.2\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{CuSO4}$ ($0.4$)、$0.3\\ \\mathrm{mol\\cdot L^{-1}}$ 尿素 ($0.3$) 和 $0.2\\ \\mathrm{mol\\cdot L^{-1}}$ 蔗糖 ($0.2$)，故 $\\ce{NaCl}$ 溶液沸点最高。","uncertain":false,"uncertainReason":"","tags":["沸点升高","电解质依数性"]},{"id":"qb_ch3_438","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c1","type":"fill","difficulty":"basic","source":"《无机化学》题库及答案 P23","stem":"在质量摩尔浓度均为 $0.002\\ \\mathrm{mol\\cdot kg^{-1}}$ 的 $\\ce{KCl}$、$\\ce{CaCl2}$ 和蔗糖水溶液中，凝固点最高的是 ______ 溶液，沸点最高的是 ______ 溶液，蒸气压由高到低的排列次序为 ______。","options":[],"answer":"蔗糖；$\\ce{CaCl2}$；$p(\\text{蔗糖溶液}) > p(\\ce{KCl}\\text{ 溶液}) > p(\\ce{CaCl2}\\text{ 溶液})$","explain":"稀溶液中有效粒子浓度顺序为 $\\ce{CaCl2}(3\\text{倍}) > \\ce{KCl}(2\\text{倍}) > \\text{蔗糖}(1\\text{倍})$，粒子浓度越低则凝固点越高、蒸气压越高；粒子浓度越高则沸点越高。","uncertain":false,"uncertainReason":"","tags":["稀溶液依数性","粒子数校正"]},{"id":"qb_ch3_439","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","type":"fill","difficulty":"medium","source":"《无机化学》题库及答案 P23","stem":"某尿素水溶液的凝固点为 $272.92\\ \\mathrm{K}$，则配制该溶液需要在 $1.00\\ \\mathrm{kg}$ 水中溶解 ______ $\\mathrm{g}$ 尿素（$\\ce{CO(NH2)2}$，$M = 60.06\\ \\mathrm{g\\cdot mol^{-1}}$），该溶液在常温（$298.15\\ \\mathrm{K}$）下的渗透压约为 ______ $\\mathrm{kPa}$。（已知水的 $K_{\\mathrm{f}} = 1.86\\ \\mathrm{K\\cdot kg\\cdot mol^{-1}}$）","options":[],"answer":"$7.42$；$306.5$","explain":"$\\Delta T_{\\mathrm{f}} = 273.15 - 272.92 = 0.23\\ \\mathrm{K}$，$b = \\frac{0.23}{1.86} = 0.1237\\ \\mathrm{mol\\cdot kg^{-1}}$，$m = 0.1237 \\times 60.06 \\approx 7.42\\ \\mathrm{g}$；稀溶液近似 $c \\approx b = 0.1237\\ \\mathrm{mol\\cdot L^{-1}}$，$\\Pi = cRT = 0.1237 \\times 8.314 \\times 298.15 \\approx 306.5\\ \\mathrm{kPa}$。","uncertain":false,"uncertainReason":"","tags":["凝固点降低","渗透压计算"]},{"id":"qb_ch3_463","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","type":"multi","difficulty":"medium","source":"《无机化学》题库及答案 P95","stem":"（多选）以水作溶剂，对下列各组物质具有区分效应的是（ ）。","options":["A. $\\ce{HCl}$、$\\ce{HAc}$、$\\ce{NH3}$、$\\ce{CH3OH}$","B. $\\ce{HI}$、$\\ce{HClO4}$、$\\ce{NH4+}$、$\\ce{Ac-}$","C. $\\ce{HNO3}$、$\\ce{NaOH}$、$\\ce{Ba(OH)2}$、$\\ce{H3PO4}$","D. $\\ce{NH3}$、$\\ce{N2H4}$、$\\ce{CH3NH2}$、$\\ce{NH2OH}$"],"answer":"AD","explain":"水对强酸（如 $\\ce{HI}$、$\\ce{HClO4}$）或强碱（如 $\\ce{NaOH}$、$\\ce{Ba(OH)2}$）表现拉平效应而无法区分强弱；A 组中只有一种强酸其余为弱酸/弱碱，D 组全为弱碱，水均可区分其酸碱相对强弱。","uncertain":false,"uncertainReason":"","tags":["拉平效应","区分效应"]},{"id":"qb_ch3_464","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"single","difficulty":"basic","source":"《无机化学》题库及答案 P95","stem":"下列同浓度水溶液中，$\\mathrm{pH}$ 最小的是（ ）。","options":["A. $0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HCl}$","B. $0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{H2SO4}$","C. $0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HAc}$","D. $0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{H2C2O4}$"],"answer":"B","explain":"$0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{H2SO4}$ 第一步完全电离且第二步（$K_{\\mathrm{a}2} = 1.0\\times 10^{-2}$）也显著电离，总 $c(\\ce{H+}) > 0.010\\ \\mathrm{mol\\cdot L^{-1}}$，大于同浓度 $\\ce{HCl}$ 及弱酸溶液，故 $\\mathrm{pH}$ 最小。","uncertain":false,"uncertainReason":"","tags":["酸碱pH比较","二元强酸"]},{"id":"qb_ch3_465","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c3","type":"single","difficulty":"medium","source":"《无机化学》题库及答案 P95","stem":"$25\\ ^\\circ\\mathrm{C}$ 时，将 $\\mathrm{pH} = 4.00$ 的强酸溶液与 $\\mathrm{pH} = 12.00$ 的强碱溶液等体积混合，则混合溶液的 $\\mathrm{pH}$ 为（ ）。","options":["A. $9.00$","B. $8.00$","C. $11.69$","D. $12.00$"],"answer":"C","explain":"混合后强碱过量，$c(\\ce{OH-}) = \\frac{1.0\\times 10^{-2} - 1.0\\times 10^{-4}}{2} = 4.95\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pOH} = -\\lg(4.95\\times 10^{-3}) = 2.31$，$\\mathrm{pH} = 14.00 - 2.31 = 11.69$。","uncertain":false,"uncertainReason":"","tags":["强酸强碱混合","pH计算"]},{"id":"qb_ch3_466","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","type":"single","difficulty":"basic","source":"《无机化学》题库及答案 P96","stem":"下列盐溶液的浓度均为 $0.100\\ \\mathrm{mol\\cdot L^{-1}}$，其中 $\\mathrm{pH}$ 最大的是（ ）。","options":["A. $\\ce{Na2HPO4}$","B. $\\ce{Na2CO3}$","C. $\\ce{NaHCO3}$","D. $\\ce{Na3PO4}$"],"answer":"D","explain":"$\\ce{H3PO4}$ 的三级解离常数 $K_{\\mathrm{a}3} = 4.5\\times 10^{-13}$ 极小，对应共轭碱 $\\ce{PO4^{3-}}$ 的 $K_{\\mathrm{b}1} = K_{\\mathrm{w}}/K_{\\mathrm{a}3} \\approx 2.2\\times 10^{-2}$ 远大于 $\\ce{CO3^{2-}}$、$\\ce{HPO4^{2-}}$ 和 $\\ce{HCO3-}$，故 $\\ce{Na3PO4}$ 溶液碱性最强、$\\mathrm{pH}$ 最大。","uncertain":false,"uncertainReason":"","tags":["多元弱酸盐水解","共轭碱强弱"]},{"id":"qb_ch3_467","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c2","type":"single","difficulty":"basic","source":"《无机化学》题库及答案 P96","stem":"欲配制 $\\mathrm{pH} = 9.00$ 的缓冲溶液，最好选用下列哪组缓冲对？（ ）","options":["A. $\\ce{NaHCO3}-\\ce{Na2CO3}$（$\\mathrm{p}K_{\\mathrm{a}2} = 10.33$）","B. $\\ce{NH3\\cdot H2O}-\\ce{NH4Cl}$（$\\mathrm{p}K_{\\mathrm{a}}(\\ce{NH4+}) = 9.25$）","C. $\\ce{NaH2PO4}-\\ce{Na2HPO4}$（$\\mathrm{p}K_{\\mathrm{a}2} = 7.21$）","D. $\\ce{HCOONa}-\\ce{HCOOH}$（$\\mathrm{p}K_{\\mathrm{a}} = 3.75$）"],"answer":"B","explain":"选择缓冲体系应使共轭酸的 $\\mathrm{p}K_{\\mathrm{a}}^{\\ominus}$ 尽可能接近目标 $\\mathrm{pH}$ 值（一般要求在 $\\mathrm{p}K_{\\mathrm{a}} \\pm 1$ 范围内），$\\ce{NH4+}$ 的 $\\mathrm{p}K_{\\mathrm{a}} = 9.25$ 最接近 $9.00$。","uncertain":false,"uncertainReason":"","tags":["缓冲溶液选择"]},{"id":"qb_ch3_468","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","type":"single","difficulty":"medium","source":"《无机化学》题库及答案 P96","stem":"对于质子转移反应 $\\ce{HC2O4-(aq) + H2O(l) <=> H2C2O4(aq) + OH-(aq)}$，其中的较强酸和较弱碱分别是（ ）。","options":["A. $\\ce{H2C2O4}$ 和 $\\ce{OH-}$","B. $\\ce{H2C2O4}$ 和 $\\ce{HC2O4-}$","C. $\\ce{H2O}$ 和 $\\ce{HC2O4-}$","D. $\\ce{H2C2O4}$ 和 $\\ce{H2O}$"],"answer":"B","explain":"反应中两对共轭酸碱对的酸为 $\\ce{H2C2O4}$ 和 $\\ce{H2O}$，较强酸是 $\\ce{H2C2O4}$；碱为 $\\ce{OH-}$ 和 $\\ce{HC2O4-}$，较弱碱是 $\\ce{HC2O4-}$。","uncertain":false,"uncertainReason":"","tags":["酸碱质子理论","共轭酸碱对"]},{"id":"qb_ch3_469","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","type":"fill","difficulty":"basic","source":"《无机化学》题库及答案 P94","stem":"已知 $298.15\\ \\mathrm{K}$ 时浓度为 $0.010\\ \\mathrm{mol\\cdot L^{-1}}$ 的某一元弱酸溶液的 $\\mathrm{pH} = 4.00$，则该酸的标准解离常数 $K_{\\mathrm{a}}^{\\ominus}$ 等于 ______；将该酸溶液稀释后，其 $\\mathrm{pH}$ 将变 ______，解离度 $\\alpha$ 将变 ______，其 $K_{\\mathrm{a}}^{\\ominus}$ 将 ______。","options":[],"answer":"$1.0\\times 10^{-6}$；大；大；不变","explain":"$c(\\ce{H+}) = 1.0\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$，$K_{\\mathrm{a}}^{\\ominus} \\approx \\frac{(1.0\\times 10^{-4})^2}{0.010} = 1.0\\times 10^{-6}$；稀释使解离度增大、$c(\\ce{H+})$ 减小故 $\\mathrm{pH}$ 变大，恒温下 $K_{\\mathrm{a}}^{\\ominus}$ 不变。","uncertain":false,"uncertainReason":"","tags":["一元弱酸解离","稀释定律"]},{"id":"qb_ch3_470","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c3","type":"calc","difficulty":"medium","source":"《无机化学》题库及答案 P96","stem":"将 $\\mathrm{pH} = 2.53$ 的 $\\ce{HAc}$ 溶液（$K_{\\mathrm{a}}^{\\ominus}(\\ce{HAc}) = 1.76\\times 10^{-5}$）与 $\\mathrm{pH} = 13.00$ 的 $\\ce{NaOH}$ 溶液等体积混合后，求混合溶液的 $\\mathrm{pH}$。","options":[],"answer":"$\\mathrm{pH} = 4.16$。","explain":"由 $\\mathrm{pH} = 2.53$ 得原 $\\ce{HAc}$ 溶液中 $c(\\ce{H+}) = 10^{-2.53} = 2.95\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$，原浓度 $c_0(\\ce{HAc}) = \\frac{(2.95\\times 10^{-3})^2}{1.76\\times 10^{-5}} + 2.95\\times 10^{-3} \\approx 0.498\\ \\mathrm{mol\\cdot L^{-1}}$；原 $\\ce{NaOH}$ 浓度为 $0.100\\ \\mathrm{mol\\cdot L^{-1}}$。等体积混合反应后构成 $\\ce{HAc}-\\ce{NaAc}$ 缓冲液，$c(\\ce{HAc}) \\approx 0.199\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{Ac-}) = 0.050\\ \\mathrm{mol\\cdot L^{-1}}$，故 $\\mathrm{pH} = 4.75 + \\lg\\frac{0.050}{0.199} \\approx 4.16$。","uncertain":false,"uncertainReason":"","tags":["弱酸强碱混合","缓冲溶液计算"]},{"id":"qb_ch3_471","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c0","type":"single","difficulty":"basic","source":"《无机化学》题库及答案 P112","stem":"下列关于沉淀溶解平衡的叙述中，正确的是（ ）。","options":["A. 由于 $\\ce{AgCl}$ 饱和溶液的导电性很弱，所以它是弱电解质","B. 难溶电解质任意状态下离子浓度的乘积就是该物质的标准溶度积常数","C. $K_{\\mathrm{sp}}^{\\ominus}$ 大的难溶电解质，其溶解度也一定大","D. 对用水稀释后仍含有 $\\ce{AgCl(s)}$ 固体的溶液来说，恒温下稀释前后 $\\ce{AgCl}$ 的溶解度和标准溶度积常数均不改变"],"answer":"D","explain":"$\\ce{AgCl}$ 溶于水的部分完全电离，属强电解质；$K_{\\mathrm{sp}}^{\\ominus}$ 是饱和平衡态离子相对浓度的幂次乘积；不同类型电解质不能仅由 $K_{\\mathrm{sp}}^{\\ominus}$ 直接比溶解度；恒温下只要仍有固体剩余即维持饱和态，溶解度与 $K_{\\mathrm{sp}}^{\\ominus}$ 均不变。","uncertain":false,"uncertainReason":"","tags":["溶度积概念","沉淀溶解平衡"]},{"id":"qb_ch3_472","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c2","type":"single","difficulty":"medium","source":"《无机化学》题库及答案 P112","stem":"将 $\\ce{MnS(s)}$ 溶解在 $\\ce{HAc}-\\ce{NaAc}$ 缓冲溶液中，系统的 $\\mathrm{pH}$ 将（ ）。","options":["A. 严格不变","B. 变小","C. 变大","D. 无法预测"],"answer":"C","explain":"$\\ce{MnS(s) + 2HAc <=> Mn^{2+} + H2S + 2Ac-}$ 消耗缓冲液中的弱酸 $\\ce{HAc}$ 并生成共轭碱 $\\ce{Ac-}$，导致 $\\frac{c(\\ce{Ac-})}{c(\\ce{HAc})}$ 增大，故溶液 $\\mathrm{pH}$ 变大。","uncertain":false,"uncertainReason":"","tags":["硫化物酸溶","缓冲溶液"]},{"id":"qb_ch3_473","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c0","type":"single","difficulty":"medium","source":"《无机化学》题库及答案 P112","stem":"已知 $K_{\\mathrm{sp}}^{\\ominus}(\\ce{Ag3PO4}) = 8.7\\times 10^{-17}$，不考虑离子水解，其在纯水中的溶解度 $s =$ （ ）$\\mathrm{mol\\cdot L^{-1}}$。","options":["A. $9.7\\times 10^{-5}$","B. $4.2\\times 10^{-5}$","C. $1.3\\times 10^{-4}$","D. $7.3\\times 10^{-5}$"],"answer":"B","explain":"对 $\\mathrm{A_3B}$ 型难溶电解质，$K_{\\mathrm{sp}}^{\\ominus} = (3s)^3 s = 27s^4$，故 $s = \\left(\\frac{8.7\\times 10^{-17}}{27}\\right)^{1/4} = 4.2\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["溶度积与溶解度换算"]},{"id":"qb_ch3_474","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c2","type":"single","difficulty":"medium","source":"《无机化学》题库及答案 P112","stem":"有一同时含有 $\\ce{CaF2(s)}$（$K_{\\mathrm{sp}}^{\\ominus} = 1.5\\times 10^{-10}$）与 $\\ce{CaSO4(s)}$（$K_{\\mathrm{sp}}^{\\ominus} = 7.1\\times 10^{-5}$）的饱和溶液，测得其中 $c(\\ce{F-}) = 1.3\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$，则溶液中 $c(\\ce{SO4^{2-}}) =$ （ ）$\\mathrm{mol\\cdot L^{-1}}$。","options":["A. $8.4\\times 10^{-1}$","B. $0.017$","C. $8.0\\times 10^{-3}$","D. $0.032$"],"answer":"C","explain":"由 $\\ce{CaF2}$ 平衡得 $c(\\ce{Ca^{2+}}) = \\frac{1.5\\times 10^{-10}}{(1.3\\times 10^{-4})^2} = 8.88\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$；代入 $\\ce{CaSO4}$ 平衡得 $c(\\ce{SO4^{2-}}) = \\frac{7.1\\times 10^{-5}}{8.88\\times 10^{-3}} = 8.0\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$。","uncertain":false,"uncertainReason":"","tags":["多重沉淀平衡"]},{"id":"qb_ch3_475","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c2","type":"single","difficulty":"basic","source":"《无机化学》题库及答案 P112","stem":"有关分步沉淀，下列叙述中正确的是（ ）。","options":["A. 溶度积小的物质一定先沉淀出来","B. 沉淀时所需沉淀试剂浓度最小者先沉淀出来","C. 溶解度小的物质一定先沉淀出来","D. 被沉淀离子浓度大者一定先沉淀出来"],"answer":"B","explain":"分步沉淀的严格判据是比较使各离子开始沉淀所需的沉淀剂最低浓度，所需沉淀剂浓度最小者必然最先沉淀。","uncertain":false,"uncertainReason":"","tags":["分步沉淀判据"]},{"id":"qb_ch3_476","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c2","type":"calc","difficulty":"hard","source":"《无机化学》题库及答案 P113","stem":"将 $0.20\\ \\mathrm{mol}\\ \\ce{CaCl2(s)}$ 加入 $1.0\\ \\mathrm{L}\\ \\ce{NaHCO3}-\\ce{Na2CO3}$ 缓冲溶液中（原 $c(\\ce{HCO3-}) = c(\\ce{CO3^{2-}}) = 1.0\\ \\mathrm{mol\\cdot L^{-1}}$，忽略体积变化）。已知 $K_{\\mathrm{a}2}^{\\ominus}(\\ce{H2CO3}) = 4.7\\times 10^{-11}$，$K_{\\mathrm{sp}}^{\\ominus}(\\ce{Ca(OH)2}) = 4.6\\times 10^{-6}$，$K_{\\mathrm{sp}}^{\\ominus}(\\ce{CaCO3}) = 4.9\\times 10^{-9}$。求：(1) 缓冲溶液 $\\mathrm{pH}$ 的变化；(2) 是否有 $\\ce{Ca(OH)2}$ 沉淀产生；(3) 平衡时溶液中残留的 $c(\\ce{Ca^{2+}})$。","options":[],"answer":"(1) $\\mathrm{pH}$ 由 $10.33$ 降至 $10.23$；(2) 无 $\\ce{Ca(OH)2}$ 沉淀生成；(3) 残留 $c(\\ce{Ca^{2+}}) = 6.1\\times 10^{-9}\\ \\mathrm{mol\\cdot L^{-1}}$。","explain":"原缓冲液 $\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}2} = 10.33$；加入 $0.20\\ \\mathrm{mol}\\ \\ce{Ca^{2+}}$ 几乎完全与 $\\ce{CO3^{2-}}$ 生成 $\\ce{CaCO3}$ 沉淀，剩余 $c(\\ce{CO3^{2-}}) = 0.80\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{HCO3-}) = 1.0\\ \\mathrm{mol\\cdot L^{-1}}$，故新 $\\mathrm{pH} = 10.33 + \\lg(0.80/1.0) = 10.23$；残留 $c(\\ce{Ca^{2+}}) = \\frac{4.9\\times 10^{-9}}{0.80} = 6.1\\times 10^{-9}\\ \\mathrm{mol\\cdot L^{-1}}$，此时 $c(\\ce{OH-}) = 1.7\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$，$Q = 6.1\\times 10^{-9}\\times (1.7\\times 10^{-4})^2 \\ll K_{\\mathrm{sp}}^{\\ominus}(\\ce{Ca(OH)2})$，无 $\\ce{Ca(OH)2}$ 沉淀。","uncertain":false,"uncertainReason":"","tags":["缓冲溶液与沉淀耦合","溶度积计算"]}]
+[
+  {
+    "id": "qb_ch3_003",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P1",
+    "stem": "不是共轭酸碱对的一组物质是（  ）",
+    "options": [
+      "A. $\\ce{NH3}$，$\\ce{NH4+}$",
+      "B. $\\ce{NaOH}$，$\\ce{Na+}$",
+      "C. $\\ce{HS-}$，$\\ce{S^{2-}}$",
+      "D. $\\ce{H2O}$，$\\ce{OH-}$"
+    ],
+    "answer": "B",
+    "explain": "共轭酸碱对之间仅相差一个质子（$\\ce{H+}$），$\\ce{NaOH}$ 与 $\\ce{Na+}$ 相差一个 $\\ce{OH-}$，不是共轭酸碱对。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "共轭酸碱对",
+      "酸碱质子理论"
+    ]
+  },
+  {
+    "id": "qb_ch3_004",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P2",
+    "stem": "$2\\ \\mathrm{mol}\\ \\ce{MgCl2}$ 和 $1\\ \\mathrm{mol}\\ \\ce{AlCl3}$ 中，$\\ce{Cl-}$ 的物质的量之比为（  ）",
+    "options": [
+      "A. $3:2$",
+      "B. $2:3$",
+      "C. $4:3$",
+      "D. $3:4$"
+    ],
+    "answer": "C",
+    "explain": "$2\\ \\mathrm{mol}\\ \\ce{MgCl2}$ 含 $4\\ \\mathrm{mol}\\ \\ce{Cl-}$，$1\\ \\mathrm{mol}\\ \\ce{AlCl3}$ 含 $3\\ \\mathrm{mol}\\ \\ce{Cl-}$，物质的量之比为 $4:3$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "物质的量",
+      "电解质解离"
+    ]
+  },
+  {
+    "id": "qb_ch3_005",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P2",
+    "stem": "物质的量浓度的单位是（  ）",
+    "options": [
+      "A. $\\mathrm{mol\\cdot L^{-1}}$",
+      "B. $\\mathrm{g\\cdot L^{-1}}$",
+      "C. $1$",
+      "D. $\\mathrm{g\\cdot mol^{-1}}$"
+    ],
+    "answer": "A",
+    "explain": "物质的量浓度定义为溶质的物质的量除以溶液体积，常用单位为 $\\mathrm{mol\\cdot L^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "物质的量浓度",
+      "溶液组成"
+    ]
+  },
+  {
+    "id": "qb_ch3_006",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P2",
+    "stem": "下列溶液中渗透压最大的是（  ）",
+    "options": [
+      "A. $0.1\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{AlCl3}$",
+      "B. $0.1\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{CaCl2}$",
+      "C. $0.1\\ \\mathrm{mol\\cdot L^{-1}}$ 葡萄糖（$\\ce{C6H12O6}$）",
+      "D. $0.1\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{NaCl}$"
+    ],
+    "answer": "A",
+    "explain": "由 $\\Pi = icRT$，同温同浓度下，$\\ce{AlCl3}$ 完全解离产生 $4$ 个离子（$i\\approx 4$），渗透浓度最大，故渗透压最大。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "渗透压",
+      "依数性"
+    ]
+  },
+  {
+    "id": "qb_ch3_007",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P2",
+    "stem": "下列说法正确的是（  ）",
+    "options": [
+      "A. $\\ce{NaCl}$ 的质量浓度是 $0.1\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "B. 水的摩尔质量是 $18$",
+      "C. $1\\ \\mathrm{mol}\\ \\ce{H2}$ 的质量是 $2\\ \\mathrm{g}$",
+      "D. $1\\ \\mathrm{mol}\\ \\ce{O}$ 的质量是 $32\\ \\mathrm{g}$"
+    ],
+    "answer": "C",
+    "explain": "质量浓度单位应为 $\\mathrm{g\\cdot L^{-1}}$；摩尔质量须带单位 $\\mathrm{g\\cdot mol^{-1}}$；$1\\ \\mathrm{mol}\\ \\ce{O}$ 原子质量为 $16\\ \\mathrm{g}$；$1\\ \\mathrm{mol}\\ \\ce{H2}$ 质量为 $2\\ \\mathrm{g}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "摩尔质量",
+      "质量浓度"
+    ]
+  },
+  {
+    "id": "qb_ch3_009",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P3",
+    "stem": "将 $12.5\\ \\mathrm{g}$ 葡萄糖溶于水，配成 $250\\ \\mathrm{mL}$ 溶液，该溶液的质量浓度为（  ）",
+    "options": [
+      "A. $25\\ \\mathrm{g\\cdot L^{-1}}$",
+      "B. $5.0\\ \\mathrm{g\\cdot L^{-1}}$",
+      "C. $50\\ \\mathrm{g\\cdot L^{-1}}$",
+      "D. $0.025\\ \\mathrm{g\\cdot L^{-1}}$"
+    ],
+    "answer": "C",
+    "explain": "$\\rho_{\\mathrm{B}} = m_{\\mathrm{B}}/V = 12.5\\ \\mathrm{g} / 0.250\\ \\mathrm{L} = 50\\ \\mathrm{g\\cdot L^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "质量浓度",
+      "溶液配制"
+    ]
+  },
+  {
+    "id": "qb_ch3_017",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P5",
+    "stem": "$\\ce{H2O}$ 的共轭碱是（  ）",
+    "options": [
+      "A. $\\ce{H+}$",
+      "B. $\\ce{OH-}$",
+      "C. $\\ce{H3O+}$",
+      "D. $\\ce{HCl}$"
+    ],
+    "answer": "B",
+    "explain": "$\\ce{H2O}$ 给出一个质子（$\\ce{H+}$）后生成其共轭碱 $\\ce{OH-}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "共轭酸碱对",
+      "酸碱质子理论"
+    ]
+  },
+  {
+    "id": "qb_ch3_018",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P5",
+    "stem": "在 $298\\ \\mathrm{K}$ 时，$0.01\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{NaOH}$ 溶液中 $\\mathrm{pOH}$ 是多少（  ）",
+    "options": [
+      "A. $2$",
+      "B. $12$",
+      "C. $10$",
+      "D. $14$"
+    ],
+    "answer": "A",
+    "explain": "$\\ce{NaOH}$ 为强碱，$c(\\ce{OH-}) = 0.01\\ \\mathrm{mol\\cdot L^{-1}} = 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$，故 $\\mathrm{pOH} = -\\lg(10^{-2}) = 2$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "pOH",
+      "强碱溶液"
+    ]
+  },
+  {
+    "id": "qb_ch3_019",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P5",
+    "stem": "在 $298\\ \\mathrm{K}$ 时，$0.01\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{NaOH}$ 溶液中 $\\mathrm{pH}$ 是多少（  ）",
+    "options": [
+      "A. $2$",
+      "B. $12$",
+      "C. $10$",
+      "D. $14$"
+    ],
+    "answer": "B",
+    "explain": "$298\\ \\mathrm{K}$ 时 $\\mathrm{pH} + \\mathrm{pOH} = 14$，已知 $\\mathrm{pOH} = 2$，故 $\\mathrm{pH} = 12$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "pH计算",
+      "强碱溶液"
+    ]
+  },
+  {
+    "id": "qb_ch3_032",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c2",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P8",
+    "stem": "下列物质不能组成缓冲对的是（  ）",
+    "options": [
+      "A. $\\ce{NaCl-HCl}$",
+      "B. $\\ce{NH4Cl-NH3\\cdot H2O}$",
+      "C. $\\ce{CH3COOH-CH3COONa}$",
+      "D. $\\ce{Na2CO3-NaHCO3}$"
+    ],
+    "answer": "A",
+    "explain": "缓冲对需由共轭弱酸和弱碱（或其盐）组成，$\\ce{HCl}$ 为强酸，与 $\\ce{NaCl}$ 不能组成缓冲对。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "缓冲溶液",
+      "缓冲对"
+    ]
+  },
+  {
+    "id": "qb_ch3_035",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P9",
+    "stem": "下列物质中，弱电解质是（  ）",
+    "options": [
+      "A. $\\ce{NaOH}$",
+      "B. $\\ce{CH3COOH}$",
+      "C. $\\ce{KOH}$",
+      "D. $\\ce{CaCl2}$"
+    ],
+    "answer": "B",
+    "explain": "$\\ce{CH3COOH}$ 在水溶液中部分解离，属于弱电解质；$\\ce{NaOH}$、$\\ce{KOH}$、$\\ce{CaCl2}$ 均为强电解质。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "弱电解质",
+      "酸碱解离"
+    ]
+  },
+  {
+    "id": "qb_ch3_039",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P9",
+    "stem": "$298\\ \\mathrm{K}$ 时，$0.01\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{HCl}$ 溶液中 $c(\\ce{OH-})$ 是多少（  ）",
+    "options": [
+      "A. $1.0\\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "B. $1.0\\times 10^{-12}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "C. $1.0\\times 10^{-10}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "D. $1.0\\times 10^{-1}\\ \\mathrm{mol\\cdot L^{-1}}$"
+    ],
+    "answer": "B",
+    "explain": "$c(\\ce{H+}) = 1.0\\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$，由 $K_{\\mathrm{w}}^{\\ominus} = 1.0\\times 10^{-14}$ 得 $c(\\ce{OH-}) = 1.0\\times 10^{-12}\\ \\mathrm{mol\\cdot L^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "水的离子积",
+      "强酸溶液"
+    ]
+  },
+  {
+    "id": "qb_ch3_042",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P10",
+    "stem": "已知成人胃液的 $\\mathrm{pH} = 1$，婴儿胃液的 $\\mathrm{pH} = 5$，成人胃液中的 $c(\\ce{H+})$ 是婴儿胃液 $c(\\ce{H+})$ 的（  ）",
+    "options": [
+      "A. $4$ 倍",
+      "B. $5$ 倍",
+      "C. $10^{-4}$ 倍",
+      "D. $10^{4}$ 倍"
+    ],
+    "answer": "D",
+    "explain": "$\\mathrm{pH} = 1$ 时 $c(\\ce{H+}) = 10^{-1}\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pH} = 5$ 时为 $10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$，二者比值为 $10^{-1}/10^{-5} = 10^{4}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "pH计算",
+      "氢离子浓度"
+    ]
+  },
+  {
+    "id": "qb_ch3_051",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c2",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P12",
+    "stem": "在醋酸溶液中加入下列物质，能发生同离子效应的是（  ）",
+    "options": [
+      "A. $\\ce{HCl}$",
+      "B. $\\ce{NaCl}$",
+      "C. $\\ce{NaOH}$",
+      "D. $\\ce{NH4Cl}$"
+    ],
+    "answer": "A",
+    "explain": "加入 $\\ce{HCl}$ 引入大量与 $\\ce{CH3COOH}$ 相同的离子 $\\ce{H+}$，抑制醋酸解离，发生同离子效应。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "同离子效应",
+      "弱酸解离"
+    ]
+  },
+  {
+    "id": "qb_ch3_054",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P13",
+    "stem": "下列溶液酸性最强的是（  ）",
+    "options": [
+      "A. $c(\\ce{H+}) = 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "B. $c(\\ce{H+}) = 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "C. $c(\\ce{H+}) = 10^{-7}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "D. $c(\\ce{OH-}) = 10^{-13}\\ \\mathrm{mol\\cdot L^{-1}}$"
+    ],
+    "answer": "D",
+    "explain": "$298\\ \\mathrm{K}$ 时 D 项 $c(\\ce{H+}) = 10^{-14}/10^{-13} = 10^{-1}\\ \\mathrm{mol\\cdot L^{-1}}$，氢离子浓度最大，酸性最强。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶液酸碱性",
+      "pH比较"
+    ]
+  },
+  {
+    "id": "qb_ch3_057",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P13",
+    "stem": "溶液稀释前后，（  ）不变。",
+    "options": [
+      "A. 溶质的量",
+      "B. 溶液的量",
+      "C. 溶剂的量",
+      "D. 溶液的体积"
+    ],
+    "answer": "A",
+    "explain": "稀释过程只增加溶剂，溶质的物质的量与质量保持不变。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶液稀释",
+      "浓度计算"
+    ]
+  },
+  {
+    "id": "qb_ch3_059",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P14",
+    "stem": "溶液在稀释前后，溶液中溶质的“量”不变，“量”的含义下列表述不正确的是（  ）",
+    "options": [
+      "A. 溶质的质量",
+      "B. 溶质的体积",
+      "C. 溶液的质量",
+      "D. 溶质的物质的量"
+    ],
+    "answer": "C",
+    "explain": "稀释时加入溶剂会使溶液总质量增大，不变的是溶质本身的量。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶液稀释"
+    ]
+  },
+  {
+    "id": "qb_ch3_060",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "期末试题题库(130道) P14",
+    "stem": "配制 $0.1\\ \\mathrm{mol\\cdot L^{-1}}$、$250\\ \\mathrm{mL}$ 的 $\\ce{CuSO4}$ 溶液，需称取 $\\ce{CuSO4\\cdot 5H2O}$（  ）",
+    "options": [
+      "A. $4\\ \\mathrm{g}$",
+      "B. $6.25\\ \\mathrm{g}$",
+      "C. $0.025\\ \\mathrm{g}$",
+      "D. $4.0\\ \\mathrm{g}$"
+    ],
+    "answer": "B",
+    "explain": "所需 $n(\\ce{CuSO4\\cdot 5H2O}) = 0.1\\times 0.250 = 0.025\\ \\mathrm{mol}$，$M(\\ce{CuSO4\\cdot 5H2O}) = 250\\ \\mathrm{g\\cdot mol^{-1}}$，故 $m = 0.025\\times 250 = 6.25\\ \\mathrm{g}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶液配制",
+      "物质的量浓度"
+    ]
+  },
+  {
+    "id": "qb_ch3_065",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P15",
+    "stem": "下列物质属于弱电解质的是（  ）",
+    "options": [
+      "A. 氨水",
+      "B. 氧气",
+      "C. 氯化铵",
+      "D. 氯化钠"
+    ],
+    "answer": "A",
+    "explain": "氨水中 $\\ce{NH3\\cdot H2O}$ 为弱碱，部分解离，属于弱电解质；$\\ce{NH4Cl}$ 与 $\\ce{NaCl}$ 为强电解质，$\\ce{O2}$ 是单质。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "弱电解质"
+    ]
+  },
+  {
+    "id": "qb_ch3_066",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P15",
+    "stem": "在 $298\\ \\mathrm{K}$ 时，$0.001\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{HCl}$ 溶液中 $c(\\ce{OH-})$ 是多少（  ）",
+    "options": [
+      "A. $1.0\\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "B. $1.0\\times 10^{-12}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "C. $1.0\\times 10^{-11}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "D. $1.0\\times 10^{-1}\\ \\mathrm{mol\\cdot L^{-1}}$"
+    ],
+    "answer": "C",
+    "explain": "$c(\\ce{H+}) = 1.0\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$，故 $c(\\ce{OH-}) = 1.0\\times 10^{-14}/1.0\\times 10^{-3} = 1.0\\times 10^{-11}\\ \\mathrm{mol\\cdot L^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "水的离子积",
+      "强酸溶液"
+    ]
+  },
+  {
+    "id": "qb_ch3_068",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P16",
+    "stem": "$\\ce{HClO}$、$\\ce{HClO3}$、$\\ce{HClO4}$ 酸性强弱排列顺序正确的是（  ）",
+    "options": [
+      "A. $\\ce{HClO} > \\ce{HClO3} > \\ce{HClO4}$",
+      "B. $\\ce{HClO} > \\ce{HClO4} > \\ce{HClO3}$",
+      "C. $\\ce{HClO4} > \\ce{HClO} > \\ce{HClO3}$",
+      "D. $\\ce{HClO4} > \\ce{HClO3} > \\ce{HClO}$"
+    ],
+    "answer": "D",
+    "explain": "同一元素的含氧酸，非羟基氧原子数越多（中心原子氧化值越高），$\\ce{O-H}$ 键越易断，酸性越强：$\\ce{HClO4} > \\ce{HClO3} > \\ce{HClO}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "含氧酸酸性",
+      "酸碱强弱"
+    ]
+  },
+  {
+    "id": "qb_ch3_069",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P16",
+    "stem": "下列物质中，属于非电解质的是（  ）",
+    "options": [
+      "A. 葡萄糖",
+      "B. 乙酸",
+      "C. 氨水",
+      "D. 氯化钠"
+    ],
+    "answer": "A",
+    "explain": "葡萄糖在水溶液和熔融状态下均不导电，属于非电解质。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "非电解质",
+      "溶液通性"
+    ]
+  },
+  {
+    "id": "qb_ch3_070",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "期末试题题库(130道) P16",
+    "stem": "$298\\ \\mathrm{K}$ 时，$\\ce{HCOOH}$ 溶液中 $K_{\\mathrm{a}}^{\\ominus} = 1.8\\times 10^{-4}$，则其共轭碱的 $K_{\\mathrm{b}}^{\\ominus}$ 为（  ）",
+    "options": [
+      "A. $5.56\\times 10^{-9}$",
+      "B. $5.56\\times 10^{-8}$",
+      "C. $5.56\\times 10^{-11}$",
+      "D. $5.56\\times 10^{-12}$"
+    ],
+    "answer": "C",
+    "explain": "由共轭酸碱对关系 $K_{\\mathrm{a}}^{\\ominus}\\cdot K_{\\mathrm{b}}^{\\ominus} = K_{\\mathrm{w}}^{\\ominus} = 1.0\\times 10^{-14}$，得 $K_{\\mathrm{b}}^{\\ominus} = 1.0\\times 10^{-14}/(1.8\\times 10^{-4}) = 5.56\\times 10^{-11}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "共轭酸碱对",
+      "解离常数"
+    ]
+  },
+  {
+    "id": "qb_ch3_071",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P17",
+    "stem": "关于碱性溶液（$298\\ \\mathrm{K}$），下列叙述正确的是（  ）",
+    "options": [
+      "A. 只有氢离子存在",
+      "B. $c(\\ce{H+}) > 10^{-7}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "C. $c(\\ce{H+}) > c(\\ce{OH-})$",
+      "D. $\\mathrm{pH} > 7$"
+    ],
+    "answer": "D",
+    "explain": "$298\\ \\mathrm{K}$ 时碱性溶液满足 $c(\\ce{OH-}) > c(\\ce{H+})$、$\\mathrm{pH} > 7$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶液酸碱性",
+      "pH"
+    ]
+  },
+  {
+    "id": "qb_ch3_073",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P17",
+    "stem": "根据酸碱质子理论，属于酸的是（  ）",
+    "options": [
+      "A. $\\ce{OH-}$",
+      "B. $\\ce{CH3COO-}$",
+      "C. $\\ce{HCl}$",
+      "D. $\\ce{NH3}$"
+    ],
+    "answer": "C",
+    "explain": "能给出质子（$\\ce{H+}$）的物种称为质子酸，$\\ce{HCl}$ 是典型的质子酸。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "质子酸",
+      "酸碱质子理论"
+    ]
+  },
+  {
+    "id": "qb_ch3_076",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P18",
+    "stem": "下列物质的量浓度相同的四种溶液，渗透压最高的是（  ）",
+    "options": [
+      "A. $\\ce{CaCl2}$",
+      "B. $\\ce{NaCl}$",
+      "C. $\\ce{KCl}$",
+      "D. $\\ce{Al2(SO4)3}$"
+    ],
+    "answer": "D",
+    "explain": "同浓度下 $\\ce{Al2(SO4)3}$ 解离产生的总离子数最多（$i \\approx 5$），故渗透压最高。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "渗透压",
+      "电解质校正"
+    ]
+  },
+  {
+    "id": "qb_ch3_081",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P19",
+    "stem": "质量浓度的单位是（  ）",
+    "options": [
+      "A. $\\mathrm{mol\\cdot L^{-1}}$",
+      "B. $\\mathrm{g\\cdot L^{-1}}$",
+      "C. $1$",
+      "D. $\\mathrm{g\\cdot mol^{-1}}$"
+    ],
+    "answer": "B",
+    "explain": "质量浓度为溶质质量与溶液体积之比，常用单位为 $\\mathrm{g\\cdot L^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "质量浓度",
+      "物理量单位"
+    ]
+  },
+  {
+    "id": "qb_ch3_083",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c2",
+    "type": "multi",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P20",
+    "stem": "在 $\\ce{CH3COOH <=> CH3COO- + H+}$ 平衡体系中，能使电离度减小的是（  ）",
+    "options": [
+      "A. 加盐酸",
+      "B. 加氢氧化钠",
+      "C. 加乙酸钠",
+      "D. 升高温度"
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "explain": "加盐酸引入 $\\ce{H+}$、加乙酸钠引入 $\\ce{CH3COO-}$，均产生同离子效应，使平衡左移、电离度减小。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "同离子效应",
+      "解离平衡"
+    ]
+  },
+  {
+    "id": "qb_ch3_084",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "multi",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P20",
+    "stem": "关于酸性溶液（$298\\ \\mathrm{K}$），下列叙述不正确的是（  ）",
+    "options": [
+      "A. 只有氢离子存在",
+      "B. $c(\\ce{H+}) < 10^{-7}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "C. $c(\\ce{H+}) > c(\\ce{OH-})$",
+      "D. $\\mathrm{pH} \\le 7$"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "explain": "水溶液中同时存在 $\\ce{H+}$ 与 $\\ce{OH-}$；$298\\ \\mathrm{K}$ 酸性溶液应满足 $c(\\ce{H+}) > 10^{-7}\\ \\mathrm{mol\\cdot L^{-1}}$、$c(\\ce{H+}) > c(\\ce{OH-})$ 且 $\\mathrm{pH} < 7$（$\\mathrm{pH} = 7$ 为中性），故 A、B、D 均不正确。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "酸性溶液",
+      "pH判据"
+    ]
+  },
+  {
+    "id": "qb_ch3_085",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "multi",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P20",
+    "stem": "下列哪种物质不能发生水解（  ）",
+    "options": [
+      "A. $\\ce{BaCl2}$",
+      "B. $\\ce{K2SO4}$",
+      "C. $\\ce{CH3COOH}$",
+      "D. $\\ce{FeCl3}$"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explain": "$\\ce{BaCl2}$ 与 $\\ce{K2SO4}$ 为强酸强碱盐不水解，$\\ce{CH3COOH}$ 为弱酸发生电离而非盐类水解；$\\ce{FeCl3}$ 中 $\\ce{Fe^{3+}}$ 发生水解显酸性。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "盐类水解"
+    ]
+  },
+  {
+    "id": "qb_ch3_086",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "multi",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P20",
+    "stem": "在下列溶液中，$\\mathrm{pH} > 7$ 的是（  ）",
+    "options": [
+      "A. $\\ce{NH3\\cdot H2O}$",
+      "B. $\\ce{NH4NO3}$",
+      "C. $\\ce{NaHCO3}$",
+      "D. $\\ce{K2S}$"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "explain": "氨水显碱性，$\\ce{NaHCO3}$ 与 $\\ce{K2S}$ 为强碱弱酸盐水解显碱性；$\\ce{NH4NO3}$ 为强酸弱碱盐水解显酸性。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "盐类水解",
+      "溶液pH"
+    ]
+  },
+  {
+    "id": "qb_ch3_087",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c2",
+    "type": "multi",
+    "difficulty": "medium",
+    "source": "期末试题题库(130道) P21",
+    "stem": "将下列各组溶液混合，不能发生同离子效应的是（  ）",
+    "options": [
+      "A. 在氨水中加入氢氧化钠",
+      "B. 在盐酸中加入硫酸",
+      "C. 在氨水中加入盐酸",
+      "D. 在 $\\ce{CH3COONa}$ 中加入 $\\ce{NaOH}$"
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "explain": "同离子效应针对弱电解质解离平衡：A 中 $\\ce{NaOH}$ 引入 $\\ce{OH-}$ 抑制 $\\ce{NH3\\cdot H2O}$ 解离；B 为两强酸混合，C 发生酸碱中和，D 中 $\\ce{CH3COONa}$ 是强电解质（注：$\\ce{OH-}$ 抑制 $\\ce{CH3COO-}$ 水解，原卷视为非弱电解质电离的同离子效应），故原卷选 BCD。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "同离子效应"
+    ]
+  },
+  {
+    "id": "qb_ch3_088",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c2",
+    "type": "multi",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P21",
+    "stem": "下列各对物质能组成缓冲溶液的是（  ）",
+    "options": [
+      "A. $\\ce{NaCl}$、$\\ce{HCl}$",
+      "B. $\\ce{NaOH}$、$\\ce{HCl}$",
+      "C. $\\ce{CH3COONa}$、$\\ce{CH3COOH}$",
+      "D. $\\ce{NaHCO3}$、$\\ce{H2CO3}$"
+    ],
+    "answer": [
+      "C",
+      "D"
+    ],
+    "explain": "C、D 分别为弱酸及其共轭碱组成的缓冲对，可构成缓冲溶液。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "缓冲溶液",
+      "缓冲对"
+    ]
+  },
+  {
+    "id": "qb_ch3_089",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c2",
+    "type": "multi",
+    "difficulty": "medium",
+    "source": "期末试题题库(130道) P22",
+    "stem": "下列溶液不能组成缓冲溶液的是（  ）",
+    "options": [
+      "A. $0.1\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{NH3\\cdot H2O}$ 和 $0.1\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{NaOH}$ 等体积混合",
+      "B. $0.1\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{HCl}$ 和 $0.1\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{NaCl}$ 等体积混合",
+      "C. $0.1\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{NaHCO3}$ 和 $0.1\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{H2CO3}$ 等体积混合",
+      "D. $10\\ \\mathrm{mL}\\ 0.1\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{NH3\\cdot H2O}$ 和 $10\\ \\mathrm{mL}\\ 0.1\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HNO3}$ 混合"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "explain": "A 缺共轭酸，B 为强酸加中性盐，D 恰好完全中和只剩 $\\ce{NH4NO3}$，均不能组成缓冲溶液；仅 C 含共轭酸碱对 $\\ce{H2CO3-HCO3-}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "缓冲溶液"
+    ]
+  },
+  {
+    "id": "qb_ch3_090",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "multi",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P22",
+    "stem": "稀溶液的依数性包括（  ）",
+    "options": [
+      "A. 蒸气压下降",
+      "B. 沸点升高",
+      "C. 凝固点降低",
+      "D. 渗透压"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explain": "难挥发非电解质稀溶液的四大依数性为蒸气压下降、沸点升高、凝固点降低和渗透压。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "依数性",
+      "稀溶液通性"
+    ]
+  },
+  {
+    "id": "qb_ch3_092",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "multi",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P23",
+    "stem": "下列物质属于弱电解质的是（  ）",
+    "options": [
+      "A. 盐酸",
+      "B. 氯化钠",
+      "C. 醋酸",
+      "D. 氨水"
+    ],
+    "answer": "CD",
+    "explain": "盐酸（$\\ce{HCl}$）和氯化钠（$\\ce{NaCl}$）在水溶液中完全解离，均属强电解质；醋酸（$\\ce{HAc}$）和氨水（$\\ce{NH3\\cdot H2O}$）在水中仅部分解离，属弱电解质，故选 CD。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "弱电解质"
+    ]
+  },
+  {
+    "id": "qb_ch3_103",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "multi",
+    "difficulty": "basic",
+    "source": "期末试题题库(130道) P25",
+    "stem": "下列叙述正确的是（  ）",
+    "options": [
+      "A. $c(\\ce{H+})$ 越大，酸性越强，溶液的 $\\mathrm{pH}$ 越小",
+      "B. 若 $c(\\ce{H+}) = c(\\ce{OH-})$，则溶液为中性",
+      "C. 若 $c(\\ce{OH-}) = 10^{-7}\\ \\mathrm{mol\\cdot L^{-1}}$，则溶液显碱性",
+      "D. 溶液中 $c(\\ce{H+})$ 越大，则 $c(\\ce{OH-})$ 越小"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "explain": "$298\\ \\mathrm{K}$ 时 $c(\\ce{OH-}) = 10^{-7}\\ \\mathrm{mol\\cdot L^{-1}}$ 对应中性溶液（非碱性）；A、B、D 均正确。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶液酸碱性",
+      "pH"
+    ]
+  },
+  {
+    "id": "qb_ch3_164",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P9",
+    "stem": "根据酸碱质子理论，$\\ce{CO3^{2-}}$ 是 ____，其共轭酸是 ____；$\\ce{H2PO4-}$ 是 ____，它的共轭酸是 ____，它的共轭碱是 ____；$\\ce{[Fe(H2O)6]^{3+}}$ 的共轭碱是 ____。在水溶液中能够存在的最强碱是 ____，最强酸是 ____；如果以液氨为溶剂，液氨溶液中的最强碱是 ____，最强酸是 ____。",
+    "options": [],
+    "answer": "碱；$\\ce{HCO3-}$；两性物质；$\\ce{H3PO4}$；$\\ce{HPO4^{2-}}$；$\\ce{[Fe(OH)(H2O)5]^{2+}}$；$\\ce{OH-}$；$\\ce{H3O+}$；$\\ce{NH2-}$；$\\ce{NH4+}$",
+    "explain": "酸碱质子理论中共轭酸碱对相差一个 $\\ce{H+}$；拉平效应决定了水溶液中能稳定存在的最强酸碱为 $\\ce{H3O+}$、$\\ce{OH-}$，液氨中为 $\\ce{NH4+}$、$\\ce{NH2-}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "酸碱质子理论",
+      "拉平效应",
+      "共轭酸碱对"
+    ]
+  },
+  {
+    "id": "qb_ch3_165",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P9",
+    "stem": "已知 $298\\ \\mathrm{K}$ 时浓度为 $0.010\\ \\mathrm{mol\\cdot L^{-1}}$ 的某一元弱酸溶液的 $\\mathrm{pH}$ 为 $4.00$，则该酸的解离常数 $K_{\\mathrm{a}}^{\\ominus}$ 等于 ____；将该酸溶液稀释后，其 $\\mathrm{pH}$ 将 ____，解离度 $\\alpha$ 将 ____，其 $K_{\\mathrm{a}}^{\\ominus}$ 将 ____。",
+    "options": [],
+    "answer": "$1.0\\times 10^{-6}$；变大；变大；不变",
+    "explain": "$c(\\ce{H+}) = 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$，$K_{\\mathrm{a}}^{\\ominus} \\approx c(\\ce{H+})^2/c = 10^{-8}/10^{-2} = 1.0\\times 10^{-6}$；稀释使 $c(\\ce{H+})$ 减小（$\\mathrm{pH}$ 变大）、$\\alpha$ 增大，恒温下 $K_{\\mathrm{a}}^{\\ominus}$ 不变。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "一元弱酸解离",
+      "稀释定律"
+    ]
+  },
+  {
+    "id": "qb_ch3_166",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c2",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P10",
+    "stem": "在 $0.10\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HAc}$ 溶液中，浓度最大的物种（水除外）是 ____，浓度最小的物种是 ____，加入少量的 $\\ce{NH4Ac(s)}$ 后，$\\ce{HAc}$ 的解离度将 ____，这种现象叫做 ____。",
+    "options": [],
+    "answer": "$\\ce{HAc}$；$\\ce{OH-}$；变小；同离子效应",
+    "explain": "弱酸主要以分子形式存在，酸性溶液中 $\\ce{OH-}$ 浓度最小；加入 $\\ce{NH4Ac}$ 引入 $\\ce{Ac-}$ 抑制 $\\ce{HAc}$ 解离，属同离子效应。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "同离子效应",
+      "弱酸溶液物种"
+    ]
+  },
+  {
+    "id": "qb_ch3_167",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c3",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P10",
+    "stem": "在相同体积相同浓度的 $\\ce{HAc}$ 溶液和 $\\ce{HCl}$ 溶液中，所含 $c(\\ce{H+})$ ____；若用同一浓度的 $\\ce{NaOH}$ 溶液分别中和这两种酸溶液并达到化学计量点时，所消耗的 $\\ce{NaOH}$ 溶液的体积 ____，此时两溶液的 $\\mathrm{pH}$ ____，其中 $\\mathrm{pH}$ 较大的溶液是 ____。",
+    "options": [],
+    "answer": "不相同；相等；不相等；$\\ce{HAc}$",
+    "explain": "同浓度强酸与弱酸的初始 $c(\\ce{H+})$ 不同，但总酸物质的量相同故消耗碱体积相等；计量点时 $\\ce{NaCl}$ 呈中性而 $\\ce{NaAc}$ 水解呈碱性，故 $\\ce{HAc}$ 对应计量点 $\\mathrm{pH}$ 较大。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "酸碱中和",
+      "计量点pH"
+    ]
+  },
+  {
+    "id": "qb_ch3_168",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "fill",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P10",
+    "stem": "$25\\ ^\\circ\\mathrm{C}$ 时，$K_{\\mathrm{w}}^{\\ominus} = 1.0\\times 10^{-14}$，$100\\ ^\\circ\\mathrm{C}$ 时 $K_{\\mathrm{w}}^{\\ominus} = 5.4\\times 10^{-13}$；$25\\ ^\\circ\\mathrm{C}$ 时，$K_{\\mathrm{a}}^{\\ominus}(\\ce{HAc}) = 1.8\\times 10^{-5}$，并且 $K_{\\mathrm{a}}^{\\ominus}(\\ce{HAc})$ 随温度变化基本保持不变；则 $25\\ ^\\circ\\mathrm{C}$ 时，$K_{\\mathrm{b}}^{\\ominus}(\\ce{Ac-}) =$ ____，$100\\ ^\\circ\\mathrm{C}$ 时 $K_{\\mathrm{b}}^{\\ominus}(\\ce{Ac-}) =$ ____；后者是前者的 ____ 倍。",
+    "options": [],
+    "answer": "$5.6\\times 10^{-10}$；$3.0\\times 10^{-8}$；$54$",
+    "explain": "由 $K_{\\mathrm{b}}^{\\ominus} = K_{\\mathrm{w}}^{\\ominus}/K_{\\mathrm{a}}^{\\ominus}$：$25\\ ^\\circ\\mathrm{C}$ 为 $1.0\\times 10^{-14}/(1.8\\times 10^{-5}) = 5.6\\times 10^{-10}$，$100\\ ^\\circ\\mathrm{C}$ 为 $5.4\\times 10^{-13}/(1.8\\times 10^{-5}) = 3.0\\times 10^{-8}$，比值等于 $K_{\\mathrm{w}}^{\\ominus}$ 之比 $54$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "共轭酸碱对",
+      "温度对水解的影响"
+    ]
+  },
+  {
+    "id": "qb_ch3_169",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "fill",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P10",
+    "stem": "$0.10\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{Na3PO4}$ 溶液中的全部物种（水除外）有 ____，该溶液的 $\\mathrm{pH}$ ____ $7$，$c(\\ce{Na+})$ ____ $3c(\\ce{PO4^{3-}})$；$K_{\\mathrm{b1}}^{\\ominus}(\\ce{PO4^{3-}}) =$ ____。",
+    "options": [],
+    "answer": "$\\ce{Na+}$、$\\ce{PO4^{3-}}$、$\\ce{HPO4^{2-}}$、$\\ce{H2PO4-}$、$\\ce{H3PO4}$、$\\ce{OH-}$、$\\ce{H+}$；$>$；$>$；$K_{\\mathrm{w}}^{\\ominus}/K_{\\mathrm{a3}}^{\\ominus}(\\ce{H3PO4})$",
+    "explain": "$\\ce{PO4^{3-}}$ 发生三级分布水解产生各含磷物种并使溶液显碱性，物料守恒决定 $c(\\ce{Na+}) > 3c(\\ce{PO4^{3-}})$，$\\ce{PO4^{3-}}$ 与 $\\ce{HPO4^{2-}}$ 互为共轭酸碱对。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "多元弱酸盐水解",
+      "物料守恒"
+    ]
+  },
+  {
+    "id": "qb_ch3_170",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P10",
+    "stem": "向 $0.10\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{NaAc}$ 溶液中加入 $1$ 滴酚酞试液，溶液呈 ____ 色；当将溶液加热至沸腾时，溶液的颜色将 ____，这是因为 ____。",
+    "options": [],
+    "answer": "浅红；变深；温度升高水解加剧",
+    "explain": "盐类水解是中和反应的逆反应，为吸热过程，升温促使 $\\ce{Ac-}$ 水解平衡正向移动，碱性增强。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "盐类水解",
+      "温度效应"
+    ]
+  },
+  {
+    "id": "qb_ch3_171",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c2",
+    "type": "fill",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P10",
+    "stem": "将 $50.0\\ \\mathrm{g}$ 的弱酸 $\\ce{HA}$ 溶解在水中制得 $100.0\\ \\mathrm{mL}$ 溶液。将该溶液分成两份，用 $\\ce{NaOH}$ 溶液滴定其中的一份至恰好中和，然后与另一份混合，测得溶液的 $\\mathrm{pH} = 5.30$，则该弱酸的 $K_{\\mathrm{a}}^{\\ominus} =$ ____；混合溶液中 $c(\\ce{HA})/c(\\ce{A-}) \\approx$ ____，当将混合溶液稀释 $1$ 倍后，其 $\\mathrm{pH}$ ____。如果在 $50.0\\ \\mathrm{mL}$ 稀释前的混合溶液和 $50.0\\ \\mathrm{mL}$ 稀释后的混合溶液中均加入 $1.0\\ \\mathrm{mL}\\ 0.10\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HCl}$ 溶液，前者的 $\\mathrm{pH}$ 变化比后者的 $\\mathrm{pH}$ 变化 ____。",
+    "options": [],
+    "answer": "$5.0\\times 10^{-6}$；$1$；基本不变；小",
+    "explain": "等量 $\\ce{HA}$ 与 $\\ce{A-}$ 构成缓冲溶液，$\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}}^{\\ominus} = 5.30 \\Rightarrow K_{\\mathrm{a}}^{\\ominus} = 5.0\\times 10^{-6}$；稀释不改变缓冲比故 $\\mathrm{pH}$ 基本不变，但总浓度越大缓冲容量越大，$\\mathrm{pH}$ 变化越小。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "缓冲溶液",
+      "缓冲容量"
+    ]
+  },
+  {
+    "id": "qb_ch3_172",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "multi",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P10",
+    "stem": "以水作溶剂，对下列各组物质有区分效应的是（  ）",
+    "options": [
+      "A. $\\ce{HCl}$、$\\ce{HAc}$、$\\ce{NH3}$、$\\ce{CH3OH}$",
+      "B. $\\ce{HI}$、$\\ce{HClO4}$、$\\ce{NH4+}$、$\\ce{Ac-}$",
+      "C. $\\ce{HNO3}$、$\\ce{NaOH}$、$\\ce{Ba(OH)2}$、$\\ce{H3PO4}$",
+      "D. $\\ce{NH3}$、$\\ce{N2H4}$、$\\ce{CH3NH2}$、$\\ce{NH2OH}$"
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "explain": "水中对强酸（如 $\\ce{HI}$、$\\ce{HClO4}$）或强碱（$\\ce{NaOH}$、$\\ce{Ba(OH)2}$）起拉平效应，而对 A、D 两组酸碱强度互异的弱酸/弱碱可区分强弱。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "区分效应",
+      "拉平效应"
+    ]
+  },
+  {
+    "id": "qb_ch3_173",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P11",
+    "stem": "下列溶液中，$\\mathrm{pH}$ 最小的是（  ）",
+    "options": [
+      "A. $0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HCl}$",
+      "B. $0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{H2SO4}$",
+      "C. $0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HAc}$",
+      "D. $0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{H2C2O4}$"
+    ],
+    "answer": "B",
+    "explain": "$\\ce{H2SO4}$ 为二元强酸，同浓度下解离出的 $c(\\ce{H+})$ 最大（$> 0.010\\ \\mathrm{mol\\cdot L^{-1}}$），故 $\\mathrm{pH}$ 最小。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "强酸与弱酸",
+      "pH比较"
+    ]
+  },
+  {
+    "id": "qb_ch3_174",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P11",
+    "stem": "将 $\\mathrm{pH} = 4.00$ 的强酸溶液与 $\\mathrm{pH} = 12.00$ 的强碱溶液等体积混合，则混合溶液的 $\\mathrm{pH}$ 为（  ）",
+    "options": [
+      "A. $9.00$",
+      "B. $8.00$",
+      "C. $11.69$",
+      "D. $12.00$"
+    ],
+    "answer": "C",
+    "explain": "混合后碱过量，$c(\\ce{OH-}) = (10^{-2} - 10^{-4})/2 = 4.95\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pOH} = 2.31$，$\\mathrm{pH} = 11.69$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "强酸强碱混合",
+      "pH计算"
+    ]
+  },
+  {
+    "id": "qb_ch3_175",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P11",
+    "stem": "下列溶液的浓度均为 $0.100\\ \\mathrm{mol\\cdot L^{-1}}$，其 $\\mathrm{pH}$ 最大的是（  ）",
+    "options": [
+      "A. $\\ce{Na2HPO4}$",
+      "B. $\\ce{Na2CO3}$",
+      "C. $\\ce{NaHCO3}$",
+      "D. $\\ce{Na3PO4}$"
+    ],
+    "answer": "D",
+    "explain": "对应共轭酸的 $K_{\\mathrm{a}}^{\\ominus}$ 越小，阴离子水解碱性越强；$\\ce{HPO4^{2-}}$ 的 $K_{\\mathrm{a3}}^{\\ominus} = 4.5\\times 10^{-13}$ 最小，故 $\\ce{Na3PO4}$ 碱性最强、$\\mathrm{pH}$ 最大。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "盐类水解",
+      "pH比较"
+    ]
+  },
+  {
+    "id": "qb_ch3_176",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P11",
+    "stem": "下列各种盐在水溶液中水解不生成沉淀的是（  ）",
+    "options": [
+      "A. $\\ce{SnCl2}$",
+      "B. $\\ce{NaNO3}$",
+      "C. $\\ce{SbCl3}$",
+      "D. $\\ce{Bi(NO3)3}$"
+    ],
+    "answer": "B",
+    "explain": "$\\ce{NaNO3}$ 为强酸强碱盐，不水解；$\\ce{Sn^{2+}}$、$\\ce{Sb^{3+}}$、$\\ce{Bi^{3+}}$ 均易水解生成碱式盐沉淀。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "盐类水解"
+    ]
+  },
+  {
+    "id": "qb_ch3_177",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c2",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P11",
+    "stem": "欲配制 $\\mathrm{pH} = 9.00$ 的缓冲溶液，最好选用（  ）",
+    "options": [
+      "A. $\\ce{NaHCO3-Na2CO3}$",
+      "B. $\\ce{NH3\\cdot H2O-NH4Cl}$",
+      "C. $\\ce{NaH2PO4-Na2HPO4}$",
+      "D. $\\ce{HCOONa-HCOOH}$"
+    ],
+    "answer": "B",
+    "explain": "选择缓冲对要求 $\\mathrm{p}K_{\\mathrm{a}}^{\\ominus} \\approx \\mathrm{pH}$，$\\ce{NH4+}$ 的 $\\mathrm{p}K_{\\mathrm{a}}^{\\ominus} = 9.25$ 最接近 $9.00$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "缓冲溶液选择",
+      "有效缓冲范围"
+    ]
+  },
+  {
+    "id": "qb_ch3_178",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P11",
+    "stem": "对于反应 $\\ce{HC2O4-(aq) + H2O(l) <=> H2C2O4(aq) + OH-(aq)}$，其中的强酸和弱碱是（  ）",
+    "options": [
+      "A. $\\ce{H2C2O4}$ 和 $\\ce{OH-}$",
+      "B. $\\ce{H2C2O4}$ 和 $\\ce{HC2O4-}$",
+      "C. $\\ce{H2O}$ 和 $\\ce{HC2O4-}$",
+      "D. $\\ce{H2C2O4}$ 和 $\\ce{H2O}$"
+    ],
+    "answer": "B",
+    "explain": "两对共轭酸碱为 $\\ce{H2C2O4/HC2O4-}$ 与 $\\ce{H2O/OH-}$，酸性 $\\ce{H2C2O4} > \\ce{H2O}$，碱性 $\\ce{OH-} > \\ce{HC2O4-}$，故相对较强酸为 $\\ce{H2C2O4}$、较弱碱为 $\\ce{HC2O4-}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "酸碱质子理论",
+      "酸碱相对强弱"
+    ]
+  },
+  {
+    "id": "qb_ch3_179",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c2",
+    "type": "calc",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P11",
+    "stem": "将 $\\mathrm{pH}$ 为 $2.53$ 的 $\\ce{HAc}$ 溶液（$K_{\\mathrm{a}}^{\\ominus} = 1.8\\times 10^{-5}$）与 $\\mathrm{pH}$ 为 $13.00$ 的 $\\ce{NaOH}$ 溶液等体积混合后，溶液的 $\\mathrm{pH}$ 为多少？",
+    "options": [],
+    "answer": "$\\mathrm{pH} = 4.16$",
+    "explain": "由 $\\mathrm{pH} = 2.53$ 得 $c(\\ce{H+}) = 2.95\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$，反推初始 $c(\\ce{HAc}) \\approx 0.487\\ \\mathrm{mol\\cdot L^{-1}}$；与 $0.100\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{NaOH}$ 等体积中和后得缓冲溶液，$\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}}^{\\ominus} + \\lg(0.100/0.387) = 4.16$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "缓冲溶液计算",
+      "酸碱中和"
+    ]
+  },
+  {
+    "id": "qb_ch3_180",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c2",
+    "type": "calc",
+    "difficulty": "hard",
+    "source": "无机化学试题库(24页) P11",
+    "stem": "将 $0.300\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{HCl}$、$0.250\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{Na2HPO4}$ 和 $0.250\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{NaH2PO4}$ 溶液等体积混合，求溶液中主要物种浓度（已知 $\\ce{H3PO4}$ 的 $K_{\\mathrm{a1}}^{\\ominus} = 6.7\\times 10^{-3}$，$K_{\\mathrm{a2}}^{\\ominus} = 6.2\\times 10^{-8}$，$K_{\\mathrm{a3}}^{\\ominus} = 4.5\\times 10^{-13}$）。",
+    "options": [],
+    "answer": "$c(\\ce{Cl-}) = 0.100\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{Na+}) = 0.250\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{H+}) = 7.10\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{H3PO4}) = 0.017\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{H2PO4-}) = 0.15\\ \\mathrm{mol\\cdot L^{-1}}$",
+    "explain": "等体积混合浓度均降为 $1/3$：$0.100\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{H+}$ 先将 $0.0833\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HPO4^{2-}}$ 全部质子化为 $\\ce{H2PO4-}$，剩余 $0.0167\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{H+}$ 将部分 $\\ce{H2PO4-}$ 转化为 $\\ce{H3PO4}$，构成 $\\ce{H3PO4-H2PO4-}$ 缓冲体系，由 $K_{\\mathrm{a1}}^{\\ominus}$ 求解即得。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "多元弱酸缓冲",
+      "离子浓度计算"
+    ]
+  },
+  {
+    "id": "qb_ch3_181",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c2",
+    "type": "calc",
+    "difficulty": "hard",
+    "source": "无机化学试题库(24页) P12",
+    "stem": "今有 $2.00\\ \\mathrm{L}\\ 0.100\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{Na3PO4}$ 溶液和 $2.00\\ \\mathrm{L}\\ 0.100\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{NaH2PO4}$ 溶液，仅用这两种溶液（不可再加水）来配制 $\\mathrm{pH}$ 为 $12.500$ 的缓冲溶液，最多能配制这种缓冲溶液的体积是多少？需要 $\\ce{Na3PO4}$ 和 $\\ce{NaH2PO4}$ 溶液的体积各是多少？（$K_{\\mathrm{a3}}^{\\ominus}(\\ce{H3PO4}) = 4.5\\times 10^{-13}$）",
+    "options": [],
+    "answer": "总体积 $2.10\\ \\mathrm{L}$；需 $\\ce{Na3PO4}$ 溶液 $2.00\\ \\mathrm{L}$、$\\ce{NaH2PO4}$ 溶液 $0.101\\ \\mathrm{L}$",
+    "explain": "$\\mathrm{pH} = 12.500$ 对应 $\\ce{PO4^{3-}-HPO4^{2-}}$ 缓冲对，利用 $\\ce{PO4^{3-} + H2PO4- -> 2HPO4^{2-}}$；因需大量 $\\ce{PO4^{3-}}$，取全部 $2.00\\ \\mathrm{L}\\ \\ce{Na3PO4}$ 并计入碱式水解 $c(\\ce{OH-}) = 0.0316\\ \\mathrm{mol\\cdot L^{-1}}$ 联立缓冲公式解得需 $\\ce{NaH2PO4}$ $0.101\\ \\mathrm{L}$，总体积 $2.10\\ \\mathrm{L}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "缓冲溶液配制",
+      "磷酸盐体系"
+    ]
+  },
+  {
+    "id": "qb_ch3_182",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c0",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P12",
+    "stem": "$\\ce{Ag2C2O4}$ 的标准溶度积常数表达式为 ____；$\\ce{La(IO3)3}$ 的标准溶度积常数表达式为 ____。",
+    "options": [],
+    "answer": "$K_{\\mathrm{sp}}^{\\ominus}(\\ce{Ag2C2O4}) = [c(\\ce{Ag+})/c^{\\ominus}]^2[c(\\ce{C2O4^{2-}})/c^{\\ominus}]$；$K_{\\mathrm{sp}}^{\\ominus}(\\ce{La(IO3)3}) = [c(\\ce{La^{3+}})/c^{\\ominus}][c(\\ce{IO3-})/c^{\\ominus}]^3$",
+    "explain": "难溶电解质 $\\mathrm{A}_m\\mathrm{B}_n$ 的标准溶度积常数等于各离子平衡相对浓度以化学计量数为指数的乘积。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶度积表达式",
+      "多相离子平衡"
+    ]
+  },
+  {
+    "id": "qb_ch3_183",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c2",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P12",
+    "stem": "欲使沉淀溶解，需设法降低 ____，使离子积 $J$ ____ $K_{\\mathrm{sp}}^{\\ominus}$。例如，使沉淀中的某离子生成 ____ 或 ____。",
+    "options": [],
+    "answer": "相应离子浓度；$<$；弱电解质；配合物",
+    "explain": "依据溶度积规则，当 $J < K_{\\mathrm{sp}}^{\\ominus}$ 时沉淀溶解；常用方法包括酸溶（生成弱电解质）、氧化还原或配位溶解。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶度积规则",
+      "沉淀溶解"
+    ]
+  },
+  {
+    "id": "qb_ch3_184",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c0",
+    "type": "fill",
+    "difficulty": "hard",
+    "source": "无机化学试题库(24页) P12",
+    "stem": "$\\ce{Mn(OH)2}$ 的 $K_{\\mathrm{sp}}^{\\ominus} = 2.1\\times 10^{-13}$，在纯水中其溶解度为 ____ $\\mathrm{mol\\cdot L^{-1}}$；$\\ce{Mn(OH)2}$ 饱和溶液的 $\\mathrm{pH}$ 为 ____；将 $0.050\\ \\mathrm{mol}\\ \\ce{Mn(OH)2(s)}$ 刚好溶解在 $0.50\\ \\mathrm{L}\\ \\ce{NH4Cl}$ 溶液中，则平衡时 $c(\\ce{NH4Cl})$ 为 ____ $\\mathrm{mol\\cdot L^{-1}}$（$K_{\\mathrm{b}}^{\\ominus}(\\ce{NH3\\cdot H2O}) = 1.8\\times 10^{-5}$）。",
+    "options": [],
+    "answer": "$3.7\\times 10^{-5}$；$9.87$；$2.5$",
+    "explain": "$4s^3 = 2.1\\times 10^{-13} \\Rightarrow s = 3.7\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{OH-}) = 2s = 7.4\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pH} = 9.87$；由反应 $\\ce{Mn(OH)2(s) + 2NH4+ <=> Mn^{2+} + 2NH3\\cdot H2O}$ 得 $K^{\\ominus} = K_{\\mathrm{sp}}^{\\ominus}/(K_{\\mathrm{b}}^{\\ominus})^2 = 6.48\\times 10^{-4}$，平衡时 $c(\\ce{Mn^{2+}}) = 0.10$、$c(\\ce{NH3\\cdot H2O}) = 0.20$，解得 $c(\\ce{NH4+}) = 2.5\\ \\mathrm{mol\\cdot L^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶度积与溶解度",
+      "铵盐溶氢氧化物"
+    ]
+  },
+  {
+    "id": "qb_ch3_185",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c2",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P12",
+    "stem": "在 $\\ce{AgCl}$、$\\ce{CaCO3}$、$\\ce{Fe(OH)3}$、$\\ce{MgF2}$ 这些难溶物质中，其溶解度不随 $\\mathrm{pH}$ 变化而改变的是 ____；能溶在氨水中的是 ____。",
+    "options": [],
+    "answer": "$\\ce{AgCl}$；$\\ce{AgCl}$",
+    "explain": "$\\ce{Cl-}$ 为强酸阴离子不水解，故 $\\ce{AgCl}$ 溶解度不随 $\\mathrm{pH}$ 变化；$\\ce{Ag+}$ 与氨水生成可溶性 $\\ce{[Ag(NH3)2]+}$ 而溶解。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "沉淀溶解",
+      "酸度效应"
+    ]
+  },
+  {
+    "id": "qb_ch3_186",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c0",
+    "type": "fill",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P13",
+    "stem": "在 $\\ce{CaCO3}$（$K_{\\mathrm{sp}}^{\\ominus} = 4.9\\times 10^{-9}$）、$\\ce{CaF2}$（$K_{\\mathrm{sp}}^{\\ominus} = 1.5\\times 10^{-10}$）、$\\ce{Ca3(PO4)2}$（$K_{\\mathrm{sp}}^{\\ominus} = 2.1\\times 10^{-33}$）的饱和溶液中，$c(\\ce{Ca^{2+}})$ 由大到小的顺序是 ____。",
+    "options": [],
+    "answer": "$\\ce{CaF2} > \\ce{CaCO3} > \\ce{Ca3(PO4)2}$",
+    "explain": "不同类型难溶盐不能直接比 $K_{\\mathrm{sp}}^{\\ominus}$：$c(\\ce{Ca^{2+}})$ 分别为 $\\ce{CaF2}: (1.5\\times 10^{-10}/4)^{1/3} = 3.3\\times 10^{-4}$， $\\ce{CaCO3}: \\sqrt{4.9\\times 10^{-9}} = 7.0\\times 10^{-5}$， $\\ce{Ca3(PO4)2}: 3\\times (2.1\\times 10^{-33}/108)^{1/5} = 3.4\\times 10^{-7}\\ \\mathrm{mol\\cdot L^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶度积与溶解度"
+    ]
+  },
+  {
+    "id": "qb_ch3_187",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c0",
+    "type": "fill",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P13",
+    "stem": "已知 $\\ce{Sn(OH)2}$、$\\ce{Al(OH)3}$、$\\ce{Ce(OH)4}$ 的 $K_{\\mathrm{sp}}^{\\ominus}$ 分别为 $5.0\\times 10^{-27}$、$1.3\\times 10^{-33}$、$2.0\\times 10^{-28}$，则它们的饱和溶液的 $\\mathrm{pH}$ 由小到大的顺序是 ____。",
+    "options": [],
+    "answer": "$\\ce{Sn(OH)2} < \\ce{Al(OH)3} < \\ce{Ce(OH)4}$",
+    "explain": "按溶度积计算解离贡献的 $c(\\ce{OH-})$ 分别为 $2.2\\times 10^{-9}$、$7.9\\times 10^{-9}$、$3.8\\times 10^{-6}\\ \\mathrm{mol\\cdot L^{-1}}$，依次增大，故 $\\mathrm{pH}$ 顺序为 $\\ce{Sn(OH)2} < \\ce{Al(OH)3} < \\ce{Ce(OH)4}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶度积与溶解度",
+      "氢氧化物"
+    ]
+  },
+  {
+    "id": "qb_ch3_188",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c2",
+    "type": "fill",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P13",
+    "stem": "已知 $K_{\\mathrm{sp}}^{\\ominus}(\\ce{Ag2CrO4}) = 1.1\\times 10^{-12}$，$K_{\\mathrm{sp}}^{\\ominus}(\\ce{PbCrO4}) = 2.8\\times 10^{-13}$，$K_{\\mathrm{sp}}^{\\ominus}(\\ce{CaCrO4}) = 7.1\\times 10^{-4}$。向浓度均为 $0.10\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{Ag+}$、$\\ce{Pb^{2+}}$、$\\ce{Ca^{2+}}$ 的混合溶液中滴加 $\\ce{K2CrO4}$ 稀溶液，则出现沉淀的次序为 ____。又已知 $K_{\\mathrm{sp}}^{\\ominus}(\\ce{PbI2}) = 8.4\\times 10^{-9}$，若将 $\\ce{PbCrO4}$ 沉淀转化为 $\\ce{PbI2}$ 沉淀，转化反应的离子方程式为 ____，其标准平衡常数 $K^{\\ominus} =$ ____。",
+    "options": [],
+    "answer": "$\\ce{PbCrO4}$、$\\ce{Ag2CrO4}$、$\\ce{CaCrO4}$；$\\ce{PbCrO4(s) + 2I- <=> PbI2(s) + CrO4^{2-}}$；$3.3\\times 10^{-5}$",
+    "explain": "开始沉淀所需 $c(\\ce{CrO4^{2-}})$ 分别为 $\\ce{PbCrO4}: 2.8\\times 10^{-12}$、$\\ce{Ag2CrO4}: 1.1\\times 10^{-10}$、$\\ce{CaCrO4}: 7.1\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$，所需浓度越小越先沉淀；转化平衡常数 $K^{\\ominus} = K_{\\mathrm{sp}}^{\\ominus}(\\ce{PbCrO4})/K_{\\mathrm{sp}}^{\\ominus}(\\ce{PbI2}) = 2.8\\times 10^{-13}/(8.4\\times 10^{-9}) = 3.3\\times 10^{-5}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "分步沉淀",
+      "沉淀转化"
+    ]
+  },
+  {
+    "id": "qb_ch3_189",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c1",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P13",
+    "stem": "同离子效应使难溶电解质的溶解度 ____；盐效应使难溶电解质的溶解度 ____。",
+    "options": [],
+    "answer": "变小；增大",
+    "explain": "加入含相同离子的易溶电解质使溶解平衡逆移，溶解度减小；加入不含相同离子的强电解质增大离子强度，降低活度系数，使溶解度略微增大。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "同离子效应",
+      "盐效应"
+    ]
+  },
+  {
+    "id": "qb_ch3_190",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P13",
+    "stem": "下列叙述正确的是（  ）",
+    "options": [
+      "A. 由于 $\\ce{AgCl}$ 饱和溶液的导电性很弱，所以它是弱电解质",
+      "B. 难溶电解质离子浓度的乘积就是该物质的标准溶度积常数",
+      "C. $K_{\\mathrm{sp}}^{\\ominus}$ 大的难溶电解质，其溶解度 $s$ 也大",
+      "D. 对用水稀释后仍含有 $\\ce{AgCl(s)}$ 的溶液来说，稀释前后 $\\ce{AgCl}$ 的溶解度和它的标准溶度积常数均不改变"
+    ],
+    "answer": "D",
+    "explain": "$\\ce{AgCl}$ 溶解部分完全解离，属强电解质；$K_{\\mathrm{sp}}^{\\ominus}$ 需用平衡浓度且带计量数幂次；不同型难溶盐不能直接用 $K_{\\mathrm{sp}}^{\\ominus}$ 比较 $s$；恒温下只要仍有固体存在，饱和溶液的 $s$ 与 $K_{\\mathrm{sp}}^{\\ominus}$ 均不变。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶度积概念",
+      "溶解度"
+    ]
+  },
+  {
+    "id": "qb_ch3_191",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c2",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P13",
+    "stem": "将 $\\ce{MnS}$ 溶解在 $\\ce{HAc-NaAc}$ 缓冲溶液中，系统的 $\\mathrm{pH}$ 将（  ）",
+    "options": [
+      "A. 不变",
+      "B. 变小",
+      "C. 变大",
+      "D. 无法预测"
+    ],
+    "answer": "C",
+    "explain": "$\\ce{MnS(s) + 2HAc <=> Mn^{2+} + H2S + 2Ac-}$ 消耗缓冲溶液中的弱酸 $\\ce{HAc}$ 并生成共轭碱 $\\ce{Ac-}$，使 $c(\\ce{Ac-})/c(\\ce{HAc})$ 增大，故 $\\mathrm{pH}$ 变大。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "沉淀酸溶",
+      "缓冲溶液"
+    ]
+  },
+  {
+    "id": "qb_ch3_192",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c2",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P13",
+    "stem": "已知 $K_{\\mathrm{sp}}^{\\ominus}(\\ce{Ag2SO4}) = 1.2\\times 10^{-5}$，$K_{\\mathrm{sp}}^{\\ominus}(\\ce{AgCl}) = 1.8\\times 10^{-10}$，$K_{\\mathrm{sp}}^{\\ominus}(\\ce{BaSO4}) = 1.1\\times 10^{-10}$。将等体积的 $0.0020\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{Ag2SO4}$ 与 $2.0\\times 10^{-6}\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{BaCl2}$ 溶液混合，将（  ）",
+    "options": [
+      "A. 只生成 $\\ce{BaSO4}$ 沉淀",
+      "B. 只生成 $\\ce{AgCl}$ 沉淀",
+      "C. 同时生成 $\\ce{BaSO4}$ 和 $\\ce{AgCl}$ 沉淀",
+      "D. 有 $\\ce{Ag2SO4}$ 沉淀生成"
+    ],
+    "answer": "C",
+    "explain": "等体积混合后 $c(\\ce{Ag+}) = 2.0\\times 10^{-3}$，$c(\\ce{SO4^{2-}}) = 1.0\\times 10^{-3}$，$c(\\ce{Ba^{2+}}) = 1.0\\times 10^{-6}$，$c(\\ce{Cl-}) = 2.0\\times 10^{-6}\\ \\mathrm{mol\\cdot L^{-1}}$。算得 $J(\\ce{BaSO4}) = 1.0\\times 10^{-9} > K_{\\mathrm{sp}}^{\\ominus}$，$J(\\ce{AgCl}) = 4.0\\times 10^{-9} > K_{\\mathrm{sp}}^{\\ominus}$，故两者同时沉淀。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶度积规则",
+      "沉淀生成判定"
+    ]
+  },
+  {
+    "id": "qb_ch3_193",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P14",
+    "stem": "已知 $K_{\\mathrm{sp}}^{\\ominus}(\\ce{Ag3PO4}) = 8.7\\times 10^{-17}$，其在水中的溶解度 $s =$（  ）",
+    "options": [
+      "A. $9.7\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "B. $4.2\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "C. $1.3\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "D. $7.3\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$"
+    ],
+    "answer": "B",
+    "explain": "$\\ce{Ag3PO4}$ 为 $\\mathrm{A}_3\\mathrm{B}$ 型，$K_{\\mathrm{sp}}^{\\ominus} = (3s)^3\\cdot s = 27s^4$，故 $s = (8.7\\times 10^{-17}/27)^{1/4} = 4.2\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶度积与溶解度"
+    ]
+  },
+  {
+    "id": "qb_ch3_194",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c2",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P14",
+    "stem": "已知 $K_{\\mathrm{sp}}^{\\ominus}(\\ce{Ag2CrO4}) = 1.1\\times 10^{-12}$，当溶液中 $c(\\ce{CrO4^{2-}}) = 6.0\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$ 时，开始生成 $\\ce{Ag2CrO4}$ 沉淀所需 $\\ce{Ag+}$ 最低浓度为（  ）",
+    "options": [
+      "A. $6.8\\times 10^{-6}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "B. $1.4\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "C. $9.7\\times 10^{-7}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "D. $6.8\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$"
+    ],
+    "answer": "B",
+    "explain": "$c(\\ce{Ag+}) = \\sqrt{K_{\\mathrm{sp}}^{\\ominus}/c(\\ce{CrO4^{2-}})} = \\sqrt{1.1\\times 10^{-12}/(6.0\\times 10^{-3})} = 1.4\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶度积规则",
+      "开始沉淀浓度"
+    ]
+  },
+  {
+    "id": "qb_ch3_195",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P14",
+    "stem": "$\\ce{SrCO3}$ 在下列溶液中溶解度最大的是（  ）",
+    "options": [
+      "A. $0.10\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HAc}$",
+      "B. $0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HAc}$",
+      "C. $0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{SrCl2}$",
+      "D. $1.0\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{Na2CO3}$"
+    ],
+    "answer": "A",
+    "explain": "C、D 存在同离子效应抑制溶解；$\\ce{HAc}$ 提供 $\\ce{H+}$ 与 $\\ce{CO3^{2-}}$ 反应促进溶解，酸浓度越高促进作用越强，故选 A。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "同离子效应",
+      "酸溶沉淀"
+    ]
+  },
+  {
+    "id": "qb_ch3_196",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c2",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "无机化学试题库(24页) P14",
+    "stem": "有一含有 $\\ce{CaF2(s)}$（$K_{\\mathrm{sp}}^{\\ominus} = 1.5\\times 10^{-10}$）与 $\\ce{CaSO4(s)}$（$K_{\\mathrm{sp}}^{\\ominus} = 7.1\\times 10^{-5}$）的饱和溶液，其中 $c(\\ce{F-}) = 1.3\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$，则 $c(\\ce{SO4^{2-}}) =$（  ）",
+    "options": [
+      "A. $8.4\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "B. $0.017\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "C. $8.0\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "D. $0.032\\ \\mathrm{mol\\cdot L^{-1}}$"
+    ],
+    "answer": "C",
+    "explain": "由 $\\ce{CaF2}$ 平衡得 $c(\\ce{Ca^{2+}}) = 1.5\\times 10^{-10}/(1.3\\times 10^{-4})^2 = 8.88\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$，再由 $\\ce{CaSO4}$ 平衡得 $c(\\ce{SO4^{2-}}) = 7.1\\times 10^{-5}/(8.88\\times 10^{-3}) = 8.0\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "共存沉淀平衡",
+      "溶度积计算"
+    ]
+  },
+  {
+    "id": "qb_ch3_197",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c2",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P14",
+    "stem": "有关分步沉淀的下列叙述中正确的是（  ）",
+    "options": [
+      "A. 浓度积先达到溶度积的先沉淀出来",
+      "B. 沉淀时所需沉淀试剂浓度最小者先沉淀出来",
+      "C. 溶解度小的物质先沉淀出来",
+      "D. 被沉淀离子浓度大者先沉淀出来"
+    ],
+    "answer": "B",
+    "explain": "分步沉淀次序取决于使各离子开始沉淀所需的沉淀剂最低浓度，所需沉淀剂浓度最小者最先沉淀。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "分步沉淀"
+    ]
+  },
+  {
+    "id": "qb_ch3_198",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c2",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "无机化学试题库(24页) P14",
+    "stem": "推断 $\\ce{Ag2SO4}$、$\\ce{AgCl}$、$\\ce{AgBr}$、$\\ce{AgI}$ 在 $\\ce{Na2S2O3}$ 溶液中溶解度最小的是（  ）",
+    "options": [
+      "A. $\\ce{Ag2SO4}$",
+      "B. $\\ce{AgI}$",
+      "C. $\\ce{AgBr}$",
+      "D. $\\ce{AgCl}$"
+    ],
+    "answer": "B",
+    "explain": "四种银盐中 $\\ce{AgI}$ 的 $K_{\\mathrm{sp}}^{\\ominus}$ 最小（约 $8.5\\times 10^{-17}$），其在硫代硫酸钠中的配位溶解平衡常数最小，溶解度最小。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "配位溶解",
+      "溶度积比较"
+    ]
+  },
+  {
+    "id": "qb_ch3_199",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c2",
+    "type": "calc",
+    "difficulty": "hard",
+    "source": "无机化学试题库(24页) P14",
+    "stem": "将 $0.20\\ \\mathrm{mol}$ 的 $\\ce{CaCl2(s)}$ 加入到 $1.0\\ \\mathrm{L}\\ \\ce{NaHCO3-Na2CO3}$ 的缓冲溶液中（$c(\\ce{HCO3-}) = c(\\ce{CO3^{2-}}) = 1.0\\ \\mathrm{mol\\cdot L^{-1}}$，忽略加入 $\\ce{CaCl2(s)}$ 后引起的体积变化）。①计算该缓冲溶液 $\\mathrm{pH}$ 的变化；②是否有 $\\ce{Ca(OH)2}$ 沉淀产生？③此时溶液中残留的 $\\ce{Ca^{2+}}$ 浓度是多少？（已知 $K_{\\mathrm{a2}}^{\\ominus}(\\ce{H2CO3}) = 4.7\\times 10^{-11}$，$K_{\\mathrm{sp}}^{\\ominus}(\\ce{Ca(OH)2}) = 4.6\\times 10^{-6}$，$K_{\\mathrm{sp}}^{\\ominus}(\\ce{CaCO3}) = 4.9\\times 10^{-9}$）。",
+    "options": [],
+    "answer": "$\\mathrm{pH}$ 由 $10.33$ 降至 $10.23$；无 $\\ce{Ca(OH)2}$ 沉淀产生；残留 $c(\\ce{Ca^{2+}}) = 6.1\\times 10^{-9}\\ \\mathrm{mol\\cdot L^{-1}}$",
+    "explain": "加入前 $\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a2}}^{\\ominus} = 10.33$；$\\ce{Ca^{2+}}$ 与 $\\ce{CO3^{2-}}$ 生成 $\\ce{CaCO3}$ 沉淀使 $c(\\ce{CO3^{2-}})$ 降至 $0.80\\ \\mathrm{mol\\cdot L^{-1}}$，新 $\\mathrm{pH} = 10.33 + \\lg(0.80/1.0) = 10.23$；残留 $c(\\ce{Ca^{2+}}) = 4.9\\times 10^{-9}/0.80 = 6.1\\times 10^{-9}\\ \\mathrm{mol\\cdot L^{-1}}$，$J(\\ce{Ca(OH)2}) \\ll K_{\\mathrm{sp}}^{\\ominus}$，无 $\\ce{Ca(OH)2}$ 沉淀。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "沉淀与缓冲综合",
+      "溶度积规则"
+    ]
+  },
+  {
+    "id": "qb_ch3_200",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c2",
+    "type": "calc",
+    "difficulty": "hard",
+    "source": "无机化学试题库(24页) P15",
+    "stem": "将 $0.120\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{AgNO3}$ 溶液与 $0.180\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{Na2HPO4}$ 溶液等体积混合。①写出相应的离子反应方程式，并计算其标准平衡常数；②计算有关离子的平衡浓度及溶液的 $\\mathrm{pH}$（已知 $K_{\\mathrm{sp}}^{\\ominus}(\\ce{Ag3PO4}) = 8.7\\times 10^{-17}$，$K_{\\mathrm{a2}}^{\\ominus}(\\ce{H3PO4}) = 6.2\\times 10^{-8}$，$K_{\\mathrm{a3}}^{\\ominus}(\\ce{H3PO4}) = 4.5\\times 10^{-13}$）。",
+    "options": [],
+    "answer": "$\\ce{3Ag+ + 2HPO4^{2-} <=> Ag3PO4(s) + H2PO4-}$，$K^{\\ominus} = 8.3\\times 10^{10}$；$c(\\ce{Ag+}) = 4.6\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{HPO4^{2-}}) = 0.050\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{H2PO4-}) = 0.020\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pH} = 7.61$",
+    "explain": "$K^{\\ominus} = K_{\\mathrm{a3}}^{\\ominus}/(K_{\\mathrm{sp}}^{\\ominus}\\cdot K_{\\mathrm{a2}}^{\\ominus}) = 8.3\\times 10^{10}$，反应近乎完全：混合初浓 $c(\\ce{Ag+}) = 0.060$、$c(\\ce{HPO4^{2-}}) = 0.090\\ \\mathrm{mol\\cdot L^{-1}}$，反应后余 $c(\\ce{HPO4^{2-}}) = 0.050$、生成 $c(\\ce{H2PO4-}) = 0.020\\ \\mathrm{mol\\cdot L^{-1}}$，由缓冲公式得 $\\mathrm{pH} = 7.61$，再代 $K^{\\ominus}$ 求得 $c(\\ce{Ag+}) = 4.6\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "多重平衡",
+      "沉淀与酸碱综合"
+    ]
+  },
+  {
+    "id": "qb_ch3_375",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P24",
+    "stem": "临床实践中，对患者输液常用 $0.9\\%$ 氯化钠溶液和 $5\\%$ 葡萄糖溶液，这是由体液的渗透压决定的。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "正确",
+    "explain": "$0.9\\%$ 生理盐水与 $5\\%$ 葡萄糖溶液均与人体血浆等渗，可避免红细胞发生溶血或皱缩。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "渗透压",
+      "等渗溶液"
+    ]
+  },
+  {
+    "id": "qb_ch3_376",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P24",
+    "stem": "水中加入酒精（乙醇），溶液沸点高于纯水。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "错误",
+    "explain": "沸点升高规律适用于难挥发非电解质稀溶液；乙醇是易挥发溶质（纯乙醇沸点 $78.4\\ ^\\circ\\mathrm{C}$ 低于水），加入水中反而使混合液沸点低于纯水。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "沸点升高",
+      "稀溶液依数性条件"
+    ]
+  },
+  {
+    "id": "qb_ch3_377",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c1",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P24",
+    "stem": "醋酸水溶液的凝固点比同浓度的 $\\ce{NaCl}$ 水溶液的凝固点高。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "正确",
+    "explain": "$\\ce{HAc}$ 为弱电解质仅部分电离，同浓度下溶质总粒子浓度远小于完全电离的强电解质 $\\ce{NaCl}$，凝固点下降幅度更小，故凝固点更高。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "凝固点降低",
+      "电解质粒子数校正"
+    ]
+  },
+  {
+    "id": "qb_ch3_378",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P24",
+    "stem": "渗透压法特别适合测定大分子的摩尔质量。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "正确",
+    "explain": "大分子溶液摩尔浓度极低，沸点升高和凝固点降低数值微小难以准确测定，而渗透压数值大且易精确测定，因此最适合测定高分子摩尔质量。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "渗透压",
+      "大分子摩尔质量"
+    ]
+  },
+  {
+    "id": "qb_ch3_379",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P24",
+    "stem": "$0.5\\ \\mathrm{mol}$ 乙醇溶于 $36\\ \\mathrm{g}$ 水中，乙醇的摩尔分数为（ ）。",
+    "options": [
+      "A. $1/2$",
+      "B. $1/4$",
+      "C. $1/5$",
+      "D. $4/5$"
+    ],
+    "answer": "C",
+    "explain": "$n(\\ce{H2O}) = \\frac{36}{18} = 2.0\\ \\mathrm{mol}$，故 $x(\\text{乙醇}) = \\frac{0.5}{0.5 + 2.0} = \\frac{1}{5}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "摩尔分数",
+      "溶液组成"
+    ]
+  },
+  {
+    "id": "qb_ch3_380",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P24",
+    "stem": "已知硫酸溶液的物质的量浓度为 $a\\ \\mathrm{mol\\cdot L^{-1}}$，密度为 $d\\ \\mathrm{g\\cdot cm^{-3}}$，则该溶液的质量分数为（ ）。",
+    "options": [
+      "A. $\\frac{1000}{98}\\cdot\\frac{a}{d}\\times 100\\%$",
+      "B. $\\frac{98}{1000}\\cdot\\frac{a}{d}\\times 100\\%$",
+      "C. $\\frac{1000}{98}\\cdot\\frac{d}{a}\\times 100\\%$",
+      "D. $\\frac{98}{1000}\\cdot\\frac{d}{a}\\times 100\\%$"
+    ],
+    "answer": "B",
+    "explain": "取 $1\\ \\mathrm{L}$ 溶液，溶质质量为 $98a\\ \\mathrm{g}$，溶液总质量为 $1000d\\ \\mathrm{g}$，故质量分数 $w = \\frac{98a}{1000d}\\times 100\\%$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "浓度换算"
+    ]
+  },
+  {
+    "id": "qb_ch3_381",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P24",
+    "stem": "水中加入难挥发溶质乙二醇，则溶液的（ ）。",
+    "options": [
+      "A. 蒸气压下降",
+      "B. 蒸气压上升",
+      "C. 冰点升高",
+      "D. 沸点降低"
+    ],
+    "answer": "A",
+    "explain": "根据拉乌尔定律与稀溶液依数性，加入难挥发溶质后溶液蒸气压下降、沸点升高、凝固点（冰点）降低。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "稀溶液依数性",
+      "蒸气压下降"
+    ]
+  },
+  {
+    "id": "qb_ch3_382",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "大学《无机化学》复习题含答案 P25",
+    "stem": "溶解 $2.76\\ \\mathrm{g}$ 甘油于 $200\\ \\mathrm{g}$ 水中，测得凝固点下降 $0.278\\ \\mathrm{K}$（水的 $K_{\\mathrm{f}} = 1.86\\ \\mathrm{K\\cdot kg\\cdot mol^{-1}}$），则甘油的相对分子质量约为（ ）。",
+    "options": [
+      "A. $78$",
+      "B. $92$",
+      "C. $46$",
+      "D. $60$"
+    ],
+    "answer": "B",
+    "explain": "由 $\\Delta T_{\\mathrm{f}} = K_{\\mathrm{f}} \\frac{m_{\\mathrm{B}}}{M_{\\mathrm{B}} m_{\\mathrm{A}}}$，得 $M_{\\mathrm{B}} = \\frac{1.86 \\times 2.76}{0.278 \\times 0.200} \\approx 92.3\\ \\mathrm{g\\cdot mol^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "凝固点降低",
+      "摩尔质量计算"
+    ]
+  },
+  {
+    "id": "qb_ch3_383",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "大学《无机化学》复习题含答案 P25",
+    "stem": "配制质量分数为 $3\\%$ 的 $\\ce{Na2CO3}$ 溶液（密度为 $1.03\\ \\mathrm{g\\cdot cm^{-3}}$）$200\\ \\mathrm{mL}$，需要 $\\ce{Na2CO3\\cdot 10H2O}$ 的质量为（ ）。",
+    "options": [
+      "A. $16.47\\ \\mathrm{g}$",
+      "B. $16.57\\ \\mathrm{g}$",
+      "C. $16.67\\ \\mathrm{g}$",
+      "D. $16.77\\ \\mathrm{g}$"
+    ],
+    "answer": "C",
+    "explain": "所需无水 $\\ce{Na2CO3}$ 质量为 $200 \\times 1.03 \\times 3\\% = 6.18\\ \\mathrm{g}$，折合 $\\ce{Na2CO3\\cdot 10H2O}$ 质量为 $6.18 \\times \\frac{286.14}{105.99} \\approx 16.68\\ \\mathrm{g}$（选项中最近似为 $16.67\\ \\mathrm{g}$）。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶液配制",
+      "结晶水合物"
+    ]
+  },
+  {
+    "id": "qb_ch3_384",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P25",
+    "stem": "质量分数为 $3\\%$、密度为 $1.03\\ \\mathrm{g\\cdot cm^{-3}}$ 的 $\\ce{Na2CO3}$ 溶液（$M = 106.0\\ \\mathrm{g\\cdot mol^{-1}}$），其物质的量浓度为（ ）。",
+    "options": [
+      "A. $0.19\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "B. $0.29\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "C. $0.39\\ \\mathrm{mol\\cdot L^{-1}}$",
+      "D. $0.92\\ \\mathrm{mol\\cdot L^{-1}}$"
+    ],
+    "answer": "B",
+    "explain": "由质量分数与物质的量浓度换算式：$c = \\frac{1000\\rho w}{M} = \\frac{1000\\times 1.03\\times 0.03}{106.0} \\approx 0.29\\ \\mathrm{mol\\cdot L^{-1}}$，故选 B。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "物质的量浓度",
+      "浓度换算"
+    ]
+  },
+  {
+    "id": "qb_ch3_385",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P25",
+    "stem": "温度越高，固体物质的溶解度 ______ 越大；______ 饱和溶液是不稳定的。",
+    "options": [],
+    "answer": "不一定；过",
+    "explain": "多数固体溶解吸热则升温溶解度增大，但如 $\\ce{Ca(OH)2}$、$\\ce{Li2CO3}$ 等放热溶解者升温溶解度反而减小；过饱和溶液处于亚稳态，受扰动易析出晶体。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶解度",
+      "过饱和溶液"
+    ]
+  },
+  {
+    "id": "qb_ch3_386",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P25",
+    "stem": "稀释可以使醋酸的电离度增大，因而可使其酸度增强。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "错误",
+    "explain": "稀释虽使弱酸电离度 $\\alpha$ 增大，但体积增大为主导，$c(\\ce{H+}) \\approx \\sqrt{c K_{\\mathrm{a}}}$ 随总浓度 $c$ 减小而降低，故溶液酸度减弱、$\\mathrm{pH}$ 升高。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "稀释定律",
+      "弱酸电离度"
+    ]
+  },
+  {
+    "id": "qb_ch3_387",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c2",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P25",
+    "stem": "缓冲溶液是能完全消除外来酸碱影响的一种溶液。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "错误",
+    "explain": "缓冲溶液只能在加入少量强酸、强碱或适度稀释时使 $\\mathrm{pH}$ 保持基本不变，并非完全消除影响，且超过缓冲容量后 $\\mathrm{pH}$ 将发生剧变。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "缓冲溶液",
+      "缓冲容量"
+    ]
+  },
+  {
+    "id": "qb_ch3_388",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P25",
+    "stem": "某些盐类的水溶液常呈现酸碱性，在一定场合可以用它来代替酸或碱使用。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "正确",
+    "explain": "例如 $\\ce{Na2CO3}$、$\\ce{Na3PO4}$ 水溶液因水解呈明显碱性常作洗涤碱使用，$\\ce{NH4Cl}$、$\\ce{NaHSO4}$ 水溶液呈酸性可用于除锈或调节酸度。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "盐类水解",
+      "质子酸碱"
+    ]
+  },
+  {
+    "id": "qb_ch3_389",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "tf",
+    "difficulty": "medium",
+    "source": "大学《无机化学》复习题含答案 P25",
+    "stem": "质子论把碱看成是质子的受体，电子论却把酸看成电子对受体。因此质子的受体就是电子对的给体，电子对受体就是质子的给体。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "错误",
+    "explain": "前半句成立（质子受体必具孤电子对，属于路易斯碱）；但后半句不成立，许多路易斯酸（如 $\\ce{BF3}$、$\\ce{AlCl3}$、$\\ce{Fe^{3+}}$）不含氢原子，并非质子给体。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "酸碱质子理论",
+      "酸碱电子理论"
+    ]
+  },
+  {
+    "id": "qb_ch3_390",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P25",
+    "stem": "盐的水解过程就是水的自偶电离过程。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "错误",
+    "explain": "水的自偶电离是 $2\\ce{H2O} \\rightleftharpoons \\ce{H3O+} + \\ce{OH-}$；而盐类水解是盐中的弱酸阴离子或弱碱阳离子与水之间发生质子转移的酸碱反应。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "盐类水解",
+      "水的自偶电离"
+    ]
+  },
+  {
+    "id": "qb_ch3_391",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P25",
+    "stem": "从酸碱质子理论来看，强酸弱碱盐的水溶液实际上是一种弱酸的水溶液；强碱弱酸盐的水溶液实际上是一种弱碱的水溶液。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "正确",
+    "explain": "例如 $\\ce{NH4Cl}$ 水溶液中起酸碱作用的是弱共轭酸 $\\ce{NH4+}$；$\\ce{NaAc}$ 水溶液中起作用的是弱共轭碱 $\\ce{Ac-}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "共轭酸碱对",
+      "质子理论"
+    ]
+  },
+  {
+    "id": "qb_ch3_392",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "大学《无机化学》复习题含答案 P25",
+    "stem": "$\\ce{H2O}$、$\\ce{H2Ac+}$、$\\ce{NH4+}$ 的共轭碱的碱性强弱顺序是（ ）。",
+    "options": [
+      "A. $\\ce{OH-} > \\ce{NH2-} > \\ce{Ac-}$",
+      "B. $\\ce{NH2-} > \\ce{OH-} > \\ce{Ac-}$",
+      "C. $\\ce{OH-} > \\ce{NH3} > \\ce{Ac-}$",
+      "D. $\\ce{OH-} > \\ce{NH3} > \\ce{HAc}$"
+    ],
+    "answer": "D",
+    "explain": "$\\ce{H2O}$、$\\ce{NH4+}$、$\\ce{H2Ac+}$ 脱去一个质子后的共轭碱分别为 $\\ce{OH-}$、$\\ce{NH3}$、$\\ce{HAc}$；酸性 $\\ce{H2Ac+} > \\ce{NH4+} > \\ce{H2O}$，故共轭碱碱性 $\\ce{OH-} > \\ce{NH3} > \\ce{HAc}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "共轭酸碱对",
+      "酸碱强弱"
+    ]
+  },
+  {
+    "id": "qb_ch3_393",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P26",
+    "stem": "$25\\ ^\\circ\\mathrm{C}$ 时，$10^{-8}\\ \\mathrm{mol\\cdot L^{-1}}$ 盐酸溶液的 $\\mathrm{pH}$ 值是（ ）。",
+    "options": [
+      "A. $8$",
+      "B. $7$",
+      "C. 略小于 $7$",
+      "D. 约为 $3$"
+    ],
+    "answer": "C",
+    "explain": "极稀强酸溶液不能忽略水的自偶电离，由电荷守恒 $c(\\ce{H+}) = c(\\ce{Cl-}) + \\frac{K_{\\mathrm{w}}}{c(\\ce{H+})}$，解得 $c(\\ce{H+}) \\approx 1.05\\times 10^{-7}\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pH} \\approx 6.98$（略小于 $7$）。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "极稀强酸pH",
+      "水的自偶电离"
+    ]
+  },
+  {
+    "id": "qb_ch3_394",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c2",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P26",
+    "stem": "在 $298\\ \\mathrm{K}$、$100\\ \\mathrm{mL}\\ 0.10\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{HAc}$ 溶液中，加入少量固体 $\\ce{NaAc}$ 后，溶液的 $\\mathrm{pH}$ 值将（ ）。",
+    "options": [
+      "A. 升高",
+      "B. 降低",
+      "C. 不变",
+      "D. 不能判断"
+    ],
+    "answer": "A",
+    "explain": "加入 $\\ce{NaAc}$ 增加 $\\ce{Ac-}$ 浓度，因同离子效应抑制 $\\ce{HAc}$ 电离，使 $c(\\ce{H+})$ 减小，$\\mathrm{pH}$ 升高。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "同离子效应",
+      "pH变化"
+    ]
+  },
+  {
+    "id": "qb_ch3_395",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c2",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "大学《无机化学》复习题含答案 P26",
+    "stem": "人的血液中，$[\\ce{H2CO3}] = 1.25\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$（含溶解 $\\ce{CO2}$），$[\\ce{HCO3-}] = 2.5\\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$。假设平衡常数在体温（$37\\ ^\\circ\\mathrm{C}$）与 $25\\ ^\\circ\\mathrm{C}$ 相同（取 $\\mathrm{p}K_{\\mathrm{a}1} = 6.37$），则按此计算的血液 $\\mathrm{pH}$ 值约为（ ）。",
+    "options": [
+      "A. $7.5$",
+      "B. $7.67$",
+      "C. $7.0$",
+      "D. $7.2$"
+    ],
+    "answer": "B",
+    "explain": "由缓冲溶液公式 $\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}1} + \\lg\\frac{[\\ce{HCO3-}]}{[\\ce{H2CO3}]} = 6.37 + \\lg\\frac{2.5\\times 10^{-2}}{1.25\\times 10^{-3}} = 6.37 + \\lg 20 = 6.37 + 1.30 = 7.67$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "缓冲溶液计算",
+      "血液pH"
+    ]
+  },
+  {
+    "id": "qb_ch3_396",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P26",
+    "stem": "$\\ce{H2SO4}$ 在水溶液中（ ）。",
+    "options": [
+      "A. 电离度很大，酸度也很大",
+      "B. 氢全部电离出，酸度也很大",
+      "C. 电离度很大，酸性也很强",
+      "D. 氢全部电离出，酸性也很强"
+    ],
+    "answer": "C",
+    "explain": "酸度取决于具体溶液的 $c(\\ce{H+})$（稀硫酸酸度可很小），而酸性是酸本身的性质；硫酸第一步完全电离、第二步部分电离（并非全部电离），总电离度很大且酸性很强。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "酸性与酸度",
+      "二元强酸"
+    ]
+  },
+  {
+    "id": "qb_ch3_397",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P26",
+    "stem": "水能微弱电离，它既是质子酸，又是 ______；$\\ce{H3O+}$ 的共轭碱是 ______，$\\ce{OH-}$ 的共轭酸也是 ______。",
+    "options": [],
+    "answer": "碱；$\\ce{H2O}$；$\\ce{H2O}$",
+    "explain": "水是典型的两性物质，$\\ce{H3O+}/\\ce{H2O}$ 与 $\\ce{H2O}/\\ce{OH-}$ 均为共轭酸碱对。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "两性物质",
+      "共轭酸碱对"
+    ]
+  },
+  {
+    "id": "qb_ch3_398",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "fill",
+    "difficulty": "medium",
+    "source": "大学《无机化学》复习题含答案 P26",
+    "stem": "已知某温度下 $0.10\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{H2S}$ 溶液（按原题参考数据给出 $c(\\ce{H+}) = 9.4\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$ 或相应 $K_{\\mathrm{a}1}, K_{\\mathrm{a}2}$），原题参考答案给出该溶液中 $[\\ce{HS-}] =$ ______ $\\mathrm{mol\\cdot L^{-1}}$，$[\\ce{S^{2-}}] =$ ______ $\\mathrm{mol\\cdot L^{-1}}$。",
+    "options": [],
+    "answer": "$4.2\\times 10^{-5}$；$3.7\\times 10^{-16}$",
+    "explain": "多元弱酸分步电离以第一步为主，$[\\ce{S^{2-}}] \\approx K_{\\mathrm{a}2}$（注：按原题给定参数，若第一步无外来酸时通常 $[\\ce{HS-}] \\approx [\\ce{H+}]$，本题保留原书参考答案数值供对照）。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "二元弱酸",
+      "分步电离"
+    ]
+  },
+  {
+    "id": "qb_ch3_399",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c2",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P26",
+    "stem": "在弱酸 $\\ce{HA}$ 溶液中，加入不含共同离子的 ______ 能使其电离度增大，引起平衡向 ______ 方向移动，称为 ______ 效应；加入 $\\ce{H+}$ 或 $\\ce{A-}$ 能使其电离度降低，引起平衡向 ______ 方向移动，称为 ______ 效应。",
+    "options": [],
+    "answer": "强电解质；右；盐；左；同离子",
+    "explain": "加入无关强电解质增大离子强度、降低活度系数，使电离平衡右移（盐效应）；加入共同离子则抑制电离使平衡左移（同离子效应）。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "同离子效应",
+      "盐效应"
+    ]
+  },
+  {
+    "id": "qb_ch3_400",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "calc",
+    "difficulty": "medium",
+    "source": "大学《无机化学》复习题含答案 P26",
+    "stem": "有一混合酸溶液，其中 $\\ce{HF}$ 的初始浓度为 $1.0\\ \\mathrm{mol\\cdot L^{-1}}$，$\\ce{HAc}$ 的初始浓度为 $0.10\\ \\mathrm{mol\\cdot L^{-1}}$。求平衡时溶液中 $\\ce{H+}$、$\\ce{F-}$、$\\ce{Ac-}$、$\\ce{HF}$ 和 $\\ce{HAc}$ 的浓度。已知 $K_{\\mathrm{a}}(\\ce{HF}) = 3.53\\times 10^{-4}$，$K_{\\mathrm{a}}(\\ce{HAc}) = 1.76\\times 10^{-5}$。",
+    "options": [],
+    "answer": "$[\\ce{H+}] = 0.0188\\ \\mathrm{mol\\cdot L^{-1}}$，$[\\ce{F-}] = 0.0188\\ \\mathrm{mol\\cdot L^{-1}}$，$[\\ce{Ac-}] = 9.36\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$，$[\\ce{HF}] = 0.98\\ \\mathrm{mol\\cdot L^{-1}}$，$[\\ce{HAc}] = 0.10\\ \\mathrm{mol\\cdot L^{-1}}$。",
+    "explain": "因 $c(\\ce{HF})K_{\\mathrm{a}}(\\ce{HF}) = 3.53\\times 10^{-4} \\gg c(\\ce{HAc})K_{\\mathrm{a}}(\\ce{HAc}) = 1.76\\times 10^{-6}$，溶液中的 $\\ce{H+}$ 主要由 $\\ce{HF}$ 电离提供：$[\\ce{H+}] \\approx [\\ce{F-}] \\approx \\sqrt{1.0\\times 3.53\\times 10^{-4}} = 0.0188\\ \\mathrm{mol\\cdot L^{-1}}$，$[\\ce{HF}] = 1.0 - 0.0188 \\approx 0.98\\ \\mathrm{mol\\cdot L^{-1}}$；代入 $\\ce{HAc}$ 电离平衡：$[\\ce{Ac-}] = \\frac{0.10\\times 1.76\\times 10^{-5}}{0.0188} = 9.36\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$，$[\\ce{HAc}] \\approx 0.10\\ \\mathrm{mol\\cdot L^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "混合弱酸计算",
+      "同离子效应"
+    ]
+  },
+  {
+    "id": "qb_ch3_401",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c2",
+    "type": "tf",
+    "difficulty": "medium",
+    "source": "大学《无机化学》复习题含答案 P27",
+    "stem": "在混合离子溶液中，加入一种沉淀剂时，常常是溶度积小的盐首先沉淀出来。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "正确",
+    "explain": "注意题干用词为“常常”（非“一定”）：当两种沉淀类型相同且待沉淀离子浓度相近时，$K_{\\mathrm{sp}}$ 较小的先沉淀（严格判据是所需沉淀剂浓度最小者先沉淀）；原书参考答案判为正确。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "分步沉淀",
+      "溶度积"
+    ]
+  },
+  {
+    "id": "qb_ch3_402",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c0",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P27",
+    "stem": "难溶电解质中，溶度积小的一定比溶度积大的溶解度要小。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "错误",
+    "explain": "只有同类型（如均为 $\\mathrm{AB}$ 型）难溶电解质才可直接用 $K_{\\mathrm{sp}}$ 大小比较溶解度 $s$；不同类型（如 $\\ce{AgCl}$ 与 $\\ce{Ag2CrO4}$）必须分别换算 $s$ 后再比较。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶度积与溶解度换算"
+    ]
+  },
+  {
+    "id": "qb_ch3_403",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c2",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "大学《无机化学》复习题含答案 P27",
+    "stem": "沉淀是否完全的标志是被沉淀离子的残余浓度是否符合规定的某种限度（如 $< 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$），并不一定表示被沉淀离子在溶液中完全不存在。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": "正确",
+    "explain": "难溶电解质存在沉淀溶解平衡，溶液中总有微弱残余离子，化学上通常以残留离子浓度降至 $10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$ 以下作为沉淀完全的标志。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "沉淀完全标准"
+    ]
+  },
+  {
+    "id": "qb_ch3_404",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c1",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "大学《无机化学》复习题含答案 P27",
+    "stem": "在 $[\\ce{Pb^{2+}}] = 0.200\\ \\mathrm{mol\\cdot L^{-1}}$ 的溶液中，每升加入 $0.201\\ \\mathrm{mol}$ 的 $\\ce{Na2SO4}$（设体积不变），留在溶液中的 $\\ce{Pb^{2+}}$ 占原量的百分率是（已知 $K_{\\mathrm{sp}}(\\ce{PbSO4}) = 1.8\\times 10^{-8}$）（ ）。",
+    "options": [
+      "A. $1\\times 10^{-3}\\%$",
+      "B. $2\\times 10^{-4}\\%$",
+      "C. $9\\times 10^{-3}\\%$",
+      "D. $2.5\\times 10^{-20}\\%$"
+    ],
+    "answer": "C",
+    "explain": "反应后过量 $[\\ce{SO4^{2-}}] \\approx 0.201 - 0.200 = 0.001\\ \\mathrm{mol\\cdot L^{-1}}$，残留 $[\\ce{Pb^{2+}}] = \\frac{1.8\\times 10^{-8}}{0.001} = 1.8\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$，百分率为 $\\frac{1.8\\times 10^{-5}}{0.200}\\times 100\\% = 9\\times 10^{-3}\\%$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "同离子效应",
+      "沉淀残留率"
+    ]
+  },
+  {
+    "id": "qb_ch3_405",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c2",
+    "type": "calc",
+    "difficulty": "medium",
+    "source": "大学《无机化学》复习题含答案 P27",
+    "stem": "取 $0.10\\ \\mathrm{mol\\cdot L^{-1}}$ 氨水 $500\\ \\mathrm{mL}$：(1) 加入等体积的 $0.50\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{MgCl2}$ 溶液，是否有 $\\ce{Mg(OH)2}$ 沉淀产生？（已知 $K_{\\mathrm{b}}(\\ce{NH3\\cdot H2O}) = 1.78\\times 10^{-5}$，$K_{\\mathrm{sp}}(\\ce{Mg(OH)2}) = 1.8\\times 10^{-11}$）(2) 该溶液的 $\\mathrm{pH}$ 在加入 $\\ce{MgCl2}$ 后有何变化？为什么？",
+    "options": [],
+    "answer": "(1) 有 $\\ce{Mg(OH)2}$ 沉淀生成；(2) $\\mathrm{pH}$ 减小，因为生成 $\\ce{Mg(OH)2}$ 沉淀消耗了 $\\ce{OH-}$，使溶液中 $c(\\ce{OH-})$ 减小。",
+    "explain": "等体积混合瞬间，$c(\\ce{NH3\\cdot H2O}) = 0.050\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{OH-}) \\approx \\sqrt{0.050\\times 1.78\\times 10^{-5}} = 9.43\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{Mg^{2+}}) = 0.25\\ \\mathrm{mol\\cdot L^{-1}}$，离子积 $Q_{\\mathrm{i}} = 0.25\\times (9.43\\times 10^{-4})^2 = 2.22\\times 10^{-7} > K_{\\mathrm{sp}} = 1.8\\times 10^{-11}$，故析出沉淀并使 $\\mathrm{pH}$ 降低。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶度积规则",
+      "氢氧化物沉淀"
+    ]
+  },
+  {
+    "id": "qb_ch3_406",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c2",
+    "type": "calc",
+    "difficulty": "medium",
+    "source": "大学《无机化学》复习题含答案 P27",
+    "stem": "在 $\\ce{ZnSO4}$ 溶液中通入 $\\ce{H2S}$ 气体只出现少量白色沉淀，但若在通入 $\\ce{H2S}$ 之前加入适量固体 $\\ce{NaAc}$，则可形成大量沉淀，为什么？",
+    "options": [],
+    "answer": "反应 $\\ce{Zn^{2+} + H2S <=> ZnS(s) + 2H+}$ 会生成 $\\ce{H+}$ 使溶液酸度增大，抑制 $\\ce{H2S}$ 电离导致 $[\\ce{S^{2-}}]$ 减小，从而抑制 $\\ce{ZnS}$ 继续沉淀；预先加入固体 $\\ce{NaAc}$ 后，$\\ce{Ac-}$ 结合生成的 $\\ce{H+}$ 形成弱酸 $\\ce{HAc}$，有效降低溶液酸度，使平衡右移生成大量 $\\ce{ZnS}$ 沉淀。",
+    "explain": "这是利用酸度控制硫化物沉淀生成与溶解的经典例子。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "硫化物沉淀",
+      "酸度控制"
+    ]
+  },
+  {
+    "id": "qb_ch3_407",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c1",
+    "type": "calc",
+    "difficulty": "hard",
+    "source": "大学《无机化学》复习题含答案 P28",
+    "stem": "$\\ce{H2SO4}$ 在水溶液中第一步完全电离为 $\\ce{H+}$ 和 $\\ce{HSO4-}$，第二步电离 $\\ce{HSO4-} \\rightleftharpoons \\ce{H+} + \\ce{SO4^{2-}}$ 的 $K_{\\mathrm{a}2} = 1.0\\times 10^{-2}$。计算：(1) $0.050\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{H2SO4}$ 溶液中 $[\\ce{H3O+}]$、$[\\ce{HSO4-}]$、$[\\ce{SO4^{2-}}]$；(2) 在此溶液中 $\\ce{PbSO4}$ 的溶解度（已知 $K_{\\mathrm{sp}}(\\ce{PbSO4}) = 1.8\\times 10^{-8}$）。",
+    "options": [],
+    "answer": "(1) $[\\ce{H3O+}] = 0.0574\\ \\mathrm{mol\\cdot L^{-1}}$，$[\\ce{HSO4-}] = 0.0426\\ \\mathrm{mol\\cdot L^{-1}}$，$[\\ce{SO4^{2-}}] = 0.0074\\ \\mathrm{mol\\cdot L^{-1}}$；(2) $s = 2.43\\times 10^{-6}\\ \\mathrm{mol\\cdot L^{-1}}$。",
+    "explain": "(1) 设第二步电离浓度为 $x$，则 $\\frac{(0.050+x)x}{0.050-x} = 0.010$，即 $x^2 + 0.060x - 0.00050 = 0$，解得 $x = 0.00741\\ \\mathrm{mol\\cdot L^{-1}}$，于是 $[\\ce{H3O+}] = 0.0574\\ \\mathrm{mol\\cdot L^{-1}}$，$[\\ce{HSO4-}] = 0.0426\\ \\mathrm{mol\\cdot L^{-1}}$，$[\\ce{SO4^{2-}}] = 0.0074\\ \\mathrm{mol\\cdot L^{-1}}$；(2) 由同离子效应，$s = [\\ce{Pb^{2+}}] = \\frac{1.8\\times 10^{-8}}{0.0074} = 2.43\\times 10^{-6}\\ \\mathrm{mol\\cdot L^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "同离子效应",
+      "硫酸二级电离",
+      "溶解度计算"
+    ]
+  },
+  {
+    "id": "qb_ch3_436",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "《无机化学》题库及答案 P24",
+    "stem": "下列现象和稀溶液的依数性无关的是（ ）。",
+    "options": [
+      "A. 冬季在汽车水箱中加入乙二醇",
+      "B. 冰盐混合物可以用作制冷剂",
+      "C. 盐碱地上植物容易枯萎",
+      "D. 人体中的体液可以自动调节 $\\mathrm{pH}$"
+    ],
+    "answer": "D",
+    "explain": "A、B 利用凝固点降低，C 与渗透压有关，均属稀溶液依数性；D 属于缓冲溶液的酸碱平衡性质，与依数性无关。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "稀溶液依数性"
+    ]
+  },
+  {
+    "id": "qb_ch3_437",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "《无机化学》题库及答案 P24",
+    "stem": "下列水溶液中，沸点最高的是（ ）。",
+    "options": [
+      "A. $0.3\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{NaCl}$ 溶液",
+      "B. $0.2\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{CuSO4}$ 溶液",
+      "C. $0.2\\ \\mathrm{mol\\cdot L^{-1}}$ 蔗糖溶液",
+      "D. $0.3\\ \\mathrm{mol\\cdot L^{-1}}$ 尿素溶液"
+    ],
+    "answer": "A",
+    "explain": "按名义粒子总浓度估算：$0.3\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{NaCl}$ 为 $0.6\\ \\mathrm{mol\\cdot L^{-1}}$，大于 $0.2\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{CuSO4}$ ($0.4$)、$0.3\\ \\mathrm{mol\\cdot L^{-1}}$ 尿素 ($0.3$) 和 $0.2\\ \\mathrm{mol\\cdot L^{-1}}$ 蔗糖 ($0.2$)，故 $\\ce{NaCl}$ 溶液沸点最高。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "沸点升高",
+      "电解质依数性"
+    ]
+  },
+  {
+    "id": "qb_ch3_438",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c1",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "《无机化学》题库及答案 P23",
+    "stem": "在质量摩尔浓度均为 $0.002\\ \\mathrm{mol\\cdot kg^{-1}}$ 的 $\\ce{KCl}$、$\\ce{CaCl2}$ 和蔗糖水溶液中，凝固点最高的是 ______ 溶液，沸点最高的是 ______ 溶液，蒸气压由高到低的排列次序为 ______。",
+    "options": [],
+    "answer": "蔗糖；$\\ce{CaCl2}$；$p(\\text{蔗糖溶液}) > p(\\ce{KCl}\\text{ 溶液}) > p(\\ce{CaCl2}\\text{ 溶液})$",
+    "explain": "稀溶液中有效粒子浓度顺序为 $\\ce{CaCl2}(3\\text{倍}) > \\ce{KCl}(2\\text{倍}) > \\text{蔗糖}(1\\text{倍})$，粒子浓度越低则凝固点越高、蒸气压越高；粒子浓度越高则沸点越高。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "稀溶液依数性",
+      "粒子数校正"
+    ]
+  },
+  {
+    "id": "qb_ch3_439",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "fill",
+    "difficulty": "medium",
+    "source": "《无机化学》题库及答案 P23",
+    "stem": "某尿素水溶液的凝固点为 $272.92\\ \\mathrm{K}$，则配制该溶液需要在 $1.00\\ \\mathrm{kg}$ 水中溶解 ______ $\\mathrm{g}$ 尿素（$\\ce{CO(NH2)2}$，$M = 60.06\\ \\mathrm{g\\cdot mol^{-1}}$），该溶液在常温（$298.15\\ \\mathrm{K}$）下的渗透压约为 ______ $\\mathrm{kPa}$。（已知水的 $K_{\\mathrm{f}} = 1.86\\ \\mathrm{K\\cdot kg\\cdot mol^{-1}}$）",
+    "options": [],
+    "answer": "$7.42$；$306.5$",
+    "explain": "$\\Delta T_{\\mathrm{f}} = 273.15 - 272.92 = 0.23\\ \\mathrm{K}$，$b = \\frac{0.23}{1.86} = 0.1237\\ \\mathrm{mol\\cdot kg^{-1}}$，$m = 0.1237 \\times 60.06 \\approx 7.42\\ \\mathrm{g}$；稀溶液近似 $c \\approx b = 0.1237\\ \\mathrm{mol\\cdot L^{-1}}$，$\\Pi = cRT = 0.1237 \\times 8.314 \\times 298.15 \\approx 306.5\\ \\mathrm{kPa}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "凝固点降低",
+      "渗透压计算"
+    ]
+  },
+  {
+    "id": "qb_ch3_463",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "multi",
+    "difficulty": "medium",
+    "source": "《无机化学》题库及答案 P95",
+    "stem": "（多选）以水作溶剂，对下列各组物质具有区分效应的是（ ）。",
+    "options": [
+      "A. $\\ce{HCl}$、$\\ce{HAc}$、$\\ce{NH3}$、$\\ce{CH3OH}$",
+      "B. $\\ce{HI}$、$\\ce{HClO4}$、$\\ce{NH4+}$、$\\ce{Ac-}$",
+      "C. $\\ce{HNO3}$、$\\ce{NaOH}$、$\\ce{Ba(OH)2}$、$\\ce{H3PO4}$",
+      "D. $\\ce{NH3}$、$\\ce{N2H4}$、$\\ce{CH3NH2}$、$\\ce{NH2OH}$"
+    ],
+    "answer": "AD",
+    "explain": "水对强酸（如 $\\ce{HI}$、$\\ce{HClO4}$）或强碱（如 $\\ce{NaOH}$、$\\ce{Ba(OH)2}$）表现拉平效应而无法区分强弱；A 组中只有一种强酸其余为弱酸/弱碱，D 组全为弱碱，水均可区分其酸碱相对强弱。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "拉平效应",
+      "区分效应"
+    ]
+  },
+  {
+    "id": "qb_ch3_464",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "《无机化学》题库及答案 P95",
+    "stem": "下列同浓度水溶液中，$\\mathrm{pH}$ 最小的是（ ）。",
+    "options": [
+      "A. $0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HCl}$",
+      "B. $0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{H2SO4}$",
+      "C. $0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HAc}$",
+      "D. $0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{H2C2O4}$"
+    ],
+    "answer": "B",
+    "explain": "$0.010\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{H2SO4}$ 第一步完全电离且第二步（$K_{\\mathrm{a}2} = 1.0\\times 10^{-2}$）也显著电离，总 $c(\\ce{H+}) > 0.010\\ \\mathrm{mol\\cdot L^{-1}}$，大于同浓度 $\\ce{HCl}$ 及弱酸溶液，故 $\\mathrm{pH}$ 最小。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "酸碱pH比较",
+      "二元强酸"
+    ]
+  },
+  {
+    "id": "qb_ch3_465",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c3",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "《无机化学》题库及答案 P95",
+    "stem": "$25\\ ^\\circ\\mathrm{C}$ 时，将 $\\mathrm{pH} = 4.00$ 的强酸溶液与 $\\mathrm{pH} = 12.00$ 的强碱溶液等体积混合，则混合溶液的 $\\mathrm{pH}$ 为（ ）。",
+    "options": [
+      "A. $9.00$",
+      "B. $8.00$",
+      "C. $11.69$",
+      "D. $12.00$"
+    ],
+    "answer": "C",
+    "explain": "混合后强碱过量，$c(\\ce{OH-}) = \\frac{1.0\\times 10^{-2} - 1.0\\times 10^{-4}}{2} = 4.95\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pOH} = -\\lg(4.95\\times 10^{-3}) = 2.31$，$\\mathrm{pH} = 14.00 - 2.31 = 11.69$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "强酸强碱混合",
+      "pH计算"
+    ]
+  },
+  {
+    "id": "qb_ch3_466",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "《无机化学》题库及答案 P96",
+    "stem": "下列盐溶液的浓度均为 $0.100\\ \\mathrm{mol\\cdot L^{-1}}$，其中 $\\mathrm{pH}$ 最大的是（ ）。",
+    "options": [
+      "A. $\\ce{Na2HPO4}$",
+      "B. $\\ce{Na2CO3}$",
+      "C. $\\ce{NaHCO3}$",
+      "D. $\\ce{Na3PO4}$"
+    ],
+    "answer": "D",
+    "explain": "$\\ce{H3PO4}$ 的三级解离常数 $K_{\\mathrm{a}3} = 4.5\\times 10^{-13}$ 极小，对应共轭碱 $\\ce{PO4^{3-}}$ 的 $K_{\\mathrm{b}1} = K_{\\mathrm{w}}/K_{\\mathrm{a}3} \\approx 2.2\\times 10^{-2}$ 远大于 $\\ce{CO3^{2-}}$、$\\ce{HPO4^{2-}}$ 和 $\\ce{HCO3-}$，故 $\\ce{Na3PO4}$ 溶液碱性最强、$\\mathrm{pH}$ 最大。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "多元弱酸盐水解",
+      "共轭碱强弱"
+    ]
+  },
+  {
+    "id": "qb_ch3_467",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c2",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "《无机化学》题库及答案 P96",
+    "stem": "欲配制 $\\mathrm{pH} = 9.00$ 的缓冲溶液，最好选用下列哪组缓冲对？（ ）",
+    "options": [
+      "A. $\\ce{NaHCO3}-\\ce{Na2CO3}$（$\\mathrm{p}K_{\\mathrm{a}2} = 10.33$）",
+      "B. $\\ce{NH3\\cdot H2O}-\\ce{NH4Cl}$（$\\mathrm{p}K_{\\mathrm{a}}(\\ce{NH4+}) = 9.25$）",
+      "C. $\\ce{NaH2PO4}-\\ce{Na2HPO4}$（$\\mathrm{p}K_{\\mathrm{a}2} = 7.21$）",
+      "D. $\\ce{HCOONa}-\\ce{HCOOH}$（$\\mathrm{p}K_{\\mathrm{a}} = 3.75$）"
+    ],
+    "answer": "B",
+    "explain": "选择缓冲体系应使共轭酸的 $\\mathrm{p}K_{\\mathrm{a}}^{\\ominus}$ 尽可能接近目标 $\\mathrm{pH}$ 值（一般要求在 $\\mathrm{p}K_{\\mathrm{a}} \\pm 1$ 范围内），$\\ce{NH4+}$ 的 $\\mathrm{p}K_{\\mathrm{a}} = 9.25$ 最接近 $9.00$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "缓冲溶液选择"
+    ]
+  },
+  {
+    "id": "qb_ch3_468",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "《无机化学》题库及答案 P96",
+    "stem": "对于质子转移反应 $\\ce{HC2O4-(aq) + H2O(l) <=> H2C2O4(aq) + OH-(aq)}$，其中的较强酸和较弱碱分别是（ ）。",
+    "options": [
+      "A. $\\ce{H2C2O4}$ 和 $\\ce{OH-}$",
+      "B. $\\ce{H2C2O4}$ 和 $\\ce{HC2O4-}$",
+      "C. $\\ce{H2O}$ 和 $\\ce{HC2O4-}$",
+      "D. $\\ce{H2C2O4}$ 和 $\\ce{H2O}$"
+    ],
+    "answer": "B",
+    "explain": "反应中两对共轭酸碱对的酸为 $\\ce{H2C2O4}$ 和 $\\ce{H2O}$，较强酸是 $\\ce{H2C2O4}$；碱为 $\\ce{OH-}$ 和 $\\ce{HC2O4-}$，较弱碱是 $\\ce{HC2O4-}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "酸碱质子理论",
+      "共轭酸碱对"
+    ]
+  },
+  {
+    "id": "qb_ch3_469",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "《无机化学》题库及答案 P94",
+    "stem": "已知 $298.15\\ \\mathrm{K}$ 时浓度为 $0.010\\ \\mathrm{mol\\cdot L^{-1}}$ 的某一元弱酸溶液的 $\\mathrm{pH} = 4.00$，则该酸的标准解离常数 $K_{\\mathrm{a}}^{\\ominus}$ 等于 ______；将该酸溶液稀释后，其 $\\mathrm{pH}$ 将变 ______，解离度 $\\alpha$ 将变 ______，其 $K_{\\mathrm{a}}^{\\ominus}$ 将 ______。",
+    "options": [],
+    "answer": "$1.0\\times 10^{-6}$；大；大；不变",
+    "explain": "$c(\\ce{H+}) = 1.0\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$，$K_{\\mathrm{a}}^{\\ominus} \\approx \\frac{(1.0\\times 10^{-4})^2}{0.010} = 1.0\\times 10^{-6}$；稀释使解离度增大、$c(\\ce{H+})$ 减小故 $\\mathrm{pH}$ 变大，恒温下 $K_{\\mathrm{a}}^{\\ominus}$ 不变。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "一元弱酸解离",
+      "稀释定律"
+    ]
+  },
+  {
+    "id": "qb_ch3_470",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c3",
+    "type": "calc",
+    "difficulty": "medium",
+    "source": "《无机化学》题库及答案 P96",
+    "stem": "将 $\\mathrm{pH} = 2.53$ 的 $\\ce{HAc}$ 溶液（$K_{\\mathrm{a}}^{\\ominus}(\\ce{HAc}) = 1.76\\times 10^{-5}$）与 $\\mathrm{pH} = 13.00$ 的 $\\ce{NaOH}$ 溶液等体积混合后，求混合溶液的 $\\mathrm{pH}$。",
+    "options": [],
+    "answer": "$\\mathrm{pH} = 4.16$。",
+    "explain": "由 $\\mathrm{pH} = 2.53$ 得原 $\\ce{HAc}$ 溶液中 $c(\\ce{H+}) = 10^{-2.53} = 2.95\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$，原浓度 $c_0(\\ce{HAc}) = \\frac{(2.95\\times 10^{-3})^2}{1.76\\times 10^{-5}} + 2.95\\times 10^{-3} \\approx 0.498\\ \\mathrm{mol\\cdot L^{-1}}$；原 $\\ce{NaOH}$ 浓度为 $0.100\\ \\mathrm{mol\\cdot L^{-1}}$。等体积混合反应后构成 $\\ce{HAc}-\\ce{NaAc}$ 缓冲液，$c(\\ce{HAc}) \\approx 0.199\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{Ac-}) = 0.050\\ \\mathrm{mol\\cdot L^{-1}}$，故 $\\mathrm{pH} = 4.75 + \\lg\\frac{0.050}{0.199} \\approx 4.16$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "弱酸强碱混合",
+      "缓冲溶液计算"
+    ]
+  },
+  {
+    "id": "qb_ch3_471",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "《无机化学》题库及答案 P112",
+    "stem": "下列关于沉淀溶解平衡的叙述中，正确的是（ ）。",
+    "options": [
+      "A. 由于 $\\ce{AgCl}$ 饱和溶液的导电性很弱，所以它是弱电解质",
+      "B. 难溶电解质任意状态下离子浓度的乘积就是该物质的标准溶度积常数",
+      "C. $K_{\\mathrm{sp}}^{\\ominus}$ 大的难溶电解质，其溶解度也一定大",
+      "D. 对用水稀释后仍含有 $\\ce{AgCl(s)}$ 固体的溶液来说，恒温下稀释前后 $\\ce{AgCl}$ 的溶解度和标准溶度积常数均不改变"
+    ],
+    "answer": "D",
+    "explain": "$\\ce{AgCl}$ 溶于水的部分完全电离，属强电解质；$K_{\\mathrm{sp}}^{\\ominus}$ 是饱和平衡态离子相对浓度的幂次乘积；不同类型电解质不能仅由 $K_{\\mathrm{sp}}^{\\ominus}$ 直接比溶解度；恒温下只要仍有固体剩余即维持饱和态，溶解度与 $K_{\\mathrm{sp}}^{\\ominus}$ 均不变。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶度积概念",
+      "沉淀溶解平衡"
+    ]
+  },
+  {
+    "id": "qb_ch3_472",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c2",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "《无机化学》题库及答案 P112",
+    "stem": "将 $\\ce{MnS(s)}$ 溶解在 $\\ce{HAc}-\\ce{NaAc}$ 缓冲溶液中，系统的 $\\mathrm{pH}$ 将（ ）。",
+    "options": [
+      "A. 严格不变",
+      "B. 变小",
+      "C. 变大",
+      "D. 无法预测"
+    ],
+    "answer": "C",
+    "explain": "$\\ce{MnS(s) + 2HAc <=> Mn^{2+} + H2S + 2Ac-}$ 消耗缓冲液中的弱酸 $\\ce{HAc}$ 并生成共轭碱 $\\ce{Ac-}$，导致 $\\frac{c(\\ce{Ac-})}{c(\\ce{HAc})}$ 增大，故溶液 $\\mathrm{pH}$ 变大。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "硫化物酸溶",
+      "缓冲溶液"
+    ]
+  },
+  {
+    "id": "qb_ch3_473",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c0",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "《无机化学》题库及答案 P112",
+    "stem": "已知 $K_{\\mathrm{sp}}^{\\ominus}(\\ce{Ag3PO4}) = 8.7\\times 10^{-17}$，不考虑离子水解，其在纯水中的溶解度 $s =$ （ ）$\\mathrm{mol\\cdot L^{-1}}$。",
+    "options": [
+      "A. $9.7\\times 10^{-5}$",
+      "B. $4.2\\times 10^{-5}$",
+      "C. $1.3\\times 10^{-4}$",
+      "D. $7.3\\times 10^{-5}$"
+    ],
+    "answer": "B",
+    "explain": "对 $\\mathrm{A_3B}$ 型难溶电解质，$K_{\\mathrm{sp}}^{\\ominus} = (3s)^3 s = 27s^4$，故 $s = \\left(\\frac{8.7\\times 10^{-17}}{27}\\right)^{1/4} = 4.2\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "溶度积与溶解度换算"
+    ]
+  },
+  {
+    "id": "qb_ch3_474",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c2",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "《无机化学》题库及答案 P112",
+    "stem": "有一同时含有 $\\ce{CaF2(s)}$（$K_{\\mathrm{sp}}^{\\ominus} = 1.5\\times 10^{-10}$）与 $\\ce{CaSO4(s)}$（$K_{\\mathrm{sp}}^{\\ominus} = 7.1\\times 10^{-5}$）的饱和溶液，测得其中 $c(\\ce{F-}) = 1.3\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$，则溶液中 $c(\\ce{SO4^{2-}}) =$ （ ）$\\mathrm{mol\\cdot L^{-1}}$。",
+    "options": [
+      "A. $8.4\\times 10^{-1}$",
+      "B. $0.017$",
+      "C. $8.0\\times 10^{-3}$",
+      "D. $0.032$"
+    ],
+    "answer": "C",
+    "explain": "由 $\\ce{CaF2}$ 平衡得 $c(\\ce{Ca^{2+}}) = \\frac{1.5\\times 10^{-10}}{(1.3\\times 10^{-4})^2} = 8.88\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$；代入 $\\ce{CaSO4}$ 平衡得 $c(\\ce{SO4^{2-}}) = \\frac{7.1\\times 10^{-5}}{8.88\\times 10^{-3}} = 8.0\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "多重沉淀平衡"
+    ]
+  },
+  {
+    "id": "qb_ch3_475",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c2",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "《无机化学》题库及答案 P112",
+    "stem": "有关分步沉淀，下列叙述中正确的是（ ）。",
+    "options": [
+      "A. 溶度积小的物质一定先沉淀出来",
+      "B. 沉淀时所需沉淀试剂浓度最小者先沉淀出来",
+      "C. 溶解度小的物质一定先沉淀出来",
+      "D. 被沉淀离子浓度大者一定先沉淀出来"
+    ],
+    "answer": "B",
+    "explain": "分步沉淀的严格判据是比较使各离子开始沉淀所需的沉淀剂最低浓度，所需沉淀剂浓度最小者必然最先沉淀。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "分步沉淀判据"
+    ]
+  },
+  {
+    "id": "qb_ch3_476",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c2",
+    "type": "calc",
+    "difficulty": "hard",
+    "source": "《无机化学》题库及答案 P113",
+    "stem": "将 $0.20\\ \\mathrm{mol}\\ \\ce{CaCl2(s)}$ 加入 $1.0\\ \\mathrm{L}\\ \\ce{NaHCO3}-\\ce{Na2CO3}$ 缓冲溶液中（原 $c(\\ce{HCO3-}) = c(\\ce{CO3^{2-}}) = 1.0\\ \\mathrm{mol\\cdot L^{-1}}$，忽略体积变化）。已知 $K_{\\mathrm{a}2}^{\\ominus}(\\ce{H2CO3}) = 4.7\\times 10^{-11}$，$K_{\\mathrm{sp}}^{\\ominus}(\\ce{Ca(OH)2}) = 4.6\\times 10^{-6}$，$K_{\\mathrm{sp}}^{\\ominus}(\\ce{CaCO3}) = 4.9\\times 10^{-9}$。求：(1) 缓冲溶液 $\\mathrm{pH}$ 的变化；(2) 是否有 $\\ce{Ca(OH)2}$ 沉淀产生；(3) 平衡时溶液中残留的 $c(\\ce{Ca^{2+}})$。",
+    "options": [],
+    "answer": "(1) $\\mathrm{pH}$ 由 $10.33$ 降至 $10.23$；(2) 无 $\\ce{Ca(OH)2}$ 沉淀生成；(3) 残留 $c(\\ce{Ca^{2+}}) = 6.1\\times 10^{-9}\\ \\mathrm{mol\\cdot L^{-1}}$。",
+    "explain": "原缓冲液 $\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}2} = 10.33$；加入 $0.20\\ \\mathrm{mol}\\ \\ce{Ca^{2+}}$ 几乎完全与 $\\ce{CO3^{2-}}$ 生成 $\\ce{CaCO3}$ 沉淀，剩余 $c(\\ce{CO3^{2-}}) = 0.80\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{HCO3-}) = 1.0\\ \\mathrm{mol\\cdot L^{-1}}$，故新 $\\mathrm{pH} = 10.33 + \\lg(0.80/1.0) = 10.23$；残留 $c(\\ce{Ca^{2+}}) = \\frac{4.9\\times 10^{-9}}{0.80} = 6.1\\times 10^{-9}\\ \\mathrm{mol\\cdot L^{-1}}$，此时 $c(\\ce{OH-}) = 1.7\\times 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$，$Q = 6.1\\times 10^{-9}\\times (1.7\\times 10^{-4})^2 \\ll K_{\\mathrm{sp}}^{\\ominus}(\\ce{Ca(OH)2})$，无 $\\ce{Ca(OH)2}$ 沉淀。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "缓冲溶液与沉淀耦合",
+      "溶度积计算"
+    ]
+  }
+]

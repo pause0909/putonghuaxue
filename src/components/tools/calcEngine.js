@@ -294,6 +294,9 @@ function buildMathScope(ans, angleMode) {
 export function evaluateCalcExpression(rawInput, { ans = 0, angleMode = 'deg' } = {}) {
   const str = String(rawInput || '').trim();
   if (!str) return { ok: true, empty: true, value: null, formatted: '', latexVal: '0' };
+  if (/\\placeholder\b/.test(str)) {
+    return { ok: true, empty: true, value: null, formatted: '', latexVal: '\\cdots' };
+  }
 
   const mathExpr = /\\|\{/.test(str)
     ? latexToMathJs(str)
