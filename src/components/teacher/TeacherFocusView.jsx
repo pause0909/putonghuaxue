@@ -36,6 +36,9 @@ export default function TeacherFocusView({
   onOpenOrbitalLab,
   onOpenHybridPredictor,
   onOpenAppendix,
+  onJumpLibraryBank,
+  onJumpLibraryNotes,
+  onJumpLibraryGlossary,
 }) {
   useKatexReady();
 
@@ -522,6 +525,54 @@ export default function TeacherFocusView({
             >
               <Database size={14} strokeWidth={2.1} />
               <span>查教材附录常数</span>
+              <ArrowRight size={13} />
+            </button>
+          )}
+
+          {onJumpLibraryBank && (
+            <button
+              type="button"
+              className="tf-link-chip is-lab"
+              onClick={() =>
+                onJumpLibraryBank(
+                  TEACHER_SECTOR_MAP[activeCard.sector]?.chapterId || 'ch1'
+                )
+              }
+            >
+              <Sparkles size={14} strokeWidth={2.1} />
+              <span>刷本板块题库</span>
+              <ArrowRight size={13} />
+            </button>
+          )}
+
+          {onJumpLibraryNotes && (
+            <button
+              type="button"
+              className="tf-link-chip"
+              onClick={() =>
+                onJumpLibraryNotes(
+                  TEACHER_SECTOR_MAP[activeCard.sector]?.chapterId || 'ch1'
+                )
+              }
+            >
+              <BookOpen size={14} strokeWidth={2.1} />
+              <span>本板块知识点卡</span>
+              <ArrowRight size={13} />
+            </button>
+          )}
+
+          {onJumpLibraryGlossary && (
+            <button
+              type="button"
+              className="tf-link-chip"
+              onClick={() =>
+                onJumpLibraryGlossary(
+                  TEACHER_SECTOR_MAP[activeCard.sector]?.chapterId || 'ch1'
+                )
+              }
+            >
+              <Lightbulb size={14} strokeWidth={2.1} />
+              <span>背本板块名词</span>
               <ArrowRight size={13} />
             </button>
           )}

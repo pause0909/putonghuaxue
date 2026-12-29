@@ -11,6 +11,7 @@ const VALID_VIEWS = new Set([
   'wrongbook',
   'appendix',
   'symbols',
+  'library',
   'memory',
   'tools',
 ]);

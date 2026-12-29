@@ -1007,9 +1007,10 @@ html[data-search-active="1"] [data-anim-type] * {
     bottom: calc(var(--bottom-nav-h) + 8px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
-  /* 页脚与底部按钮留出右侧避让，避免撞到悬浮球 */
+  /* 页脚与底部按钮留出左右安全避让，绝不撞到左下返回顶部与右下悬浮计算器球 */
   .pt-footer-credit {
-    padding-bottom: 10px;
+    padding: 0 54px 18px !important;
+    text-align: center;
     line-height: 1.65;
   }
 

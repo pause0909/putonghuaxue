@@ -42,6 +42,7 @@ export function createDefaultMemoryState() {
   return {
     records: {}, // { [cardId]: FSRSRecord } 仅用于今日 FSRS 调度
     wrongCards: {}, // { [cardId]: { cardId, kind:'wrong', chapterId, chapterTitle, sectionId, exerciseId, question, answer, mnemonic, addedAt } }
+    studyCards: {}, // { [cardId]: { cardId, kind:'glossary'|'symbol'|'note', chapterId, chapterTitle, sectionId, question, answer, mnemonic, source, addedAt } }
     customConfig: { ...DEFAULT_CUSTOM_MEMORY_CONFIG }, // 自选记忆筛选配置（自动留存）
     customRatings: {}, // { [cardId]: { lastRating: 1|2|3, updatedAt: number } } 与 FSRS 队列完全隔离
     streak: {
@@ -67,6 +68,7 @@ export function loadMemoryState() {
       ...parsed,
       records: parsed.records && typeof parsed.records === 'object' ? parsed.records : {},
       wrongCards: parsed.wrongCards && typeof parsed.wrongCards === 'object' ? parsed.wrongCards : {},
+      studyCards: parsed.studyCards && typeof parsed.studyCards === 'object' ? parsed.studyCards : {},
       customConfig: normalizeCustomConfig(parsed.customConfig),
       customRatings: parsed.customRatings && typeof parsed.customRatings === 'object' ? parsed.customRatings : {},
       streak: parsed.streak && typeof parsed.streak === 'object' ? { ...base.streak, ...parsed.streak } : base.streak,
@@ -193,6 +195,60 @@ export function enqueueWrongCard(memState, cardPayload, now = Date.now()) {
 }
 
 /**
+ * 将名词解释、符号档案或知识点加入 FSRS 记忆队列（立即可复习，支持移除与自动持久化）
+ */
+export function enqueueStudyCard(memState, cardPayload, now = Date.now()) {
+  if (!cardPayload || !cardPayload.cardId) return memState;
+  const cid = cardPayload.cardId;
+  const existing = memState.studyCards?.[cid];
+  const prevRec = memState.records?.[cid];
+  const nextRec = prevRec
+    ? { ...prevRec, dueAt: Math.min(prevRec.dueAt || now, now) }
+    : {
+        state: 'learning',
+        stability: 0.8,
+        difficulty: 5.5,
+        reps: 0,
+        lapses: 0,
+        intervalDays: 1,
+        lastReviewedAt: null,
+        dueAt: now,
+      };
+  const next = {
+    ...memState,
+    studyCards: {
+      ...(memState.studyCards || {}),
+      [cid]: {
+        ...cardPayload,
+        kind: cardPayload.kind || 'glossary',
+        addedAt: existing?.addedAt || now,
+      },
+    },
+    records: {
+      ...(memState.records || {}),
+      [cid]: nextRec,
+    },
+  };
+  saveMemoryState(next);
+  return next;
+}
+
+export function removeStudyCard(memState, cardId) {
+  if (!cardId || !memState?.studyCards?.[cardId]) return memState;
+  const nextStudy = { ...(memState.studyCards || {}) };
+  delete nextStudy[cardId];
+  const nextRecords = { ...(memState.records || {}) };
+  delete nextRecords[cardId];
+  const next = {
+    ...memState,
+    studyCards: nextStudy,
+    records: nextRecords,
+  };
+  saveMemoryState(next);
+  return next;
+}
+
+/**
  * 概念卡「练这道」做完返回标记已掌握时，正向同步记忆记录
  */
 export function markConceptCardPracticed(memState, conceptId, now = Date.now()) {
@@ -210,7 +266,9 @@ export function markConceptCardPracticed(memState, conceptId, now = Date.now()) 
 export function getMemorySummary(memState, totalConceptCards = TOTAL_CONCEPT_RECALL_CARDS, now = Date.now()) {
   const records = memState?.records || {};
   const wrongMap = memState?.wrongCards || {};
+  const studyMap = memState?.studyCards || {};
   const wrongIds = Object.keys(wrongMap);
+  const studyIds = Object.keys(studyMap);
   const today = getLocalDateKey(now);
   const reviewedToday = memState?.reviewedTodayDate === today ? memState.reviewedTodayCount || 0 : 0;
 
@@ -220,16 +278,19 @@ export function getMemorySummary(memState, totalConceptCards = TOTAL_CONCEPT_REC
   let seenConceptCount = 0;
 
   Object.entries(records).forEach(([cid, rec]) => {
-    if (!wrongMap[cid]) seenConceptCount += 1;
+    if (!wrongMap[cid] && !studyMap[cid]) seenConceptCount += 1;
     const st = getMemoryCardStatus(rec, now);
     if (st === 'due') dueCount += 1;
     else if (st === 'mastered') masteredCount += 1;
     else if (st === 'learning') learningCount += 1;
   });
 
-  // 未被记录的错题也计入到期
+  // 未被记录的错题与自选加入的名词/符号卡也计入到期
   wrongIds.forEach((wid) => {
     if (!records[wid]) dueCount += 1;
+  });
+  studyIds.forEach((sid) => {
+    if (!records[sid]) dueCount += 1;
   });
 
   const unseenNewCount = Math.max(0, totalConceptCards - seenConceptCount);
@@ -245,18 +306,21 @@ export function getMemorySummary(memState, totalConceptCards = TOTAL_CONCEPT_REC
     learningCount,
     unseenNewCount,
     wrongQueueCount: wrongIds.length,
+    studyQueueCount: studyIds.length,
     reviewedToday,
     streakDays: getActiveStreakDays(memState, now),
-    totalCards: totalConceptCards + wrongIds.length,
+    totalCards: totalConceptCards + wrongIds.length + studyIds.length,
   };
 }
 
 export function buildTodayReviewQueue(memState, conceptCards, now = Date.now()) {
   const records = memState?.records || {};
   const wrongList = Object.values(memState?.wrongCards || {});
-  const allCards = [...wrongList, ...conceptCards];
+  const studyList = Object.values(memState?.studyCards || {});
+  const allCards = [...wrongList, ...studyList, ...conceptCards];
 
   const dueWrong = [];
+  const dueStudy = [];
   const dueConcept = [];
   const newCards = [];
 
@@ -267,6 +331,10 @@ export function buildTodayReviewQueue(memState, conceptCards, now = Date.now()) 
       if (status === 'due' || status === 'new') {
         dueWrong.push({ ...card, record: rec || null, status: 'due' });
       }
+    } else if (card.kind === 'glossary' || card.kind === 'symbol' || card.kind === 'note') {
+      if (status === 'due' || status === 'new') {
+        dueStudy.push({ ...card, record: rec || null, status: 'due' });
+      }
     } else if (status === 'due') {
       dueConcept.push({ ...card, record: rec, status });
     } else if (status === 'new') {
@@ -276,13 +344,14 @@ export function buildTodayReviewQueue(memState, conceptCards, now = Date.now()) 
 
   // 按最久到期优先排序
   dueWrong.sort((a, b) => (a.record?.dueAt || 0) - (b.record?.dueAt || 0));
+  dueStudy.sort((a, b) => (a.record?.dueAt || 0) - (b.record?.dueAt || 0));
   dueConcept.sort((a, b) => (a.record?.dueAt || 0) - (b.record?.dueAt || 0));
 
   const today = getLocalDateKey(now);
   const reviewedToday = memState?.reviewedTodayDate === today ? memState.reviewedTodayCount || 0 : 0;
   const newLimit = Math.max(0, DAILY_NEW_CAP + (memState?.dailyNewBonus || 0) - reviewedToday);
 
-  return [...dueWrong, ...dueConcept, ...newCards.slice(0, newLimit)];
+  return [...dueWrong, ...dueStudy, ...dueConcept, ...newCards.slice(0, newLimit)];
 }
 
 /**
@@ -364,7 +433,8 @@ export function isCardUnremembered(memState, cardId) {
 export function filterCustomMemoryCards(memState, conceptCards, config) {
   const cfg = normalizeCustomConfig(config);
   const wrongList = Object.values(memState?.wrongCards || {});
-  const allCards = [...wrongList, ...conceptCards];
+  const studyList = Object.values(memState?.studyCards || {});
+  const allCards = [...wrongList, ...studyList, ...conceptCards];
   const chSet = cfg.chapterIds.length ? new Set(cfg.chapterIds) : null;
   const secSet = cfg.sectionIds.length ? new Set(cfg.sectionIds) : null;
 

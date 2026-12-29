@@ -1,10 +1,25 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, Check, Copy, Star, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Brain, Calculator, Check, Copy, Lightbulb, Star, X } from 'lucide-react';
 import { SYMBOL_CATEGORIES, getSymbolById } from '../../data/symbolsData';
 import { chemHtml, useKatexReady } from '../../utils/katex';
 import './symbols.css';
 
 const CATEGORY_LABEL_MAP = Object.fromEntries(SYMBOL_CATEGORIES.map((c) => [c.id, c.label]));
+
+let archiveCache = null;
+let archivePromise = null;
+function loadArchivesLazy() {
+  if (archiveCache) return Promise.resolve(archiveCache);
+  if (!archivePromise) {
+    archivePromise = import('../../data/symbolArchives')
+      .then((m) => {
+        archiveCache = m.SYMBOL_ARCHIVES || {};
+        return archiveCache;
+      })
+      .catch(() => ({}));
+  }
+  return archivePromise;
+}
 
 async function copyTextSafe(text) {
   try {
@@ -32,15 +47,18 @@ async function copyTextSafe(text) {
 
 /**
  * 全站唯一符号点选详情浮层：
- * - 点击任意页面中的 [data-sym] 符号时，直接在当前界面弹出详情卡，不跳页、不挡正文；
- * - 桌面端就近锚定于符号上方/下方；手机端（<640px）贴底浮卡显示；
- * - 点「在符号工具中查看」跳到符号名称工具并高亮定位该条目。
+ * - 点击任意页面中的 [data-sym] 符号时，0ms 即时弹出核心详情卡，不跳页、不挡正文；
+ * - 同时后台无缝补充公式（可点一键代入计算器）、正负号约定与口诀；
+ * - 支持一键收藏、一键加入 FSRS 记忆系统，点「看完整档案」直达符号大全并展开 14 项完整档案。
  */
 export default function SymbolDetailPopover({
   symId,
   anchorRect,
   favorites = [],
+  queuedSymbolIds = [],
   onToggleFavorite,
+  onToggleMemorySymbol,
+  onOpenCalculator,
   onOpenInTool,
   onClose,
   onNotify,
@@ -49,15 +67,32 @@ export default function SymbolDetailPopover({
   const popRef = useRef(null);
   const [pos, setPos] = useState(null);
   const [copied, setCopied] = useState(false);
+  const [archive, setArchive] = useState(() => (archiveCache && symId ? archiveCache[symId] || null : null));
   const [isMobile, setIsMobile] = useState(
     () => typeof window !== 'undefined' && window.innerWidth < 640
   );
 
   const item = symId ? getSymbolById(symId) : null;
   const isFav = Boolean(item && favorites.includes(item.id));
+  const isInMemory = Boolean(item && queuedSymbolIds.includes(item.id));
 
   useEffect(() => {
     setCopied(false);
+    if (!symId) {
+      setArchive(null);
+      return undefined;
+    }
+    if (archiveCache) {
+      setArchive(archiveCache[symId] || null);
+      return undefined;
+    }
+    let cancelled = false;
+    loadArchivesLazy().then((map) => {
+      if (!cancelled) setArchive(map[symId] || null);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [symId]);
 
   useEffect(() => {
@@ -72,18 +107,20 @@ export default function SymbolDetailPopover({
       setPos(null);
       return;
     }
-    const cardW = Math.min(368, window.innerWidth - 24);
-    const estH = popRef.current?.offsetHeight || 270;
+    const cardW = Math.min(392, window.innerWidth - 24);
+    const estH = popRef.current?.offsetHeight || 340;
+    const topSafe = 68;
+    const bottomSafe = 86; // 避让底部固定导航栏，绝不压盖导航栏上缘
     const margin = 12;
     const gap = 10;
 
     let top = anchorRect.bottom + gap;
     let placement = 'bottom';
-    if (top + estH > window.innerHeight - margin && anchorRect.top - gap - estH > margin) {
+    if (top + estH > window.innerHeight - bottomSafe && anchorRect.top - gap - estH > topSafe) {
       top = anchorRect.top - gap - estH;
       placement = 'top';
-    } else if (top + estH > window.innerHeight - margin) {
-      top = Math.max(margin, window.innerHeight - estH - margin);
+    } else if (top + estH > window.innerHeight - bottomSafe) {
+      top = Math.max(topSafe, window.innerHeight - bottomSafe - estH);
     }
 
     const centerX = anchorRect.left + anchorRect.width / 2;
@@ -91,7 +128,7 @@ export default function SymbolDetailPopover({
     left = Math.max(margin, Math.min(left, window.innerWidth - cardW - margin));
 
     setPos({ top: Math.round(top), left: Math.round(left), width: cardW, placement });
-  }, [item, anchorRect, isMobile]);
+  }, [item, archive, anchorRect, isMobile]);
 
   // Esc 关闭 / 点外部关闭 / 大幅滚动关闭
   useEffect(() => {
@@ -106,7 +143,7 @@ export default function SymbolDetailPopover({
     };
     const startScrollY = window.scrollY;
     const onScroll = () => {
-      if (!isMobile && Math.abs(window.scrollY - startScrollY) > 160) {
+      if (!isMobile && Math.abs(window.scrollY - startScrollY) > 180) {
         onClose?.();
       }
     };
@@ -133,6 +170,7 @@ export default function SymbolDetailPopover({
   if (!item) return null;
 
   const catLabel = CATEGORY_LABEL_MAP[item.category] || '化学符号';
+  const primaryFormula = archive?.formulas?.[0] || null;
 
   return (
     <>
@@ -161,7 +199,10 @@ export default function SymbolDetailPopover({
           </div>
           <div className="sym-pop-title-col">
             <h3 className="sym-pop-name">{item.name}</h3>
-            <p className="sym-pop-reading">{item.reading}</p>
+            <p className="sym-pop-reading">
+              {archive?.englishName ? `${archive.englishName} · ` : ''}
+              {item.reading}
+            </p>
           </div>
           <div className="sym-pop-head-actions">
             <button
@@ -173,6 +214,17 @@ export default function SymbolDetailPopover({
             >
               <Star size={15} fill={isFav ? 'currentColor' : 'none'} strokeWidth={2.1} />
             </button>
+            {onToggleMemorySymbol && (
+              <button
+                type="button"
+                className={`sym-icon-btn ${isInMemory ? 'is-mem' : ''}`}
+                aria-label={isInMemory ? '移出记忆队列' : '加入 FSRS 记忆复习'}
+                title={isInMemory ? '已在记忆复习队列（点击移出）' : '加入 FSRS 记忆复习'}
+                onClick={() => onToggleMemorySymbol(item, archive)}
+              >
+                <Brain size={15} strokeWidth={2.1} />
+              </button>
+            )}
             <button
               type="button"
               id="btnCloseSymbolPopover"
@@ -195,8 +247,46 @@ export default function SymbolDetailPopover({
 
         <p
           className="sym-pop-meaning"
-          dangerouslySetInnerHTML={chemHtml(item.meaning, { interactive: false })}
+          dangerouslySetInnerHTML={chemHtml(archive?.definition || item.meaning, { interactive: false })}
         />
+
+        {primaryFormula && (
+          <div className="sym-pop-formula-box">
+            <div className="sym-pop-formula-head">
+              <span>{primaryFormula.label}</span>
+              {onOpenCalculator && (
+                <button
+                  type="button"
+                  className="sym-mini-calc-btn"
+                  onClick={() => {
+                    onClose?.();
+                    onOpenCalculator({
+                      openMode: primaryFormula.calcTemplateId ? 'templates' : 'calc',
+                      templateId: primaryFormula.calcTemplateId,
+                      chapterId: primaryFormula.calcChapterId,
+                      expr: primaryFormula.calcExpr,
+                      label: primaryFormula.calcLabel || primaryFormula.label,
+                    });
+                  }}
+                >
+                  <Calculator size={11} />
+                  <span>代入计算</span>
+                </button>
+              )}
+            </div>
+            <div
+              className="sym-pop-formula-math"
+              dangerouslySetInnerHTML={chemHtml(primaryFormula.latex, { interactive: false })}
+            />
+          </div>
+        )}
+
+        {archive?.mnemonic && (
+          <div className="sym-pop-cue">
+            <Lightbulb size={13} strokeWidth={2.2} />
+            <span dangerouslySetInnerHTML={chemHtml(archive.mnemonic, { interactive: false })} />
+          </div>
+        )}
 
         {item.example && (
           <div className="sym-pop-example">
@@ -231,7 +321,7 @@ export default function SymbolDetailPopover({
               onOpenInTool?.(targetId);
             }}
           >
-            <span>在符号工具中查看</span>
+            <span>看完整档案</span>
             <ArrowRight size={14} strokeWidth={2.2} />
           </button>
         </div>

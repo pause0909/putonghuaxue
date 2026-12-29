@@ -13,7 +13,10 @@ const SKIP_SELECTOR =
  */
 export default function SymbolPopoverHost({
   favorites = [],
+  queuedSymbolIds = [],
   onToggleFavorite,
+  onToggleMemorySymbol,
+  onOpenCalculator,
   onOpenInTool,
   onNotify,
 }) {
@@ -78,7 +81,10 @@ export default function SymbolPopoverHost({
         symId={active.id}
         anchorRect={active.rect}
         favorites={favorites}
+        queuedSymbolIds={queuedSymbolIds}
         onToggleFavorite={onToggleFavorite}
+        onToggleMemorySymbol={onToggleMemorySymbol}
+        onOpenCalculator={onOpenCalculator}
         onOpenInTool={onOpenInTool}
         onClose={close}
         onNotify={onNotify}

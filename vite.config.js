@@ -94,6 +94,10 @@ export default defineConfig({
           'chem-templates',
           'katex-vendor',
           'symbols-data',
+          'symbol-archives',
+          'library-q-',
+          'library-n-',
+          'library-glossary',
         ];
         return deps.filter((d) => !blocked.some((name) => d.includes(name)));
       },
@@ -118,6 +122,18 @@ export default defineConfig({
           if (id.includes('/src/components/mol3d/molecules') || id.includes('\\src\\components\\mol3d\\molecules')) return 'mol3d-data';
           if (id.includes('/src/components/tools/chemTemplates') || id.includes('\\src\\components\\tools\\chemTemplates')) return 'chem-templates';
           if (id.includes('/src/data/symbolsData') || id.includes('\\src\\data\\symbolsData')) return 'symbols-data';
+          if (id.includes('/src/data/symbolArchives') || id.includes('\\src\\data\\symbolArchives')) return 'symbol-archives';
+          if (id.includes('questions-ch1')) return 'library-q-ch1';
+          if (id.includes('questions-ch2')) return 'library-q-ch2';
+          if (id.includes('questions-ch3')) return 'library-q-ch3';
+          if (id.includes('questions-ch4')) return 'library-q-ch4';
+          if (id.includes('questions-ch5')) return 'library-q-ch5';
+          if (id.includes('notes-ch1')) return 'library-n-ch1';
+          if (id.includes('notes-ch2')) return 'library-n-ch2';
+          if (id.includes('notes-ch3')) return 'library-n-ch3';
+          if (id.includes('notes-ch4')) return 'library-n-ch4';
+          if (id.includes('notes-ch5')) return 'library-n-ch5';
+          if (id.includes('/src/data/library/glossary') || id.includes('\\src\\data\\library\\glossary')) return 'library-glossary';
           return undefined;
         },
       },

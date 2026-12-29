@@ -8,6 +8,7 @@ import {
   Database,
   GraduationCap,
   Layers,
+  Library,
   Play,
   Sigma,
   Sparkles,
@@ -28,13 +29,21 @@ import {
   applyMemoryReview,
   clearMemoryState,
   createDefaultMemoryState,
+  enqueueStudyCard,
   enqueueWrongCard,
   getMemorySummary,
   loadMemoryState,
   markConceptCardPracticed,
+  removeStudyCard,
   saveMemoryState,
   updateCustomMemoryConfig,
 } from './memory/memoryStore';
+import {
+  clearLibraryState,
+  createDefaultLibraryState,
+  loadLibraryState,
+  saveLibraryState,
+} from './components/library/libraryStorage';
 import {
   clearToolsState,
   createDefaultToolsState,
@@ -63,6 +72,7 @@ const TeacherFocusView = lazy(() => import('./components/teacher/TeacherFocusVie
 const OrbitalLabView = lazy(() => import('./components/orbital/OrbitalLabView'));
 const HybridPredictorView = lazy(() => import('./components/hybrid/HybridPredictorView'));
 const SymbolGuideView = lazy(() => import('./components/symbols/SymbolGuideView'));
+const LibraryHubView = lazy(() => import('./components/library/LibraryHubView'));
 const ChapterView = lazy(() => import('./components/ChapterView'));
 const Mol3DLab = lazy(() => import('./components/mol3d/Mol3DLab'));
 const QuizMode = lazy(() => import('./components/QuizMode'));
@@ -158,7 +168,10 @@ function describeLastStudy(state, summaryList) {
     return { title: '杂化轨道速判器', detail: '继续分步判定分子杂化类型与空间构型' };
   }
   if (ls.view === 'symbols') {
-    return { title: '符号名称速查', detail: '继续检索全站化学符号、读法、单位与例句' };
+    return { title: '符号大全与完整档案', detail: '继续检索全站 122 个化学符号完整档案与公式代入' };
+  }
+  if (ls.view === 'library') {
+    return { title: '无机化学资料库', detail: '继续刷前五章题库、知识点卡、名词解释与符号大全' };
   }
   return null;
 }
@@ -175,6 +188,8 @@ export default function App() {
   const [practiceReturn, setPracticeReturn] = useState(null);
   const [toasts, setToasts] = useState([]);
   const [toolsState, setToolsState] = useState(() => loadToolsState());
+  const [libState, setLibState] = useState(() => loadLibraryState());
+  const [libraryInitialNav, setLibraryInitialNav] = useState(null);
   const [calcCommand, setCalcCommand] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchMounted, setSearchMounted] = useState(false);
@@ -217,6 +232,14 @@ export default function App() {
     setToolsState((prev) => {
       const next = typeof patch === 'function' ? patch(prev) : { ...prev, ...patch };
       saveToolsState(next);
+      return next;
+    });
+  }, []);
+
+  const updateLibState = useCallback((patch) => {
+    setLibState((prev) => {
+      const next = typeof patch === 'function' ? patch(prev) : { ...prev, ...patch };
+      saveLibraryState(next);
       return next;
     });
   }, []);
@@ -545,6 +568,7 @@ export default function App() {
   const handleResetAllProgress = () => {
     clearStoredState();
     clearToolsState();
+    clearLibraryState();
     clearMemoryState();
     clearVideoProgress();
     scrollMemoryRef.current = {};
@@ -554,6 +578,7 @@ export default function App() {
     stateRef.current = fresh;
     setState(fresh);
     setToolsState(createDefaultToolsState());
+    setLibState(createDefaultLibraryState());
     setMemoryState(createDefaultMemoryState());
     requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }));
   };
@@ -651,6 +676,110 @@ export default function App() {
   const pushWrongToMemory = useCallback((payload) => {
     setMemoryState((prev) => enqueueWrongCard(prev, payload));
   }, []);
+
+  // 已入记忆队列的符号与名词 ID（用于高亮状态）
+  const queuedSymbolIds = useMemo(
+    () =>
+      Object.keys(memoryState?.studyCards || {})
+        .filter((k) => k.startsWith('sym_'))
+        .map((k) => k.slice(4)),
+    [memoryState]
+  );
+
+  const queuedTermIds = useMemo(
+    () =>
+      Object.keys(memoryState?.studyCards || {})
+        .filter((k) => k.startsWith('term_'))
+        .map((k) => k.slice(5)),
+    [memoryState]
+  );
+
+  const handleToggleMemorySymbol = useCallback(
+    (item, archive) => {
+      if (!item?.id) return;
+      const cid = `sym_${item.id}`;
+      const exists = Boolean(memoryState?.studyCards?.[cid]);
+      if (exists) {
+        setMemoryState((prev) => removeStudyCard(prev, cid));
+        pushToast(`已将符号 ${item.symbol} 移出记忆队列`, 'info');
+      } else {
+        setMemoryState((prev) =>
+          enqueueStudyCard(prev, {
+            cardId: cid,
+            kind: 'symbol',
+            chapterId: item.firstChapter || 'ch1',
+            chapterTitle: item.firstChapterLabel || '符号大全',
+            sectionId: archive?.conceptLinks?.[0]?.sectionId || null,
+            sectionTitle: `符号档案 · ${item.name}`,
+            question: `符号 $${item.latex}$（${item.name}）的含义、常用单位与正负号/适用条件是什么？`,
+            answer: `${archive?.definition || item.meaning}${item.unit && item.unit !== '—' ? ` 常用单位：${item.unit}。` : ''}${archive?.signConvention ? ` ${archive.signConvention}` : ''}`,
+            mnemonic: archive?.mnemonic || `${item.name}（${item.symbol}）：${item.reading}`,
+          })
+        );
+        pushToast(`已将符号 ${item.symbol} 加入 FSRS 记忆队列`, 'ok');
+      }
+    },
+    [memoryState, pushToast]
+  );
+
+  const handleToggleMemoryTerm = useCallback(
+    (termItem) => {
+      if (!termItem?.id) return;
+      const cid = `term_${termItem.id}`;
+      const exists = Boolean(memoryState?.studyCards?.[cid]);
+      if (exists) {
+        setMemoryState((prev) => removeStudyCard(prev, cid));
+        pushToast(`已将「${termItem.term}」移出记忆队列`, 'info');
+      } else {
+        setMemoryState((prev) =>
+          enqueueStudyCard(prev, {
+            cardId: cid,
+            kind: 'glossary',
+            chapterId: termItem.chapterId || 'ch1',
+            chapterTitle: `名词解释 · ${termItem.chapterId || ''}`,
+            sectionId: termItem.sectionId || null,
+            sectionTitle: `无机化学名词解释 · ${termItem.term}`,
+            question: `请解释无机化学名词：「${termItem.term}」${termItem.en ? `（${termItem.en}）` : ''}。`,
+            answer: `${termItem.definition}${termItem.formula ? ` 公式：${termItem.formula}` : ''}`,
+            mnemonic: termItem.keyCue || `牢记关键词：${termItem.term}`,
+          })
+        );
+        pushToast(`已将名词「${termItem.term}」加入 FSRS 记忆队列`, 'ok');
+      }
+    },
+    [memoryState, pushToast]
+  );
+
+  const handleJumpToConceptCard = useCallback(
+    (cid, secId, conceptId) => {
+      if (conceptId) {
+        const m = String(conceptId).match(/_c(\d+)$/);
+        if (m && secId) {
+          setState((prev) => ({
+            ...prev,
+            activeConceptBySec: { ...(prev.activeConceptBySec || {}), [secId]: Number(m[1]) },
+          }));
+        }
+        setHighlightedConceptId(conceptId);
+        setTimeout(() => setHighlightedConceptId(null), 2200);
+      }
+      navigateTo('chapter', {
+        chapterId: cid || 'ch1',
+        expandKey: secId || undefined,
+        secTab: 'notes',
+        scrollTargetId: conceptId ? `concept-card-${conceptId}` : secId ? `acc-${secId}` : undefined,
+      });
+    },
+    [navigateTo]
+  );
+
+  const openLibraryAt = useCallback(
+    (tab = 'bank', chapterId = null) => {
+      setLibraryInitialNav({ tab, chapterId });
+      navigateTo('library');
+    },
+    [navigateTo]
+  );
 
   const handleMemoryReview = useCallback(
     (cardId, rating) => {
@@ -1017,7 +1146,8 @@ export default function App() {
     }
     if (view === 'memory') return { title: '今日记忆复习', subtitle: 'FSRS' };
     if (view === 'tools') return { title: '学习工具箱', subtitle: '' };
-    if (view === 'symbols') return { title: '符号名称速查', subtitle: '全站收录' };
+    if (view === 'symbols') return { title: '符号大全', subtitle: '122 符号完整档案' };
+    if (view === 'library') return { title: '无机化学资料库', subtitle: '前五章五合一专区' };
     if (view === 'appendix') return { title: '附录数据速查', subtitle: '' };
     if (view === 'mol3d') return { title: '3D 分子实验室', subtitle: '' };
     if (view === 'quiz') return { title: '一题一屏刷题', subtitle: '' };
@@ -1323,6 +1453,22 @@ export default function App() {
                 <div className="home-tools-grid">
                   <button
                     type="button"
+                    id="entryInorgLibrary"
+                    className="u-card u-card-interactive home-tool-card"
+                    onClick={() => openLibraryAt('bank')}
+                  >
+                    <div className="tool-hub-top">
+                      <span className="tool-icon-badge is-terracotta" aria-hidden="true">
+                        <Library size={19} strokeWidth={2.1} />
+                      </span>
+                      <span className="u-pill-badge is-accent">五块合一</span>
+                    </div>
+                    <h3 className="t-h3">无机化学资料库</h3>
+                    <p className="t-body-sm">前五章题库、知识点卡、名词解释、老师重点与符号档案</p>
+                  </button>
+
+                  <button
+                    type="button"
                     id="entryOrbitalLab"
                     className="u-card u-card-interactive home-tool-card"
                     onClick={() => {
@@ -1366,10 +1512,10 @@ export default function App() {
                       <span className="tool-icon-badge is-terracotta" aria-hidden="true">
                         <Sigma size={19} strokeWidth={2.1} />
                       </span>
-                      <span className="u-pill-badge num-tab">104 符号</span>
+                      <span className="u-pill-badge num-tab">122 符号</span>
                     </div>
-                    <h3 className="t-h3">符号名称速查</h3>
-                    <p className="t-body-sm">ΔH/Ksp/φ°/t½/Z*/⇌ 读法、含义、单位一键查</p>
+                    <h3 className="t-h3">符号大全与档案</h3>
+                    <p className="t-body-sm">14 项完整档案、公式代入计算、易混辨析与加入记忆</p>
                   </button>
 
                   <button
@@ -1429,6 +1575,9 @@ export default function App() {
                   }}
                   onOpenHybridPredictor={() => navigateTo('hybrid')}
                   onOpenAppendix={() => navigateTo('appendix')}
+                  onJumpLibraryBank={(chId) => openLibraryAt('bank', chId)}
+                  onJumpLibraryNotes={(chId) => openLibraryAt('notes', chId)}
+                  onJumpLibraryGlossary={(chId) => openLibraryAt('glossary', chId)}
                 />
               </Suspense>
             </div>
@@ -1647,12 +1796,66 @@ export default function App() {
           {/* ========== VIEW 7.5: SYMBOL NAME GUIDE (LAZY) ========== */}
           {view === 'symbols' && (
             <div className="layered-page" key="view-symbols">
-              <Suspense fallback={<ViewFallback text="正在按需加载全站符号名称库…" />}>
+              <Suspense fallback={<ViewFallback text="正在按需加载全站 122 个符号完整档案…" />}>
                 <SymbolGuideView
                   favorites={toolsState.favoriteSymbols || []}
+                  queuedSymbolIds={queuedSymbolIds}
                   onToggleFavorite={handleToggleFavoriteSymbol}
+                  onToggleMemorySymbol={handleToggleMemorySymbol}
+                  onOpenCalculator={(cmd) => setCalcCommand(cmd)}
+                  onJumpConcept={handleJumpToConceptCard}
+                  onJumpExercise={(cid, secId, exId) =>
+                    navigateTo('chapter', {
+                      chapterId: cid,
+                      expandKey: secId,
+                      secTab: 'exercises',
+                      scrollTargetId: `ex-card-${exId}`,
+                    })
+                  }
                   focusSymbolId={focusSymbolId}
                   onClearFocusSymbol={() => setFocusSymbolId(null)}
+                  onNotify={pushToast}
+                />
+              </Suspense>
+            </div>
+          )}
+
+          {/* ========== VIEW 7.6: INORGANIC CHEMISTRY LIBRARY HUB (LAZY 5-IN-1) ========== */}
+          {view === 'library' && (
+            <div className="layered-page" key="view-library">
+              <Suspense fallback={<ViewFallback text="正在按需加载无机化学资料库专区…" />}>
+                <LibraryHubView
+                  libState={libState}
+                  onUpdateLibState={updateLibState}
+                  teacherState={state.teacherState}
+                  onUpdateTeacher={handleUpdateTeacherState}
+                  favoriteSymbols={toolsState.favoriteSymbols || []}
+                  queuedSymbolIds={queuedSymbolIds}
+                  queuedTermIds={queuedTermIds}
+                  focusSymbolId={focusSymbolId}
+                  onClearFocusSymbol={() => setFocusSymbolId(null)}
+                  initialNav={libraryInitialNav}
+                  onClearInitialNav={() => setLibraryInitialNav(null)}
+                  onToggleFavoriteSymbol={handleToggleFavoriteSymbol}
+                  onToggleMemorySymbol={handleToggleMemorySymbol}
+                  onToggleMemoryTerm={handleToggleMemoryTerm}
+                  onPushWrongToMemory={pushWrongToMemory}
+                  onOpenCalculator={(cmd) => setCalcCommand(cmd)}
+                  onJumpConcept={handleJumpToConceptCard}
+                  onJumpExercise={(cid, secId, exId) =>
+                    navigateTo('chapter', {
+                      chapterId: cid,
+                      expandKey: secId,
+                      secTab: 'exercises',
+                      scrollTargetId: `ex-card-${exId}`,
+                    })
+                  }
+                  onOpenOrbitalLab={() => {
+                    setOrbitalInit({ tab: 'cloud', hybridId: 'sp3' });
+                    navigateTo('orbital3d');
+                  }}
+                  onOpenHybridPredictor={() => navigateTo('hybrid')}
+                  onOpenAppendix={() => navigateTo('appendix')}
                   onNotify={pushToast}
                 />
               </Suspense>
@@ -1668,6 +1871,7 @@ export default function App() {
                   teacherMasteredCount={teacherMasteredCount}
                   theme={theme}
                   onChangeTheme={handleChangeTheme}
+                  onOpenLibrary={() => openLibraryAt('bank')}
                   onOpenTeacher={() => navigateTo('teacher')}
                   onOpenOrbitalLab={() => {
                     setOrbitalInit({ tab: 'cloud', hybridId: 'sp3' });
@@ -1739,10 +1943,13 @@ export default function App() {
       {/* 全局唯一符号点选详情浮层宿主（点击任意页面符号原地弹出，首屏零重包） */}
       <SymbolPopoverHost
         favorites={toolsState.favoriteSymbols || []}
+        queuedSymbolIds={queuedSymbolIds}
         onToggleFavorite={handleToggleFavoriteSymbol}
+        onToggleMemorySymbol={handleToggleMemorySymbol}
+        onOpenCalculator={(cmd) => setCalcCommand(cmd)}
         onOpenInTool={(symId) => {
           setFocusSymbolId(symId);
-          navigateTo('symbols');
+          openLibraryAt('symbols');
         }}
         onNotify={pushToast}
       />

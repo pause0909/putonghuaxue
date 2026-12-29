@@ -1,32 +1,65 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, Check, Copy, RotateCcw, Search, Sparkles, Star, X } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowRight,
+  BookOpen,
+  Brain,
+  Calculator,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Compass,
+  Copy,
+  FileText,
+  Layers,
+  Lightbulb,
+  RotateCcw,
+  Ruler,
+  Search,
+  Sparkles,
+  Star,
+  X,
+} from 'lucide-react';
 import {
   SYMBOL_CATEGORIES,
   SYMBOL_CHAPTERS,
   SYMBOLS_DATA,
+  getSymbolById,
 } from '../../data/symbolsData';
+import { SYMBOL_ARCHIVES } from '../../data/symbolArchives';
 import { chemHtml, useKatexReady } from '../../utils/katex';
 import './symbols.css';
 
 const CATEGORY_LABEL_MAP = Object.fromEntries(SYMBOL_CATEGORIES.map((c) => [c.id, c.label]));
+const CHAPTER_SHORT_MAP = {
+  ch1: '第1章 热化学',
+  ch2: '第2章 动力学与平衡',
+  ch3: '第3章 溶液与酸碱',
+  ch4: '第4章 电化学',
+  ch5: '第5章 物质结构',
+};
 
-// 预构建搜索索引（模块加载时一次性生成，输入防抖不重建索引）
+// 预构建搜索索引（模块加载时一次性生成，输入防抖 200ms 不重建索引）
 const SEARCH_INDEX = SYMBOLS_DATA.map((item) => {
+  const arch = SYMBOL_ARCHIVES[item.id] || {};
   const hay = [
     item.symbol,
     item.name,
+    arch.englishName,
     item.reading,
     item.pinyin,
     item.latex,
     item.unit,
     item.meaning,
+    arch.mnemonic,
     ...(item.aliases || []),
   ]
     .filter(Boolean)
     .join(' ')
     .toLowerCase();
   const compact = hay.replace(/\s+/g, '');
-  return { id: item.id, hay, compact, item };
+  const chapters = arch.chapters?.length ? arch.chapters : [item.firstChapter];
+  return { id: item.id, hay, compact, chapters, item };
 });
 
 async function copyToClipboard(text) {
@@ -54,16 +87,21 @@ async function copyToClipboard(text) {
 }
 
 /**
- * 「符号名称」速查工具页（按需懒加载）：
- * - 与全站点选详情共用唯一数据源 SYMBOLS_DATA；
- * - 支持中文名 / 拼音 / 英文读法 / 符号本身毫秒检索（200ms 防抖）；
- * - 支持按分类 / 按首次出现章节双维度筛选；
- * - 点符号一键复制；常用收藏自动置顶并写入 localStorage；
- * - 支持从任意页面详情卡点「在符号工具中查看」直达并高亮定位条目。
+ * 「符号大全」完整档案页（按需懒加载，既可独立访问也可嵌入「无机化学资料库」第 5 块）：
+ * - 全部 122 个五章+站内符号，14 项完整档案（KaTeX大字/中英文/读法/定义/可代入公式/单位换算/
+ *   典型数值/易混辨析/正负号约定/站内真题例句/出现章节+概念卡与题目链接/口诀/收藏+加入记忆）；
+ * - 列表分页渐进渲染保证 122 张卡在手机上滚动如丝般顺滑；
+ * - 点开「完整档案」即刻展开全量 14 项，支持一键代入悬浮计算器、易混符号互跳、直达概念卡与习题。
  */
 export default function SymbolGuideView({
+  embedded = false,
   favorites = [],
+  queuedSymbolIds = [],
   onToggleFavorite,
+  onToggleMemorySymbol,
+  onOpenCalculator,
+  onJumpConcept,
+  onJumpExercise,
   focusSymbolId = null,
   onClearFocusSymbol,
   onNotify,
@@ -75,52 +113,61 @@ export default function SymbolGuideView({
   const [category, setCategory] = useState('all');
   const [chapter, setChapter] = useState('all');
   const [highlightedId, setHighlightedId] = useState(null);
+  const [expandedId, setExpandedId] = useState(null);
   const [copiedId, setCopiedId] = useState(null);
+  const [visibleLimit, setVisibleLimit] = useState(24);
   const debounceRef = useRef(null);
 
-  // 输入防抖 160ms
+  // 输入防抖 200ms
   const handleQueryChange = useCallback((val) => {
     setRawQuery(val);
     if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => {
       setQuery(val.trim());
-    }, 160);
+      setVisibleLimit(24);
+    }, 200);
   }, []);
 
-  useEffect(() => () => {
-    if (debounceRef.current) clearTimeout(debounceRef.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+    },
+    []
+  );
 
-  // 从站内详情卡跳转定位过来时：清除会遮蔽目标的筛选，平滑滚动并高亮该卡片
-  useEffect(() => {
-    if (!focusSymbolId) return;
+  // 定位并自动展开某个符号的完整档案
+  const focusAndOpenSymbol = useCallback((targetId) => {
+    if (!targetId) return;
     setRawQuery('');
     setQuery('');
     setCategory('all');
     setChapter('all');
-    setHighlightedId(focusSymbolId);
+    setVisibleLimit(SYMBOLS_DATA.length);
+    setExpandedId(targetId);
+    setHighlightedId(targetId);
 
-    const scrollTimer = setTimeout(() => {
-      const el = document.getElementById(`sym-card-${focusSymbolId}`);
+    setTimeout(() => {
+      const el = document.getElementById(`sym-card-${targetId}`);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
-      onClearFocusSymbol?.();
     }, 90);
-
-    const clearHiTimer = setTimeout(() => {
-      setHighlightedId((prev) => (prev === focusSymbolId ? null : prev));
+    setTimeout(() => {
+      setHighlightedId((prev) => (prev === targetId ? null : prev));
     }, 3200);
+  }, []);
 
-    return () => {
-      clearTimeout(scrollTimer);
-      clearTimeout(clearHiTimer);
-    };
-  }, [focusSymbolId, onClearFocusSymbol]);
+  // 从站内详情卡点「看完整档案」跳来时：清除过滤、展开完整档案、平滑定位并高亮
+  useEffect(() => {
+    if (!focusSymbolId) return undefined;
+    focusAndOpenSymbol(focusSymbolId);
+    const t = setTimeout(() => onClearFocusSymbol?.(), 140);
+    return () => clearTimeout(t);
+  }, [focusSymbolId, focusAndOpenSymbol, onClearFocusSymbol]);
 
   const favSet = useMemo(() => new Set(favorites || []), [favorites]);
+  const memSet = useMemo(() => new Set(queuedSymbolIds || []), [queuedSymbolIds]);
 
-  // 各分类数量统计
   const categoryCounts = useMemo(() => {
     const counts = { all: SYMBOLS_DATA.length, fav: favSet.size };
     for (const item of SYMBOLS_DATA) {
@@ -129,7 +176,6 @@ export default function SymbolGuideView({
     return counts;
   }, [favSet]);
 
-  // 过滤 + 收藏置顶排序
   const filtered = useMemo(() => {
     const q = query.toLowerCase();
     const qCompact = q.replace(/\s+/g, '');
@@ -145,7 +191,7 @@ export default function SymbolGuideView({
         continue;
       }
 
-      if (chapter !== 'all' && item.firstChapter !== chapter) {
+      if (chapter !== 'all' && !entry.chapters.includes(chapter)) {
         continue;
       }
 
@@ -156,15 +202,17 @@ export default function SymbolGuideView({
       list.push(item);
     }
 
-    // 收藏置顶，其余保持原有学科逻辑顺序
     list.sort((a, b) => {
       const fa = favSet.has(a.id) ? 1 : 0;
       const fb = favSet.has(b.id) ? 1 : 0;
       if (fa !== fb) return fb - fa;
-      // 精确匹配符号名排前
       if (q) {
-        const aExact = a.symbol.toLowerCase() === q || (a.aliases || []).some((al) => al.toLowerCase() === q);
-        const bExact = b.symbol.toLowerCase() === q || (b.aliases || []).some((al) => al.toLowerCase() === q);
+        const aExact =
+          a.symbol.toLowerCase() === q ||
+          (a.aliases || []).some((al) => al.toLowerCase() === q);
+        const bExact =
+          b.symbol.toLowerCase() === q ||
+          (b.aliases || []).some((al) => al.toLowerCase() === q);
         if (aExact !== bExact) return bExact ? 1 : -1;
       }
       return 0;
@@ -172,6 +220,11 @@ export default function SymbolGuideView({
 
     return list;
   }, [query, category, chapter, favSet]);
+
+  const visibleItems = useMemo(
+    () => filtered.slice(0, visibleLimit),
+    [filtered, visibleLimit]
+  );
 
   const handleCopy = useCallback(
     async (item) => {
@@ -187,23 +240,45 @@ export default function SymbolGuideView({
     [onNotify]
   );
 
+  const handleCalcFormula = useCallback(
+    (formula) => {
+      if (!onOpenCalculator || !formula) return;
+      onOpenCalculator({
+        openMode: formula.calcTemplateId ? 'templates' : 'calc',
+        templateId: formula.calcTemplateId,
+        chapterId: formula.calcChapterId,
+        expr: formula.calcExpr,
+        label: formula.calcLabel || formula.label,
+      });
+    },
+    [onOpenCalculator]
+  );
+
   const resetFilters = () => {
     setRawQuery('');
     setQuery('');
     setCategory('all');
     setChapter('all');
+    setVisibleLimit(24);
   };
 
   return (
-    <div className="sym-tool-page rb-page-enter no-sym-pop" id="symbolGuidePage">
+    <div
+      className={`sym-tool-page ${embedded ? 'is-embedded' : ''} rb-page-enter no-sym-pop`}
+      id="symbolGuidePage"
+    >
       {/* 顶部标题、搜索与双维度筛选 */}
       <section className="u-card sym-tool-hero">
         <div className="sym-tool-hero-top">
           <div>
-            <span className="u-kicker">前五章全量收录 · 与全站点选详情实时同步</span>
-            <h1 className="t-h1">符号名称速查</h1>
+            <span className="u-kicker">前五章 + 全站无遗漏 · 14 项完整化学符号档案</span>
+            {embedded ? (
+              <h2 className="t-h2">符号大全与完整档案</h2>
+            ) : (
+              <h1 className="t-h1">符号大全与完整档案</h1>
+            )}
             <p className="t-sub">
-              支持搜中文名、拼音或符号本身，点击符号一键复制，星标收藏自动置顶
+              点开任意符号可查完整档案：中英文、读法、定义、可点击代入计算器的公式、单位换算、易混辨析、正负号约定、真题例句、概念卡/习题直达与加入记忆
             </p>
           </div>
           <div className="sym-tool-stats">
@@ -212,6 +287,9 @@ export default function SymbolGuideView({
             </span>
             <span className="u-pill-badge num-tab" id="symFavBadge">
               已收藏 {favSet.size} 个
+            </span>
+            <span className="u-pill-badge num-tab" id="symMemBadge">
+              已入记忆 {memSet.size} 个
             </span>
           </div>
         </div>
@@ -225,8 +303,8 @@ export default function SymbolGuideView({
             className="sym-search-input"
             value={rawQuery}
             onChange={(e) => handleQueryChange(e.target.value)}
-            placeholder="搜符号/中文/拼音：ΔH、Ksp、φ°"
-            aria-label="搜索化学符号、中文名或拼音"
+            placeholder="搜符号 / 中文名 / 英文名 / 拼音：ΔH、Ksp、φ°、Enthalpy、hanbian…"
+            aria-label="搜索化学符号、中文名、英文名或拼音"
           />
           {rawQuery && (
             <button
@@ -255,7 +333,10 @@ export default function SymbolGuideView({
                 role="tab"
                 aria-selected={category === cat.id}
                 className={`sym-chip ${category === cat.id ? 'is-active' : ''}`}
-                onClick={() => setCategory(cat.id)}
+                onClick={() => {
+                  setCategory(cat.id);
+                  setVisibleLimit(24);
+                }}
               >
                 {cat.id === 'fav' && <Star size={12} fill="currentColor" />}
                 <span>{cat.label}</span>
@@ -264,14 +345,17 @@ export default function SymbolGuideView({
             ))}
           </div>
 
-          <div className="sym-filter-row" role="group" aria-label="按首次出现章节筛选">
+          <div className="sym-filter-row" role="group" aria-label="按出现章节筛选">
             {SYMBOL_CHAPTERS.map((ch) => (
               <button
                 key={ch.id}
                 type="button"
                 id={`symCh-${ch.id}`}
                 className={`sym-chip ${chapter === ch.id ? 'is-active' : ''}`}
-                onClick={() => setChapter(ch.id)}
+                onClick={() => {
+                  setChapter(ch.id);
+                  setVisibleLimit(24);
+                }}
               >
                 <span>{ch.label}</span>
               </button>
@@ -283,7 +367,7 @@ export default function SymbolGuideView({
       {/* 结果计数栏 */}
       <div className="sym-result-bar">
         <span id="symResultCount">
-          当前显示 <strong className="num-tab">{filtered.length}</strong> / {SYMBOLS_DATA.length} 个符号
+          匹配 <strong className="num-tab">{filtered.length}</strong> / {SYMBOLS_DATA.length} 个符号
           {favSet.size > 0 && category !== 'fav' ? '（常用收藏已自动置顶）' : ''}
         </span>
         {(query || category !== 'all' || chapter !== 'all') && (
@@ -304,90 +388,327 @@ export default function SymbolGuideView({
           </button>
         </div>
       ) : (
-        <div className="sym-grid" id="symCardGrid">
-          {filtered.map((item) => {
-            const isFav = favSet.has(item.id);
-            const isCopied = copiedId === item.id;
-            const isHi = highlightedId === item.id;
+        <>
+          <div className="sym-grid" id="symCardGrid">
+            {visibleItems.map((item) => {
+              const arch = SYMBOL_ARCHIVES[item.id] || {};
+              const isFav = favSet.has(item.id);
+              const isInMem = memSet.has(item.id);
+              const isCopied = copiedId === item.id;
+              const isHi = highlightedId === item.id;
+              const isOpen = expandedId === item.id;
 
-            return (
-              <article
-                key={item.id}
-                id={`sym-card-${item.id}`}
-                data-symbol-card={item.id}
-                className={`u-card sym-card ${isHi ? 'is-highlighted' : ''}`}
-              >
-                <div className="sym-card-head">
-                  <button
-                    type="button"
-                    className="sym-card-copy-badge sym-tool-card-copy"
-                    title={`点击复制 ${item.symbol}`}
-                    aria-label={`复制符号 ${item.symbol}`}
-                    onClick={() => handleCopy(item)}
-                  >
-                    <span dangerouslySetInnerHTML={chemHtml(`$${item.latex}$`, { interactive: false })} />
-                    <span className="sym-card-copy-hint">
-                      {isCopied ? (
-                        <>
-                          <Check size={10} style={{ display: 'inline', verticalAlign: '-1px' }} /> 已复制
-                        </>
-                      ) : (
-                        <>
-                          <Copy size={10} style={{ display: 'inline', verticalAlign: '-1px' }} /> 复制
-                        </>
-                      )}
-                    </span>
-                  </button>
-
-                  <div className="sym-card-head-main">
-                    <div className="sym-card-name-row">
-                      <h2 className="sym-card-name">{item.name}</h2>
-                    </div>
-                    <p className="sym-card-reading">{item.reading}</p>
-                  </div>
-
-                  <div className="sym-card-actions">
+              return (
+                <article
+                  key={item.id}
+                  id={`sym-card-${item.id}`}
+                  data-symbol-card={item.id}
+                  className={`u-card sym-card ${isHi ? 'is-highlighted' : ''} ${isOpen ? 'is-expanded' : ''}`}
+                >
+                  <div className="sym-card-head">
                     <button
                       type="button"
-                      id={`symFavBtn-${item.id}`}
-                      className={`sym-icon-btn ${isFav ? 'is-fav' : ''}`}
-                      aria-label={isFav ? `取消收藏 ${item.name}` : `收藏 ${item.name}`}
-                      title={isFav ? '取消收藏' : '收藏并置顶'}
-                      onClick={() => onToggleFavorite?.(item.id)}
+                      className="sym-card-copy-badge sym-tool-card-copy"
+                      title={`点击复制 ${item.symbol}`}
+                      aria-label={`复制符号 ${item.symbol}`}
+                      onClick={() => handleCopy(item)}
                     >
-                      <Star size={15} fill={isFav ? 'currentColor' : 'none'} strokeWidth={2.1} />
+                      <span
+                        className="sym-card-katex-big"
+                        dangerouslySetInnerHTML={chemHtml(`$${item.latex}$`, { interactive: false })}
+                      />
+                      <span className="sym-card-copy-hint">
+                        {isCopied ? (
+                          <>
+                            <Check size={10} style={{ display: 'inline', verticalAlign: '-1px' }} /> 已复制
+                          </>
+                        ) : (
+                          <>
+                            <Copy size={10} style={{ display: 'inline', verticalAlign: '-1px' }} /> 复制
+                          </>
+                        )}
+                      </span>
+                    </button>
+
+                    <div className="sym-card-head-main">
+                      <div className="sym-card-name-row">
+                        <h3 className="sym-card-name">{item.name}</h3>
+                        {arch.englishName && (
+                          <span className="sym-card-en">{arch.englishName}</span>
+                        )}
+                      </div>
+                      <p className="sym-card-reading">读法：{item.reading}</p>
+                    </div>
+
+                    <div className="sym-card-actions">
+                      <button
+                        type="button"
+                        id={`symFavBtn-${item.id}`}
+                        className={`sym-icon-btn ${isFav ? 'is-fav' : ''}`}
+                        aria-label={isFav ? `取消收藏 ${item.name}` : `收藏 ${item.name}`}
+                        title={isFav ? '取消收藏' : '收藏并置顶'}
+                        onClick={() => onToggleFavorite?.(item.id)}
+                      >
+                        <Star size={15} fill={isFav ? 'currentColor' : 'none'} strokeWidth={2.1} />
+                      </button>
+                      {onToggleMemorySymbol && (
+                        <button
+                          type="button"
+                          id={`symMemBtn-${item.id}`}
+                          className={`sym-icon-btn ${isInMem ? 'is-mem' : ''}`}
+                          aria-label={isInMem ? `移出记忆 ${item.name}` : `加入记忆 ${item.name}`}
+                          title={isInMem ? '已在 FSRS 记忆复习队列（点击移出）' : '加入 FSRS 记忆复习'}
+                          onClick={() => onToggleMemorySymbol(item, arch)}
+                        >
+                          <Brain size={15} strokeWidth={2.1} />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="sym-pop-meta-row" style={{ marginBottom: 0 }}>
+                    <span className="sym-meta-pill is-cat">
+                      {CATEGORY_LABEL_MAP[item.category] || '化学符号'}
+                    </span>
+                    <span className="sym-meta-pill is-ch">{item.firstChapterLabel}</span>
+                    {item.unit && item.unit !== '—' && (
+                      <span className="sym-meta-pill is-unit">单位：{item.unit}</span>
+                    )}
+                  </div>
+
+                  <p
+                    className="sym-card-meaning"
+                    dangerouslySetInnerHTML={chemHtml(isOpen ? (arch.definition || item.meaning) : item.meaning, {
+                      interactive: false,
+                    })}
+                  />
+
+                  {/* 展开/收起 14 项完整档案切换条 */}
+                  <div className="sym-archive-toggle-row">
+                    <button
+                      type="button"
+                      id={`symToggleArchive-${item.id}`}
+                      className={`sym-archive-toggle-btn ${isOpen ? 'is-open' : ''}`}
+                      aria-expanded={isOpen}
+                      onClick={() => setExpandedId((prev) => (prev === item.id ? null : item.id))}
+                    >
+                      <span>{isOpen ? '收起完整档案' : '展开完整档案（公式·换算·辨析·口诀）'}</span>
+                      {isOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                     </button>
                   </div>
-                </div>
 
-                <div className="sym-pop-meta-row" style={{ marginBottom: 0 }}>
-                  <span className="sym-meta-pill is-cat">
-                    {CATEGORY_LABEL_MAP[item.category] || '化学符号'}
-                  </span>
-                  <span className="sym-meta-pill is-ch">{item.firstChapterLabel}</span>
-                  {item.unit && item.unit !== '—' && (
-                    <span className="sym-meta-pill is-unit">单位：{item.unit}</span>
+                  {/* 14 项完整档案详情面板 */}
+                  {isOpen && (
+                    <div className="sym-archive-panel" id={`symArchive-${item.id}`}>
+                      {/* 1. 出现的公式（可点一键代入悬浮计算器） */}
+                      {arch.formulas?.length > 0 && (
+                        <div className="sym-arch-block">
+                          <div className="sym-arch-label">
+                            <Calculator size={13} />
+                            <span>出现的公式（点击代入计算器）</span>
+                          </div>
+                          <div className="sym-arch-formulas">
+                            {arch.formulas.map((fm, fIdx) => (
+                              <button
+                                key={fIdx}
+                                type="button"
+                                className="sym-arch-formula-btn"
+                                onClick={() => handleCalcFormula(fm)}
+                              >
+                                <div className="sym-arch-formula-top">
+                                  <span className="sym-arch-formula-name">{fm.label}</span>
+                                  <span className="sym-arch-formula-cta">
+                                    代入计算 <ArrowRight size={11} />
+                                  </span>
+                                </div>
+                                <div
+                                  className="sym-arch-formula-math"
+                                  dangerouslySetInnerHTML={chemHtml(fm.latex, { interactive: false })}
+                                />
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* 2. 单位及换算 + 正负号与方向约定 */}
+                      <div className="sym-arch-two-col">
+                        {arch.unitConversion && (
+                          <div className="sym-arch-block">
+                            <div className="sym-arch-label">
+                              <Ruler size={13} />
+                              <span>单位及换算</span>
+                            </div>
+                            <p
+                              className="sym-arch-text"
+                              dangerouslySetInnerHTML={chemHtml(arch.unitConversion, { interactive: false })}
+                            />
+                          </div>
+                        )}
+
+                        {arch.signConvention && (
+                          <div className="sym-arch-block">
+                            <div className="sym-arch-label">
+                              <Compass size={13} />
+                              <span>正负号与方向约定</span>
+                            </div>
+                            <p
+                              className="sym-arch-text"
+                              dangerouslySetInnerHTML={chemHtml(arch.signConvention, { interactive: false })}
+                            />
+                          </div>
+                        )}
+                      </div>
+
+                      {/* 3. 典型数值 / 标准值 */}
+                      {arch.typicalValues?.length > 0 && (
+                        <div className="sym-arch-block">
+                          <div className="sym-arch-label">
+                            <Sparkles size={13} />
+                            <span>典型数值 / 标准值</span>
+                          </div>
+                          <ul className="sym-arch-list">
+                            {arch.typicalValues.map((tv, idx) => (
+                              <li
+                                key={idx}
+                                dangerouslySetInnerHTML={chemHtml(tv, { interactive: false })}
+                              />
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {/* 4. 易混辨析（支持互相点击跳转） */}
+                      {arch.confusable?.length > 0 && (
+                        <div className="sym-arch-block is-warn">
+                          <div className="sym-arch-label">
+                            <AlertTriangle size={13} />
+                            <span>易混符号辨析</span>
+                          </div>
+                          <div className="sym-arch-confusable-list">
+                            {arch.confusable.map((cf, idx) => {
+                              const vsItem = cf.vsId ? getSymbolById(cf.vsId) : null;
+                              return (
+                                <div key={idx} className="sym-arch-conf-row">
+                                  {vsItem ? (
+                                    <button
+                                      type="button"
+                                      className="sym-arch-vs-pill"
+                                      onClick={() => focusAndOpenSymbol(vsItem.id)}
+                                      title={`跳转到 ${vsItem.name} 完整档案`}
+                                    >
+                                      vs {cf.vsSymbol}
+                                    </button>
+                                  ) : (
+                                    <span className="sym-arch-vs-pill is-static">vs {cf.vsSymbol}</span>
+                                  )}
+                                  <span
+                                    className="sym-arch-conf-diff"
+                                    dangerouslySetInnerHTML={chemHtml(cf.diff, { interactive: false })}
+                                  />
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* 5. 站内真题 / 典型例句 */}
+                      {arch.examExamples?.length > 0 && (
+                        <div className="sym-arch-block">
+                          <div className="sym-arch-label">
+                            <BookOpen size={13} />
+                            <span>站内真题与课本例句</span>
+                          </div>
+                          <div className="sym-arch-examples">
+                            {arch.examExamples.map((ex, idx) => (
+                              <div key={idx} className="sym-card-example">
+                                <strong>{ex.source}</strong>
+                                <span dangerouslySetInnerHTML={chemHtml(ex.text, { interactive: false })} />
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* 6. 记忆口诀 */}
+                      {arch.mnemonic && (
+                        <div className="sym-arch-mnemonic">
+                          <Lightbulb size={15} strokeWidth={2.2} />
+                          <div>
+                            <span className="sym-arch-mnemonic-tag">速记口诀</span>
+                            <p
+                              className="sym-arch-mnemonic-text"
+                              dangerouslySetInnerHTML={chemHtml(arch.mnemonic, { interactive: false })}
+                            />
+                          </div>
+                        </div>
+                      )}
+
+                      {/* 7. 出现章节 + 站内概念卡与习题直达链接 */}
+                      <div className="sym-arch-links-block">
+                        <div className="sym-arch-label">
+                          <Layers size={13} />
+                          <span>出现章节与站内直达</span>
+                        </div>
+                        <div className="sym-arch-link-chips">
+                          {(arch.chapters || [item.firstChapter]).map((cid) => (
+                            <span key={cid} className="sym-meta-pill is-ch">
+                              {CHAPTER_SHORT_MAP[cid] || cid}
+                            </span>
+                          ))}
+                          {(arch.conceptLinks || []).map((cl, idx) => (
+                            <button
+                              key={`c-${idx}`}
+                              type="button"
+                              className="sym-arch-jump-chip"
+                              onClick={() => onJumpConcept?.(cl.chapterId, cl.sectionId, cl.conceptId)}
+                            >
+                              <BookOpen size={11} />
+                              <span>概念：{cl.label}</span>
+                            </button>
+                          ))}
+                          {(arch.exerciseLinks || []).map((el, idx) => (
+                            <button
+                              key={`e-${idx}`}
+                              type="button"
+                              className="sym-arch-jump-chip is-ex"
+                              onClick={() => onJumpExercise?.(el.chapterId, el.sectionId, el.exerciseId)}
+                            >
+                              <FileText size={11} />
+                              <span>{el.label}</span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
                   )}
-                </div>
+                </article>
+              );
+            })}
+          </div>
 
-                <p
-                  className="sym-card-meaning"
-                  dangerouslySetInnerHTML={chemHtml(item.meaning, { interactive: false })}
-                />
-
-                {item.example && (
-                  <div className="sym-card-example">
-                    <strong>
-                      <BookOpen size={11} style={{ display: 'inline', verticalAlign: '-1px', marginRight: 3 }} />
-                      站内例句
-                    </strong>
-                    <span dangerouslySetInnerHTML={chemHtml(item.example, { interactive: false })} />
-                  </div>
-                )}
-              </article>
-            );
-          })}
-        </div>
+          {visibleLimit < filtered.length && (
+            <div className="sym-load-more-row">
+              <button
+                type="button"
+                id="btnLoadMoreSymbols"
+                className="sym-load-more-btn"
+                onClick={() => setVisibleLimit((n) => n + 36)}
+              >
+                <span>加载更多符号（已显示 {visibleItems.length} / {filtered.length}）</span>
+                <ChevronDown size={15} />
+              </button>
+              <button
+                type="button"
+                className="sym-chip"
+                onClick={() => setVisibleLimit(filtered.length)}
+              >
+                全部展开
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );

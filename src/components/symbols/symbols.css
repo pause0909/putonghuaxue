@@ -575,6 +575,521 @@
   gap: 10px;
 }
 
+/* ======================== 14 项完整档案与浮层增强样式 ======================== */
+.sym-popover.is-desktop {
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
+}
+
+.sym-icon-btn.is-mem {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(16, 185, 129, 0.16);
+}
+
+.sym-pop-formula-box {
+  margin: 10px 0 8px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(129, 140, 248, 0.28);
+}
+
+.sym-pop-formula-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #c7d2fe;
+  margin-bottom: 5px;
+}
+
+.sym-mini-calc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.48);
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sym-pop-formula-math {
+  font-size: 0.92rem;
+  color: #f8fafc;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.sym-pop-cue {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0 0 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.26);
+  color: #fde68a;
+  font-size: 0.79rem;
+  line-height: 1.5;
+}
+
+.sym-pop-cue svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.sym-card.is-expanded {
+  grid-column: 1 / -1;
+  border-color: rgba(129, 140, 248, 0.48);
+}
+
+.sym-card-katex-big {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.sym-card-en {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.14);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.sym-archive-toggle-row {
+  display: flex;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.sym-archive-toggle-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(30, 41, 59, 0.56);
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.sym-archive-toggle-btn:hover,
+.sym-archive-toggle-btn.is-open {
+  border-color: rgba(129, 140, 248, 0.52);
+  background: rgba(99, 102, 241, 0.16);
+  color: #f8fafc;
+}
+
+.sym-archive-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.26);
+}
+
+.sym-arch-block {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.48);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.sym-arch-block.is-warn {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(251, 191, 36, 0.24);
+}
+
+.sym-arch-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .sym-arch-two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sym-arch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #93c5fd;
+  letter-spacing: 0.01em;
+}
+
+.sym-arch-block.is-warn .sym-arch-label {
+  color: #fbbf24;
+}
+
+.sym-arch-text {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+  word-break: break-word;
+}
+
+.sym-arch-formulas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px;
+}
+
+.sym-arch-formula-btn {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(129, 140, 248, 0.3);
+  background: rgba(99, 102, 241, 0.12);
+  color: #f8fafc;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.sym-arch-formula-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(165, 180, 252, 0.72);
+  background: rgba(99, 102, 241, 0.22);
+}
+
+.sym-arch-formula-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
+}
+
+.sym-arch-formula-name {
+  font-weight: 700;
+  color: #c7d2fe;
+}
+
+.sym-arch-formula-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #6ee7b7;
+  flex-shrink: 0;
+}
+
+.sym-arch-formula-math {
+  font-size: 0.94rem;
+  color: #f8fafc;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.sym-arch-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+}
+
+.sym-arch-confusable-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sym-arch-conf-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.83rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+}
+
+.sym-arch-vs-pill {
+  flex-shrink: 0;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  background: rgba(245, 158, 11, 0.16);
+  color: #fde68a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sym-arch-vs-pill.is-static {
+  cursor: default;
+}
+
+.sym-arch-conf-diff {
+  min-width: 0;
+  flex: 1;
+}
+
+.sym-arch-examples {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sym-arch-mnemonic {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(217, 119, 87, 0.12));
+  border: 1px solid rgba(251, 191, 36, 0.34);
+  color: #fef3c7;
+}
+
+.sym-arch-mnemonic svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #fbbf24;
+}
+
+.sym-arch-mnemonic-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fcd34d;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.sym-arch-mnemonic-text {
+  margin: 0;
+  font-size: 0.87rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #fef3c7;
+}
+
+.sym-arch-links-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sym-arch-link-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+
+.sym-arch-jump-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(129, 140, 248, 0.36);
+  background: rgba(99, 102, 241, 0.16);
+  color: #e0e7ff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 100%;
+  text-align: left;
+}
+
+.sym-arch-jump-chip.is-ex {
+  border-color: rgba(52, 211, 153, 0.38);
+  background: rgba(16, 185, 129, 0.16);
+  color: #a7f3d0;
+}
+
+.sym-load-more-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 0 4px;
+}
+
+.sym-load-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  background: rgba(99, 102, 241, 0.18);
+  color: #e0e7ff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 浅色暖纸风适配 14 项完整档案（高对比度，每字清晰） */
+html[data-theme='light'] .sym-popover.is-desktop {
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
+}
+
+.sym-icon-btn.is-mem {
+  color: #047857;
+  border-color: rgba(5, 150, 105, 0.36);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+html[data-theme='light'] .sym-pop-formula-box {
+  background: #f5efe7;
+  border-color: #dfd3c5;
+}
+
+html[data-theme='light'] .sym-pop-formula-head {
+  color: #7c3f26;
+}
+
+html[data-theme='light'] .sym-pop-formula-math,
+html[data-theme='light'] .sym-arch-formula-math,
+html[data-theme='light'] .sym-arch-text,
+html[data-theme='light'] .sym-arch-list,
+html[data-theme='light'] .sym-arch-conf-row {
+  color: #1f1e1d;
+}
+
+html[data-theme='light'] .sym-mini-calc-btn {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(5, 150, 105, 0.35);
+}
+
+html[data-theme='light'] .sym-pop-cue {
+  background: #fdf4e7;
+  border-color: #e8cfa6;
+  color: #7c4a12;
+}
+
+html[data-theme='light'] .sym-card-en {
+  color: #9a4526;
+  background: rgba(217, 119, 87, 0.14);
+}
+
+html[data-theme='light'] .sym-archive-toggle-btn {
+  background: #f5efe7;
+  border-color: #ded4c6;
+  color: #2b2926;
+}
+
+html[data-theme='light'] .sym-archive-toggle-btn:hover,
+html[data-theme='light'] .sym-archive-toggle-btn.is-open {
+  background: rgba(217, 119, 87, 0.14);
+  border-color: #c15f3c;
+  color: #9a4526;
+}
+
+html[data-theme='light'] .sym-arch-block {
+  background: #faf6f0;
+  border-color: #e5dccf;
+}
+
+html[data-theme='light'] .sym-arch-block.is-warn {
+  background: #fdf6ea;
+  border-color: #ebd2a9;
+}
+
+html[data-theme='light'] .sym-arch-label {
+  color: #a64b2a;
+}
+
+html[data-theme='light'] .sym-arch-block.is-warn .sym-arch-label {
+  color: #92400e;
+}
+
+html[data-theme='light'] .sym-arch-formula-btn {
+  background: #ffffff;
+  border-color: #dfd4c5;
+  color: #1f1e1d;
+}
+
+html[data-theme='light'] .sym-arch-formula-btn:hover {
+  border-color: #c15f3c;
+  background: #fff9f5;
+}
+
+html[data-theme='light'] .sym-arch-formula-name {
+  color: #9a4526;
+}
+
+html[data-theme='light'] .sym-arch-formula-cta {
+  color: #047857;
+}
+
+html[data-theme='light'] .sym-arch-vs-pill {
+  background: #fef3c7;
+  border-color: #d97706;
+  color: #92400e;
+}
+
+html[data-theme='light'] .sym-arch-mnemonic {
+  background: #fdf3e7;
+  border-color: #e5c399;
+  color: #5c3317;
+}
+
+html[data-theme='light'] .sym-arch-mnemonic svg,
+html[data-theme='light'] .sym-arch-mnemonic-tag {
+  color: #b45309;
+}
+
+html[data-theme='light'] .sym-arch-mnemonic-text {
+  color: #3d2210;
+}
+
+html[data-theme='light'] .sym-arch-jump-chip {
+  background: #f5efe7;
+  border-color: #d8cbba;
+  color: #7c3f26;
+}
+
+html[data-theme='light'] .sym-arch-jump-chip.is-ex {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+
+html[data-theme='light'] .sym-load-more-btn {
+  background: #f5efe7;
+  border-color: #c15f3c;
+  color: #9a4526;
+}
+
 /* =====================================================================
  * 浅色 Claude 暖纸风主题全量适配（确保每字清晰高对比）
  * ===================================================================== */

@@ -372,6 +372,13 @@ export default function FloatingCalculator({
         ];
       }
     }
+    if (externalCommand.templateId) {
+      patch.calcTab = 'templates';
+      if (externalCommand.chapterId) {
+        setTplChapterId(externalCommand.chapterId);
+      }
+      setTplId(externalCommand.templateId);
+    }
     if (externalCommand.templateHint) {
       const hint = externalCommand.templateHint;
       patch.calcTab = 'templates';

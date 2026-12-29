@@ -6,6 +6,7 @@ import {
   BookOpen,
   Calculator,
   Compass,
+  Library,
   Moon,
   Palette,
   RotateCcw,
@@ -25,6 +26,7 @@ export default function ToolsHubView({
   teacherMasteredCount = 0,
   theme = 'dark',
   onChangeTheme,
+  onOpenLibrary,
   onOpenTeacher,
   onOpenOrbitalLab,
   onOpenHybridPredictor,
@@ -84,6 +86,24 @@ export default function ToolsHubView({
         </div>
 
         <div className="tools-hub-grid">
+          <button
+            type="button"
+            id="toolsHubLibrary"
+            className="u-card u-card-interactive tool-hub-card"
+            onClick={onOpenLibrary}
+          >
+            <div className="tool-hub-top">
+              <span className="tool-icon-badge is-terracotta">
+                <Library size={19} strokeWidth={2.1} />
+              </span>
+              <span className="u-pill-badge">五块合一</span>
+            </div>
+            <h2 className="t-h3">无机化学资料库</h2>
+            <p className="t-body-sm">
+              前五章题库、知识点卡、名词解释、老师重点与 122 符号完整档案，分章懒加载。
+            </p>
+          </button>
+
           <button
             type="button"
             id="toolsHubTeacher"
@@ -148,11 +168,11 @@ export default function ToolsHubView({
               <span className="tool-icon-badge is-terracotta">
                 <Sigma size={19} strokeWidth={2.1} />
               </span>
-              <span className="u-pill-badge num-tab">104 符号</span>
+              <span className="u-pill-badge num-tab">122 符号</span>
             </div>
-            <h2 className="t-h3">符号名称速查</h2>
+            <h2 className="t-h3">符号大全与完整档案</h2>
             <p className="t-body-sm">
-              前五章与全站符号全收录，支持中文/拼音/符号检索、一键复制、常用收藏置顶。
+              前五章与全站 122 符号全收录，14 项完整档案、公式一键代入计算、收藏与加入记忆。
             </p>
           </button>
 
