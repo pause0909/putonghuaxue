@@ -190,6 +190,15 @@
       } catch (e) {}
       html.dataset.theme = savedTheme;
       html.style.colorScheme = savedTheme;
+
+      var scaleMap = { sm: 0.92, md: 1, lg: 1.12, xl: 1.24 };
+      var savedScale = 'md';
+      try {
+        var rawScale = localStorage.getItem('pt_font_scale_v1');
+        if (rawScale && scaleMap[rawScale]) savedScale = rawScale;
+      } catch (e) {}
+      html.dataset.fontScale = savedScale;
+      html.style.setProperty('--font-scale', String(scaleMap[savedScale]));
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', savedTheme === 'light' ? '#FAF8F3' : '#050816');
 

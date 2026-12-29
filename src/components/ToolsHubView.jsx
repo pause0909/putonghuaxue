@@ -6,7 +6,9 @@ import {
   BookOpen,
   Calculator,
   Compass,
+  GraduationCap,
   Library,
+  ListChecks,
   Moon,
   Palette,
   RotateCcw,
@@ -14,6 +16,7 @@ import {
   Sparkles,
   Sun,
   Target,
+  Trophy,
 } from 'lucide-react';
 
 /**
@@ -24,8 +27,14 @@ import {
 export default function ToolsHubView({
   wrongBookCount = 0,
   teacherMasteredCount = 0,
+  mustDoPercent = 0,
+  unlockedAchievementsCount = 0,
+  totalAchievementsCount = 26,
   theme = 'dark',
   onChangeTheme,
+  onOpenExamGuide,
+  onOpenMockExam,
+  onOpenAchievements,
   onOpenLibrary,
   onOpenTeacher,
   onOpenOrbitalLab,
@@ -86,6 +95,62 @@ export default function ToolsHubView({
         </div>
 
         <div className="tools-hub-grid">
+          <button
+            type="button"
+            id="toolsHubExamGuide"
+            className="u-card u-card-interactive tool-hub-card"
+            onClick={onOpenExamGuide}
+          >
+            <div className="tool-hub-top">
+              <span className="tool-icon-badge is-rose">
+                <ListChecks size={19} strokeWidth={2.1} />
+              </span>
+              <span className="u-pill-badge is-accent num-tab">必做 {mustDoPercent}%</span>
+            </div>
+            <h2 className="t-h3">考试导航与必做清单</h2>
+            <p className="t-body-sm">
+              考纲分值、必背常数 R/F、三道计算方向、27 项可勾选必做清单与核心示范。
+            </p>
+          </button>
+
+          <button
+            type="button"
+            id="toolsHubMockExam"
+            className="u-card u-card-interactive tool-hub-card"
+            onClick={onOpenMockExam}
+          >
+            <div className="tool-hub-top">
+              <span className="tool-icon-badge is-indigo">
+                <GraduationCap size={19} strokeWidth={2.1} />
+              </span>
+              <span className="u-pill-badge is-accent">5 套 100 分</span>
+            </div>
+            <h2 className="t-h3">全真模拟考试专区</h2>
+            <p className="t-body-sm">
+              120 分钟限时、90 分钟交卷规则、主观题采分点自评与五章能力雷达图成绩单。
+            </p>
+          </button>
+
+          <button
+            type="button"
+            id="toolsHubAchievements"
+            className="u-card u-card-interactive tool-hub-card"
+            onClick={onOpenAchievements}
+          >
+            <div className="tool-hub-top">
+              <span className="tool-icon-badge is-emerald">
+                <Trophy size={19} strokeWidth={2.1} />
+              </span>
+              <span className="u-pill-badge num-tab">
+                {unlockedAchievementsCount}/{totalAchievementsCount}
+              </span>
+            </div>
+            <h2 className="t-h3">化学等级与成就徽章墙</h2>
+            <p className="t-body-sm">
+              查看当前化学段位、每日 XP 目标、连击纪录、复仇成功与 26 枚成就徽章。
+            </p>
+          </button>
+
           <button
             type="button"
             id="toolsHubLibrary"

@@ -1,0 +1,691 @@
+{
+  "id": "paper1",
+  "num": 1,
+  "title": "模拟试卷一 · 考纲基准全真卷",
+  "subtitle": "精准对标老师重整版重点：CaCO₃ 分解、例题 3.3 缓冲、Zn/Cu 能斯特与 BBr₃/NCl₃",
+  "difficulty": "标准考纲",
+  "focus": "必做母题与核心模型全覆盖",
+  "durationMin": 120,
+  "minSubmitMin": 90,
+  "totalScore": 100,
+  "chapterWeights": {
+    "ch1": 10,
+    "ch2": 25,
+    "ch3": 25,
+    "ch4": 25,
+    "ch5": 15
+  },
+  "sections": [
+    {
+      "id": "choice",
+      "title": "一、选择题",
+      "desc": "共 15 小题，每题 2 分，共 30 分（自动判分）",
+      "items": [
+        {
+          "id": "paper1_c_1",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch1",
+          "stem": "$\\ce{Na}$ 的摩尔质量是（  ）",
+          "options": [
+            "A. $23$",
+            "B. $23\\ \\mathrm{g}$",
+            "C. $23\\ \\mathrm{mol}$",
+            "D. $23\\ \\mathrm{g\\cdot mol^{-1}}$"
+          ],
+          "answer": "D",
+          "explain": "摩尔质量数值上等于相对原子质量，标准常用单位为 $\\mathrm{g\\cdot mol^{-1}}$。",
+          "source": "期末试题题库(130道) P18"
+        },
+        {
+          "id": "paper1_c_2",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch1",
+          "stem": "一定温度下，某容器中含有相同质量的 $\\ce{H2}$、$\\ce{O2}$、$\\ce{N2}$ 与 $\\ce{He}$ 的混合气体，其中分压最小的组分是（  ）",
+          "options": [
+            "A. $\\ce{N2}$",
+            "B. $\\ce{O2}$",
+            "C. $\\ce{H2}$",
+            "D. $\\ce{He}$"
+          ],
+          "answer": "B",
+          "explain": "同温同容下分压正比于物质的量 $n = m/M$；质量相同时，摩尔质量最大的 $\\ce{O2}$（$32\\ \\mathrm{g\\cdot mol^{-1}}$）物质的量最小，分压最小。",
+          "source": "无机化学试题库(24页) P1"
+        },
+        {
+          "id": "paper1_c_3",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch1",
+          "stem": "某温度下，一容器中含有 $2.0\\ \\mathrm{mol}\\ \\ce{O2}$、$3.0\\ \\mathrm{mol}\\ \\ce{N2}$ 及 $1.0\\ \\mathrm{mol}\\ \\ce{Ar}$。如果混合气体的总压为 $a\\ \\mathrm{kPa}$，则 $p(\\ce{O2}) =$（  ）",
+          "options": [
+            "A. $\\frac{a}{3}\\ \\mathrm{kPa}$",
+            "B. $\\frac{a}{6}\\ \\mathrm{kPa}$",
+            "C. $\\frac{a}{4}\\ \\mathrm{kPa}$",
+            "D. $\\frac{a}{2}\\ \\mathrm{kPa}$"
+          ],
+          "answer": "A",
+          "explain": "总物质的量为 $2.0 + 3.0 + 1.0 = 6.0\\ \\mathrm{mol}$，$x(\\ce{O2}) = 2.0/6.0 = 1/3$，故 $p(\\ce{O2}) = a/3\\ \\mathrm{kPa}$。",
+          "source": "无机化学试题库(24页) P1"
+        },
+        {
+          "id": "paper1_c_4",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch2",
+          "stem": "人们十分重视高层大气中的臭氧，这是由于它具有（  ）",
+          "options": [
+            "A. 漂白作用",
+            "B. 毒性",
+            "C. 消毒作用",
+            "D. 吸收紫外线"
+          ],
+          "answer": "D",
+          "explain": "平流层臭氧层能够强烈吸收太阳短波紫外线，保护地球生物免受紫外辐射伤害。",
+          "source": "期末试题题库(130道) P4"
+        },
+        {
+          "id": "paper1_c_5",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch2",
+          "stem": "在一个密闭容器中，反应 $a\\ce{A(g)} + b\\ce{B(g)} \\rightleftharpoons c\\ce{C(g)} + d\\ce{D(g)} + Q$ 已达到平衡，如果升高温度或降低压强，$\\ce{C(g)}$ 的物质的量都增大，试判断下列各组结论正确的是（  ）",
+          "options": [
+            "A. $a + b < c + d$，$Q < 0$",
+            "B. $a + b > c + d$，$Q < 0$",
+            "C. $a + b < c + d$，$Q > 0$",
+            "D. $a + b = c + d$，$Q > 0$"
+          ],
+          "answer": "A",
+          "explain": "升温平衡向吸热方向（正向）移动，说明正反应吸热即 $Q < 0$；降压平衡向气体分子数增多方向（正向）移动，说明 $a + b < c + d$。",
+          "source": "期末试题题库(130道) P11"
+        },
+        {
+          "id": "paper1_c_6",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch2",
+          "stem": "催化剂通过改变反应历程来加速反应速率，这是由于（  ）",
+          "options": [
+            "A. 增大碰撞频率",
+            "B. 增大平衡常数值",
+            "C. 减小速率常数值",
+            "D. 降低反应活化能"
+          ],
+          "answer": "D",
+          "explain": "催化剂提供新的低活化能反应途径，增大活化分子百分数，从而显著提高反应速率。",
+          "source": "期末试题题库(130道) P12"
+        },
+        {
+          "id": "paper1_c_7",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch3",
+          "stem": "不是共轭酸碱对的一组物质是（  ）",
+          "options": [
+            "A. $\\ce{NH3}$，$\\ce{NH4+}$",
+            "B. $\\ce{NaOH}$，$\\ce{Na+}$",
+            "C. $\\ce{HS-}$，$\\ce{S^{2-}}$",
+            "D. $\\ce{H2O}$，$\\ce{OH-}$"
+          ],
+          "answer": "B",
+          "explain": "共轭酸碱对之间仅相差一个质子（$\\ce{H+}$），$\\ce{NaOH}$ 与 $\\ce{Na+}$ 相差一个 $\\ce{OH-}$，不是共轭酸碱对。",
+          "source": "期末试题题库(130道) P1"
+        },
+        {
+          "id": "paper1_c_8",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch3",
+          "stem": "$2\\ \\mathrm{mol}\\ \\ce{MgCl2}$ 和 $1\\ \\mathrm{mol}\\ \\ce{AlCl3}$ 中，$\\ce{Cl-}$ 的物质的量之比为（  ）",
+          "options": [
+            "A. $3:2$",
+            "B. $2:3$",
+            "C. $4:3$",
+            "D. $3:4$"
+          ],
+          "answer": "C",
+          "explain": "$2\\ \\mathrm{mol}\\ \\ce{MgCl2}$ 含 $4\\ \\mathrm{mol}\\ \\ce{Cl-}$，$1\\ \\mathrm{mol}\\ \\ce{AlCl3}$ 含 $3\\ \\mathrm{mol}\\ \\ce{Cl-}$，物质的量之比为 $4:3$。",
+          "source": "期末试题题库(130道) P2"
+        },
+        {
+          "id": "paper1_c_9",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch3",
+          "stem": "物质的量浓度的单位是（  ）",
+          "options": [
+            "A. $\\mathrm{mol\\cdot L^{-1}}$",
+            "B. $\\mathrm{g\\cdot L^{-1}}$",
+            "C. $1$",
+            "D. $\\mathrm{g\\cdot mol^{-1}}$"
+          ],
+          "answer": "A",
+          "explain": "物质的量浓度定义为溶质的物质的量除以溶液体积，常用单位为 $\\mathrm{mol\\cdot L^{-1}}$。",
+          "source": "期末试题题库(130道) P2"
+        },
+        {
+          "id": "paper1_c_10",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch4",
+          "stem": "一个电对中，氧化态的氧化能力越强，则其共轭还原态的还原能力（  ）",
+          "options": [
+            "A. 无法确定",
+            "B. 越强",
+            "C. 越弱",
+            "D. 影响不大"
+          ],
+          "answer": "C",
+          "explain": "电对的标准电极电势越高，氧化型越易得电子（氧化性越强），其共轭还原型越难失电子（还原性越弱）。",
+          "source": "期末试题题库(130道) P2"
+        },
+        {
+          "id": "paper1_c_11",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch4",
+          "stem": "在氧化还原反应中失去电子的物质是（  ）",
+          "options": [
+            "A. 氧化剂",
+            "B. 还原剂",
+            "C. 氧化产物",
+            "D. 还原产物"
+          ],
+          "answer": "B",
+          "explain": "失去电子、氧化值升高的反应物称为还原剂。",
+          "source": "期末试题题库(130道) P4"
+        },
+        {
+          "id": "paper1_c_12",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch4",
+          "stem": "在酸性介质中氧化能力最强的是（  ）",
+          "options": [
+            "A. $\\ce{KMnO4}$",
+            "B. $\\ce{K2MnO4}$",
+            "C. $\\ce{K2CrO4}$",
+            "D. $\\ce{I2}$"
+          ],
+          "answer": "A",
+          "explain": "酸性条件下 $\\varphi^{\\ominus}(\\ce{MnO4-}/\\ce{Mn^{2+}}) = 1.51\\ \\mathrm{V}$，显著高于 $\\ce{Cr2O7^{2-}}/\\ce{Cr^{3+}}$（$1.36\\ \\mathrm{V}$）与 $\\ce{I2}/\\ce{I-}$（$0.54\\ \\mathrm{V}$），$\\ce{KMnO4}$ 氧化能力最强。",
+          "source": "期末试题题库(130道) P4"
+        },
+        {
+          "id": "paper1_c_13",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch5",
+          "stem": "某元素处在周期表中的第三周期，该元素原子的电子层数为（  ）",
+          "options": [
+            "A. $1$",
+            "B. $3$",
+            "C. $2$",
+            "D. $4$"
+          ],
+          "answer": "B",
+          "explain": "元素所在周期数等于其基态原子的核外电子层数，第三周期元素原子有 $3$ 个电子层。",
+          "source": "期末试题题库(130道) P1"
+        },
+        {
+          "id": "paper1_c_14",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch5",
+          "stem": "据报道，1995年我国科研人员在兰州首次合成了新核素镤-239，其原子核内有 $148$ 个中子，则该元素的原子序数为（  ）",
+          "options": [
+            "A. $148$",
+            "B. $239$",
+            "C. $91$",
+            "D. $108$"
+          ],
+          "answer": "C",
+          "explain": "原子序数 $=$ 质子数 $=$ 质量数 $-$ 中子数 $= 239 - 148 = 91$。",
+          "source": "期末试题题库(130道) P1"
+        },
+        {
+          "id": "paper1_c_15",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch5",
+          "stem": "决定多电子原子轨道能量的量子数是（  ）",
+          "options": [
+            "A. $n, l$",
+            "B. $n$",
+            "C. $l$",
+            "D. $n, l, m$"
+          ],
+          "answer": "A",
+          "explain": "多电子原子中由于存在屏蔽效应和钻穿效应，轨道能量同时取决于主量子数 $n$ 和角量子数 $l$。",
+          "source": "期末试题题库(130道) P3"
+        }
+      ]
+    },
+    {
+      "id": "tf",
+      "title": "二、判断题",
+      "desc": "共 10 小题，每题 1 分，共 10 分（自动判分）",
+      "items": [
+        {
+          "id": "doc_tf_1",
+          "type": "tf",
+          "score": 1,
+          "chapterId": "ch1",
+          "stem": "热 $Q$ 和功 $W$ 都是系统的状态函数。",
+          "answer": "错误",
+          "explain": "热 $Q$ 和功 $W$ 与具体过程途径有关，属于非状态函数（途径函数）。",
+          "source": "老师重整资料高频判断"
+        },
+        {
+          "id": "doc_tf_2",
+          "type": "tf",
+          "score": 1,
+          "chapterId": "ch1",
+          "stem": "凡是有气体参与的化学反应，等压反应热 $Q_p$ 必不等于等容反应热 $Q_V$。",
+          "answer": "错误",
+          "explain": "当气态物质化学计量数变化 $\\Delta\\nu_g = 0$ 时，$Q_p$ 与 $Q_V$ 近似相等。",
+          "source": "老师重整资料高频判断"
+        },
+        {
+          "id": "doc_tf_3",
+          "type": "tf",
+          "score": 1,
+          "chapterId": "ch2",
+          "stem": "任何温度下，稳定单质的标准摩尔熵 $S_m^\\circ$ 都等于 $0$。",
+          "answer": "错误",
+          "explain": "按热力学第三定律，纯物质完美晶体在绝对零度 $0\\ \\mathrm{K}$ 时熵才为 $0$。",
+          "source": "老师重整资料高频判断"
+        },
+        {
+          "id": "doc_tf_4",
+          "type": "tf",
+          "score": 1,
+          "chapterId": "ch2",
+          "stem": "$\\Delta_r G_m^\\circ > 0$ 意味着该反应在任何条件下都不能正向自发进行。",
+          "answer": "错误",
+          "explain": "非标准态须依据 $\\Delta_r G_m = \\Delta_r G_m^\\circ + RT\\ln Q$ 判断，若 $Q$ 足够小仍可自发。",
+          "source": "老师重整资料高频判断"
+        },
+        {
+          "id": "doc_tf_6",
+          "type": "tf",
+          "score": 1,
+          "chapterId": "ch3",
+          "stem": "在一元弱酸溶液中加入含有其共轭碱的强电解质，通常会降低弱酸的解离度。",
+          "answer": "正确",
+          "explain": "同离子效应促使弱酸解离平衡逆向移动，解离度显著降低。",
+          "source": "老师重整资料高频判断"
+        },
+        {
+          "id": "tb_3-1_0",
+          "type": "tf",
+          "score": 1,
+          "chapterId": "ch3",
+          "stem": "两种分子酸 HX 和 HY 的溶液有同样的 $\\mathrm{pH}$，则这两种酸的浓度（$\\mathrm{mol\\cdot dm^{-3}}$）相同。",
+          "answer": "错误",
+          "explain": "$\\mathrm{pH}$ 相同仅说明平衡时 c($\\ce{H^+}$) 相同。若 HX 与 HY 强弱不同（$K_{\\mathrm{a}}^{\\ominus}$ 不同），则所需初始浓度 c ≈ c$(\\ce{H^+})^{2} / K_{\\mathrm{a}}^{\\ominus}$ 必然不同；越弱的酸需要越高的浓度才能达到相同 $\\mathrm{pH}$。",
+          "source": "教材课后 第 1 题（是非题） (1)"
+        },
+        {
+          "id": "doc_tf_7",
+          "type": "tf",
+          "score": 1,
+          "chapterId": "ch4",
+          "stem": "原电池工作时，负极发生还原反应，正极发生氧化反应。",
+          "answer": "错误",
+          "explain": "原电池负极失电子发生氧化反应，正极得电子发生还原反应。",
+          "source": "老师重整资料高频判断"
+        },
+        {
+          "id": "doc_tf_8",
+          "type": "tf",
+          "score": 1,
+          "chapterId": "ch4",
+          "stem": "将电极半反应的化学计量系数全部翻倍，该电对的标准电极电势 $\\varphi^\\circ$ 也随之翻倍。",
+          "answer": "错误",
+          "explain": "电极电势是强度量而非广延量，不随半反应系数倍乘。",
+          "source": "老师重整资料高频判断"
+        },
+        {
+          "id": "doc_tf_9",
+          "type": "tf",
+          "score": 1,
+          "chapterId": "ch5",
+          "stem": "量子数组合 $n = 3, l = 3$ 是合理存在的原子轨道状态。",
+          "answer": "错误",
+          "explain": "角量子数满足 $0 \\le l \\le n - 1$，$n = 3$ 时 $l$ 最大只能取 $2$。",
+          "source": "老师重整资料高频判断"
+        },
+        {
+          "id": "doc_tf_10",
+          "type": "tf",
+          "score": 1,
+          "chapterId": "ch5",
+          "stem": "$3p$ 亚层最多可以容纳 $6$ 个电子。",
+          "answer": "正确",
+          "explain": "$p$ 亚层有 $2l+1 = 3$ 个轨道，每轨道最多容纳 $2$ 个自旋相反电子，共 $6$ 个。",
+          "source": "老师重整资料高频判断"
+        }
+      ]
+    },
+    {
+      "id": "fill",
+      "title": "三、填空题",
+      "desc": "共 10 小题，每题 1 分，共 10 分（自动判分）",
+      "items": [
+        {
+          "id": "paper1_f_1",
+          "type": "fill",
+          "score": 1,
+          "chapterId": "ch1",
+          "stem": "老师强调期末考试不提供的摩尔气体常数 $R =$ ____ $\\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$（保留三位小数）。",
+          "answer": "8.314",
+          "accept": [
+            "8.314",
+            "8.3145"
+          ],
+          "explain": "必背常数：$R = 8.314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$。"
+        },
+        {
+          "id": "paper1_f_2",
+          "type": "fill",
+          "score": 1,
+          "chapterId": "ch1",
+          "stem": "与环境既有能量交换、又无物质交换的系统称为 ____ 系统。",
+          "answer": "封闭",
+          "accept": [
+            "封闭",
+            "封闭系统"
+          ],
+          "explain": "敞开（物+能）、封闭（仅能）、孤立（无物无能）。"
+        },
+        {
+          "id": "paper1_f_3",
+          "type": "fill",
+          "score": 1,
+          "chapterId": "ch2",
+          "stem": "恒温恒压且无非体积功时，化学反应正向自发进行的吉布斯自由能判据是 $\\Delta_r G_m$ ____ $0$（填符号 $<$、$=$ 或 $>$）。",
+          "answer": "<",
+          "accept": [
+            "<",
+            "小于"
+          ],
+          "explain": "恒温恒压无非体积功时，$\\Delta G < 0$ 正向自发。"
+        },
+        {
+          "id": "paper1_f_4",
+          "type": "fill",
+          "score": 1,
+          "chapterId": "ch2",
+          "stem": "若某反应的 $\\Delta_r H_m^\\circ > 0$ 且 $\\Delta_r S_m^\\circ > 0$，则在标准状态下该反应属于 ____ 温自发反应（填“高”或“低”）。",
+          "answer": "高",
+          "accept": [
+            "高",
+            "高温"
+          ],
+          "explain": "$\\Delta G = \\Delta H - T\\Delta S$，当 $\\Delta H > 0, \\Delta S > 0$ 时，温度足够高使 $T\\Delta S > \\Delta H$ 才自发。"
+        },
+        {
+          "id": "paper1_f_5",
+          "type": "fill",
+          "score": 1,
+          "chapterId": "ch3",
+          "stem": "按酸碱质子理论，$\\ce{NH4+}$ 的共轭碱是 ____ （写化学式）。",
+          "answer": "NH3",
+          "accept": [
+            "NH3"
+          ],
+          "explain": "酸失去一个 $\\ce{H+}$ 得其共轭碱：$\\ce{NH4+ -> NH3 + H+}$。"
+        },
+        {
+          "id": "paper1_f_6",
+          "type": "fill",
+          "score": 1,
+          "chapterId": "ch3",
+          "stem": "在 $25\\ ^\\circ\\mathrm{C}$ 时，水溶液的 $\\mathrm{pH} + \\mathrm{pOH} =$ ____ 。",
+          "answer": "14",
+          "accept": [
+            "14",
+            "14.0",
+            "14.00"
+          ],
+          "explain": "$25\\ ^\\circ\\mathrm{C}$ 时 $K_w = 1.0\\times 10^{-14}$，故 $\\mathrm{pH} + \\mathrm{pOH} = 14$。"
+        },
+        {
+          "id": "paper1_f_7",
+          "type": "fill",
+          "score": 1,
+          "chapterId": "ch4",
+          "stem": "老师强调期末考试不提供的法拉第常数 $F =$ ____ $\\mathrm{C\\cdot mol^{-1}}$（取整数）。",
+          "answer": "96485",
+          "accept": [
+            "96485"
+          ],
+          "explain": "必背常数：$F = 96485\\ \\mathrm{C\\cdot mol^{-1}}$。"
+        },
+        {
+          "id": "paper1_f_8",
+          "type": "fill",
+          "score": 1,
+          "chapterId": "ch4",
+          "stem": "在原电池图式书写规则中，左侧始终写 ____ 极（填“正”或“负”）。",
+          "answer": "负",
+          "accept": [
+            "负",
+            "负极"
+          ],
+          "explain": "原电池图式口诀：负极在左、正极在右，离子在中间、电极在外侧。"
+        },
+        {
+          "id": "paper1_f_9",
+          "type": "fill",
+          "score": 1,
+          "chapterId": "ch5",
+          "stem": "主量子数 $n = 3$ 的电子层最多可容纳 ____ 个电子。",
+          "answer": "18",
+          "accept": [
+            "18"
+          ],
+          "explain": "电子层最多电子数为 $2n^2 = 2 \\times 3^2 = 18$。"
+        },
+        {
+          "id": "paper1_f_10",
+          "type": "fill",
+          "score": 1,
+          "chapterId": "ch5",
+          "stem": "角量子数 $l = 2$ 对应的原子轨道亚层符号为 ____ （填字母）。",
+          "answer": "d",
+          "accept": [
+            "d"
+          ],
+          "explain": "$l = 0, 1, 2, 3$ 依次对应 $s, p, d, f$ 亚层。"
+        }
+      ]
+    },
+    {
+      "id": "short",
+      "title": "四、简答题",
+      "desc": "共 4 小题，每题 5 分，共 20 分（交卷后逐项自评）",
+      "items": [
+        {
+          "id": "paper1_s_1",
+          "type": "short",
+          "score": 5,
+          "chapterId": "ch2",
+          "stem": "简述增大反应物浓度、升高温度和加入催化剂分别对化学反应速率、活化分子分数、速率常数 $k$ 与平衡常数 $K^\\circ$ 的影响。",
+          "answer": "增大浓度提高单位体积活化分子数，加快速率，但活化分子分数、$k$、$K^\\circ$ 不变；升温提高活化分子百分数，加快速率且 $k$ 增大，$K^\\circ$ 随温度改变（吸热方向有利）；催化剂降低活化能、同等加快正逆速率，改变 $k$ 但不改变 $K^\\circ$ 和平衡位置。",
+          "rubric": [
+            {
+              "label": "浓度：增大单位体积活化分子数，活化分子分数、$k$、$K^\\circ$ 均不变",
+              "score": 1.5
+            },
+            {
+              "label": "温度：提高活化分子分数，$k$ 增大，$K^\\circ$ 改变且吸热方向有利",
+              "score": 2
+            },
+            {
+              "label": "催化剂：降低活化能、同等加快正逆反应，改 $k$ 不改 $K^\\circ$ 与平衡位置",
+              "score": 1.5
+            }
+          ]
+        },
+        {
+          "id": "paper1_s_2",
+          "type": "short",
+          "score": 5,
+          "chapterId": "ch3",
+          "stem": "简述稀溶液依数性的四项变化规律，并解释为什么食盐和冰的混合物可作冷冻剂、汽车冷却液为什么要加入乙二醇？",
+          "answer": "加入非挥发性溶质后，稀溶液蒸气压降低、沸点升高、凝固点降低、同温下渗透压增大，且主要取决于有效溶质粒子数。食盐溶于冰表面水后使溶液凝固点降低，冰继续融化大量吸热使混合物降温；乙二醇溶于水既能降低凝固点防冻，又能升高沸点防止冷却液开锅。",
+          "rubric": [
+            {
+              "label": "完整列出四项依数性变化及取决于粒子数的本质",
+              "score": 2
+            },
+            {
+              "label": "食盐降凝固点 + 冰继续融化吸热降温",
+              "score": 1.5
+            },
+            {
+              "label": "乙二醇同时实现防冻（降凝固点）与防开锅（升沸点）",
+              "score": 1.5
+            }
+          ]
+        },
+        {
+          "id": "paper1_s_3",
+          "type": "short",
+          "score": 5,
+          "chapterId": "ch4",
+          "stem": "简述原电池正负极的判断依据与电极反应类型、外电路电子流向、盐桥的作用，以及如何利用电极电势判断氧化剂还原剂强弱与反应方向。",
+          "answer": "原电池中电极电势较低者为负极（失电子、氧化反应），较高者为正极（得电子、还原反应）；外电路电子由负极流向正极；盐桥传递离子沟通内电路并维持两半电池电中性。电势越高的电对，氧化态氧化性越强；电势越低，还原态还原性越强；实际条件下电动势 $E > 0$ 时所写反应正向自发。",
+          "rubric": [
+            {
+              "label": "负极电势低发生氧化、正极电势高发生还原；外电路电子由负向正",
+              "score": 2
+            },
+            {
+              "label": "盐桥作用：传递离子沟通回路并维持溶液电中性",
+              "score": 1.5
+            },
+            {
+              "label": "电势越高氧化态氧化性越强；实际 $E > 0$ 正向自发",
+              "score": 1.5
+            }
+          ]
+        },
+        {
+          "id": "paper1_s_4",
+          "type": "short",
+          "score": 5,
+          "chapterId": "ch5",
+          "stem": "试用杂化轨道理论解释为什么 $\\ce{BBr3}$ 呈平面三角形，而 $\\ce{NCl3}$ 呈三角锥形？（P210 第 12 题）",
+          "answer": "$\\ce{BBr3}$ 中心 $\\mathrm{B}$ 原子周围有 $3$ 个成键电子域、无孤电子对，采用 $sp^2$ 杂化形成 $3$ 个等价 $\\sigma$ 键，呈平面三角形（键角 $120^\\circ$）。$\\ce{NCl3}$ 中心 $\\mathrm{N}$ 原子周围有 $3$ 个成键电子域和 $1$ 对孤电子对，按课堂基础模型采用不等性 $sp^3$ 杂化；因孤电子对对成键电子对的排斥作用更强，分子呈三角锥形。",
+          "rubric": [
+            {
+              "label": "$\\ce{BBr3}$：中心 $\\mathrm{B}$ 为 $sp^2$ 杂化，3 个 $\\sigma$ 键、无孤电子对 → 平面三角形",
+              "score": 2
+            },
+            {
+              "label": "$\\ce{NCl3}$：中心 $\\mathrm{N}$ 为不等性 $sp^3$ 杂化，3 个 $\\sigma$ 键 + 1 对孤电子对 → 三角锥形",
+              "score": 2
+            },
+            {
+              "label": "点明孤电子对对成键电子对排斥力更强",
+              "score": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calc",
+      "title": "五、计算题",
+      "desc": "共 3 小题，每题 10 分，共 30 分（交卷后逐项自评）",
+      "items": [
+        {
+          "id": "paper1_k_1",
+          "type": "calc",
+          "score": 10,
+          "chapterId": "ch2",
+          "category": "一二章综合计算",
+          "stem": "已知高温分解反应 $\\ce{CaCO3(s) -> CaO(s) + CO2(g)}$ 在 $298.15\\ \\mathrm{K}$ 时的标准摩尔反应焓 $\\Delta_r H_m^\\circ = 178.32\\ \\mathrm{kJ\\cdot mol^{-1}}$，标准摩尔反应熵 $\\Delta_r S_m^\\circ = 160.59\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$（近似忽略焓变、熵变随温度的变化）。求：\n(1) $298.15\\ \\mathrm{K}$ 时的 $\\Delta_r G_m^\\circ$ 并判断标准态自发性；\n(2) $1273\\ \\mathrm{K}$ 时的 $\\Delta_r G_m^\\circ$ 并判断标准态自发性；\n(3) 反应的近似转变温度 $T$；\n(4) $1273\\ \\mathrm{K}$ 时该反应的标准平衡常数 $K^\\circ$。",
+          "answer": "解：(1) 先统一单位：$\\Delta_r S_m^\\circ = 0.16059\\ \\mathrm{kJ\\cdot mol^{-1}\\cdot K^{-1}}$。\n$$\\Delta_r G_m^\\circ(298.15\\ \\mathrm{K}) = 178.32 - 298.15 \\times 0.16059 = 130.44\\ \\mathrm{kJ\\cdot mol^{-1}} > 0$$\n标准态下正向不自发。\n(2) $1273\\ \\mathrm{K}$ 时：\n$$\\Delta_r G_m^\\circ(1273\\ \\mathrm{K}) = 178.32 - 1273 \\times 0.16059 = -26.11\\ \\mathrm{kJ\\cdot mol^{-1}} < 0$$\n标准态下正向自发。\n(3) 转变温度：\n$$T = \\frac{\\Delta_r H_m^\\circ}{\\Delta_r S_m^\\circ} = \\frac{178.32}{0.16059} \\approx 1110\\ \\mathrm{K}$$\n(4) $1273\\ \\mathrm{K}$ 时（$R = 8.314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$）：\n$$K^\\circ = \\exp\\left(-\\frac{\\Delta_r G_m^\\circ}{RT}\\right) = \\exp\\left(\\frac{26110}{8.314 \\times 1273}\\right) \\approx 11.8$$",
+          "rubric": [
+            {
+              "label": "统一 $\\mathrm{J}$ 与 $\\mathrm{kJ}$ 单位并正确算出 $298.15\\ \\mathrm{K}$ 时 $\\Delta_r G_m^\\circ = 130.44\\ \\mathrm{kJ\\cdot mol^{-1}}$（不自发）",
+              "score": 2.5
+            },
+            {
+              "label": "正确算出 $1273\\ \\mathrm{K}$ 时 $\\Delta_r G_m^\\circ = -26.11\\ \\mathrm{kJ\\cdot mol^{-1}}$（正向自发）",
+              "score": 2.5
+            },
+            {
+              "label": "正确算出转变温度 $T \\approx 1110\\ \\mathrm{K}$",
+              "score": 2.5
+            },
+            {
+              "label": "利用 $\\Delta_r G_m^\\circ = -RT\\ln K^\\circ$ 正确算出 $K^\\circ \\approx 11.8$",
+              "score": 2.5
+            }
+          ]
+        },
+        {
+          "id": "paper1_k_2",
+          "type": "calc",
+          "score": 10,
+          "chapterId": "ch3",
+          "category": "第三章酸碱平衡计算",
+          "stem": "（例题 3.3 经典对照）已知 $25\\ ^\\circ\\mathrm{C}$ 时醋酸 $K_a(\\ce{HAc}) = 1.76\\times 10^{-5}$。计算：\n(1) $0.100\\ \\mathrm{mol\\cdot L^{-1}}$ 纯 $\\ce{HAc}$ 溶液的 $c(\\ce{H+})$、$\\mathrm{pH}$ 与解离度 $\\alpha$；\n(2) 若在该溶液中加入固体 $\\ce{NaAc}$（忽略体积变化）使其浓度为 $0.100\\ \\mathrm{mol\\cdot L^{-1}}$，求混合后缓冲溶液的 $c(\\ce{H+})$、$\\mathrm{pH}$ 与醋酸的解离度 $\\alpha$，并简述结论。",
+          "answer": "解：(1) 纯 $\\ce{HAc}$ 溶液（$c/K_a > 500$）：\n$$c(\\ce{H+}) \\approx \\sqrt{K_a c} = \\sqrt{1.76\\times 10^{-5}\\times 0.100} = 1.33\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$$\n$$\\mathrm{pH} = -\\lg(1.33\\times 10^{-3}) \\approx 2.88,\\quad \\alpha = \\frac{1.33\\times 10^{-3}}{0.100} \\approx 1.33\\%$$\n(2) 加入 $0.100\\ \\mathrm{mol\\cdot L^{-1}}$ $\\ce{NaAc}$ 后构成缓冲溶液：\n$$c(\\ce{H+}) \\approx K_a\\cdot\\frac{c(\\ce{HAc})}{c(\\ce{Ac-})} = 1.76\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}},\\quad \\mathrm{pH} = 4.75$$\n$$\\alpha = \\frac{1.76\\times 10^{-5}}{0.100} = 1.76\\times 10^{-4} = 0.0176\\%$$\n结论：加入共轭碱 $\\ce{Ac-}$ 产生同离子效应，弱酸解离度从 $1.33\\%$ 剧降至 $0.0176\\%$，解离显著受抑制。",
+          "rubric": [
+            {
+              "label": "算出纯醋酸 $c(\\ce{H+}) = 1.33\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$ 与 $\\mathrm{pH} \\approx 2.88$",
+              "score": 3
+            },
+            {
+              "label": "算出纯醋酸解离度 $\\alpha \\approx 1.33\\%$",
+              "score": 2
+            },
+            {
+              "label": "算出缓冲液 $c(\\ce{H+}) = 1.76\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$ 与 $\\mathrm{pH} = 4.75$",
+              "score": 3
+            },
+            {
+              "label": "算出抑制后 $\\alpha = 0.0176\\%$ 并点明同离子效应抑制解离",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "id": "paper1_k_3",
+          "type": "calc",
+          "score": 10,
+          "chapterId": "ch4",
+          "category": "第四章电化学综合计算",
+          "stem": "（文档能斯特综合示范）$298.15\\ \\mathrm{K}$ 时，$\\varphi^\\circ(\\ce{Zn^{2+}/Zn}) = -0.763\\ \\mathrm{V}$，$\\varphi^\\circ(\\ce{Cu^{2+}/Cu}) = +0.340\\ \\mathrm{V}$。现组成原电池，设 $c(\\ce{Zn^{2+}}) = 0.10\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{Cu^{2+}}) = 0.010\\ \\mathrm{mol\\cdot L^{-1}}$。求：\n(1) 判断正负极，写出半反应与电池总反应；\n(2) 写出该原电池的电池图式；\n(3) 计算标准电动势 $E^\\circ$ 与实际电动势 $E$，判断反应方向；\n(4) 计算该电池反应的 $\\Delta_r G_m^\\circ$ 与标准平衡常数 $K^\\circ$。",
+          "answer": "解：(1) $\\ce{Zn}$ 为负极（氧化）：$\\ce{Zn -> Zn^{2+} + 2e-}$；$\\ce{Cu}$ 为正极（还原）：$\\ce{Cu^{2+} + 2e- -> Cu}$；总反应：$\\ce{Zn + Cu^{2+} -> Zn^{2+} + Cu}$（$n = 2$）。\n(2) 电池图式：$(-)\\ \\ce{Zn} \\mid \\ce{Zn^{2+}}(0.10\\ \\mathrm{mol\\cdot L^{-1}}) \\parallel \\ce{Cu^{2+}}(0.010\\ \\mathrm{mol\\cdot L^{-1}}) \\mid \\ce{Cu}\\ (+)$。\n(3) $E^\\circ = 0.340 - (-0.763) = 1.103\\ \\mathrm{V}$；$Q = 0.10 / 0.010 = 10$：\n$$E = 1.103 - \\frac{0.05917}{2}\\lg 10 = 1.073\\ \\mathrm{V} > 0 \\quad (\\text{正向自发})$$\n(4) 牢记 $F = 96485\\ \\mathrm{C\\cdot mol^{-1}}$：\n$$\\Delta_r G_m^\\circ = -nFE^\\circ = -2\\times 96485\\times 1.103 \\approx -212.85\\ \\mathrm{kJ\\cdot mol^{-1}}$$\n$$\\lg K^\\circ = \\frac{2\\times 1.103}{0.05917} = 37.28 \\implies K^\\circ \\approx 1.9\\times 10^{37}$$",
+          "rubric": [
+            {
+              "label": "正确判正负极并写出半反应与总反应（$n=2$）",
+              "score": 2
+            },
+            {
+              "label": "正确写出原电池图式（含浓度与单双竖线）",
+              "score": 2
+            },
+            {
+              "label": "算出 $E^\\circ = 1.103\\ \\mathrm{V}$ 与实际电动势 $E = 1.073\\ \\mathrm{V}$（正向自发）",
+              "score": 3
+            },
+            {
+              "label": "算出 $\\Delta_r G_m^\\circ = -212.85\\ \\mathrm{kJ\\cdot mol^{-1}}$ 与 $K^\\circ \\approx 1.9\\times 10^{37}$",
+              "score": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

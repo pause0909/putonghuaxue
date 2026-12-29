@@ -6,15 +6,39 @@ import {
   Calculator,
   Compass,
   Database,
+  Flame,
   GraduationCap,
   Layers,
   Library,
+  ListChecks,
   Play,
   Sigma,
   Sparkles,
+  Trophy,
 } from 'lucide-react';
 import { courseSummary, getCachedChapter, loadAllChapters, loadChapter } from './data/courseLoader';
 import { TEACHER_SECTORS, TEACHER_TOTAL_PAGES } from './components/teacher/teacherSectors';
+import {
+  clearMustDoDone,
+  EXAM_SUMMARY_META,
+  getMustDoStats,
+  loadMustDoDone,
+  saveMustDoDone,
+} from './data/examMeta';
+import {
+  ACHIEVEMENTS,
+  applyMockExamResult,
+  applyMustDoProgress,
+  applyPracticeAnswer,
+  clearGameState,
+  createDefaultGameState,
+  getLevelInfo,
+  loadGameState,
+  saveGameState,
+} from './gamification/gamificationStore';
+import { loadSoundMuted, playGameSound, saveSoundMuted } from './gamification/soundFx';
+import GameFeedbackOverlay from './gamification/GameFeedbackOverlay';
+import { applyFontScale, FONT_SCALE_OPTIONS, loadSavedFontScale } from './utils/fontScale';
 import {
   clearStoredState,
   createDefaultState,
@@ -68,6 +92,9 @@ import { stripChemToPlain } from './utils/plainChem';
 
 // 所有非首屏页面、搜索、抽屉、工具与启动动画全部按需懒加载，保证手机微信首屏秒开
 const SplashIntro = lazy(() => import('./components/SplashIntro'));
+const ExamGuideView = lazy(() => import('./components/exam/ExamGuideView'));
+const MockExamView = lazy(() => import('./components/exam/MockExamView'));
+const AchievementsModal = lazy(() => import('./gamification/AchievementsModal'));
 const TeacherFocusView = lazy(() => import('./components/teacher/TeacherFocusView'));
 const OrbitalLabView = lazy(() => import('./components/orbital/OrbitalLabView'));
 const HybridPredictorView = lazy(() => import('./components/hybrid/HybridPredictorView'));
@@ -173,6 +200,12 @@ function describeLastStudy(state, summaryList) {
   if (ls.view === 'library') {
     return { title: '无机化学资料库', detail: '继续刷前五章题库、知识点卡、名词解释与符号大全' };
   }
+  if (ls.view === 'exam-guide') {
+    return { title: '期末考试导航与必做清单', detail: '继续查看考纲分值、必背常数与 27 项必做打卡' };
+  }
+  if (ls.view === 'mock-exam') {
+    return { title: '全真模拟考试专区', detail: '继续 5 套 100 分全真模拟卷与成绩单复盘' };
+  }
   return null;
 }
 
@@ -198,10 +231,21 @@ export default function App() {
   const [focusSymbolId, setFocusSymbolId] = useState(null);
   const [orbitalInit, setOrbitalInit] = useState({ tab: 'cloud', hybridId: 'sp3' });
   const [theme, setTheme] = useState(() => loadSavedTheme());
+  const [fontScale, setFontScale] = useState(() => loadSavedFontScale());
+  const [soundMuted, setSoundMuted] = useState(() => loadSoundMuted());
+  const [mustDoDone, setMustDoDone] = useState(() => loadMustDoDone());
+  const [gameState, setGameState] = useState(() => loadGameState());
+  const [gameEvent, setGameEvent] = useState(null);
+  const [achievementsOpen, setAchievementsOpen] = useState(false);
+  const [examGuideInit, setExamGuideInit] = useState({ tab: 'overview', demoId: null });
+
+  const soundMutedRef = useRef(soundMuted);
+  soundMutedRef.current = soundMuted;
 
   useEffect(() => {
     applyTheme(theme, { animate: false });
-  }, []); // sync initial DOM attribute & theme-color once on mount
+    applyFontScale(fontScale);
+  }, []); // sync initial DOM attribute & font-scale once on mount
 
   const openFullSearch = useCallback(() => {
     window.dispatchEvent(new Event('app:dismiss-splash'));
@@ -308,6 +352,157 @@ export default function App() {
       }
     },
     [pushToast]
+  );
+
+  const handleChangeFontScale = useCallback(
+    (nextScale) => {
+      const applied = applyFontScale(nextScale);
+      setFontScale(applied);
+      const label = FONT_SCALE_OPTIONS.find((o) => o.id === applied)?.label || '标准';
+      pushToast(`字号已切换为「${label}」，全站与公式已同步缩放`, 'info');
+    },
+    [pushToast]
+  );
+
+  const handleToggleSoundMuted = useCallback(() => {
+    setSoundMuted((prev) => {
+      const next = !prev;
+      saveSoundMuted(next);
+      soundMutedRef.current = next;
+      pushToast(next ? '答题反馈音效已静音' : '答题反馈音效已开启', 'info');
+      return next;
+    });
+  }, [pushToast]);
+
+  const handlePracticeFeedback = useCallback(
+    ({ questionId, chapterId, isCorrect, isWrongReview = false, wrongMeta = null }) => {
+      let computedFeedback = null;
+      setGameState((prev) => {
+        const res = applyPracticeAnswer(prev, {
+          questionId,
+          chapterId,
+          isCorrect,
+          isWrongReview,
+        });
+        saveGameState(res.nextState);
+        computedFeedback = res.feedback;
+        return res.nextState;
+      });
+
+      if (computedFeedback) {
+        setGameEvent(computedFeedback);
+        const muted = soundMutedRef.current;
+        if (computedFeedback.isCorrect) {
+          if (computedFeedback.newlyUnlocked?.length > 0) playGameSound('achievement', muted);
+          else if (computedFeedback.isRevenge) playGameSound('revenge', muted);
+          else if (computedFeedback.combo >= 10 && computedFeedback.combo % 10 === 0) playGameSound('combo10', muted);
+          else if (computedFeedback.combo === 5) playGameSound('combo5', muted);
+          else playGameSound('correct', muted);
+        } else {
+          playGameSound('wrong', muted);
+        }
+      }
+
+      if (!isCorrect && wrongMeta) {
+        setMemoryState((prev) => {
+          const next = enqueueStudyCard(prev, {
+            id: wrongMeta.id,
+            chapterId: wrongMeta.chapterId || 'ch1',
+            title: wrongMeta.title || '高频判断错题',
+            front: wrongMeta.front,
+            back: wrongMeta.back,
+            mnemonic: '错题已自动同步至 FSRS 记忆复习队列',
+          });
+          saveMemoryState(next);
+          return next;
+        });
+      }
+    },
+    []
+  );
+
+  const handleToggleMustDo = useCallback(
+    (itemId) => {
+      setMustDoDone((prev) => {
+        const nextChecked = !prev[itemId];
+        const nextMap = { ...prev, [itemId]: nextChecked };
+        saveMustDoDone(nextMap);
+        const stats = getMustDoStats(nextMap);
+        if (nextChecked) {
+          setGameState((gPrev) => {
+            const res = applyMustDoProgress(gPrev, { checked: true, percent: stats.percent });
+            saveGameState(res.nextState);
+            setGameEvent({
+              id: `md-${Date.now()}`,
+              isCorrect: true,
+              xpGained: res.xpGained,
+              combo: res.nextState.combo,
+              newlyUnlocked: res.newlyUnlocked,
+            });
+            playGameSound(
+              res.newlyUnlocked?.length > 0 ? 'achievement' : 'correct',
+              soundMutedRef.current
+            );
+            return res.nextState;
+          });
+        }
+        return nextMap;
+      });
+    },
+    []
+  );
+
+  const handleFinishMockExam = useCallback(
+    ({ paperId, paperTitle, score, calcScore, chapterScores, wrongItems = [] }) => {
+      let resultMeta = { delta: null, xpGained: 30 };
+      setGameState((prev) => {
+        const res = applyMockExamResult(prev, {
+          paperId,
+          paperTitle,
+          score,
+          calcScore,
+          chapterScores,
+        });
+        saveGameState(res.nextState);
+        resultMeta = { delta: res.delta, xpGained: res.xpGained };
+        if (res.newlyUnlocked?.length > 0) {
+          setGameEvent({
+            id: `ex-${Date.now()}`,
+            isCorrect: true,
+            xpGained: res.xpGained,
+            combo: res.nextState.combo,
+            newlyUnlocked: res.newlyUnlocked,
+          });
+        }
+        return res.nextState;
+      });
+
+      const muted = soundMutedRef.current;
+      if (score >= 80) playGameSound('examAce', muted);
+      else if (score >= 60) playGameSound('examPass', muted);
+
+      // 自动同步本卷错题进 FSRS 记忆系统
+      if (wrongItems.length > 0) {
+        setMemoryState((prev) => {
+          let cur = prev;
+          wrongItems.slice(0, 20).forEach((w) => {
+            cur = enqueueStudyCard(cur, {
+              id: `mockwrong_${w.id}`,
+              chapterId: w.chapterId || 'ch2',
+              title: `模考错题 · ${w.sectionTitle}`,
+              front: w.stem,
+              back: `${w.answerText}${w.explain ? `\n${w.explain}` : ''}`,
+              mnemonic: '模拟考错题已自动同步进 FSRS 记忆队列，答对后强化记忆间隔。',
+            });
+          });
+          saveMemoryState(cur);
+          return cur;
+        });
+      }
+
+      return resultMeta;
+    },
+    []
   );
 
   const chapterSummary = useMemo(
@@ -571,6 +766,13 @@ export default function App() {
     clearLibraryState();
     clearMemoryState();
     clearVideoProgress();
+    clearMustDoDone();
+    clearGameState();
+    try {
+      localStorage.removeItem('pt_mock_exam_draft_v1');
+    } catch {
+      // ignore
+    }
     scrollMemoryRef.current = {};
     setHistoryStack([]);
     setPracticeReturn(null);
@@ -580,6 +782,9 @@ export default function App() {
     setToolsState(createDefaultToolsState());
     setLibState(createDefaultLibraryState());
     setMemoryState(createDefaultMemoryState());
+    setMustDoDone({});
+    setGameState(createDefaultGameState());
+    setGameEvent(null);
     requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }));
   };
 
@@ -1077,6 +1282,12 @@ export default function App() {
       typeof isRightFromQuiz === 'boolean'
         ? !isRightFromQuiz
         : normalizeChoice(optKey) !== normalizeChoice(q.correctKey ?? q.answer);
+    handlePracticeFeedback({
+      questionId: `quiz_${q.id}`,
+      chapterId: q.chapterId || q.chId || state.chapterId,
+      isCorrect: !isWrong,
+      isWrongReview: quizInit.mode === 'wrong',
+    });
     if (isWrong) {
       pushWrongToMemory({
         cardId: `wrong_${q.id}`,
@@ -1135,6 +1346,8 @@ export default function App() {
 
   const topBarMeta = useMemo(() => {
     if (view === 'home') return { title: '普通化学', subtitle: '前五章精讲' };
+    if (view === 'exam-guide') return { title: '期末考试导航', subtitle: '考纲 · 必背常数 · 必做清单' };
+    if (view === 'mock-exam') return { title: '模拟考试专区', subtitle: '5 套 100 分全真限时' };
     if (view === 'teacher') return { title: '老师复习重点', subtitle: '30 页分值版图' };
     if (view === 'orbital3d') return { title: '电子云交互实验室', subtitle: 'Three.js 3D' };
     if (view === 'hybrid') return { title: '杂化轨道速判器', subtitle: '分步推演' };
@@ -1188,8 +1401,15 @@ export default function App() {
     [state.teacherState]
   );
 
+  const mustDoStats = useMemo(() => getMustDoStats(mustDoDone), [mustDoDone]);
+  const levelInfo = useMemo(() => getLevelInfo(gameState.xp || 0), [gameState.xp]);
+  const unlockedAchCount = useMemo(
+    () => ACHIEVEMENTS.filter((a) => Boolean(gameState.unlockedAchievements?.[a.id])).length,
+    [gameState.unlockedAchievements]
+  );
+
   return (
-    <div data-dawn-theme="indigo">
+    <div data-dawn-theme="indigo" data-active-view={view}>
       {splashNeeded && (
         <Suspense fallback={null}>
           <SplashIntro />
@@ -1197,6 +1417,11 @@ export default function App() {
       )}
       <AuroraBackground theme="indigo" />
       <ToastStack toasts={toasts} />
+      <GameFeedbackOverlay
+        event={gameEvent}
+        combo={view === 'mock-exam' ? 0 : gameState.combo || 0}
+        onClear={() => setGameEvent(null)}
+      />
       <BackToTop />
 
       <div className="pt-shell">
@@ -1264,6 +1489,89 @@ export default function App() {
                     <span>{lastStudyInfo ? '继续学习' : '开始第 1 章'}</span>
                   </KeyPressButton>
                 </div>
+              </section>
+
+              {/* 块 1.2：考试导航 & 模拟考试双核心冲刺入口 + 化学等级进度条 */}
+              <section id="homeBlockExamSprint" className="home-block">
+                <div className="home-block-head">
+                  <h2 className="t-h2">期末冲刺 · 考试导航与全真模考</h2>
+                  <span className="priority-star-badge is-top">★★★★★ 权威重整版</span>
+                </div>
+
+                <div className="home-tools-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+                  <button
+                    type="button"
+                    id="entryExamGuide"
+                    className="u-card u-card-interactive home-tool-card"
+                    onClick={() => {
+                      setExamGuideInit({ tab: 'overview', demoId: null });
+                      navigateTo('exam-guide');
+                    }}
+                  >
+                    <div className="tool-hub-top">
+                      <span className="tool-icon-badge is-rose" aria-hidden="true">
+                        <ListChecks size={19} strokeWidth={2.2} />
+                      </span>
+                      <span className="u-pill-badge is-accent num-tab">
+                        必做 {mustDoStats.done}/{mustDoStats.total}（{mustDoStats.percent}%）
+                      </span>
+                    </div>
+                    <h3 className="t-h3">期末考试导航 · 必做清单</h3>
+                    <p className="t-body-sm">
+                      必背常数 R=8.314 / F=96485 · 三道计算方向 · 120 分钟题型分值 · 27 项必做打卡
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    id="entryMockExam"
+                    className="u-card u-card-interactive home-tool-card"
+                    onClick={() => navigateTo('mock-exam')}
+                  >
+                    <div className="tool-hub-top">
+                      <span className="tool-icon-badge is-indigo" aria-hidden="true">
+                        <GraduationCap size={19} strokeWidth={2.2} />
+                      </span>
+                      <span className="u-pill-badge is-accent">5 套 · 100 分</span>
+                    </div>
+                    <h3 className="t-h3">全真模拟考试专区</h3>
+                    <p className="t-body-sm">
+                      15选+10判+10填+4简答+3计算 · 90 分钟交卷规则 · 逐项自评与五章雷达图成绩单
+                    </p>
+                  </button>
+                </div>
+
+                {/* 迷你游戏化等级、今日目标与成就徽章墙入口 */}
+                <button
+                  type="button"
+                  id="entryAchievementsWall"
+                  className="u-card u-card-interactive home-game-strip"
+                  onClick={() => setAchievementsOpen(true)}
+                >
+                  <div className="home-game-row">
+                    <div className="home-game-level-badge">
+                      <span className="home-level-chip num-tab">{levelInfo.badge}</span>
+                      <span>{levelInfo.title}</span>
+                      <span className="t-caption num-tab">({gameState.xp || 0} XP)</span>
+                    </div>
+                    <div className="home-game-metrics">
+                      <span className="u-pill-badge num-tab">
+                        <Flame size={13} strokeWidth={2.2} />
+                        <span>今日 {gameState.dailyXp || 0}/{gameState.dailyGoalXp || 150} XP</span>
+                      </span>
+                      <span className="u-pill-badge is-accent num-tab">
+                        <Trophy size={13} strokeWidth={2.2} />
+                        <span>成就 {unlockedAchCount}/{ACHIEVEMENTS.length}</span>
+                      </span>
+                    </div>
+                  </div>
+                  <div className="home-xp-track" aria-hidden="true">
+                    <div
+                      className="home-xp-fill"
+                      style={{ transform: `scaleX(${Math.max(0.03, levelInfo.progress)})` }}
+                    />
+                  </div>
+                </button>
               </section>
 
               {/* 块 1.5：老师重点 · 命题分值版图条形图入口（轻量元数据，30 页详卡按需懒加载） */}
@@ -1554,6 +1862,75 @@ export default function App() {
             </div>
           )}
 
+          {/* ========== VIEW 1.2: EXAM GUIDE & MUST-DO CHECKLIST (LAZY) ========== */}
+          {view === 'exam-guide' && (
+            <div className="layered-page" key="view-exam-guide">
+              <Suspense fallback={<ViewFallback text="正在按需加载期末考试导航与必做清单…" />}>
+                <ExamGuideView
+                  initialTab={examGuideInit.tab}
+                  initialDemoId={examGuideInit.demoId}
+                  mustDoDone={mustDoDone}
+                  onToggleMustDo={handleToggleMustDo}
+                  onOpenMockExam={() => navigateTo('mock-exam')}
+                  onOpenCalcTemplate={(cmd) => setCalcCommand(cmd)}
+                  onNavigateTarget={(target) => {
+                    if (target.view === 'library') {
+                      openLibraryAt(target.tab || 'bank', target.chapterId || null);
+                    } else if (target.view === 'chapter') {
+                      navigateTo('chapter', {
+                        chapterId: target.chapterId,
+                        expandKey: target.expandKey,
+                        secTab: target.secTab || 'notes',
+                        scrollTargetId: target.scrollTargetId,
+                      });
+                    }
+                  }}
+                  onPushStudyToMemory={(card) => {
+                    setMemoryState((prev) => {
+                      const next = enqueueStudyCard(prev, card);
+                      saveMemoryState(next);
+                      return next;
+                    });
+                  }}
+                  onPracticeFeedback={handlePracticeFeedback}
+                  onNotify={pushToast}
+                />
+              </Suspense>
+            </div>
+          )}
+
+          {/* ========== VIEW 1.3: MOCK EXAM ARENA (5 FULL PAPERS, LAZY) ========== */}
+          {view === 'mock-exam' && (
+            <div className="layered-page" key="view-mock-exam">
+              <Suspense fallback={<ViewFallback text="正在按需加载 5 套全真模拟考试专区…" />}>
+                <MockExamView
+                  examHistory={gameState.examHistory || []}
+                  onFinishExam={handleFinishMockExam}
+                  onSyncWrongsToMemory={(wrongs) => {
+                    setMemoryState((prev) => {
+                      let cur = prev;
+                      (wrongs || []).forEach((w) => {
+                        cur = enqueueStudyCard(cur, {
+                          id: `mockwrong_${w.id}`,
+                          chapterId: w.chapterId || 'ch2',
+                          title: `模考错题 · ${w.sectionTitle}`,
+                          front: w.stem,
+                          back: `${w.answerText}${w.explain ? `\n${w.explain}` : ''}`,
+                          mnemonic: '模拟考错题已同步至 FSRS 记忆复习队列',
+                        });
+                      });
+                      saveMemoryState(cur);
+                      return cur;
+                    });
+                    pushToast(`已将 ${wrongs?.length || 0} 道错题同步至错题本与 FSRS 记忆队列`, 'success');
+                  }}
+                  onOpenCalculator={(cmd) => setCalcCommand(cmd)}
+                  onNotify={pushToast}
+                />
+              </Suspense>
+            </div>
+          )}
+
           {/* ========== VIEW 1.5: TEACHER FOCUS (30-PAGE PDF ALIGNED, LAZY) ========== */}
           {view === 'teacher' && (
             <div className="layered-page" key="view-teacher">
@@ -1840,6 +2217,7 @@ export default function App() {
                   onToggleMemorySymbol={handleToggleMemorySymbol}
                   onToggleMemoryTerm={handleToggleMemoryTerm}
                   onPushWrongToMemory={pushWrongToMemory}
+                  onPracticeFeedback={handlePracticeFeedback}
                   onOpenCalculator={(cmd) => setCalcCommand(cmd)}
                   onJumpConcept={handleJumpToConceptCard}
                   onJumpExercise={(cid, secId, exId) =>
@@ -1869,8 +2247,17 @@ export default function App() {
                 <ToolsHubView
                   wrongBookCount={wrongBookCount}
                   teacherMasteredCount={teacherMasteredCount}
+                  mustDoPercent={mustDoStats.percent}
+                  unlockedAchievementsCount={unlockedAchCount}
+                  totalAchievementsCount={ACHIEVEMENTS.length}
                   theme={theme}
                   onChangeTheme={handleChangeTheme}
+                  onOpenExamGuide={() => {
+                    setExamGuideInit({ tab: 'overview', demoId: null });
+                    navigateTo('exam-guide');
+                  }}
+                  onOpenMockExam={() => navigateTo('mock-exam')}
+                  onOpenAchievements={() => setAchievementsOpen(true)}
                   onOpenLibrary={() => openLibraryAt('bank')}
                   onOpenTeacher={() => navigateTo('teacher')}
                   onOpenOrbitalLab={() => {
@@ -1962,10 +2349,25 @@ export default function App() {
             chapter={chapter || chapterSummary}
             theme={theme}
             onChangeTheme={handleChangeTheme}
+            fontScale={fontScale}
+            onChangeFontScale={handleChangeFontScale}
+            soundMuted={soundMuted}
+            onToggleSoundMuted={handleToggleSoundMuted}
             onOpenReset={() => setDrawerMode('reset')}
             onClose={() => setDrawerMode(null)}
             onResetAll={handleResetAllProgress}
             onNotify={pushToast}
+          />
+        </Suspense>
+      )}
+
+      {/* 化学成就徽章墙弹窗（按需懒加载） */}
+      {achievementsOpen && (
+        <Suspense fallback={null}>
+          <AchievementsModal
+            open={achievementsOpen}
+            gameState={gameState}
+            onClose={() => setAchievementsOpen(false)}
           />
         </Suspense>
       )}

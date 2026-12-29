@@ -1,0 +1,505 @@
+/* ==========================================================================
+   Putonghuaxue Global Adaptive Typography & Widescreen Layout System
+   - Fluid clamp() typography: mobile 16–17px, desktop 18–20px
+   - User 4-tier scale multiplier: sm (0.92) / md (1.0) / lg (1.12) / xl (1.24)
+   - Widescreen desktop container up to 1320px; mobile single-column 16px gutter, >=44px touch targets
+   - KaTeX scales with body text and never overflows
+   ========================================================================== */
+
+:root {
+  --font-scale: 1;
+  --fs-body: calc(clamp(16px, 0.25vw + 15.1px, 19.5px) * var(--font-scale, 1));
+  --fs-lead: calc(clamp(16.5px, 0.3vw + 15.4px, 20.5px) * var(--font-scale, 1));
+  --fs-sm: calc(clamp(14px, 0.22vw + 13.3px, 16.5px) * var(--font-scale, 1));
+  --fs-xs: calc(clamp(12.5px, 0.18vw + 11.9px, 14.5px) * var(--font-scale, 1));
+  --fs-h3: calc(clamp(17px, 0.36vw + 15.7px, 21.5px) * var(--font-scale, 1));
+  --fs-h2: calc(clamp(19.5px, 0.52vw + 17.7px, 26px) * var(--font-scale, 1));
+  --fs-h1: calc(clamp(24px, 1.05vw + 20.2px, 36px) * var(--font-scale, 1));
+  --lh-body: 1.72;
+  --space-para: calc(clamp(10px, 0.35vw + 8.5px, 15px) * var(--font-scale, 1));
+  --container-max: 1320px;
+}
+
+html[data-font-scale="sm"] { --font-scale: 0.92; }
+html[data-font-scale="md"] { --font-scale: 1; }
+html[data-font-scale="lg"] { --font-scale: 1.12; }
+html[data-font-scale="xl"] { --font-scale: 1.24; }
+
+html,
+body {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+p {
+  line-height: var(--lh-body);
+}
+
+/* ---------- 1. 电脑端宽屏内容区（1200–1320px）& 手机端 16px 边距 ---------- */
+.minimal-topbar-inner,
+.layered-main {
+  max-width: var(--container-max) !important;
+}
+
+.layered-main {
+  padding: 20px 24px calc(var(--bottom-nav-h) + 124px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+.minimal-topbar {
+  height: clamp(58px, 0.4vw + 56px, 66px);
+}
+
+.minimal-topbar-inner {
+  padding: 0 24px;
+}
+
+.minimal-title-main {
+  font-size: calc(clamp(16.5px, 0.3vw + 15.4px, 20px) * var(--font-scale, 1));
+}
+
+.minimal-title-sub {
+  font-size: var(--fs-xs);
+}
+
+.minimal-search-trigger {
+  min-height: 40px;
+  font-size: var(--fs-sm);
+}
+
+.mobile-bottom-nav-inner {
+  max-width: 780px;
+  height: clamp(62px, 0.35vw + 60px, 68px);
+}
+
+.bnav-label {
+  font-size: calc(clamp(11.5px, 0.14vw + 11px, 13.5px) * min(var(--font-scale, 1), 1.12));
+}
+
+/* 大屏多列网格，不缩在中间一小条 */
+@media (min-width: 1024px) {
+  .home-four-blocks .chapter-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .home-tools-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .tools-hub-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .home-four-blocks {
+    gap: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .minimal-topbar-inner {
+    padding: 0 16px;
+  }
+
+  .layered-main {
+    padding: 16px 16px calc(var(--bottom-nav-h) + 124px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .home-four-blocks .chapter-cards-grid,
+  .home-tools-grid,
+  .tools-hub-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px;
+  }
+}
+
+/* ---------- 2. 全站字号流式跟随（标题 / 正文 / 卡片 / 选项 / 按钮 / 表单） ---------- */
+.t-h1 {
+  font-size: var(--fs-h1);
+  line-height: 1.26;
+}
+
+.t-h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.32;
+}
+
+.t-h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.38;
+}
+
+.t-sub {
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+}
+
+.t-body-sm {
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+}
+
+.t-caption,
+.u-kicker,
+.u-pill-badge,
+.meta-chip,
+.chapter-num-pill,
+.chapter-page-pill,
+.home-more-link,
+.home-score-tier {
+  font-size: var(--fs-xs);
+}
+
+.home-score-name {
+  font-size: var(--fs-sm);
+}
+
+@media (min-width: 768px) {
+  .home-score-row {
+    grid-template-columns: 140px minmax(0, 1fr) 68px;
+    gap: 14px;
+    padding: 6px 10px;
+  }
+}
+
+/* 按钮、芯片与触控目标最小 44px */
+.dawn-btn,
+.quiz-option-btn,
+.dawn-qopt,
+.lib-opt-btn,
+.tf-check-btn,
+.exam-opt-btn,
+.chapter-switch-pill {
+  font-size: var(--fs-body);
+  line-height: 1.55;
+}
+
+.dawn-btn-sm {
+  font-size: var(--fs-sm);
+}
+
+.dawn-chip,
+.lib-chip,
+.tf-sector-chip {
+  font-size: var(--fs-sm);
+  min-height: 40px;
+}
+
+@media (max-width: 768px) {
+  button.dawn-btn,
+  .quiz-option-btn,
+  .dawn-qopt,
+  .lib-opt-btn,
+  .tf-check-btn,
+  .exam-opt-btn,
+  .bnav-item,
+  .minimal-icon-btn,
+  .minimal-search-trigger,
+  .chapter-switch-pill {
+    min-height: 44px;
+  }
+}
+
+/* 概念卡 / 老师重点 / 刷题 / 资料库 / 符号页 / 记忆页流式正文 */
+.concept-single-card,
+.concept-body-text,
+.concept-mnemonic-box,
+.concept-recall-q,
+.concept-recall-a,
+.toc-card-sub,
+.ex-stem,
+.ex-prompt,
+.ex-solution,
+.subitem-text,
+.subitem-explain,
+.quiz-question-stem,
+.quiz-explain-text,
+.tf-takeaway,
+.tf-point-item,
+.tf-check-statement,
+.tf-check-explain,
+.tf-mnemonic-box,
+.lib-q-stem,
+.lib-q-explain,
+.lib-note-body,
+.lib-term-def,
+.sym-def-text,
+.sym-archive-text,
+.mem-card-q,
+.mem-card-a {
+  font-size: var(--fs-body) !important;
+  line-height: var(--lh-body) !important;
+}
+
+.toc-note-card h2,
+.tf-card-title,
+.lib-note-title,
+.lib-term-name,
+.sym-title-zh {
+  font-size: var(--fs-h2) !important;
+  line-height: 1.35 !important;
+}
+
+.concept-single-title,
+.ex-card-head h3,
+.tf-section-label {
+  font-size: var(--fs-h3) !important;
+  line-height: 1.4 !important;
+}
+
+.quiz-option-text,
+.dawn-qopt-text,
+.lib-opt-text {
+  font-size: var(--fs-body) !important;
+  line-height: 1.6 !important;
+}
+
+.quiz-card-meta-row,
+.lib-meta-row,
+.lib-source-tag,
+.tf-page-badge,
+.concept-card-counter {
+  font-size: var(--fs-xs) !important;
+}
+
+.concept-single-card p + p,
+.lib-note-body p + p,
+.ex-solution p + p {
+  margin-top: var(--space-para);
+}
+
+/* ---------- 3. KaTeX 公式随正文缩放，绝不溢出或截断 ---------- */
+.katex {
+  font-size: 1.06em !important;
+  line-height: 1.35;
+  max-width: 100%;
+}
+
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px 2px;
+  margin: 0.7em 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.katex-display > .katex {
+  white-space: nowrap;
+  display: inline-block;
+  min-width: min-content;
+}
+
+/* 行内长化学式在窄屏自动允许在运算/关系符处安全折行 */
+p .katex,
+li .katex,
+span .katex,
+button .katex,
+td .katex {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* ---------- 4. 重要程度星级 & 降权（「了解即可/非重点」）全局统一徽章 ---------- */
+.priority-star-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  color: #fde68a;
+}
+
+.priority-star-badge.is-top {
+  background: rgba(244, 63, 94, 0.18);
+  border-color: rgba(251, 113, 133, 0.48);
+  color: #fecdd3;
+}
+
+.priority-low-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: rgba(148, 163, 184, 0.14);
+  border: 1px dashed rgba(148, 163, 184, 0.42);
+  color: var(--ink-2);
+}
+
+html[data-theme="light"] .priority-star-badge {
+  background: #fef3c7;
+  border-color: #d97706;
+  color: #92400e;
+}
+
+html[data-theme="light"] .priority-star-badge.is-top {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #991b1b;
+}
+
+html[data-theme="light"] .priority-low-badge {
+  background: #f1ece4;
+  border-color: #a89f93;
+  color: #57534e;
+}
+
+/* ---------- 5. 设置抽屉：四档字号调节 + 音效开关 ---------- */
+.font-scale-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.font-scale-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 54px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  background: var(--glass-1);
+  border: 1.5px solid var(--border-subtle);
+  color: var(--ink-1);
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.font-scale-btn:hover {
+  border-color: var(--border-med);
+}
+
+.font-scale-btn.is-active {
+  border-color: var(--accent-indigo);
+  background: var(--surface-chip);
+  box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.2);
+}
+
+.font-scale-sample {
+  font-weight: 800;
+  line-height: 1;
+}
+
+.font-scale-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.font-scale-btn.is-active .font-scale-name {
+  color: var(--ink-1);
+}
+
+.font-scale-preview {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink-1);
+}
+
+html[data-theme="light"] .font-scale-btn {
+  background: #ffffff;
+  border-color: #dfd6c8;
+  color: #1f1e1d;
+}
+
+html[data-theme="light"] .font-scale-btn.is-active {
+  border-color: #d97757;
+  background: #fdf3ee;
+  box-shadow: 0 0 0 2px rgba(217, 119, 87, 0.2);
+}
+
+html[data-theme="light"] .font-scale-name {
+  color: #57534e;
+}
+
+html[data-theme="light"] .font-scale-btn.is-active .font-scale-name {
+  color: #9a3412;
+}
+
+html[data-theme="light"] .font-scale-preview {
+  background: #faf8f3;
+  border-color: #e8e0d5;
+  color: #1f1e1d;
+}
+
+.sound-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  background: var(--surface-chip);
+  border: 1px solid var(--border-indigo);
+  color: var(--ink-1);
+  flex-shrink: 0;
+}
+
+.sound-toggle-btn.is-muted {
+  background: var(--glass-1);
+  border-color: var(--border-subtle);
+  color: var(--ink-2);
+}
+
+html[data-theme="light"] .sound-toggle-btn {
+  background: #fdf3ee;
+  border-color: #d97757;
+  color: #9a3412;
+}
+
+html[data-theme="light"] .sound-toggle-btn.is-muted {
+  background: #f3eee6;
+  border-color: #d6ccc0;
+  color: #57534e;
+}
+
+/* ---------- 6. 手机窄屏防悬浮球遮挡（360px 友好） ---------- */
+@media (max-width: 640px) {
+  /* 模拟考试页顶部栏已内置专属计算器入口，窄屏隐藏冗余右下角悬浮球，彻底不挡「下一题」 */
+  [data-active-view="mock-exam"] .calc-fab-wrap {
+    display: none !important;
+  }
+
+  .calc-fab-wrap {
+    right: 10px !important;
+    bottom: calc(var(--bottom-nav-h, 62px) + 10px) !important;
+  }
+
+  .calc-fab {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 14px !important;
+    opacity: 0.9;
+  }
+
+  .dawn-btt {
+    width: 40px !important;
+    height: 40px !important;
+    left: 10px !important;
+    bottom: calc(var(--bottom-nav-h, 62px) + 12px) !important;
+  }
+
+  .dawn-btt.is-visible {
+    opacity: 0.88;
+  }
+}

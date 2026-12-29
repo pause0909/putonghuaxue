@@ -26,6 +26,7 @@ import {
   loadLibraryQuestions,
 } from '../../data/library/libraryLoader';
 import { getLibraryBankStats } from './libraryStorage';
+import { getLibraryQuestionPriority, renderStarsText } from '../../data/examMeta';
 import { chemHtml, useKatexReady } from '../../utils/katex';
 
 const TYPE_OPTIONS = [
@@ -94,6 +95,7 @@ export default function LibraryQuestionBank({
   initialChapterId = null,
   onClearInitialChapter,
   onPushWrongToMemory,
+  onPracticeFeedback,
   onJumpConcept,
   onJumpTeacher,
   onNotify,
@@ -282,7 +284,12 @@ export default function LibraryQuestionBank({
           return;
         }
 
-        let ordered = filter.order === 'sequential' ? pool : shuffleList(pool);
+        // 重点题优先，降低优先级（了解即可/非重点）排序靠后，不删除
+        const highPri = pool.filter((q) => !getLibraryQuestionPriority(q).lowPriority);
+        const lowPri = pool.filter((q) => getLibraryQuestionPriority(q).lowPriority);
+        const orderedHigh = filter.order === 'sequential' ? highPri : shuffleList(highPri);
+        const orderedLow = filter.order === 'sequential' ? lowPri : shuffleList(lowPri);
+        let ordered = [...orderedHigh, ...orderedLow];
         if (!wrongOnly && filter.count !== 'all') {
           ordered = ordered.slice(0, Number(filter.count) || 15);
         }
@@ -347,6 +354,13 @@ export default function LibraryQuestionBank({
         };
       });
 
+      onPracticeFeedback?.({
+        questionId: `lib_${q.id}`,
+        chapterId: q.chapterId,
+        isCorrect,
+        isWrongReview: isWrongSession,
+      });
+
       if (!isCorrect && !q.uncertain) {
         onPushWrongToMemory?.({
           cardId: `libwrong_${q.id}`,
@@ -360,7 +374,7 @@ export default function LibraryQuestionBank({
         });
       }
     },
-    [onUpdateLibState, onPushWrongToMemory, onNotify]
+    [onUpdateLibState, onPushWrongToMemory, onPracticeFeedback, isWrongSession, onNotify]
   );
 
   const activeQ = deck[curIdx] || null;
@@ -667,6 +681,16 @@ export default function LibraryQuestionBank({
           <article className="u-card lib-question-card" id={`libQCard-${activeQ.id}`}>
             <div className="lib-q-source-line">
               <span>来源：{activeQ.source}</span>
+              {(() => {
+                const qPri = getLibraryQuestionPriority(activeQ);
+                return qPri.lowPriority ? (
+                  <span className="priority-low-badge">{qPri.reason}</span>
+                ) : (
+                  <span className={`priority-star-badge ${qPri.stars >= 5 ? 'is-top' : ''}`}>
+                    {renderStarsText(qPri.stars)}
+                  </span>
+                );
+              })()}
               {activeQ.uncertain && (
                 <span className="lib-uncertain-badge">
                   <AlertTriangle size={12} />

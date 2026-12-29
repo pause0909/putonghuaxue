@@ -326,7 +326,7 @@ export function BackToTop() {
       const top = window.scrollY || document.documentElement.scrollTop || 0;
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       setProgress(Math.min(1, Math.max(0, top / max)));
-      setVisible(top > 240);
+      setVisible(top > 380);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });

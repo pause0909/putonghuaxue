@@ -62,6 +62,7 @@ export const CONCEPT_EXTRAS = {
     recalls: [
       { id: '1.2_c3_r1', q: '用标准摩尔生成焓 $\\Delta_f H_{\\mathrm{m}}^{\\ominus}$ 和标准摩尔燃烧焓 $\\Delta_c H_{\\mathrm{m}}^{\\ominus}$ 计算反应焓变，加减方向有何不同？', a: '生成焓：$\\Delta_r H_{\\mathrm{m}}^{\\ominus} = \\sum \\nu_{\\mathrm{B}} \\Delta_f H_{\\mathrm{m}}^{\\ominus}(\\text{产}) - \\sum |\\nu_{\\mathrm{B}}| \\Delta_f H_{\\mathrm{m}}^{\\ominus}(\\text{反})$；燃烧焓正好相反，为「反应物减产物」。' },
       { id: '1.2_c3_r2', q: '为什么石墨的 $\\Delta_f H_{\\mathrm{m}}^{\\ominus}=0$ 而金刚石不为零？', a: '规定 $298.15\\ \\mathrm{K}$ 标准态下最稳定单质的标准摩尔生成焓为零，碳的最稳定单质是石墨而非金刚石。' },
+      { id: '1.2_c3_r3', q: '老师强调期末考试不提供的两个基本常数是什么？（含精确数值与单位）', a: '摩尔气体常数 $R = 8.314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$；法拉第常数 $F = 96485\\ \\mathrm{C\\cdot mol^{-1}}$。' },
     ],
   },
   '1.3_c0': {
@@ -98,7 +99,8 @@ export const CONCEPT_EXTRAS = {
     mnemonic: '负焓正熵全自发，正焓负熵永不行，同号看温度高低。',
     exerciseId: '2-5',
     recalls: [
-      { id: '2.1_c1_r1', q: '等温等压无非体积功时，化学反应自发进行的吉布斯函数判据是什么？如何估算反应转变温度 $T_{\\text{转}}$？', a: '$\\Delta_r G < 0$ 自发，$\\Delta_r G = 0$ 平衡，$\\Delta_r G > 0$ 非自发；转变温度 $T_{\\text{转}} \\approx \\Delta_r H_{\\mathrm{m}}^{\\ominus} / \\Delta_r S_{\\mathrm{m}}^{\\ominus}$（注意 $\\mathrm{kJ}$ 与 $\\mathrm{J}$ 换算）。' },
+      { id: '2.1_c1_r1', q: '等温等压无非体积功时，化学反应自发进行的吉布斯函数判据是什么？如何估算反应转变温度 $T_{\\text{转}}$？', a: '$\\Delta_r G < 0$ 自发，$\\Delta_r G = 0$ 平衡，$\\Delta_r G > 0$ 非自发；转变温度 $T_{\\text{转}} \\approx \\Delta_r H_{\\mathrm{m}}^{\\circ} / \\Delta_r S_{\\mathrm{m}}^{\\circ}$（注意 $\\mathrm{kJ}$ 与 $\\mathrm{J}$ 换算）。' },
+      { id: '2.1_c1_r2', q: '例题 2.2/2.3：$\\ce{CaCO3(s) -> CaO(s) + CO2(g)}$（$\\Delta_r H_m^\\circ=178.32\\ \\mathrm{kJ\\cdot mol^{-1}}$，$\\Delta_r S_m^\\circ=160.59\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$）的转变温度是多少？', a: '$T \\approx 178.32 / 0.16059 = 1110\\ \\mathrm{K}$；高于 $1110\\ \\mathrm{K}$（如 $1273\\ \\mathrm{K}$ 时 $\\Delta_r G_m^\\circ = -26.12\\ \\mathrm{kJ\\cdot mol^{-1}}$）标准态正向自发。' },
     ],
   },
   '2.1_c2': {
@@ -227,7 +229,8 @@ export const CONCEPT_EXTRAS = {
     mnemonic: '弱酸配共轭碱，抗酸抗碱用 $\\mathrm{pH}=\\mathrm{p}K_a+\\lg(c_{\\text{碱}}/c_{\\text{酸}})$。',
     exerciseId: '3-12',
     recalls: [
-      { id: '3.2_c2_r1', q: '写出缓冲溶液的 Henderson-Hasselbalch 方程，并说明缓冲溶液的有效缓冲范围。', a: '$\\mathrm{pH} = \\mathrm{p}K_a^{\\ominus} + \\lg\\dfrac{c(\\text{共轭碱})}{c(\\text{弱酸})}$；有效缓冲范围为 $\\mathrm{p}K_a^{\\ominus} \\pm 1$（比值在 $0.1\\sim 10$ 之间）。' },
+      { id: '3.2_c2_r1', q: '写出缓冲溶液的 Henderson-Hasselbalch 方程，并说明缓冲溶液的有效缓冲范围。', a: '$\\mathrm{pH} = \\mathrm{p}K_a + \\lg\\dfrac{c(\\text{共轭碱})}{c(\\text{弱酸})}$；有效缓冲范围为 $\\mathrm{p}K_a \\pm 1$（比值在 $0.1\\sim 10$ 之间）。' },
+      { id: '3.2_c2_r2', q: '例题 3.3：$0.100\\ \\mathrm{mol\\cdot L^{-1}}$ $\\ce{HAc}$ 与 $0.100\\ \\mathrm{mol\\cdot L^{-1}}$ $\\ce{NaAc}$（$K_a=1.76\\times 10^{-5}$）混合后，$\\mathrm{pH}$ 与解离度 $\\alpha$ 相比纯醋酸如何变化？', a: '纯醋酸 $\\mathrm{pH}\\approx 2.88, \\alpha\\approx 1.33\\%$；加入等浓度 $\\ce{NaAc}$ 后同离子效应使 $\\mathrm{pH}=4.75$，$\\alpha$ 降至 $0.0176\\%$，解离显著受抑制。' },
     ],
   },
   '3.2_c3': {
@@ -299,7 +302,7 @@ export const CONCEPT_EXTRAS = {
     mnemonic: '$\\Delta G = -zFE$，记住 $F = 96485$，算完除以千变 kJ。',
     exerciseId: '4-5',
     recalls: [
-      { id: '4.1_c2_r1', q: '写出原电池标准电动势 $E^{\\ominus}$ 与 $\\Delta_r G_{\\mathrm{m}}^{\\ominus}$ 及标准平衡常数 $K^{\\ominus}$ 的关系式（$298.15\\ \\mathrm{K}$）。', a: '$\\Delta_r G_{\\mathrm{m}}^{\\ominus} = -zFE^{\\ominus}$；$298.15\\ \\mathrm{K}$ 下 $\\lg K^{\\ominus} = \\dfrac{zE^{\\ominus}}{0.05916}$。' },
+      { id: '4.1_c2_r1', q: '写出原电池标准电动势 $E^{\\circ}$ 与 $\\Delta_r G_{\\mathrm{m}}^{\\circ}$ 及标准平衡常数 $K^{\\circ}$ 的关系式（$298.15\\ \\mathrm{K}$）。', a: '$\\Delta_r G_{\\mathrm{m}}^{\\circ} = -nFE^{\\circ}$；$298.15\\ \\mathrm{K}$ 下 $\\lg K^{\\circ} = \\dfrac{nE^{\\circ}}{0.05917}$。' },
     ],
   },
   '4.2_c0': {
@@ -313,7 +316,7 @@ export const CONCEPT_EXTRAS = {
     mnemonic: '氧化态在分子、还原态在分母，乘 $0.0592/z$ 别忘系数次方！',
     exerciseId: '4-9',
     recalls: [
-      { id: '4.2_c1_r1', q: '写出 $298.15\\ \\mathrm{K}$ 时电极电势的能斯特方程，并说明半反应含 $\\mathrm{H^+}$ 时 pH 增大电势如何变化。', a: '$\\varphi = \\varphi^{\\ominus} + \\dfrac{0.05916}{z}\\lg\\dfrac{[\\text{氧化型}]^a}{[\\text{还原型}]^b}$；若 $\\mathrm{H^+}$ 在氧化型一侧，pH 增大（$[\\mathrm{H^+}]$ 减小）会使 $\\varphi$ 显著降低。' },
+      { id: '4.2_c1_r1', q: '写出 $298.15\\ \\mathrm{K}$ 时电极电势的能斯特方程，并说明 $\\ce{MnO4- + 8H+ + 5e- -> Mn^{2+} + 4H2O}$ 在 $\\mathrm{pH}$ 每升高 $1$ 时电势下降多少？', a: '$\\varphi = \\varphi^{\\circ} + \\dfrac{0.05917}{n}\\lg\\dfrac{a_{\\text{氧化态}}}{a_{\\text{还原态}}}$；该电对含 $8\\ce{H+}$ 且 $n=5$，其他活度固定时 $\\mathrm{pH}$ 每升高 $1$，电势下降约 $8\\times 0.05917/5 = 0.0947\\ \\mathrm{V}$。' },
     ],
   },
   '4.2_c2': {
@@ -441,7 +444,7 @@ export const CONCEPT_EXTRAS = {
     mnemonic: '能量低、泡利二、洪特单占先平行；24 铬 29 铜半满全满特例。',
     exerciseId: '5-4',
     recalls: [
-      { id: '5.2_c1_r1', q: '写出 $_{24}\\mathrm{Cr}$ 和 $_{29}\\mathrm{Cu}$ 的价层电子构型，并说明依据。', a: '$_{24}\\mathrm{Cr}$：$3d^5 4s^1$（半满稳定）；$_{29}\\mathrm{Cu}$：$3d^{10} 4s^1$（全满稳定），遵循洪特规则特例。' },
+      { id: '5.2_c1_r1', q: '写出 $_{24}\\mathrm{Cr}$、$_{29}\\mathrm{Cu}$ 和 $_{42}\\mathrm{Mo}$ 的价层电子构型，并说明依据。', a: '$_{24}\\mathrm{Cr}$：$3d^5 4s^1$；$_{29}\\mathrm{Cu}$：$3d^{10} 4s^1$；$_{42}\\mathrm{Mo}$：$4d^5 5s^1$（未成对电子 6 个），均遵循半满/全满更稳定的洪特规则特例。' },
     ],
   },
   '5.2_c2': {
@@ -497,7 +500,8 @@ export const CONCEPT_EXTRAS = {
     mnemonic: '全成键等性对称，占孤对不等性压键角！',
     exerciseId: '5-12',
     recalls: [
-      { id: '5.4_c2_r1', q: '写出 $\\mathrm{BeCl_2、BF_3、CH_4、NH_3、H_2O、PCl_5、SF_6}$ 的中心原子杂化方式与空间构型。', a: '$\\mathrm{BeCl_2}$：$sp$ 直线；$\\mathrm{BF_3}$：$sp^2$ 平面三角；$\\mathrm{CH_4}$：$sp^3$ 正四面体；$\\mathrm{NH_3}$：$sp^3$ 三角锥；$\\mathrm{H_2O}$：$sp^3$ V 形；$\\mathrm{PCl_5}$：$sp^3d$ 三角双锥；$\\mathrm{SF_6}$：$sp^3d^2$ 正八面体。' },
+      { id: '5.4_c2_r1', q: '写出 $\\ce{BeCl2, BCl3, BBr3, CH4, SiH4, NH3, NCl3, H2O, H2S, PH3}$ 按课堂基础杂化模型的杂化类型与空间构型。', a: '$\\ce{BeCl2}$：$sp$ 直线；$\\ce{BCl3, BBr3}$：$sp^2$ 平面三角；$\\ce{CH4, SiH4}$：等性 $sp^3$ 正四面体；$\\ce{NH3, NCl3, PH3}$：不等性 $sp^3$ 三角锥；$\\ce{H2O, H2S}$：不等性 $sp^3$ V 形（注：考试按课堂模型作答）。' },
+      { id: '5.4_c2_r2', q: 'P210 第 12 题：为什么 $\\ce{BBr3}$ 呈平面三角形而 $\\ce{NCl3}$ 呈三角锥形？', a: '$\\ce{BBr3}$ 中心 $\\mathrm{B}$ 为 $sp^2$ 杂化、3 个 $\\sigma$ 键无孤电子对，呈平面三角形；$\\ce{NCl3}$ 中心 $\\mathrm{N}$ 为不等性 $sp^3$ 杂化、3 个 $\\sigma$ 键加 1 对孤电子对，孤对排斥使分子呈三角锥形。' },
     ],
   },
   '5.5_c0': {

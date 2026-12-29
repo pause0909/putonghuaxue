@@ -1,12 +1,17 @@
-import { AlertTriangle, Check, Moon, RotateCcw, Sun } from 'lucide-react';
+import { AlertTriangle, Check, Moon, RotateCcw, Sun, Type, Volume2, VolumeX } from 'lucide-react';
 import { BottomSheet, KeyPressButton } from './dawnui';
 import { chemHtml as html, ChemText, useKatexReady } from '../utils/katex';
+import { FONT_SCALE_OPTIONS } from '../utils/fontScale';
 
 export default function Drawer({
   mode,
   chapter,
   theme = 'dark',
   onChangeTheme,
+  fontScale = 'md',
+  onChangeFontScale,
+  soundMuted = false,
+  onToggleSoundMuted,
   onOpenReset,
   onClose,
   onResetAll,
@@ -103,10 +108,67 @@ export default function Drawer({
 
           <div className="settings-divider" />
 
+          <div className="settings-group">
+            <div className="settings-group-head">
+              <strong>
+                <Type size={15} strokeWidth={2.2} style={{ verticalAlign: '-2px', marginRight: 6 }} />
+                全站字号调节
+              </strong>
+              <span>全站与公式同步缩放，自动保存</span>
+            </div>
+
+            <div className="font-scale-grid" role="radiogroup" aria-label="选择全站字号">
+              {FONT_SCALE_OPTIONS.map((opt, idx) => {
+                const active = fontScale === opt.id;
+                const sampleSizes = [14, 16, 18.5, 21];
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    id={`fontScaleBtn-${opt.id}`}
+                    role="radio"
+                    aria-checked={active}
+                    className={`font-scale-btn ${active ? 'is-active' : ''}`}
+                    onClick={() => onChangeFontScale?.(opt.id)}
+                  >
+                    <span className="font-scale-sample" style={{ fontSize: sampleSizes[idx] }}>
+                      Aa
+                    </span>
+                    <span className="font-scale-name">{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="font-scale-preview">
+              <ChemText text="预览：$\Delta_r G_m^\circ = \Delta_r H_m^\circ - T\Delta_r S_m^\circ$，$R = 8.314\ \mathrm{J\cdot mol^{-1}\cdot K^{-1}}$" />
+            </div>
+          </div>
+
+          <div className="settings-divider" />
+
+          <div className="settings-row-action">
+            <div>
+              <strong>答题正反馈音效</strong>
+              <p>答对清脆音效、连击升级与成就提示音（默认开启）</p>
+            </div>
+            <button
+              type="button"
+              id="btnToggleSoundMuted"
+              className={`sound-toggle-btn ${soundMuted ? 'is-muted' : ''}`}
+              aria-pressed={!soundMuted}
+              onClick={() => onToggleSoundMuted?.()}
+            >
+              {soundMuted ? <VolumeX size={16} strokeWidth={2.2} /> : <Volume2 size={16} strokeWidth={2.2} />}
+              <span>{soundMuted ? '已静音' : '音效开启'}</span>
+            </button>
+          </div>
+
+          <div className="settings-divider" />
+
           <div className="settings-row-action">
             <div>
               <strong>重置学习进度</strong>
-              <p>清空做题记录、错题本与 FSRS 记忆队列（需二次确认）</p>
+              <p>清空做题记录、必做清单、错题本、游戏化经验与 FSRS 记忆队列（需二次确认）</p>
             </div>
             <KeyPressButton
               variant="secondary"

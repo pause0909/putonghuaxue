@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { TEACHER_SECTORS, TEACHER_SECTOR_MAP, TEACHER_TOTAL_PAGES } from './teacherSectors';
 import { TEACHER_FOCUS_CARDS } from './teacherFocusData';
+import { getTeacherCardPriority, renderStarsText } from '../../data/examMeta';
 import { chemHtml as html, useKatexReady } from '../../utils/katex';
 import './teacher.css';
 
@@ -349,6 +350,17 @@ export default function TeacherFocusView({
               PDF 第 {String(activeCard.page).padStart(2, '0')} / 30 页
             </span>
             {sectorMeta && <span className="tf-sector-badge">{sectorMeta.name}</span>}
+            {(() => {
+              const pri = getTeacherCardPriority(activeCard.id);
+              return (
+                <>
+                  <span className={`priority-star-badge ${pri.stars >= 5 ? 'is-top' : ''}`}>
+                    {renderStarsText(pri.stars)}
+                  </span>
+                  {pri.note && <span className="priority-low-badge">{pri.note}</span>}
+                </>
+              );
+            })()}
           </div>
 
           <button

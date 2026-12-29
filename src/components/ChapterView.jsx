@@ -9,6 +9,7 @@ import {
   Target,
 } from 'lucide-react';
 import { getSectionVideoList } from '../data/biliVideos';
+import { getSectionPriority, renderStarsText } from '../data/examMeta';
 import { getMastery, isExampleDone } from '../utils/storage';
 import { AccordionItem, ElasticTabs, KeyPressButton, TiltCard } from './dawnui';
 import { ChemText } from '../utils/katex';
@@ -115,9 +116,17 @@ export default function ChapterView({
         <StageFallback text={`正在按需加载 ${chapterSummary.title} 精讲内容…`} />
       ) : (
         <div className="accordion-list">
-          {chapter.tocSections.map((sec) => {
+          {[...chapter.tocSections]
+            .sort((a, b) => {
+              const pa = getSectionPriority(a.id);
+              const pb = getSectionPriority(b.id);
+              if (pa.lowPriority !== pb.lowPriority) return pa.lowPriority ? 1 : -1;
+              return 0;
+            })
+            .map((sec) => {
             const isOpen = expandedKey === sec.id;
             const done = Boolean(state.tocDone?.[sec.id]);
+            const secPri = getSectionPriority(sec.id);
             const secExercises = chapter.exercises.filter(
               (e) => (e.sectionIds?.[0] || chapter.tocSections[0]?.id) === sec.id
             );
@@ -149,8 +158,17 @@ export default function ChapterView({
                       )}
                     </span>
                     <div className="acc-titles">
-                      <strong>
-                        {sec.code} <ChemText text={sec.title} />
+                      <strong style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                        <span>
+                          {sec.code} <ChemText text={sec.title} />
+                        </span>
+                        {secPri.lowPriority ? (
+                          <span className="priority-low-badge">{secPri.reason}</span>
+                        ) : (
+                          <span className={`priority-star-badge ${secPri.stars >= 5 ? 'is-top' : ''}`}>
+                            {renderStarsText(secPri.stars)}
+                          </span>
+                        )}
                       </strong>
                       <small>
                         {(sec.concepts || []).length} 核心概念 · {secVideoCount} 节B站讲解 ·{' '}

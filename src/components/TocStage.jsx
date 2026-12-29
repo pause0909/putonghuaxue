@@ -19,6 +19,7 @@ import { FollowButton, KeyPressButton, TiltCard } from './dawnui';
 import BiliConceptVideo from './BiliConceptVideo';
 import { getConceptExtra } from '../data/conceptExtras';
 import { getConceptVideo } from '../data/biliVideos';
+import { getConceptPriority, renderStarsText } from '../data/examMeta';
 import { getMastery } from '../utils/storage';
 import { chemHtml as html, useKatexReady } from '../utils/katex';
 import '../styles/concept-card.css';
@@ -168,6 +169,7 @@ function SingleSectionCard({
   );
 
   const conceptId = currentConcept ? `${sec.id}_c${safeIdx}` : null;
+  const conceptPri = conceptId ? getConceptPriority(conceptId) : { stars: 3 };
   const extra = conceptId ? getConceptExtra(conceptId) : null;
   const video = conceptId ? getConceptVideo(conceptId) : null;
   const isMastered = conceptId ? Boolean(state.conceptMastered?.[conceptId]) : false;
@@ -280,6 +282,14 @@ function SingleSectionCard({
             <div className="concept-item-head">
               <div className="concept-term" dangerouslySetInnerHTML={html(currentConcept.term)} />
               <div className="concept-head-actions">
+                {conceptPri.lowPriority ? (
+                  <span className="priority-low-badge">{conceptPri.reason || '了解即可/非重点'}</span>
+                ) : (
+                  <span className={`priority-star-badge ${conceptPri.stars >= 5 ? 'is-top' : ''}`}>
+                    {renderStarsText(conceptPri.stars)}
+                    {conceptPri.ref ? ` · ${conceptPri.ref}` : ''}
+                  </span>
+                )}
                 {isMastered && (
                   <span className="concept-mastered-pill">
                     <Check size={12} strokeWidth={2.8} />

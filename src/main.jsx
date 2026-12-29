@@ -7,6 +7,7 @@ import './components/tools/calc-fab.css';
 import './components/symbols/sym-trigger.css';
 import './styles/mobile-fixes.css';
 import './styles/theme-claude.css';
+import './styles/adaptive-scale.css';
 import App from './App';
 
 createRoot(document.getElementById('root')).render(

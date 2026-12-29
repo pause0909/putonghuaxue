@@ -2,6 +2,8 @@ export const STORAGE_KEY = 'gen_chem_7e_ch1_5_state_v1';
 
 const VALID_VIEWS = new Set([
   'home',
+  'exam-guide',
+  'mock-exam',
   'teacher',
   'chapter',
   'mol3d',

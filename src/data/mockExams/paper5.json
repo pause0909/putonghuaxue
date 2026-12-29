@@ -1,0 +1,692 @@
+{
+  "id": "paper5",
+  "num": 5,
+  "title": "模拟试卷五 · 考前终极冲刺压轴卷",
+  "subtitle": "涵盖 CH₄ 重整制氢、缓冲抗酸抗碱定量验算、P163 第 18 题 Cu/Ag 电池与氢键辨析",
+  "difficulty": "冲刺压轴",
+  "focus": "综合抗压演练 · 查漏补缺",
+  "durationMin": 120,
+  "minSubmitMin": 90,
+  "totalScore": 100,
+  "chapterWeights": {
+    "ch1": 10,
+    "ch2": 25,
+    "ch3": 25,
+    "ch4": 25,
+    "ch5": 15
+  },
+  "sections": [
+    {
+      "id": "choice",
+      "title": "一、选择题",
+      "desc": "共 15 小题，每题 2 分，共 30 分（自动判分）",
+      "items": [
+        {
+          "id": "paper5_c_1",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch1",
+          "stem": "下列符号表示状态函数的是（  ）",
+          "options": [
+            "A. $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}$",
+            "B. $Q$",
+            "C. $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$",
+            "D. $S_{\\mathrm{m}}^{\\ominus}$"
+          ],
+          "answer": "D",
+          "explain": "标准摩尔熵 $S_{\\mathrm{m}}^{\\ominus}$ 本身是状态函数；A、C 是状态函数的改变量，B 是途径函数。",
+          "source": "无机化学试题库(24页) P8"
+        },
+        {
+          "id": "paper5_c_2",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch1",
+          "stem": "将 $\\ce{C2H4}$ 充入温度为 $120\\ ^\\circ\\mathrm{C}$、压力恒定、容积可变的密闭容器中，设初始体积为 $V$，容器中 $\\ce{C2H4}$ 的体积分数为 $5.0\\%$，其余为空气。点燃发生完全燃烧：$\\ce{C2H4(g)} + 3\\ce{O2(g)} \\rightarrow 2\\ce{CO2(g)} + 2\\ce{H2O(g)}$。燃烧完全后恢复至原温度和压力，则容器的容积为（ ）。",
+          "options": [
+            "A. $1.15V$",
+            "B. $1.10V$",
+            "C. $1.05V$",
+            "D. $1.00V$"
+          ],
+          "answer": "D",
+          "explain": "$120\\ ^\\circ\\mathrm{C}$ 时水为气态，反应前后气体计量数变化 $\\Delta\\nu_{\\mathrm{g}} = (2+2) - (1+3) = 0$，气体总物质的量不变，故等温等压下容积仍为 $1.00V$。",
+          "source": "《无机化学》题库及答案 P24"
+        },
+        {
+          "id": "paper5_c_3",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch1",
+          "stem": "按化学热力学中的规定，下列物质中标准摩尔生成焓 $\\Delta_{\\mathrm{f}} H_{\\mathrm{m}}^{\\ominus}(298.15\\ \\mathrm{K})$ 为零的是（ ）。",
+          "options": [
+            "A. $\\ce{Na(l)}$",
+            "B. $\\ce{P4}(\\text{白磷}, \\mathrm{s})$",
+            "C. $\\ce{O3(g)}$",
+            "D. $\\ce{I2(g)}$"
+          ],
+          "answer": "B",
+          "explain": "磷的参考单质惯例规定为白磷 $\\ce{P4}(\\text{白磷}, \\mathrm{s})$（$\\Delta_{\\mathrm{f}} H_{\\mathrm{m}}^{\\ominus} = 0$）；常温下 $\\ce{Na}$ 与 $\\ce{I2}$ 最稳定态为固态，氧最稳定单质为 $\\ce{O2(g)}$。",
+          "source": "《无机化学》题库及答案 P36"
+        },
+        {
+          "id": "paper5_c_4",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch2",
+          "stem": "已知下列反应及其标准平衡常数：\n① $\\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$，$K_1^{\\ominus}$\n② $\\ce{CO(g) + H2O(g) <=> CO2(g) + H2(g)}$，$K_2^{\\ominus}$\n③ $\\ce{C(s) + 2H2O(g) <=> CO2(g) + 2H2(g)}$，$K_3^{\\ominus}$\n④ $\\ce{C(s) + CO2(g) <=> 2CO(g)}$，$K_4^{\\ominus}$\n试确定下列关系式中错误的是（  ）",
+          "options": [
+            "A. $K_3^{\\ominus} = K_1^{\\ominus}K_2^{\\ominus}$",
+            "B. $K_4^{\\ominus} = K_1^{\\ominus}/K_2^{\\ominus}$",
+            "C. $K_1^{\\ominus} = K_3^{\\ominus}/K_2^{\\ominus}$",
+            "D. $K_2^{\\ominus} = K_3^{\\ominus}/K_4^{\\ominus}$"
+          ],
+          "answer": "D",
+          "explain": "③ $=$ ① $+$ ② $\\Rightarrow K_3^{\\ominus} = K_1^{\\ominus}K_2^{\\ominus}$；④ $=$ ① $-$ ② $\\Rightarrow K_4^{\\ominus} = K_1^{\\ominus}/K_2^{\\ominus}$；故 $K_3^{\\ominus}/K_4^{\\ominus} = (K_2^{\\ominus})^2 \\neq K_2^{\\ominus}$，D 错误。",
+          "source": "无机化学试题库(24页) P7"
+        },
+        {
+          "id": "paper5_c_5",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch2",
+          "stem": "在 $21.8\\ ^\\circ\\mathrm{C}$ 时，反应 $\\ce{NH4HS(s) <=> NH3(g) + H2S(g)}$ 的标准平衡常数 $K^{\\ominus} = 0.070$，平衡混合气体的总压是（  ）",
+          "options": [
+            "A. $7.0\\ \\mathrm{kPa}$",
+            "B. $26\\ \\mathrm{kPa}$",
+            "C. $53\\ \\mathrm{kPa}$",
+            "D. $0.26\\ \\mathrm{kPa}$"
+          ],
+          "answer": "C",
+          "explain": "设平衡时 $p(\\ce{NH3}) = p(\\ce{H2S}) = p_1$，则 $(p_1/p^{\\ominus})^2 = 0.070 \\Rightarrow p_1 = \\sqrt{0.070}\\times 100 = 26.5\\ \\mathrm{kPa}$，总压 $p = 2p_1 \\approx 53\\ \\mathrm{kPa}$。",
+          "source": "无机化学试题库(24页) P7"
+        },
+        {
+          "id": "paper5_c_6",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch2",
+          "stem": "在某容器中，反应 $\\ce{Sn(s) + 2Cl2(g) <=> SnCl4(g)}$ 的 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} < 0$，反应达到平衡后，为提高 $\\ce{SnCl4(g)}$ 的生成量，应采取下列措施中的（  ）",
+          "options": [
+            "A. 升高温度",
+            "B. 压缩减小体积",
+            "C. 增加 $\\ce{Sn(s)}$ 的量",
+            "D. 通入氮气"
+          ],
+          "answer": "B",
+          "explain": "该反应气体分子数减少（$\\Delta n_{\\mathrm{g}} = -1$），压缩减小体积（增大压力）可使平衡正向移动，提高 $\\ce{SnCl4(g)}$ 产率。",
+          "source": "无机化学试题库(24页) P8"
+        },
+        {
+          "id": "paper5_c_7",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch3",
+          "stem": "在醋酸溶液中加入下列物质，能发生同离子效应的是（  ）",
+          "options": [
+            "A. $\\ce{HCl}$",
+            "B. $\\ce{NaCl}$",
+            "C. $\\ce{NaOH}$",
+            "D. $\\ce{NH4Cl}$"
+          ],
+          "answer": "A",
+          "explain": "加入 $\\ce{HCl}$ 引入大量与 $\\ce{CH3COOH}$ 相同的离子 $\\ce{H+}$，抑制醋酸解离，发生同离子效应。",
+          "source": "期末试题题库(130道) P12"
+        },
+        {
+          "id": "paper5_c_8",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch3",
+          "stem": "下列溶液酸性最强的是（  ）",
+          "options": [
+            "A. $c(\\ce{H+}) = 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$",
+            "B. $c(\\ce{H+}) = 10^{-4}\\ \\mathrm{mol\\cdot L^{-1}}$",
+            "C. $c(\\ce{H+}) = 10^{-7}\\ \\mathrm{mol\\cdot L^{-1}}$",
+            "D. $c(\\ce{OH-}) = 10^{-13}\\ \\mathrm{mol\\cdot L^{-1}}$"
+          ],
+          "answer": "D",
+          "explain": "$298\\ \\mathrm{K}$ 时 D 项 $c(\\ce{H+}) = 10^{-14}/10^{-13} = 10^{-1}\\ \\mathrm{mol\\cdot L^{-1}}$，氢离子浓度最大，酸性最强。",
+          "source": "期末试题题库(130道) P13"
+        },
+        {
+          "id": "paper5_c_9",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch3",
+          "stem": "溶液稀释前后，（  ）不变。",
+          "options": [
+            "A. 溶质的量",
+            "B. 溶液的量",
+            "C. 溶剂的量",
+            "D. 溶液的体积"
+          ],
+          "answer": "A",
+          "explain": "稀释过程只增加溶剂，溶质的物质的量与质量保持不变。",
+          "source": "期末试题题库(130道) P13"
+        },
+        {
+          "id": "paper5_c_10",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch4",
+          "stem": "已知 $E^{\\ominus}(\\ce{Pb^{2+}}/\\ce{Pb}) = -0.1266\\ \\mathrm{V}$，$K_{\\mathrm{sp}}^{\\ominus}(\\ce{PbCl2}) = 1.7\\times 10^{-5}$，则 $E^{\\ominus}(\\ce{PbCl2}/\\ce{Pb}) =$（  ）",
+          "options": [
+            "A. $0.268\\ \\mathrm{V}$",
+            "B. $-0.409\\ \\mathrm{V}$",
+            "C. $-0.268\\ \\mathrm{V}$",
+            "D. $0.015\\ \\mathrm{V}$"
+          ],
+          "answer": "C",
+          "explain": "$E^{\\ominus}(\\ce{PbCl2}/\\ce{Pb}) = E^{\\ominus}(\\ce{Pb^{2+}}/\\ce{Pb}) + \\frac{0.0592}{2}\\lg K_{\\mathrm{sp}}^{\\ominus} = -0.1266 + 0.0296\\times (-4.77) = -0.268\\ \\mathrm{V}$。",
+          "source": "无机化学试题库(24页) P17"
+        },
+        {
+          "id": "paper5_c_11",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch4",
+          "stem": "$25\\ ^\\circ\\mathrm{C}$ 时，铜-锌原电池中 $\\ce{Zn^{2+}}$ 和 $\\ce{Cu^{2+}}$ 的浓度分别为 $0.10\\ \\mathrm{mol\\cdot L^{-1}}$ 和 $1.0\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$，此时电池电动势比标准电动势（  ）",
+          "options": [
+            "A. 减少 $0.1184\\ \\mathrm{V}$",
+            "B. 减少 $0.0592\\ \\mathrm{V}$",
+            "C. 增大 $0.1184\\ \\mathrm{V}$",
+            "D. 增大 $0.0592\\ \\mathrm{V}$"
+          ],
+          "answer": "B",
+          "explain": "$E = E^{\\ominus} - \\frac{0.0592}{2}\\lg\\frac{c(\\ce{Zn^{2+}})}{c(\\ce{Cu^{2+}})} = E^{\\ominus} - 0.0296\\lg(100) = E^{\\ominus} - 0.0592\\ \\mathrm{V}$，即减少 $0.0592\\ \\mathrm{V}$。",
+          "source": "无机化学试题库(24页) P17"
+        },
+        {
+          "id": "paper5_c_12",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch4",
+          "stem": "$25\\ ^\\circ\\mathrm{C}$ 时，将氢电极（$p(\\ce{H2}) = 100\\ \\mathrm{kPa}$）插入纯水中，与标准氢电极组成一个原电池，则电池电动势 $E_{\\mathrm{MF}} =$（  ）",
+          "options": [
+            "A. $0.414\\ \\mathrm{V}$",
+            "B. $-0.414\\ \\mathrm{V}$",
+            "C. $0\\ \\mathrm{V}$",
+            "D. $0.828\\ \\mathrm{V}$"
+          ],
+          "answer": "A",
+          "explain": "纯水中 $\\mathrm{pH} = 7$，氢电极电势 $\\varphi = -0.0592\\times 7 = -0.414\\ \\mathrm{V}$；与标准氢电极（$0\\ \\mathrm{V}$）组成原电池，电动势 $E_{\\mathrm{MF}} = 0 - (-0.414) = 0.414\\ \\mathrm{V}$。",
+          "source": "无机化学试题库(24页) P17"
+        },
+        {
+          "id": "paper5_c_13",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch5",
+          "stem": "某二价阳离子有 $23$ 个电子，它的质量数为 $55$，则核内中子数为（  ）",
+          "options": [
+            "A. $34$",
+            "B. $25$",
+            "C. $30$",
+            "D. $21$"
+          ],
+          "answer": "C",
+          "explain": "二价阳离子有 $23$ 个电子，则其质子数为 $23 + 2 = 25$，中子数 $= 55 - 25 = 30$。",
+          "source": "期末试题题库(130道) P8"
+        },
+        {
+          "id": "paper5_c_14",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch5",
+          "stem": "下列分子中，中心原子采用不等性 $\\mathrm{sp}^3$ 杂化的是（  ）",
+          "options": [
+            "A. $\\ce{H2O}$",
+            "B. $\\ce{CH4}$",
+            "C. $\\ce{CCl4}$",
+            "D. $\\ce{CO2}$"
+          ],
+          "answer": "A",
+          "explain": "$\\ce{H2O}$ 中 $\\ce{O}$ 原子有 $2$ 对孤对电子和 $2$ 个成键电子对，采用不等性 $\\mathrm{sp}^3$ 杂化；$\\ce{CH4}$ 和 $\\ce{CCl4}$ 为等性 $\\mathrm{sp}^3$ 杂化，$\\ce{CO2}$ 为 $\\mathrm{sp}$ 杂化。",
+          "source": "期末试题题库(130道) P9"
+        },
+        {
+          "id": "paper5_c_15",
+          "type": "choice",
+          "score": 2,
+          "chapterId": "ch5",
+          "stem": "下列分子中，中心原子采用等性 $\\mathrm{sp}^3$ 杂化的是（  ）",
+          "options": [
+            "A. $\\ce{H2O}$",
+            "B. $\\ce{CH4}$",
+            "C. $\\ce{BCl3}$",
+            "D. $\\ce{CO2}$"
+          ],
+          "answer": "B",
+          "explain": "$\\ce{CH4}$ 中 $\\ce{C}$ 原子无孤对电子，与 $4$ 个 $\\ce{H}$ 形成 $4$ 个等价 $\\sigma$ 键，采用等性 $\\mathrm{sp}^3$ 杂化。",
+          "source": "期末试题题库(130道) P9"
+        }
+      ]
+    },
+    {
+      "id": "tf",
+      "title": "二、判断题",
+      "desc": "共 10 小题，每题 1 分，共 10 分（自动判分）",
+      "items": [
+        {
+          "id": "ex_tf_1_3",
+          "type": "tf",
+          "score": 1,
+          "chapterId": "ch1",
+          "stem": "在热力学第一定律 $\\Delta U = Q + W$ 中，系统向环境放热取 $Q < 0$，系统对环境做功取 $W < 0$。",
+          "answer": "正确",
+          "explain": "采用 IUPAC 与教材统一符号约定：系统吸热、环境对系统做功取正，反之取负。",
+          "source": "重整考纲精编"
+        },
+        {
+          "id": "paper5_t_2",
+          "type": "tf",
+          "score": 1,
+          "chapterId": "ch1",
+          "stem": "热力学能（内能）的改变值 $\\Delta U$ 可通过测定 $Q$ 和 $W$ 算出，由于内能是状态函数，因此热和功也是状态函数。",
+          "answer": "错误",
+          "explain": "热 $Q$ 和功 $W$ 是与变化途径有关的途径函数（过程量），只有二者之和 $Q + W = \\Delta U$ 才与途径无关、成为状态函数的改变量。",
+          "source": "大学《无机化学》复习题含答案 P16"
+        },
+        {
+          "id": "tb_2-1_5",
+          "type": "tf",
+          "score": 1,
+          "chapterId": "ch2",
+          "stem": "催化剂能改变反应历程，降低反应的活化能，但不能改变反应的 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}$。",
+          "answer": "正确",
+          "explain": "对。G 是状态函数，$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}$ 只取决于始态（反应物）和终态（生成物），与反应途径无关；催化剂改变历程、降低活化能、加快反应速率，但不改变 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}$ 和 $K^{\\ominus}$。",
+          "source": "教材课后 第 1 题（是非题） (6)"
+        },
+        {
+          "id": "tb_2-1_6",
+          "type": "tf",
+          "score": 1,
+          "chapterId": "ch2",
+          "stem": "在常温常压下，空气中的 $\\ce{N2}$ 和 $\\ce{O2}$ 能长期存在而不化合生成 NO。热力学计算表明 $\\ce{N2(g) + O2(g) <=> 2NO(g)}$ 的 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}$($298.15\\ \\mathrm{K}$) ≫ 0，则 $\\ce{N2}$ 和 $\\ce{O2}$ 混合气必定也是动力学稳定系统。",
+          "answer": "错误",
+          "explain": "错。热力学稳定（$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}$ ≫ 0）与动力学稳定（活化能极高导致速率极慢）是两个独立概念，不能由 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}$ ≫ 0 逻辑推导出“必定也是动力学稳定系统”（注：尽管常温下 $\\ce{N2/O2}$ 因 N≡N 键能高在客观上确实动力学稳定，但该题把热力学判据强行作为推导动力学稳定性的充分条件，逻辑错误）。",
+          "source": "教材课后 第 1 题（是非题） (7)"
+        },
+        {
+          "id": "paper5_t_5",
+          "type": "tf",
+          "score": 1,
+          "chapterId": "ch3",
+          "stem": "醋酸水溶液的凝固点比同浓度的 $\\ce{NaCl}$ 水溶液的凝固点高。",
+          "answer": "正确",
+          "explain": "$\\ce{HAc}$ 为弱电解质仅部分电离，同浓度下溶质总粒子浓度远小于完全电离的强电解质 $\\ce{NaCl}$，凝固点下降幅度更小，故凝固点更高。",
+          "source": "大学《无机化学》复习题含答案 P24"
+        },
+        {
+          "id": "paper5_t_6",
+          "type": "tf",
+          "score": 1,
+          "chapterId": "ch3",
+          "stem": "渗透压法特别适合测定大分子的摩尔质量。",
+          "answer": "正确",
+          "explain": "大分子溶液摩尔浓度极低，沸点升高和凝固点降低数值微小难以准确测定，而渗透压数值大且易精确测定，因此最适合测定高分子摩尔质量。",
+          "source": "大学《无机化学》复习题含答案 P24"
+        },
+        {
+          "id": "ex_tf_4_2",
+          "type": "tf",
+          "score": 1,
+          "chapterId": "ch4",
+          "stem": "非标准条件下判断氧化还原反应方向，必须先用能斯特方程算出实际电极电势，不能直接用标准电极电势判断。",
+          "answer": "正确",
+          "explain": "浓度或 $\\mathrm{pH}$ 偏离标准态可能使实际电极电势大小反转，必须用实际电势或电动势判断。",
+          "source": "重整考纲精编"
+        },
+        {
+          "id": "paper5_t_8",
+          "type": "tf",
+          "score": 1,
+          "chapterId": "ch4",
+          "stem": "元素在化合物中的氧化态代表了它在氧化还原反应中所处的状态，氧化态越高，氧化能力越强。",
+          "answer": "错误",
+          "explain": "氧化能力强弱应由电极电势衡量，并非氧化态越高氧化性就越强（例如酸性介质中 $\\varphi^{\\ominus}(\\ce{HClO}/\\ce{Cl2}) > \\varphi^{\\ominus}(\\ce{ClO4-}/\\ce{Cl2})$，低氧化态的 $\\ce{HClO}$ 氧化性反而强于高氧化态的 $\\ce{HClO4}$）。",
+          "source": "大学《无机化学》复习题含答案 P28"
+        },
+        {
+          "id": "paper5_t_9",
+          "type": "tf",
+          "score": 1,
+          "chapterId": "ch5",
+          "stem": "在元素周期表中，每一周期的元素个数正好等于该周期元素最外电子层轨道可以容纳的电子个数。",
+          "answer": "错误",
+          "explain": "各周期的元素数目等于相应能级组中全部原子轨道可容纳的电子总数（含次外层 $\\mathrm{d}$ 和倒数第三层 $\\mathrm{f}$ 轨道），而非仅最外层轨道。",
+          "source": "大学《无机化学》复习题含答案 P3"
+        },
+        {
+          "id": "paper5_t_10",
+          "type": "tf",
+          "score": 1,
+          "chapterId": "ch5",
+          "stem": "所有非金属元素（$\\ce{H}$、$\\ce{He}$ 除外）都在 $\\mathrm{p}$ 区，但 $\\mathrm{p}$ 区所有元素并非都是非金属元素。",
+          "answer": "正确",
+          "explain": "除 $\\mathrm{s}$ 区的 $\\ce{H}$、$\\ce{He}$ 外，其余非金属元素均位于 $\\mathrm{p}$ 区；同时 $\\mathrm{p}$ 区还包含 $\\ce{Al}$、$\\ce{Ga}$、$\\ce{Sn}$、$\\ce{Pb}$、$\\ce{Bi}$ 等金属元素。",
+          "source": "大学《无机化学》复习题含答案 P3"
+        }
+      ]
+    },
+    {
+      "id": "fill",
+      "title": "三、填空题",
+      "desc": "共 10 小题，每题 1 分，共 10 分（自动判分）",
+      "items": [
+        {
+          "id": "paper5_f_1",
+          "type": "fill",
+          "score": 1,
+          "chapterId": "ch1",
+          "stem": "若某系统吸收热量 $80\\ \\mathrm{J}$ 且对环境做功 $30\\ \\mathrm{J}$，则该系统的内能变 $\\Delta U =$ ____ $\\mathrm{J}$。",
+          "answer": "50",
+          "accept": [
+            "50",
+            "+50"
+          ],
+          "explain": "$\\Delta U = Q + W = (+80) + (-30) = +50\\ \\mathrm{J}$。"
+        },
+        {
+          "id": "paper5_f_2",
+          "type": "fill",
+          "score": 1,
+          "chapterId": "ch1",
+          "stem": "某反应 $\\ce{A -> B}$ 的 $\\Delta_r H_m^\\circ = -60\\ \\mathrm{kJ\\cdot mol^{-1}}$，则其逆反应 $\\ce{2B -> 2A}$ 的 $\\Delta_r H_m^\\circ =$ ____ $\\mathrm{kJ\\cdot mol^{-1}}$。",
+          "answer": "120",
+          "accept": [
+            "120",
+            "+120"
+          ],
+          "explain": "反应逆转焓变变号，系数扩大 2 倍焓变扩大 2 倍，得 $+120\\ \\mathrm{kJ\\cdot mol^{-1}}$。"
+        },
+        {
+          "id": "paper5_f_3",
+          "type": "fill",
+          "score": 1,
+          "chapterId": "ch2",
+          "stem": "同一物质在相同温度下，气、液、固三态的标准摩尔熵大小顺序为 $S^\\circ(\\mathrm{g}) > S^\\circ(\\mathrm{l}) >$ ____ 。",
+          "answer": "S°(s)",
+          "accept": [
+            "S°(s)",
+            "S(s)",
+            "固",
+            "固态"
+          ],
+          "explain": "混乱度：气态 > 液态 > 固态。"
+        },
+        {
+          "id": "paper5_f_4",
+          "type": "fill",
+          "score": 1,
+          "chapterId": "ch2",
+          "stem": "某基元反应 $\\ce{2NO(g) + O2(g) -> 2NO2(g)}$ 的总反应级数为 ____ 级（填数字）。",
+          "answer": "3",
+          "accept": [
+            "3",
+            "三",
+            "三级"
+          ],
+          "explain": "基元反应指数由化学计量数决定：$v = k c^2(\\ce{NO}) c(\\ce{O2})$，总级数 $2+1=3$。"
+        },
+        {
+          "id": "paper5_f_5",
+          "type": "fill",
+          "score": 1,
+          "chapterId": "ch3",
+          "stem": "若等物质的量的弱碱 $\\ce{NH3}$ 与强酸 $\\ce{HCl}$ 恰好完全反应，所得溶液显 ____ 性（填“酸”“中”或“碱”）。",
+          "answer": "酸",
+          "accept": [
+            "酸",
+            "酸性"
+          ],
+          "explain": "恰好生成共轭酸 $\\ce{NH4+}$，其水解（弱酸解离）使溶液呈酸性。"
+        },
+        {
+          "id": "paper5_f_6",
+          "type": "fill",
+          "score": 1,
+          "chapterId": "ch3",
+          "stem": "汽车冷却液中加入乙二醇，利用稀溶液依数性既能降低凝固点防冻，又能 ____ 沸点防开锅（填“升高”或“降低”）。",
+          "answer": "升高",
+          "accept": [
+            "升高",
+            "提高"
+          ],
+          "explain": "非挥发性溶质使溶液沸点升高、凝固点降低。"
+        },
+        {
+          "id": "paper5_f_7",
+          "type": "fill",
+          "score": 1,
+          "chapterId": "ch4",
+          "stem": "若某原电池半反应全部为溶液中的离子（无固体金属导体），书写电池图式时必须在电极外侧加入 ____ 等惰性电极（写元素符号）。",
+          "answer": "Pt",
+          "accept": [
+            "Pt",
+            "铂",
+            "C"
+          ],
+          "explain": "无固态导体时须外接 $\\ce{Pt}$（或石墨）惰性电极导电。"
+        },
+        {
+          "id": "paper5_f_8",
+          "type": "fill",
+          "score": 1,
+          "chapterId": "ch4",
+          "stem": "原电池电动势 $E^\\circ$ 与标准摩尔反应吉布斯自由能 $\\Delta_r G_m^\\circ$ 的关系式为 $\\Delta_r G_m^\\circ =$ ____ 。",
+          "answer": "-nFE°",
+          "accept": [
+            "-nFE°",
+            "-nFE",
+            "-zFE°",
+            "-zFE"
+          ],
+          "explain": "$\\Delta_r G_m^\\circ = -nFE^\\circ$。"
+        },
+        {
+          "id": "paper5_f_9",
+          "type": "fill",
+          "score": 1,
+          "chapterId": "ch5",
+          "stem": "在 $\\ce{H2}$、$\\ce{CCl4}$、$\\ce{CH3COOH}$、$\\ce{HCHO}$ 中，分子间同时存在色散力、取向力、诱导力和氢键的是 ____ （写化学式）。",
+          "answer": "CH3COOH",
+          "accept": [
+            "CH3COOH",
+            "HAc"
+          ],
+          "explain": "$\\ce{CH3COOH}$ 含 $\\ce{-O-H}$ 键，能形成分子间氢键且为极性分子。"
+        },
+        {
+          "id": "paper5_f_10",
+          "type": "fill",
+          "score": 1,
+          "chapterId": "ch5",
+          "stem": "形成过渡金属阳离子时，电子通常先从最外层 ____ 亚层失去（填 `ns` 或 `(n-1)d`）。",
+          "answer": "ns",
+          "accept": [
+            "ns",
+            "4s"
+          ],
+          "explain": "填充顺序与电离顺序不同，电离时先失最外层 $ns$ 电子。"
+        }
+      ]
+    },
+    {
+      "id": "short",
+      "title": "四、简答题",
+      "desc": "共 4 小题，每题 5 分，共 20 分（交卷后逐项自评）",
+      "items": [
+        {
+          "id": "paper5_s_1",
+          "type": "short",
+          "score": 5,
+          "chapterId": "ch2",
+          "stem": "说明标准平衡常数 $K^\\circ$ 与反应商 $Q$ 的含义、书写时各类物质活度近似规则，以及如何用 $Q$ 与 $K^\\circ$（或 $\\Delta_r G_m$）判断非标准态反应方向。",
+          "answer": "对于 $a\\mathrm{A} + b\\mathrm{B} \\rightleftharpoons g\\mathrm{G} + d\\mathrm{D}$，$Q = (a_G^g a_D^d)/(a_A^a a_B^b)$；气体活度用 $p/p^\\circ$，稀溶液溶质用 $c/c^\\circ$，纯固体和纯液体活度取 $1$。平衡时 $Q = K^\\circ$。由 $\\Delta_r G_m = \\Delta_r G_m^\\circ + RT\\ln Q = RT\\ln(Q/K^\\circ)$：$Q < K^\\circ$ 时 $\\Delta_r G_m < 0$ 正向自发；$Q = K^\\circ$ 平衡；$Q > K^\\circ$ 逆向自发。",
+          "rubric": [
+            {
+              "label": "准确给出气体、稀溶液溶质、纯固/纯液活度近似规则",
+              "score": 2
+            },
+            {
+              "label": "写出热力学等温方程 $\\Delta_r G_m = \\Delta_r G_m^\\circ + RT\\ln Q$",
+              "score": 1.5
+            },
+            {
+              "label": "正确答出 $Q < K^\\circ$、$Q = K^\\circ$、$Q > K^\\circ$ 三种方向判据",
+              "score": 1.5
+            }
+          ]
+        },
+        {
+          "id": "paper5_s_2",
+          "type": "short",
+          "score": 5,
+          "chapterId": "ch3",
+          "stem": "按酸碱质子理论判断 $\\ce{H2CO3}$ 与 $\\ce{CO3^{2-}}$ 是否为共轭酸碱对，并写出 $\\ce{HCO3-}$ 的共轭酸、共轭碱及其在水溶液中同时显酸性和碱性的原因；另简述配制缓冲溶液选择缓冲对的原则。",
+          "answer": "$\\ce{H2CO3}$ 与 $\\ce{CO3^{2-}}$ 相差两个质子，不是共轭酸碱对。$\\ce{HCO3-}$ 的共轭酸是 $\\ce{H2CO3}$，共轭碱是 $\\ce{CO3^{2-}}$，它既能给出质子也能接受质子，属于两性物质。配制缓冲溶液时应选用 $\\mathrm{p}K_a$（或 $14-\\mathrm{p}K_b$）最接近目标 $\\mathrm{pH}$ 的共轭酸碱对（$\\mathrm{pH} \\in \\mathrm{p}K_a \\pm 1$），并保持适当总浓度以提供足够缓冲容量。",
+          "rubric": [
+            {
+              "label": "指出 $\\ce{H2CO3}$ 与 $\\ce{CO3^{2-}}$ 相差两个 $\\ce{H+}$，不是共轭酸碱对",
+              "score": 1.5
+            },
+            {
+              "label": "正确写出 $\\ce{HCO3-}$ 的共轭酸 $\\ce{H2CO3}$ 与共轭碱 $\\ce{CO3^{2-}}$（两性）",
+              "score": 1.5
+            },
+            {
+              "label": "缓冲对选择原则：$\\mathrm{p}K_a$ 接近目标 $\\mathrm{pH}$（$\\mathrm{p}K_a \\pm 1$）且有合适总浓度",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "id": "paper5_s_3",
+          "type": "short",
+          "score": 5,
+          "chapterId": "ch4",
+          "stem": "已知某氧化还原反应的标准电动势 $E^\\circ$ 和转移电子数 $n$，简述如何由此判断反应在标准态下的方向、热力学推动力 $\\Delta_r G_m^\\circ$ 以及反应进行完全的程度 $K^\\circ$。",
+          "answer": "(1) 方向：$E^\\circ > 0$ 标准态正向自发，$E^\\circ = 0$ 平衡，$E^\\circ < 0$ 逆向自发；(2) 热力学推动力：由 $\\Delta_r G_m^\\circ = -nFE^\\circ$（$F = 96485\\ \\mathrm{C\\cdot mol^{-1}}$）算标准自由能变，换算为 $\\mathrm{kJ\\cdot mol^{-1}}$ 须除以 $1000$；(3) 反应程度：由 $298.15\\ \\mathrm{K}$ 下 $\\lg K^\\circ = \\dfrac{nE^\\circ}{0.05917}$ 求 $K^\\circ$，$K^\\circ$ 越大说明平衡越彻底倾向生成物。",
+          "rubric": [
+            {
+              "label": "方向判据：$E^\\circ > 0$ 正向自发",
+              "score": 1.5
+            },
+            {
+              "label": "写出 $\\Delta_r G_m^\\circ = -nFE^\\circ$ 及 $F = 96485\\ \\mathrm{C\\cdot mol^{-1}}$",
+              "score": 1.5
+            },
+            {
+              "label": "写出 $\\lg K^\\circ = nE^\\circ / 0.05917$ 并说明 $K^\\circ$ 越大反应越完全",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "id": "paper5_s_4",
+          "type": "short",
+          "score": 5,
+          "chapterId": "ch5",
+          "stem": "简述氢键的形成条件，判断 $\\ce{HCl}$、$\\ce{HF}$、$\\ce{CH4}$、$\\ce{HCOOH}$、$\\ce{H3BO3}$ 中哪些能形成分子间氢键（P209 第 2 题），并说明氢键对物质沸点的影响。",
+          "answer": "氢键形成条件：分子中含有与电负性极大、原子半径很小的 $\\mathrm{F, O, N}$ 直接相连的 $\\mathrm{H}$ 原子（提供者），且存在含孤电子对的 $\\mathrm{F, O, N}$ 原子（受体）。上述 5 种物质中，$\\ce{HF}$、$\\ce{HCOOH}$、$\\ce{H3BO3}$ 满足条件能形成分子间氢键，而 $\\ce{HCl}$ 与 $\\ce{CH4}$ 不能。分子间氢键显著增强分子间引力，使物质熔沸点反常升高（如 $\\ce{H2O}$ 沸点远高于 $\\ce{H2S}$）。",
+          "rubric": [
+            {
+              "label": "准确答出氢键形成条件（$\\mathrm{F, O, N}$ 与 $\\mathrm{H}$ 直接相连 + 含孤对受体）",
+              "score": 2
+            },
+            {
+              "label": "准确选出 $\\ce{HF}$、$\\ce{HCOOH}$、$\\ce{H3BO3}$",
+              "score": 1.5
+            },
+            {
+              "label": "说明分子间氢键使熔沸点反常升高",
+              "score": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calc",
+      "title": "五、计算题",
+      "desc": "共 3 小题，每题 10 分，共 30 分（交卷后逐项自评）",
+      "items": [
+        {
+          "id": "paper5_k_1",
+          "type": "calc",
+          "score": 10,
+          "chapterId": "ch2",
+          "category": "一二章综合计算",
+          "stem": "天然气水蒸气重整制氢反应 $\\ce{CH4(g) + H2O(g) <=> CO(g) + 3H2(g)}$，已知 $298.15\\ \\mathrm{K}$ 时 $\\Delta_f H_m^\\circ / (\\mathrm{kJ\\cdot mol^{-1}})$：$\\ce{CH4} = -74.81$、$\\ce{H2O(g)} = -241.82$、$\\ce{CO} = -110.53$；$S_m^\\circ / (\\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}})$：$\\ce{CH4} = 186.26$、$\\ce{H2O(g)} = 188.83$、$\\ce{CO} = 197.67$、$\\ce{H2} = 130.68$。求：\n(1) 反应的 $\\Delta_r H_m^\\circ$ 与 $\\Delta_r S_m^\\circ$；\n(2) 近似转变温度 $T$；\n(3) $1000\\ \\mathrm{K}$ 时的 $\\Delta_r G_m^\\circ$ 与标准平衡常数 $K^\\circ$。",
+          "answer": "解：(1) $\\Delta_r H_m^\\circ = (-110.53 + 0) - (-74.81 - 241.82) = +206.10\\ \\mathrm{kJ\\cdot mol^{-1}}$；\n$\\Delta_r S_m^\\circ = (197.67 + 3\\times 130.68) - (186.26 + 188.83) = +214.62\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$。\n(2) 转变温度：$T = \\dfrac{206.10}{0.21462} \\approx 960.3\\ \\mathrm{K}$。\n(3) $1000\\ \\mathrm{K}$ 时：\n$$\\Delta_r G_m^\\circ(1000\\ \\mathrm{K}) = 206.10 - 1000\\times 0.21462 = -8.52\\ \\mathrm{kJ\\cdot mol^{-1}} < 0$$\n$$K^\\circ = \\exp\\left(\\frac{8520}{8.314\\times 1000}\\right) \\approx 2.79$$",
+          "rubric": [
+            {
+              "label": "算出 $\\Delta_r H_m^\\circ = +206.10\\ \\mathrm{kJ\\cdot mol^{-1}}$",
+              "score": 2.5
+            },
+            {
+              "label": "算出 $\\Delta_r S_m^\\circ = +214.62\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$",
+              "score": 2.5
+            },
+            {
+              "label": "算出转变温度 $T \\approx 960.3\\ \\mathrm{K}$",
+              "score": 2.5
+            },
+            {
+              "label": "算出 $1000\\ \\mathrm{K}$ 时 $\\Delta_r G_m^\\circ = -8.52\\ \\mathrm{kJ\\cdot mol^{-1}}$ 与 $K^\\circ \\approx 2.79$",
+              "score": 2.5
+            }
+          ]
+        },
+        {
+          "id": "paper5_k_2",
+          "type": "calc",
+          "score": 10,
+          "chapterId": "ch3",
+          "category": "第三章酸碱平衡计算",
+          "stem": "现有 $500\\ \\mathrm{mL}$ 缓冲溶液，其中含 $0.20\\ \\mathrm{mol\\cdot L^{-1}}$ $\\ce{HAc}$ 与 $0.20\\ \\mathrm{mol\\cdot L^{-1}}$ $\\ce{NaAc}$（$K_a = 1.76\\times 10^{-5}$）。忽略加入少量强酸/强碱引起的体积变化，计算：\n(1) 原缓冲溶液的 $\\mathrm{pH}$；\n(2) 向该 $500\\ \\mathrm{mL}$ 溶液中加入 $0.010\\ \\mathrm{mol}$ 强酸 $\\ce{HCl}$ 后的 $\\mathrm{pH}$；\n(3) 若改向另一份等量原缓冲液中加入 $0.010\\ \\mathrm{mol}$ 强碱 $\\ce{NaOH}$ 后的 $\\mathrm{pH}$。",
+          "answer": "解：原液中 $n(\\ce{HAc}) = 0.20\\times 0.500 = 0.100\\ \\mathrm{mol}$，$n(\\ce{Ac-}) = 0.100\\ \\mathrm{mol}$，$\\mathrm{p}K_a = 4.754$。\n(1) 原缓冲液：$\\mathrm{pH} = \\mathrm{p}K_a + \\lg(0.100/0.100) = 4.75$。\n(2) 加入 $0.010\\ \\mathrm{mol}$ $\\ce{HCl}$ 后发生 $\\ce{Ac- + H+ -> HAc}$：$n(\\ce{HAc}) = 0.110\\ \\mathrm{mol}$，$n(\\ce{Ac-}) = 0.090\\ \\mathrm{mol}$：\n$$\\mathrm{pH} = 4.754 + \\lg\\frac{0.090}{0.110} = 4.754 - 0.087 = 4.67$$\n(3) 加入 $0.010\\ \\mathrm{mol}$ $\\ce{NaOH}$ 后发生 $\\ce{HAc + OH- -> Ac- + H2O}$：$n(\\ce{HAc}) = 0.090\\ \\mathrm{mol}$，$n(\\ce{Ac-}) = 0.110\\ \\mathrm{mol}$：\n$$\\mathrm{pH} = 4.754 + \\lg\\frac{0.110}{0.090} = 4.754 + 0.087 = 4.84$$",
+          "rubric": [
+            {
+              "label": "算出原缓冲液物质的量及 $\\mathrm{pH} = 4.75$",
+              "score": 2
+            },
+            {
+              "label": "加酸后正确更新 $n(\\ce{HAc})=0.110, n(\\ce{Ac-})=0.090$ 并算出 $\\mathrm{pH} = 4.67$",
+              "score": 4
+            },
+            {
+              "label": "加碱后正确更新 $n(\\ce{HAc})=0.090, n(\\ce{Ac-})=0.110$ 并算出 $\\mathrm{pH} = 4.84$",
+              "score": 4
+            }
+          ]
+        },
+        {
+          "id": "paper5_k_3",
+          "type": "calc",
+          "score": 10,
+          "chapterId": "ch4",
+          "category": "第四章电化学综合计算",
+          "stem": "（P163 第 18 题铜银原电池模型）$298.15\\ \\mathrm{K}$ 时已知 $\\varphi^\\circ(\\ce{Cu^{2+}/Cu}) = +0.340\\ \\mathrm{V}$，$\\varphi^\\circ(\\ce{Ag+/Ag}) = +0.799\\ \\mathrm{V}$。组成原电池，设 $c(\\ce{Cu^{2+}}) = 0.010\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{Ag+}) = 0.10\\ \\mathrm{mol\\cdot L^{-1}}$。求：\n(1) 正负极反应、配平总反应与原电池图式；\n(2) 标准电动势 $E^\\circ$ 与实际电动势 $E$（注意 $Q$ 中 $\\ce{Ag+}$ 平方项）；\n(3) 计算该反应的 $\\Delta_r G_m^\\circ$ 与标准平衡常数 $K^\\circ$。",
+          "answer": "解：(1) $\\ce{Cu}$ 为负极（$\\ce{Cu -> Cu^{2+} + 2e-}$），$\\ce{Ag}$ 为正极（$\\ce{2Ag+ + 2e- -> 2Ag}$）；总反应：$\\ce{Cu + 2Ag+ -> Cu^{2+} + 2Ag}$（$n = 2$）。\n电池图式：$(-)\\ \\ce{Cu} \\mid \\ce{Cu^{2+}}(0.010\\ \\mathrm{mol\\cdot L^{-1}}) \\parallel \\ce{Ag+}(0.10\\ \\mathrm{mol\\cdot L^{-1}}) \\mid \\ce{Ag}\\ (+)$。\n(2) $E^\\circ = 0.799 - 0.340 = 0.459\\ \\mathrm{V}$；反应商 $Q = \\dfrac{c(\\ce{Cu^{2+}})}{c(\\ce{Ag+})^2} = \\dfrac{0.010}{0.10^2} = 1.0$，故 $E = 0.459 - \\dfrac{0.05917}{2}\\lg(1.0) = 0.459\\ \\mathrm{V} > 0$（正向自发）。\n(3) $\\Delta_r G_m^\\circ = -2\\times 96485\\times 0.459 / 1000 = -88.57\\ \\mathrm{kJ\\cdot mol^{-1}}$；\n$$\\lg K^\\circ = \\frac{2\\times 0.459}{0.05917} = 15.51 \\implies K^\\circ \\approx 3.3\\times 10^{15}$$",
+          "rubric": [
+            {
+              "label": "写出正负极反应、总反应（$n=2$）及电池图式",
+              "score": 3
+            },
+            {
+              "label": "算出 $E^\\circ = 0.459\\ \\mathrm{V}$、正确写出 $Q = c(\\ce{Cu^{2+}})/c(\\ce{Ag+})^2 = 1.0$ 得 $E = 0.459\\ \\mathrm{V}$",
+              "score": 3.5
+            },
+            {
+              "label": "算出 $\\Delta_r G_m^\\circ = -88.57\\ \\mathrm{kJ\\cdot mol^{-1}}$ 与 $K^\\circ \\approx 3.3\\times 10^{15}$",
+              "score": 3.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

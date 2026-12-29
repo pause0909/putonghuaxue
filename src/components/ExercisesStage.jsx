@@ -18,6 +18,7 @@ import {
   TiltCard,
 } from './dawnui';
 import { extractOptTag, getMastery, normalizeChoice } from '../utils/storage';
+import { getExercisePriority, renderStarsText } from '../data/examMeta';
 import { chemHtml as html, useKatexReady } from '../utils/katex';
 
 function evaluateSubAnswer(sub, picked) {
@@ -69,6 +70,7 @@ function ExerciseCard({
   const [openSol, setOpenSol] = useState(false);
 
   const st = getMastery(state, ex.id);
+  const exPri = getExercisePriority(ex.id, ex.sectionIds?.[0]);
   const diffText = ex.difficulty === 1 ? '基础' : ex.difficulty === 3 ? '综合挑战' : '核心常考';
   const hint1 = ex.hints?.[0] || '';
   const hint2 = ex.hints?.[1] || '';
@@ -84,6 +86,14 @@ function ExerciseCard({
       <div className="ex-head">
         <div className="ex-title-group">
           <h2 className="ex-num-badge">{ex.label || `第 ${ex.num} 题`}</h2>
+          {exPri.lowPriority ? (
+            <span className="priority-low-badge">{exPri.reason}</span>
+          ) : (
+            <span className={`priority-star-badge ${exPri.stars >= 5 ? 'is-top' : ''}`}>
+              {renderStarsText(exPri.stars)}
+              {exPri.mustDo ? ' 必做' : ''}
+            </span>
+          )}
           <span className="meta-chip num-tab">{ex.page}</span>
           <span className="meta-chip">{diffText}</span>
           {(ex.sectionIds || []).map((sid) => {

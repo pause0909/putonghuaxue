@@ -98,6 +98,8 @@ export default defineConfig({
           'library-q-',
           'library-n-',
           'library-glossary',
+          'exam-guide-data',
+          'mock-paper-',
         ];
         return deps.filter((d) => !blocked.some((name) => d.includes(name)));
       },
@@ -134,6 +136,12 @@ export default defineConfig({
           if (id.includes('notes-ch4')) return 'library-n-ch4';
           if (id.includes('notes-ch5')) return 'library-n-ch5';
           if (id.includes('/src/data/library/glossary') || id.includes('\\src\\data\\library\\glossary')) return 'library-glossary';
+          if (id.includes('examGuideData')) return 'exam-guide-data';
+          if (id.includes('mockExams/paper1') || id.includes('mockExams\\paper1')) return 'mock-paper-1';
+          if (id.includes('mockExams/paper2') || id.includes('mockExams\\paper2')) return 'mock-paper-2';
+          if (id.includes('mockExams/paper3') || id.includes('mockExams\\paper3')) return 'mock-paper-3';
+          if (id.includes('mockExams/paper4') || id.includes('mockExams\\paper4')) return 'mock-paper-4';
+          if (id.includes('mockExams/paper5') || id.includes('mockExams\\paper5')) return 'mock-paper-5';
           return undefined;
         },
       },

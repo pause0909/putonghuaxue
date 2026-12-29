@@ -55,6 +55,7 @@ export default function LibraryHubView({
   onToggleMemorySymbol,
   onToggleMemoryTerm,
   onPushWrongToMemory,
+  onPracticeFeedback,
   onOpenCalculator,
   onJumpConcept,
   onJumpExercise,
@@ -185,6 +186,7 @@ export default function LibraryHubView({
             initialChapterId={bankJumpCh}
             onClearInitialChapter={() => setBankJumpCh(null)}
             onPushWrongToMemory={onPushWrongToMemory}
+            onPracticeFeedback={onPracticeFeedback}
             onJumpConcept={onJumpConcept}
             onJumpTeacher={handleJumpTeacherByChapter}
             onNotify={onNotify}
