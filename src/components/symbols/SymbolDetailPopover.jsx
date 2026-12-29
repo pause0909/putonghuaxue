@@ -6,17 +6,17 @@ import './symbols.css';
 
 const CATEGORY_LABEL_MAP = Object.fromEntries(SYMBOL_CATEGORIES.map((c) => [c.id, c.label]));
 
-let archiveCache = null;
+let archiveGetter = null;
 let archivePromise = null;
 function loadArchivesLazy() {
-  if (archiveCache) return Promise.resolve(archiveCache);
+  if (archiveGetter) return Promise.resolve(archiveGetter);
   if (!archivePromise) {
     archivePromise = import('../../data/symbolArchives')
       .then((m) => {
-        archiveCache = m.SYMBOL_ARCHIVES || {};
-        return archiveCache;
+        archiveGetter = m.getSymbolArchive || ((id) => (m.SYMBOL_ARCHIVES || {})[id] || null);
+        return archiveGetter;
       })
-      .catch(() => ({}));
+      .catch(() => () => null);
   }
   return archivePromise;
 }
@@ -67,7 +67,7 @@ export default function SymbolDetailPopover({
   const popRef = useRef(null);
   const [pos, setPos] = useState(null);
   const [copied, setCopied] = useState(false);
-  const [archive, setArchive] = useState(() => (archiveCache && symId ? archiveCache[symId] || null : null));
+  const [archive, setArchive] = useState(() => (archiveGetter && symId ? archiveGetter(symId) : null));
   const [isMobile, setIsMobile] = useState(
     () => typeof window !== 'undefined' && window.innerWidth < 640
   );
@@ -82,13 +82,13 @@ export default function SymbolDetailPopover({
       setArchive(null);
       return undefined;
     }
-    if (archiveCache) {
-      setArchive(archiveCache[symId] || null);
+    if (archiveGetter) {
+      setArchive(archiveGetter(symId));
       return undefined;
     }
     let cancelled = false;
-    loadArchivesLazy().then((map) => {
-      if (!cancelled) setArchive(map[symId] || null);
+    loadArchivesLazy().then((getter) => {
+      if (!cancelled) setArchive(getter(symId));
     });
     return () => {
       cancelled = true;
@@ -101,33 +101,44 @@ export default function SymbolDetailPopover({
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  // 桌面端智能避让定位（不挡住被点的符号所在行）
+  // 桌面端智能避让定位（严格夹紧在可视视口安全区内，绝不跑出屏幕外、不挡底部导航）
   useLayoutEffect(() => {
     if (!item || isMobile || !anchorRect) {
       setPos(null);
       return;
     }
-    const cardW = Math.min(392, window.innerWidth - 24);
-    const estH = popRef.current?.offsetHeight || 340;
-    const topSafe = 68;
-    const bottomSafe = 86; // 避让底部固定导航栏，绝不压盖导航栏上缘
-    const margin = 12;
-    const gap = 10;
+    const calcPosition = () => {
+      const cardW = Math.min(404, window.innerWidth - 24);
+      const topSafe = 68;
+      const bottomSafe = 96;
+      const maxAvailH = Math.max(220, window.innerHeight - topSafe - bottomSafe);
+      const estH = Math.min(popRef.current?.offsetHeight || 380, maxAvailH);
+      const margin = 12;
+      const gap = 10;
 
-    let top = anchorRect.bottom + gap;
-    let placement = 'bottom';
-    if (top + estH > window.innerHeight - bottomSafe && anchorRect.top - gap - estH > topSafe) {
-      top = anchorRect.top - gap - estH;
-      placement = 'top';
-    } else if (top + estH > window.innerHeight - bottomSafe) {
-      top = Math.max(topSafe, window.innerHeight - bottomSafe - estH);
-    }
+      const clampedAnchorTop = Math.max(topSafe, Math.min(anchorRect.top, window.innerHeight - bottomSafe));
+      const clampedAnchorBottom = Math.max(topSafe, Math.min(anchorRect.bottom, window.innerHeight - bottomSafe));
 
-    const centerX = anchorRect.left + anchorRect.width / 2;
-    let left = centerX - cardW / 2;
-    left = Math.max(margin, Math.min(left, window.innerWidth - cardW - margin));
+      // 若点击元素在视口下半屏或下方空间容易压到操作栏，优先朝上展开；否则朝下展开
+      let top = clampedAnchorBottom + gap;
+      let placement = 'bottom';
+      if (clampedAnchorTop - gap - estH >= topSafe && (top + estH > window.innerHeight - bottomSafe || clampedAnchorTop > window.innerHeight * 0.45)) {
+        top = clampedAnchorTop - gap - estH;
+        placement = 'top';
+      }
+      // 最终硬夹紧：保证整个弹窗从顶到底部「看完整档案」按钮 100% 落在安全视口内
+      top = Math.max(topSafe, Math.min(top, window.innerHeight - bottomSafe - estH));
 
-    setPos({ top: Math.round(top), left: Math.round(left), width: cardW, placement });
+      const centerX = anchorRect.left + anchorRect.width / 2;
+      let left = centerX - cardW / 2;
+      left = Math.max(margin, Math.min(left, window.innerWidth - cardW - margin));
+
+      setPos({ top: Math.round(top), left: Math.round(left), width: cardW, placement });
+    };
+
+    calcPosition();
+    const rafId = window.requestAnimationFrame(calcPosition);
+    return () => window.cancelAnimationFrame(rafId);
   }, [item, archive, anchorRect, isMobile]);
 
   // Esc 关闭 / 点外部关闭 / 大幅滚动关闭
@@ -171,6 +182,15 @@ export default function SymbolDetailPopover({
 
   const catLabel = CATEGORY_LABEL_MAP[item.category] || '化学符号';
   const primaryFormula = archive?.formulas?.[0] || null;
+  const subReading = (() => {
+    const en = (archive?.englishName || '').trim();
+    const rd = (item.reading || '').trim();
+    if (!en) return rd;
+    if (!rd) return en;
+    if (rd.toLowerCase().includes(en.toLowerCase())) return rd;
+    if (en.toLowerCase().includes(rd.toLowerCase())) return en;
+    return `${en} · ${rd}`;
+  })();
 
   return (
     <>
@@ -199,10 +219,7 @@ export default function SymbolDetailPopover({
           </div>
           <div className="sym-pop-title-col">
             <h3 className="sym-pop-name">{item.name}</h3>
-            <p className="sym-pop-reading">
-              {archive?.englishName ? `${archive.englishName} · ` : ''}
-              {item.reading}
-            </p>
+            <p className="sym-pop-reading">{subReading}</p>
           </div>
           <div className="sym-pop-head-actions">
             <button
@@ -237,11 +254,15 @@ export default function SymbolDetailPopover({
           </div>
         </div>
 
+        <div className="sym-pop-body-scroll">
         <div className="sym-pop-meta-row">
           <span className="sym-meta-pill is-cat">{catLabel}</span>
           <span className="sym-meta-pill is-ch">{item.firstChapterLabel}</span>
           {item.unit && item.unit !== '—' && (
             <span className="sym-meta-pill is-unit">单位：{item.unit}</span>
+          )}
+          {item.pendingCompletion && (
+            <span className="sym-meta-pill is-pending">渲染兜底收录 · 待补全</span>
           )}
         </div>
 
@@ -300,6 +321,7 @@ export default function SymbolDetailPopover({
             />
           </div>
         )}
+        </div>
 
         <div className="sym-pop-footer">
           <button

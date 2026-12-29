@@ -748,9 +748,11 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
                     </KeyPressButton>
                   </div>
                 </div>
-                <p className="mol3d-legend">
-                  球棍模型采用 CPK 配色（H 白、C 深灰、O 红、N 蓝、F 浅绿、Cl 绿、S 黄、P 橙、B 粉、Be 黄绿、Co 玫红、Xe 天青）；蓝色键代表配位键，金色内环代表苯环离域大 π 键。
-                </p>
+                <ChemText
+                  as="p"
+                  className="mol3d-legend"
+                  text={'球棍模型采用 CPK 配色（H 白、C 深灰、O 红、N 蓝、F 浅绿、Cl 绿、S 黄、P 橙、B 粉、Be 黄绿、Co 玫红、Xe 天青）；蓝色键代表配位键，金色内环代表苯环离域大 $\\pi$ 键。'}
+                />
               </div>
             </TiltCard>
           </div>

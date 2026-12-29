@@ -24,9 +24,10 @@ import {
   SYMBOL_CATEGORIES,
   SYMBOL_CHAPTERS,
   SYMBOLS_DATA,
+  getAllSymbols,
   getSymbolById,
 } from '../../data/symbolsData';
-import { SYMBOL_ARCHIVES } from '../../data/symbolArchives';
+import { getSymbolArchive } from '../../data/symbolArchives';
 import { chemHtml, useKatexReady } from '../../utils/katex';
 import './symbols.css';
 
@@ -39,9 +40,32 @@ const CHAPTER_SHORT_MAP = {
   ch5: '第5章 物质结构',
 };
 
-// 预构建搜索索引（模块加载时一次性生成，输入防抖 200ms 不重建索引）
-const SEARCH_INDEX = SYMBOLS_DATA.map((item) => {
-  const arch = SYMBOL_ARCHIVES[item.id] || {};
+// 归一化等价符号（°/⊖/θ、上下标数字、1/2与½）以提升模糊/变体搜索命中率
+function normalizeSymQuery(s) {
+  return String(s || '')
+    .replace(/[⊖°θ]/g, '°')
+    .replace(/½/g, '1/2')
+    .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (ch) => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(ch)))
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (ch) => String('⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(ch)))
+    .replace(/⁺/g, '+')
+    .replace(/⁻/g, '-')
+    .replace(/ᵣ/g, 'r')
+    .replace(/ₘ/g, 'm')
+    .replace(/ₐ/g, 'a')
+    .replace(/ₕ/g, 'h')
+    .replace(/ₚ/g, 'p')
+    .replace(/ₗ/g, 'l')
+    .replace(/ₛ/g, 's')
+    .replace(/ₓ/g, 'x')
+    .replace(/ᵧ/g, 'y')
+    .replace(/₊/g, '+')
+    .replace(/₋/g, '-')
+    .trim();
+}
+
+function buildSearchEntry(item) {
+  const arch = getSymbolArchive(item.id) || {};
+  const aliases = item.aliases || [];
   const hay = [
     item.symbol,
     item.name,
@@ -52,15 +76,30 @@ const SEARCH_INDEX = SYMBOLS_DATA.map((item) => {
     item.unit,
     item.meaning,
     arch.mnemonic,
-    ...(item.aliases || []),
+    ...aliases,
   ]
     .filter(Boolean)
     .join(' ')
     .toLowerCase();
   const compact = hay.replace(/\s+/g, '');
+  const normSym = normalizeSymQuery(item.symbol).toLowerCase();
+  const normAliases = aliases.map((a) => normalizeSymQuery(a).toLowerCase());
+  const normHay = normalizeSymQuery(hay);
   const chapters = arch.chapters?.length ? arch.chapters : [item.firstChapter];
-  return { id: item.id, hay, compact, chapters, item };
-});
+  return {
+    id: item.id,
+    hay,
+    compact,
+    normSym,
+    normAliases,
+    normHay,
+    chapters,
+    item,
+  };
+}
+
+// 预构建静态符号搜索索引（模块加载时一次性生成，输入防抖 200ms 绝不重建静态索引）
+const STATIC_SEARCH_INDEX = SYMBOLS_DATA.map(buildSearchEntry);
 
 async function copyToClipboard(text) {
   try {
@@ -116,7 +155,24 @@ export default function SymbolGuideView({
   const [expandedId, setExpandedId] = useState(null);
   const [copiedId, setCopiedId] = useState(null);
   const [visibleLimit, setVisibleLimit] = useState(24);
+  const [dynTick, setDynTick] = useState(0);
   const debounceRef = useRef(null);
+
+  // 监听渲染层兜底新收录符号事件，增量合并进列表与搜索索引
+  useEffect(() => {
+    const onUpdate = () => setDynTick((t) => t + 1);
+    window.addEventListener('pt-symbols-updated', onUpdate);
+    return () => window.removeEventListener('pt-symbols-updated', onUpdate);
+  }, []);
+
+  const allSymbols = useMemo(() => getAllSymbols(), [dynTick]);
+  const dynamicCount = Math.max(0, allSymbols.length - SYMBOLS_DATA.length);
+
+  const searchIndex = useMemo(() => {
+    if (allSymbols.length === SYMBOLS_DATA.length) return STATIC_SEARCH_INDEX;
+    const dynEntries = allSymbols.slice(SYMBOLS_DATA.length).map(buildSearchEntry);
+    return [...STATIC_SEARCH_INDEX, ...dynEntries];
+  }, [allSymbols]);
 
   // 输入防抖 200ms
   const handleQueryChange = useCallback((val) => {
@@ -138,18 +194,22 @@ export default function SymbolGuideView({
   // 定位并自动展开某个符号的完整档案
   const focusAndOpenSymbol = useCallback((targetId) => {
     if (!targetId) return;
+    setDynTick((t) => t + 1);
     setRawQuery('');
     setQuery('');
     setCategory('all');
     setChapter('all');
-    setVisibleLimit(SYMBOLS_DATA.length);
+    setVisibleLimit(getAllSymbols().length);
     setExpandedId(targetId);
     setHighlightedId(targetId);
 
     setTimeout(() => {
       const el = document.getElementById(`sym-card-${targetId}`);
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const rect = el.getBoundingClientRect();
+        const topSafe = 84;
+        const targetY = Math.max(0, window.scrollY + rect.top - topSafe);
+        window.scrollTo({ top: targetY, behavior: 'auto' });
       }
     }, 90);
     setTimeout(() => {
@@ -169,20 +229,23 @@ export default function SymbolGuideView({
   const memSet = useMemo(() => new Set(queuedSymbolIds || []), [queuedSymbolIds]);
 
   const categoryCounts = useMemo(() => {
-    const counts = { all: SYMBOLS_DATA.length, fav: favSet.size };
-    for (const item of SYMBOLS_DATA) {
+    const counts = { all: allSymbols.length, fav: favSet.size };
+    for (const item of allSymbols) {
       counts[item.category] = (counts[item.category] || 0) + 1;
     }
     return counts;
-  }, [favSet]);
+  }, [allSymbols, favSet]);
 
   const filtered = useMemo(() => {
-    const q = query.toLowerCase();
+    const rawQ = query.trim();
+    const q = rawQ.toLowerCase();
     const qCompact = q.replace(/\s+/g, '');
+    const qNorm = normalizeSymQuery(rawQ).toLowerCase();
+    const qNormCompact = qNorm.replace(/\s+/g, '');
 
-    const list = [];
-    for (let i = 0; i < SEARCH_INDEX.length; i += 1) {
-      const entry = SEARCH_INDEX[i];
+    const scored = [];
+    for (let i = 0; i < searchIndex.length; i += 1) {
+      const entry = searchIndex[i];
       const item = entry.item;
 
       if (category === 'fav') {
@@ -195,31 +258,47 @@ export default function SymbolGuideView({
         continue;
       }
 
+      let score = 0;
       if (q) {
-        if (!entry.hay.includes(q) && !entry.compact.includes(qCompact)) continue;
+        const aliases = item.aliases || [];
+        // 1. 大小写敏感精确符号/别名匹配（区分 Π vs π、Q vs q、F vs f、K vs k）
+        if (item.symbol === rawQ) score = 1000;
+        else if (aliases.some((al) => al === rawQ)) score = 950;
+        // 2. 忽略大小写精确符号/别名匹配
+        else if (item.symbol.toLowerCase() === q) score = 850;
+        else if (aliases.some((al) => al.toLowerCase() === q)) score = 800;
+        // 3. 归一化等价匹配（Kθ ↔ K⊖、ΔrHm° ↔ ΔᵣHₘ⊖、t1/2 ↔ t½、H2O ↔ H₂O）
+        else if (qNorm && (entry.normSym === qNorm || entry.normAliases.includes(qNorm))) score = 760;
+        // 4. 名称精确/前缀匹配
+        else if (item.name.toLowerCase() === q) score = 700;
+        else if (item.name.toLowerCase().startsWith(q) || entry.normSym.startsWith(qNorm)) score = 600;
+        // 5. 常规模糊/拼音/定义/归一化包含匹配
+        else if (
+          entry.hay.includes(q) ||
+          entry.compact.includes(qCompact) ||
+          (qNorm && (entry.normHay.includes(qNorm) || entry.normHay.replace(/\s+/g, '').includes(qNormCompact)))
+        ) {
+          score = 200;
+        } else {
+          continue;
+        }
       }
 
-      list.push(item);
+      scored.push({ item, score, idx: i });
     }
 
-    list.sort((a, b) => {
-      const fa = favSet.has(a.id) ? 1 : 0;
-      const fb = favSet.has(b.id) ? 1 : 0;
-      if (fa !== fb) return fb - fa;
+    scored.sort((a, b) => {
       if (q) {
-        const aExact =
-          a.symbol.toLowerCase() === q ||
-          (a.aliases || []).some((al) => al.toLowerCase() === q);
-        const bExact =
-          b.symbol.toLowerCase() === q ||
-          (b.aliases || []).some((al) => al.toLowerCase() === q);
-        if (aExact !== bExact) return bExact ? 1 : -1;
+        if (a.score !== b.score) return b.score - a.score;
       }
-      return 0;
+      const fa = favSet.has(a.item.id) ? 1 : 0;
+      const fb = favSet.has(b.item.id) ? 1 : 0;
+      if (fa !== fb) return fb - fa;
+      return a.idx - b.idx;
     });
 
-    return list;
-  }, [query, category, chapter, favSet]);
+    return scored.map((s) => s.item);
+  }, [query, category, chapter, favSet, searchIndex]);
 
   const visibleItems = useMemo(
     () => filtered.slice(0, visibleLimit),
@@ -283,7 +362,7 @@ export default function SymbolGuideView({
           </div>
           <div className="sym-tool-stats">
             <span className="u-pill-badge is-accent num-tab" id="symTotalBadge">
-              共 {SYMBOLS_DATA.length} 个符号
+              共 {allSymbols.length} 个符号{dynamicCount > 0 ? `（含 ${dynamicCount} 兜底）` : ''}
             </span>
             <span className="u-pill-badge num-tab" id="symFavBadge">
               已收藏 {favSet.size} 个
@@ -367,7 +446,7 @@ export default function SymbolGuideView({
       {/* 结果计数栏 */}
       <div className="sym-result-bar">
         <span id="symResultCount">
-          匹配 <strong className="num-tab">{filtered.length}</strong> / {SYMBOLS_DATA.length} 个符号
+          匹配 <strong className="num-tab">{filtered.length}</strong> / {allSymbols.length} 个符号
           {favSet.size > 0 && category !== 'fav' ? '（常用收藏已自动置顶）' : ''}
         </span>
         {(query || category !== 'all' || chapter !== 'all') && (
@@ -384,14 +463,14 @@ export default function SymbolGuideView({
           <Sparkles size={24} />
           <p>当前筛选条件下没有匹配的符号，试试换个关键词或清空筛选。</p>
           <button type="button" className="sym-chip is-active" onClick={resetFilters}>
-            查看全部 {SYMBOLS_DATA.length} 个符号
+            查看全部 {allSymbols.length} 个符号
           </button>
         </div>
       ) : (
         <>
           <div className="sym-grid" id="symCardGrid">
             {visibleItems.map((item) => {
-              const arch = SYMBOL_ARCHIVES[item.id] || {};
+              const arch = getSymbolArchive(item.id) || {};
               const isFav = favSet.has(item.id);
               const isInMem = memSet.has(item.id);
               const isCopied = copiedId === item.id;
@@ -473,6 +552,9 @@ export default function SymbolGuideView({
                     <span className="sym-meta-pill is-ch">{item.firstChapterLabel}</span>
                     {item.unit && item.unit !== '—' && (
                       <span className="sym-meta-pill is-unit">单位：{item.unit}</span>
+                    )}
+                    {item.pendingCompletion && (
+                      <span className="sym-meta-pill is-pending">渲染兜底收录 · 待补全</span>
                     )}
                   </div>
 

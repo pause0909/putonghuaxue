@@ -239,7 +239,7 @@ export default function LibraryHubView({
       )}
 
       {activeTab === 'symbols' && (
-        <Suspense fallback={<TabLoader text="正在按需加载 122 个符号完整档案…" />}>
+        <Suspense fallback={<TabLoader text="正在按需加载 315+ 个符号完整档案…" />}>
           <SymbolGuideView
             embedded
             favorites={favoriteSymbols}

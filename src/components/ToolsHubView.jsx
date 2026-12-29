@@ -233,11 +233,11 @@ export default function ToolsHubView({
               <span className="tool-icon-badge is-terracotta">
                 <Sigma size={19} strokeWidth={2.1} />
               </span>
-              <span className="u-pill-badge num-tab">122 符号</span>
+              <span className="u-pill-badge num-tab">315+ 符号</span>
             </div>
             <h2 className="t-h3">符号大全与完整档案</h2>
             <p className="t-body-sm">
-              前五章与全站 122 符号全收录，14 项完整档案、公式一键代入计算、收藏与加入记忆。
+              前五章与全站 315+ 符号全收录（含渲染兜底自动登记），14 项完整档案、公式代入计算、收藏与加入记忆。
             </p>
           </button>
 

@@ -44,7 +44,7 @@ export const LIBRARY_META = {
     "ch4": 12,
     "ch5": 44
   },
-  "totalSymbols": 122
+  "totalSymbols": "315+"
 };
 
 const questionImporters = {

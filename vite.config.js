@@ -123,8 +123,8 @@ export default defineConfig({
           if (id.includes('/src/components/hybrid/hybridEngine') || id.includes('\\src\\components\\hybrid\\hybridEngine')) return 'hybrid-engine';
           if (id.includes('/src/components/mol3d/molecules') || id.includes('\\src\\components\\mol3d\\molecules')) return 'mol3d-data';
           if (id.includes('/src/components/tools/chemTemplates') || id.includes('\\src\\components\\tools\\chemTemplates')) return 'chem-templates';
-          if (id.includes('/src/data/symbolsData') || id.includes('\\src\\data\\symbolsData')) return 'symbols-data';
-          if (id.includes('/src/data/symbolArchives') || id.includes('\\src\\data\\symbolArchives')) return 'symbol-archives';
+          if (id.includes('/src/data/symbolsData') || id.includes('\\src\\data\\symbolsData') || id.includes('symbolsExtraData') || id.includes('dynamicSymbolRegistry') || id.includes('symbolAnnotator')) return 'symbols-data';
+          if (id.includes('/src/data/symbolArchives') || id.includes('\\src\\data\\symbolArchives') || id.includes('symbolExtraArchives')) return 'symbol-archives';
           if (id.includes('questions-ch1')) return 'library-q-ch1';
           if (id.includes('questions-ch2')) return 'library-q-ch2';
           if (id.includes('questions-ch3')) return 'library-q-ch3';

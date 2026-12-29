@@ -7,6 +7,14 @@
  * - 新增或修改任意条目后，全站点选详情与符号工具自动同步。
  */
 
+import { EXTRA_SYMBOLS_DATA } from './symbolsExtraData.js';
+import { createSymbolAnnotator } from './symbolAnnotator.js';
+import {
+  getDynamicSymbolById,
+  getDynamicSymbols,
+  registerFallbackSymbol,
+} from './dynamicSymbolRegistry.js';
+
 export const SYMBOL_CATEGORIES = [
   { id: 'all', label: '全部符号' },
   { id: 'fav', label: '常用收藏' },
@@ -17,6 +25,8 @@ export const SYMBOL_CATEGORIES = [
   { id: 'structure', label: '原子与分子结构' },
   { id: 'solution', label: '溶液与酸碱' },
   { id: 'reaction', label: '反应与相态' },
+  { id: 'units', label: '常用单位' },
+  { id: 'species', label: '离子与分子' },
   { id: 'general', label: '通用物理量与常数' },
 ];
 
@@ -29,7 +39,7 @@ export const SYMBOL_CHAPTERS = [
   { id: 'ch5', label: '第 5 章 · 物质结构' },
 ];
 
-export const SYMBOLS_DATA = [
+const CORE_SYMBOLS_DATA = [
   // ======================== 一、热力学 ========================
   {
     id: 'delta-h',
@@ -2175,361 +2185,24 @@ export const SYMBOLS_DATA = [
   },
 ];
 
-// O(1) ID 查找表
+// 合并全站深度扩容符号库（核心 122 + 扩容 193 = 315 条静态符号）
+export const SYMBOLS_DATA = [...CORE_SYMBOLS_DATA, ...EXTRA_SYMBOLS_DATA];
+
+// O(1) ID 查找表（同时透明兼容渲染层兜底自动登记的动态符号）
 export const SYMBOL_MAP = new Map(SYMBOLS_DATA.map((item) => [item.id, item]));
 
 export function getSymbolById(id) {
-  return SYMBOL_MAP.get(id) || null;
+  return SYMBOL_MAP.get(id) || getDynamicSymbolById(id) || null;
 }
 
-// ======================== 基于单一数据源动态生成的标注引擎 ========================
-
-let _latexRules = null;
-let _textRules = null;
-let _textRegex = null;
-
-function escapeRegex(s) {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export function getAllSymbols() {
+  const dyn = getDynamicSymbols();
+  return dyn.length ? [...SYMBOLS_DATA, ...dyn] : SYMBOLS_DATA;
 }
 
-function getLatexRules() {
-  if (_latexRules) return _latexRules;
-  const pairs = [];
-  for (const item of SYMBOLS_DATA) {
-    if (!Array.isArray(item.matchLatex)) continue;
-    for (const pat of item.matchLatex) {
-      if (!pat) continue;
-      pairs.push({ pat, id: item.id, isSingleAscii: /^[A-Za-z]$/.test(pat) });
-    }
-  }
-  // 最长优先，避免子串抢先匹配（例如 \Delta_{\mathrm{r}}H_{\mathrm{m}}^{\ominus} 优先于 \Delta H）
-  pairs.sort((a, b) => b.pat.length - a.pat.length);
-  _latexRules = pairs;
-  return _latexRules;
-}
-
-function getTextMatcher() {
-  if (_textRegex !== null) return { regex: _textRegex, map: _textRules };
-  const map = new Map();
-  const patterns = [];
-  for (const item of SYMBOLS_DATA) {
-    if (!Array.isArray(item.matchText)) continue;
-    for (const txt of item.matchText) {
-      if (!txt) continue;
-      if (!map.has(txt)) {
-        map.set(txt, item.id);
-        patterns.push(txt);
-      }
-    }
-  }
-  patterns.sort((a, b) => b.length - a.length);
-  // 纯字母多字符词（如 Ka, Kb, Kw, Ksp, Kc, Kp, Cp, Cv, Ea, Qp, QV, pH, pOH, pKa, pKb, ms, NA）要求左右不紧接 ASCII 字母
-  const branches = patterns.map((p) => {
-    const esc = escapeRegex(p);
-    if (/^[A-Za-z0-9]+$/.test(p)) {
-      return `(?<![A-Za-z0-9])${esc}(?![A-Za-z0-9])`;
-    }
-    if (/^[A-Za-z]/.test(p) && /[A-Za-z]$/.test(p)) {
-      return `(?<![A-Za-z])${esc}(?![A-Za-z])`;
-    }
-    return esc;
-  });
-  _textRules = map;
-  _textRegex = branches.length ? new RegExp(branches.join('|'), 'g') : null;
-  return { regex: _textRegex, map: _textRules };
-}
-
-// 常见物理/化学单位词：出现在 \mathrm{...} 内部或紧跟在数字后面时不作为物理量符号匹配
-const UNIT_WORDS = new Set([
-  'mol', 'kJ', 'J', 'L', 'm', 's', 'K', 'g', 'kg', 'cm', 'mm', 'nm', 'pm', 'dm',
-  'Pa', 'kPa', 'MPa', 'atm', 'bar', 'V', 'mV', 'A', 'C', 'W', 'N', 'Hz', 'eV',
-  'min', 'h', 'd', 'a', 'cal', 'kcal', 'D', 'r', 'f', 'c', 'b', 'w', 'eq', 'max', 'min',
-]);
-
-function skipBracedGroup(str, openIdx) {
-  if (str[openIdx] !== '{') return openIdx;
-  let depth = 0;
-  for (let i = openIdx; i < str.length; i += 1) {
-    if (str[i] === '\\') {
-      i += 1;
-      continue;
-    }
-    if (str[i] === '{') depth += 1;
-    else if (str[i] === '}') {
-      depth -= 1;
-      if (depth === 0) return i + 1;
-    }
-  }
-  return str.length;
-}
-
-function isIdentChar(ch) {
-  return ch ? /[A-Za-z0-9\\]/.test(ch) : false;
-}
-
-function isRightAfterNumber(out) {
-  // 例如 25 K、1.0 mol、298 K、10^{-3} M 中的单位字母
-  return /(?:\d|\^\{?-?\d+\}?)\s*(?:\\;|\\,|\\:|\\ )?$/.test(out);
-}
-
-/**
- * 在不破坏任何 KaTeX / mhchem 语法的前提下，为 LaTeX 数学表达式中的化学/物理符号
- * 注入原生的 \htmlData{sym=<id>}{...} 标记，使全站所有公式内的符号天然支持点选看详情。
- */
-export function annotateLatexSymbols(expr) {
-  if (!expr || typeof expr !== 'string') return expr;
-  if (expr.includes('\\htmlData')) return expr;
-
-  const rules = getLatexRules();
-  const n = expr.length;
-  let i = 0;
-  let out = '';
-
-  while (i < n) {
-    // 1. 跳过 \ce{...} 完整块（mhchem 不支持内部 \htmlData，其内部反应箭头与相态由渲染后 HTML 标注）
-    if (expr.startsWith('\\ce{', i)) {
-      const end = skipBracedGroup(expr, i + 3);
-      out += expr.slice(i, end);
-      i = end;
-      continue;
-    }
-
-    // 2. 跳过 \begin{...} / \end{...} / \text{...} / \color{...}
-    if (
-      expr.startsWith('\\begin{', i) ||
-      expr.startsWith('\\end{', i) ||
-      expr.startsWith('\\text{', i) ||
-      expr.startsWith('\\color{', i)
-    ) {
-      const bracePos = expr.indexOf('{', i);
-      const end = skipBracedGroup(expr, bracePos);
-      out += expr.slice(i, end);
-      i = end;
-      continue;
-    }
-
-    // 3. 遇到 \mathrm{...} 时，先检查是否匹配复合规则（如 \mathrm{pH}、\mathrm{sp}^3），否则若是单位块直接整块跳过
-    if (expr.startsWith('\\mathrm{', i)) {
-      let matchedRule = null;
-      for (let r = 0; r < rules.length; r += 1) {
-        const rule = rules[r];
-        if (rule.pat.startsWith('\\mathrm{') && expr.startsWith(rule.pat, i)) {
-          const after = expr[i + rule.pat.length];
-          if (!after || !/[A-Za-z0-9]/.test(after)) {
-            matchedRule = rule;
-            break;
-          }
-        }
-      }
-      if (matchedRule) {
-        out += `\\htmlData{sym=${matchedRule.id}}{${matchedRule.pat}}`;
-        i += matchedRule.pat.length;
-        continue;
-      }
-      const end = skipBracedGroup(expr, i + 7);
-      out += expr.slice(i, end);
-      i = end;
-      continue;
-    }
-
-    // 4. 若当前紧跟在 ^ 或 _ 后（说明是上标/下标参数），直接原样输出该上下标组，防止截断上下标语法
-    if (expr[i] === '^' || expr[i] === '_') {
-      if (expr[i + 1] === '{') {
-        const end = skipBracedGroup(expr, i + 1);
-        out += expr.slice(i, end);
-        i = end;
-      } else if (expr[i + 1] === '\\') {
-        let j = i + 2;
-        while (j < n && /[A-Za-z]/.test(expr[j])) j += 1;
-        out += expr.slice(i, j);
-        i = j;
-      } else {
-        out += expr.slice(i, Math.min(n, i + 2));
-        i += Math.min(2, n - i);
-      }
-      continue;
-    }
-
-    // 5. 尝试按最长优先匹配符号表
-    let hit = null;
-    const prevCh = i > 0 ? expr[i - 1] : '';
-
-    for (let r = 0; r < rules.length; r += 1) {
-      const rule = rules[r];
-      const pat = rule.pat;
-      if (!expr.startsWith(pat, i)) continue;
-
-      const endIdx = i + pat.length;
-      const nextCh = endIdx < n ? expr[endIdx] : '';
-
-      // 含上下标的物理量（如 E^{\ominus}、K^{\ominus}、c_{\mathrm{B}}）在乘积中（如 -nFE^{\ominus}）允许紧接在另一个物理量字母后；
-      // 纯字母多字符词（如 pH, pOH, sp, Ka）才严格要求左右不接字母
-      const isPureAsciiWord = /^[A-Za-z]+$/.test(pat);
-      if (!rule.isSingleAscii) {
-        if (/[A-Za-z]$/.test(pat) && nextCh && /[A-Za-z]/.test(nextCh)) continue;
-        if (isPureAsciiWord && isIdentChar(prevCh)) continue;
-        if (/^[A-Za-z]/.test(pat) && prevCh === '\\') continue;
-      } else {
-        if (prevCh === '\\') continue;
-        // 若与紧邻字母构成常见英文词/单位词（如 ln, lg, log, sin, cos, exp, mol, kJ, eq, max, min, cell, pH, sp），跳过
-        if (/[A-Za-z]/.test(prevCh) || /[A-Za-z]/.test(nextCh)) {
-          // 向前向后扫出连续 ASCII 字母串，若是已知英文函数/单位词则整体跳过
-          let wStart = i;
-          while (wStart > 0 && /[A-Za-z]/.test(expr[wStart - 1])) wStart -= 1;
-          let wEnd = endIdx;
-          while (wEnd < n && /[A-Za-z]/.test(expr[wEnd])) wEnd += 1;
-          const word = expr.slice(wStart, wEnd);
-          const lower = word.toLowerCase();
-          if (
-            UNIT_WORDS.has(word) ||
-            UNIT_WORDS.has(lower) ||
-            /^(?:ln|lg|log|sin|cos|tan|exp|lim|inf|sup|det|dim|ker|deg|arg|mod|max|min|eff|cell|sol|vap|sub|fus|dil|ion|std|eq|aq|atm|bar|cal|kcal|mol|ph|poh|sp|vsepr|she|emf|ie|ea|en)$/.test(lower)
-          ) {
-            continue;
-          }
-        }
-      }
-
-      // 单字母物理量额外保护：
-      if (rule.isSingleAscii) {
-        // 后面若紧跟 _ 或 ^（且未被更长复合规则吸收），跳过以免拆坏基数与上下标结合
-        if (nextCh === '_' || nextCh === '^') continue;
-        // 紧跟在数字后往往是单位（如 25 K、2 A、10 V、5 g）或倍乘单位，跳过常见单位字母
-        if (UNIT_WORDS.has(pat) && isRightAfterNumber(out)) continue;
-        // 若前后有小数点/百分号/单引号，跳过
-        if (prevCh === '.' || nextCh === '.') continue;
-      } else {
-        // 非单字母规则若后面紧跟 _ 或 ^ 且自身不含对应的上下标，避免在 \htmlData 外残留悬空上下标导致 KaTeX 报错
-        if ((nextCh === '_' && !pat.includes('_')) || (nextCh === '^' && !pat.includes('^'))) {
-          continue;
-        }
-      }
-
-      hit = rule;
-      break;
-    }
-
-    if (hit) {
-      out += `\\htmlData{sym=${hit.id}}{${hit.pat}}`;
-      i += hit.pat.length;
-      continue;
-    }
-
-    // 6. 普通 LaTeX 控制序列整段跳过（避免扫描其命令名内部字母）
-    if (expr[i] === '\\' && i + 1 < n && /[A-Za-z]/.test(expr[i + 1])) {
-      let j = i + 2;
-      while (j < n && /[A-Za-z]/.test(expr[j])) j += 1;
-      out += expr.slice(i, j);
-      i = j;
-      continue;
-    }
-
-    out += expr[i];
-    i += 1;
-  }
-
-  return out;
-}
-
-/**
- * 对 KaTeX 渲染后的 HTML（仅针对 .katex-html 视觉层）补充标注 \ce{...} 中的反应符号与相态：
- * ⇌、→、↑、↓、(aq)、(s)、(l)、(g)
- */
-const CE_RENDERED_STATE_RE = /\((aq|s|l|g)\)/g;
-const CE_STATE_TO_ID = {
-  aq: 'state-aq',
-  s: 'state-s',
-  l: 'state-l',
-  g: 'state-g',
-};
-
-export function annotateKatexHtml(renderedHtml) {
-  if (!renderedHtml || typeof renderedHtml !== 'string') return renderedHtml;
-  const splitToken = '<span class="katex-html"';
-  const idx = renderedHtml.indexOf(splitToken);
-  if (idx === -1) return renderedHtml;
-
-  const head = renderedHtml.slice(0, idx);
-  let body = renderedHtml.slice(idx);
-
-  // 标注未包裹在 data-sym 中的箭头 / 相态（按标签切片，仅改纯文本节点，绝对安全不破 HTML 标签）
-  const chunks = body.split(/(<[^>]+>)/g);
-  let insideSymDepth = 0;
-  let tagStack = [];
-
-  for (let i = 0; i < chunks.length; i += 1) {
-    const ch = chunks[i];
-    if (!ch) continue;
-    if (ch.startsWith('<')) {
-      if (ch.startsWith('</')) {
-        const popped = tagStack.pop();
-        if (popped) insideSymDepth = Math.max(0, insideSymDepth - 1);
-      } else if (!ch.endsWith('/>')) {
-        const isSym = ch.includes('data-sym=');
-        tagStack.push(isSym);
-        if (isSym) insideSymDepth += 1;
-      }
-      continue;
-    }
-    if (insideSymDepth > 0) continue;
-
-    // 检查纯文本节点中的箭头 / 沉淀气体 / 相态符号
-    let replaced = ch;
-    if (replaced.includes('⇌')) {
-      replaced = replaced.replace(/⇌/g, '<span class="chem-sym-hit" data-sym="sym-rev">⇌</span>');
-    }
-    if (replaced.includes('→')) {
-      replaced = replaced.replace(/→/g, '<span class="chem-sym-hit" data-sym="sym-arrow">→</span>');
-    }
-    if (replaced.includes('↑')) {
-      replaced = replaced.replace(/↑/g, '<span class="chem-sym-hit" data-sym="sym-gas-up">↑</span>');
-    }
-    if (replaced.includes('↓')) {
-      replaced = replaced.replace(/↓/g, '<span class="chem-sym-hit" data-sym="sym-ppt-down">↓</span>');
-    }
-    if (replaced.includes('△')) {
-      replaced = replaced.replace(/△/g, '<span class="chem-sym-hit" data-sym="sym-heat">△</span>');
-    }
-    // 处理 (aq)/(s)/(l)/(g)（当它们作为连续文本节点出现时）
-    if (replaced.includes('(')) {
-      replaced = replaced.replace(
-        CE_RENDERED_STATE_RE,
-        (_, st) => `<span class="chem-sym-hit" data-sym="${CE_STATE_TO_ID[st]}">(${st})</span>`
-      );
-    }
-    chunks[i] = replaced;
-  }
-
-  body = chunks.join('');
-  // 处理 mhchem 把 "(aq)" / "(s)" / "(l)" / "(g)" 拆成多个 span（带 style 或外层 .mord）的情况
-  body = body.replace(
-    /<span class="mopen">\(<\/span>(?:<span class="mord">)?<span class="mord(?: mathrm)?"[^>]*>(aq|s|l|g)<\/span>(?:<\/span>)?<span class="mclose">\)<\/span>/g,
-    (m, st) => `<span class="chem-sym-hit" data-sym="${CE_STATE_TO_ID[st]}">${m}</span>`
-  );
-  // mhchem 箭头使用 .x-arrow：含 halfarrow-left 为可逆反应 ⇌，否则为单向反应 →
-  body = body.replace(
-    /<span class="([^"]*\bx-arrow\b[^"]*)"(?![^>]*data-sym=)>/g,
-    (fullMatch, cls, offset, str) => {
-      const lookahead = str.slice(offset, offset + 1200);
-      const symId = lookahead.includes('halfarrow-left') ? 'sym-rev' : 'sym-arrow';
-      return `<span class="${cls} chem-sym-hit" data-sym="${symId}">`;
-    }
-  );
-
-  return head + body;
-}
-
-/**
- * 为已 HTML 转义的普通正文段（非 $...$）安全标注可点选化学符号
- */
-export function annotateEscapedPlainText(escapedText) {
-  if (!escapedText || typeof escapedText !== 'string') return escapedText;
-  const { regex, map } = getTextMatcher();
-  if (!regex) return escapedText;
-  regex.lastIndex = 0;
-  return escapedText.replace(regex, (match) => {
-    const id = map.get(match);
-    if (!id) return match;
-    return `<span class="chem-sym-hit" data-sym="${id}" role="button" tabindex="0">${match}</span>`;
-  });
-}
+// 绑定基于单一数据源的三层标注与兜底登记引擎
+const annotator = createSymbolAnnotator(SYMBOLS_DATA);
+export const annotateLatexSymbols = annotator.annotateLatexSymbols;
+export const annotateKatexHtml = annotator.annotateKatexHtml;
+export const annotateEscapedPlainText = annotator.annotateEscapedPlainText;
+export const resolveSpeciesId = annotator.resolveSpeciesId;

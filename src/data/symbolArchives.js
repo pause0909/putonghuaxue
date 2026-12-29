@@ -5,7 +5,10 @@
  *   出现章节、直达概念卡/课后习题链接与记忆口诀。
  */
 
-export const SYMBOL_ARCHIVES = {
+import { EXTRA_SYMBOL_ARCHIVES } from './symbolExtraArchives.js';
+import { getDynamicArchiveById } from './dynamicSymbolRegistry.js';
+
+const CORE_SYMBOL_ARCHIVES = {
   "delta-h": {
     "englishName": "Enthalpy Change",
     "definition": "系统从始态变到终态时焓的增量 $\\Delta H = H_2 - H_1$。在恒压且仅做体积功（$W'=0$）条件下，数值上等于恒压反应热 $Q_p$；焓为状态函数，与变化途径无关。",
@@ -7829,6 +7832,11 @@ export const SYMBOL_ARCHIVES = {
   }
 };
 
+export const SYMBOL_ARCHIVES = {
+  ...CORE_SYMBOL_ARCHIVES,
+  ...EXTRA_SYMBOL_ARCHIVES,
+};
+
 export function getSymbolArchive(id) {
-  return SYMBOL_ARCHIVES[id] || null;
+  return SYMBOL_ARCHIVES[id] || getDynamicArchiveById(id) || null;
 }

@@ -1872,7 +1872,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
           {labTab === 'bond' && (
             <section className="u-card orb-panel" id="bondInfoPanel">
               <div>
-                <span className="u-kicker">σ 键 vs π 键重叠对比</span>
+                <span className="u-kicker" dangerouslySetInnerHTML={html('$\\sigma$ 键 vs $\\pi$ 键重叠对比')} />
                 <h2 className="t-h2" dangerouslySetInnerHTML={html(activeBond.title)} />
               </div>
 
@@ -1895,12 +1895,12 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
 
               <div className="orb-bond-compare">
                 <div className="orb-bond-col">
-                  <h4>σ 键 · 头碰头</h4>
-                  <p>沿键轴正面重叠，圆柱对称；组合：s-s、s-p、沿轴 p-p；重叠大、牢固、可旋转、可单独存在。</p>
+                  <h4 dangerouslySetInnerHTML={html('$\\sigma$ 键 · 头碰头')} />
+                  <p dangerouslySetInnerHTML={html('沿键轴正面重叠，圆柱对称；组合：$s$-$s$、$s$-$p$、沿轴 $p$-$p$；重叠大、牢固、可旋转、可单独存在。')} />
                 </div>
                 <div className="orb-bond-col">
-                  <h4>π 键 · 肩并肩</h4>
-                  <p>平行侧面重叠，以键轴平面镜像对称；组合：垂直键轴的 pᵧ、p_z；重叠小、易断、不可旋转、不可单独存在。</p>
+                  <h4 dangerouslySetInnerHTML={html('$\\pi$ 键 · 肩并肩')} />
+                  <p dangerouslySetInnerHTML={html('平行侧面重叠，以键轴平面镜像对称；组合：垂直键轴的 $p_y$、$p_z$；重叠小、易断、不可旋转、不可单独存在。')} />
                 </div>
               </div>
             </section>
@@ -1951,13 +1951,16 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
         </div>
 
         <div className="orb-energy-groups-note">
-          <span>
-            <strong>填充口诀：</strong>1s → 2s → 2p → 3s → 3p → <strong>4s → 3d</strong> → 4p →{' '}
-            <strong>5s → 4d</strong> → 5p → <strong>6s → 4f → 5d</strong> → 6p → 7s → 5f → 6d → 7p。
-          </span>
-          <span>
-            <strong>能级交错核心：</strong>钻穿效应使 (n+1)s 能量低于 nd（如 4s=4.0 &lt; 3d=4.4；6s=6.0 &lt; 4f=6.1），按 n+0.7l 整数位自然分成 7 个能级组（对应元素周期表 7 个周期）。
-          </span>
+          <span
+            dangerouslySetInnerHTML={html(
+              '<strong>填充口诀：</strong>$1\\mathrm{s} \\rightarrow 2\\mathrm{s} \\rightarrow 2\\mathrm{p} \\rightarrow 3\\mathrm{s} \\rightarrow 3\\mathrm{p} \\rightarrow$ <strong>$4\\mathrm{s} \\rightarrow 3\\mathrm{d}$</strong> $\\rightarrow 4\\mathrm{p} \\rightarrow$ <strong>$5\\mathrm{s} \\rightarrow 4\\mathrm{d}$</strong> $\\rightarrow 5\\mathrm{p} \\rightarrow$ <strong>$6\\mathrm{s} \\rightarrow 4\\mathrm{f} \\rightarrow 5\\mathrm{d}$</strong> $\\rightarrow 6\\mathrm{p} \\rightarrow 7\\mathrm{s} \\rightarrow 5\\mathrm{f} \\rightarrow 6\\mathrm{d} \\rightarrow 7\\mathrm{p}$。'
+            )}
+          />
+          <span
+            dangerouslySetInnerHTML={html(
+              '<strong>能级交错核心：</strong>钻穿效应使 $(n+1)\\mathrm{s}$ 能量低于 $n\\mathrm{d}$（如 $4\\mathrm{s}=4.0 < 3\\mathrm{d}=4.4$；$6\\mathrm{s}=6.0 < 4\\mathrm{f}=6.1$），按 $n+0.7l$ 整数位自然分成 7 个能级组（对应元素周期表 7 个周期）。'
+            )}
+          />
         </div>
       </section>
 

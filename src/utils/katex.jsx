@@ -143,9 +143,12 @@ function fallbackFormatExpr(expr) {
   return escapeHtml(out);
 }
 
+const PLAIN_SYM_TRIGGER_RE =
+  /[\$Δδ⊖°℃φσπΠλαμνξρηψχβγΣ⇌→↔↑↓△⇒≈≤≥±≠∝≪≫₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]|(?:\b(?:pH|pOH|pKa|pKb|pKw|Ka1|Ka2|Ka3|Ka|Kb|Kw|Ksp|Kc|Kp|Kh|Cp|Cv|Ea|Qp|Qv|QV|EMF|t½|Z\*|ms|ml|sp3d2|sp3d|sp3|sp2|sp|1s|2s|2p|3s|3p|3d|4s|4p|4d|4f|mol|kJ|kPa|HAc|NaOH|NaCl|NaAc|HCl|AgCl|CaCO3)\b)|\((?:aq|s|l|g)\)/;
+
 function renderSegment(segment, interactive = true) {
   if (!segment) return '';
-  if (interactive && !symbolAnnotators && /[\$Δ⊖°φσπΠλαμνξρηψχ⇌→↑↓△]|(?:\b(?:pH|pOH|pKa|pKb|Ka|Kb|Kw|Ksp|Kc|Kp|Cp|Cv|Ea|Qp|QV|t½|Z\*|sp²|sp³)\b)|\((?:aq|s|l|g)\)/.test(segment)) {
+  if (interactive && !symbolAnnotators && PLAIN_SYM_TRIGGER_RE.test(segment)) {
     ensureSymbolsLoaded();
   }
 
@@ -249,10 +252,7 @@ export function useKatexReady(needed = true) {
 
 export function ChemText({ text, as: Tag = 'span', className, style, interactive = true }) {
   const hasMath = typeof text === 'string' && text.indexOf('$') !== -1;
-  const hasPlainSym =
-    interactive &&
-    typeof text === 'string' &&
-    /[Δ⊖°φσπΠλαμνξρηψχ⇌→↑↓△]|(?:\b(?:pH|pOH|pKa|pKb|Ka|Kb|Kw|Ksp|Kc|Kp|Cp|Cv|Ea|Qp|QV|t½|Z\*|sp²|sp³)\b)|\((?:aq|s|l|g)\)/.test(text);
+  const hasPlainSym = interactive && typeof text === 'string' && PLAIN_SYM_TRIGGER_RE.test(text);
   useKatexReady(hasMath || hasPlainSym);
   return (
     <Tag

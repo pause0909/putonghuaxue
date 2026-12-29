@@ -1820,10 +1820,10 @@ export default function App() {
                       <span className="tool-icon-badge is-terracotta" aria-hidden="true">
                         <Sigma size={19} strokeWidth={2.1} />
                       </span>
-                      <span className="u-pill-badge num-tab">122 符号</span>
+                      <span className="u-pill-badge num-tab">315+ 符号</span>
                     </div>
                     <h3 className="t-h3">符号大全与档案</h3>
-                    <p className="t-body-sm">14 项完整档案、公式代入计算、易混辨析与加入记忆</p>
+                    <p className="t-body-sm">全站 315+ 符号与渲染兜底收录，14 项完整档案、公式代入与记忆</p>
                   </button>
 
                   <button
@@ -2173,7 +2173,7 @@ export default function App() {
           {/* ========== VIEW 7.5: SYMBOL NAME GUIDE (LAZY) ========== */}
           {view === 'symbols' && (
             <div className="layered-page" key="view-symbols">
-              <Suspense fallback={<ViewFallback text="正在按需加载全站 122 个符号完整档案…" />}>
+              <Suspense fallback={<ViewFallback text="正在按需加载全站 315+ 符号完整档案…" />}>
                 <SymbolGuideView
                   favorites={toolsState.favoriteSymbols || []}
                   queuedSymbolIds={queuedSymbolIds}

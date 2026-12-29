@@ -40,7 +40,10 @@ export default function HybridPredictorView({
         <div>
           <span className="u-kicker">PDF 第 3–7 页公式引擎 · 自动分步推导</span>
           <h1 className="t-h1">杂化轨道速判器</h1>
-          <p className="t-sub">输入或点选常见分子/离子，一键分步算出 σ 键、孤对电子、价层电子对、杂化类型与空间构型</p>
+          <p
+            className="t-sub"
+            dangerouslySetInnerHTML={html('输入或点选常见分子/离子，一键分步算出 $\\sigma$ 键、孤对电子、价层电子对、杂化类型与空间构型')}
+          />
         </div>
 
         <form className="hyb-form" onSubmit={onSubmit}>
