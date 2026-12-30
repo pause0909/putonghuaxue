@@ -258,7 +258,7 @@ export default function SymbolDetailPopover({
               className="sym-pop-drill-back"
               onClick={onGoBackSymbol}
             >
-              <ArrowLeft size={13} />
+              <ArrowLeft size={14} strokeWidth={1.75} />
               <span>返回上一个符号：{prevItem.symbol}（{prevItem.name}）</span>
             </button>
           </div>
@@ -280,7 +280,7 @@ export default function SymbolDetailPopover({
               title={isFav ? '取消收藏' : '收藏并置顶'}
               onClick={() => onToggleFavorite?.(item.id)}
             >
-              <Star size={15} fill={isFav ? 'currentColor' : 'none'} strokeWidth={2.1} />
+              <Star size={16} fill={isFav ? 'currentColor' : 'none'} strokeWidth={1.75} />
             </button>
             {onToggleMemorySymbol && (
               <button
@@ -290,7 +290,7 @@ export default function SymbolDetailPopover({
                 title={isInMemory ? '已在记忆复习队列（点击移出）' : '加入 FSRS 记忆复习'}
                 onClick={() => onToggleMemorySymbol(item, archive)}
               >
-                <Brain size={15} strokeWidth={2.1} />
+                <Brain size={16} strokeWidth={1.75} />
               </button>
             )}
             <button
@@ -300,7 +300,7 @@ export default function SymbolDetailPopover({
               aria-label="关闭符号详情"
               onClick={() => onClose?.()}
             >
-              <X size={16} strokeWidth={2.2} />
+              <X size={16} strokeWidth={1.75} />
             </button>
           </div>
         </div>
@@ -354,7 +354,7 @@ export default function SymbolDetailPopover({
                             });
                           }}
                         >
-                          <Calculator size={11} />
+                          <Calculator size={14} strokeWidth={1.75} />
                           <span>代入计算</span>
                         </button>
                       )}
@@ -473,7 +473,7 @@ export default function SymbolDetailPopover({
                     onJumpConcept?.(cl.chapterId, cl.sectionId, cl.conceptId);
                   }}
                 >
-                  <BookOpen size={11} />
+                  <BookOpen size={14} strokeWidth={1.75} />
                   <span>{cl.label}</span>
                 </button>
               ))}
@@ -487,7 +487,7 @@ export default function SymbolDetailPopover({
                     onJumpExercise?.(el.chapterId, el.sectionId, el.exerciseId);
                   }}
                 >
-                  <FileText size={11} />
+                  <FileText size={14} strokeWidth={1.75} />
                   <span>{el.label}</span>
                 </button>
               ))}
@@ -497,7 +497,7 @@ export default function SymbolDetailPopover({
 
         <div className="sym-pop-footer no-sym-pop">
           <button type="button" className="sym-pop-copy-btn" onClick={handleCopy}>
-            {copied ? <Check size={14} strokeWidth={2.4} /> : <Copy size={14} strokeWidth={2.1} />}
+            {copied ? <Check size={14} strokeWidth={1.75} /> : <Copy size={14} strokeWidth={1.75} />}
             <span>{copied ? '已复制' : `复制 ${item.symbol}`}</span>
           </button>
 
@@ -512,7 +512,7 @@ export default function SymbolDetailPopover({
             }}
           >
             <span>在符号工具中查看</span>
-            <ArrowRight size={14} strokeWidth={2.2} />
+            <ArrowRight size={14} strokeWidth={1.75} />
           </button>
         </div>
       </div>

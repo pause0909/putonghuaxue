@@ -1171,7 +1171,7 @@ export const BILI_VIDEOS = {
     "startText": "00:00",
     "durationSec": 1680,
     "durationText": "28:00",
-    "title": "原子价电子排布➕得失电子规则➕离子电子构型 易错点辨析和小技巧",
+    "title": "原子价电子排布 + 得失电子规则 + 离子电子构型 易错点辨析和小技巧",
     "course": "《无机化学 · 原子结构易错专题》",
     "up": "daydayu-Ican",
     "year": 2022,

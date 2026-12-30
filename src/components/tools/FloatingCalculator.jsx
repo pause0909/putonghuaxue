@@ -99,7 +99,7 @@ const ALL_KEY_MAP = Object.fromEntries(
 function renderKeyFace(key) {
   switch (key.id) {
     case 'BS':
-      return <Delete size={17} strokeWidth={2.2} />;
+      return <Delete size={18} strokeWidth={1.75} />;
     case 'frac':
       return (
         <span className="calc-frac-glyph" aria-hidden="true">
@@ -752,7 +752,7 @@ export default function FloatingCalculator({
     });
     if (onNotify) {
       onNotify(
-        isCorrect ? '回答正确，演示题已掌握并自动保存！' : `差一点，参考答案约为 ${p.answerText}`,
+        isCorrect ? '回答正确，演示题已标记掌握并保存' : `差一点，参考答案约为 ${p.answerText}`,
         isCorrect ? 'ok' : 'err'
       );
     }
@@ -859,7 +859,7 @@ export default function FloatingCalculator({
           onClick={handleFabClick}
         >
           <span className="calc-fab-ring" aria-hidden="true" />
-          {isOpen ? <Minus size={22} strokeWidth={2.4} /> : <Calculator size={22} strokeWidth={2.2} />}
+          {isOpen ? <Minus size={20} strokeWidth={1.75} /> : <Calculator size={20} strokeWidth={1.75} />}
           <span className="calc-fab-kbd">C</span>
         </button>
       </div>
@@ -889,8 +889,8 @@ export default function FloatingCalculator({
           {/* 可拖动标题栏 */}
           <div className="calc-header" onPointerDown={handleHeaderPointerDown}>
             <div className="calc-header-left">
-              <GripHorizontal size={15} style={{ color: 'var(--dawn-mu)' }} />
-              <Calculator size={15} style={{ color: 'var(--dawn-accent)' }} />
+              <GripHorizontal size={16} style={{ color: 'var(--dawn-mu)' }} strokeWidth={1.75} />
+              <Calculator size={16} style={{ color: 'var(--dawn-accent)' }} strokeWidth={1.75} />
               <span className="calc-header-title">化学科学计算器</span>
               <span className="calc-header-hint">快捷键 C / Ctrl+K</span>
             </div>
@@ -906,7 +906,7 @@ export default function FloatingCalculator({
                     onUpdateTools({ calcPos: null });
                   }}
                 >
-                  <RotateCcw size={13} />
+                  <RotateCcw size={14} strokeWidth={1.75} />
                 </button>
               )}
               <button
@@ -921,7 +921,7 @@ export default function FloatingCalculator({
                   onUpdateTools({ calcOpen: false });
                 }}
               >
-                <Minus size={15} />
+                <Minus size={16} strokeWidth={1.75} />
               </button>
             </div>
           </div>
@@ -937,7 +937,7 @@ export default function FloatingCalculator({
                 onUpdateTools({ calcTab: 'calc' });
               }}
             >
-              <Calculator size={13} /> 计算器
+              <Calculator size={14} strokeWidth={1.75} /> 计算器
             </button>
             <button
               type="button"
@@ -948,7 +948,7 @@ export default function FloatingCalculator({
                 onUpdateTools({ calcTab: 'templates' });
               }}
             >
-              <FlaskConical size={13} />
+              <FlaskConical size={14} strokeWidth={1.75} />
               <span className="calc-tab-full">化学模板</span>
               <span className="calc-tab-short">模板</span>
               <span className="calc-pill-count">{CHEM_TEMPLATES.length}</span>
@@ -962,7 +962,7 @@ export default function FloatingCalculator({
                 onUpdateTools({ calcTab: '3d' });
               }}
             >
-              <Box size={13} /> 3D 曲面
+              <Box size={14} strokeWidth={1.75} /> 3D 曲面
             </button>
             <button
               type="button"
@@ -970,7 +970,7 @@ export default function FloatingCalculator({
               className={`calc-mode-pill ${activeTab === 'demo' ? 'is-active' : ''}`}
               onClick={() => onUpdateTools({ calcTab: 'demo' })}
             >
-              <Sparkles size={13} /> 演示
+              <Sparkles size={14} strokeWidth={1.75} /> 演示
             </button>
           </div>
 
@@ -1000,7 +1000,7 @@ export default function FloatingCalculator({
                         className="demo-lesson-btn"
                         onClick={() => setDemoPaused((p) => !p)}
                       >
-                        {demoPaused ? <Play size={12} /> : <Pause size={12} />}
+                        {demoPaused ? <Play size={14} strokeWidth={1.75} /> : <Pause size={14} strokeWidth={1.75} />}
                         {demoPaused ? '继续' : '暂停'}
                       </button>
                     ) : (
@@ -1010,7 +1010,7 @@ export default function FloatingCalculator({
                         className="demo-lesson-btn is-active"
                         onClick={() => startDemoLesson(demoLessonId)}
                       >
-                        <Play size={12} /> {demoFinishedId === demoLessonId ? '重播' : '开始演示'}
+                        <Play size={14} strokeWidth={1.75} /> {demoFinishedId === demoLessonId ? '重播' : '开始演示'}
                       </button>
                     )}
                     {[0.5, 1, 2].map((sp) => (
@@ -1069,7 +1069,7 @@ export default function FloatingCalculator({
                           className={`calc-hist-toggle ${historyOpen ? 'is-active' : ''}`}
                           onClick={() => setHistoryOpen((v) => !v)}
                         >
-                          <History size={12} />
+                          <History size={14} strokeWidth={1.75} />
                           <span>历史 {history.length > 0 ? `(${history.length})` : ''}</span>
                         </button>
                       )}
@@ -1104,7 +1104,7 @@ export default function FloatingCalculator({
                         aria-label="光标左移"
                         onClick={() => applyCalcKey('LEFT')}
                       >
-                        <ChevronLeft size={16} strokeWidth={2.4} />
+                        <ChevronLeft size={16} strokeWidth={1.75} />
                       </button>
                       <button
                         type="button"
@@ -1116,7 +1116,7 @@ export default function FloatingCalculator({
                         aria-label="光标右移"
                         onClick={() => applyCalcKey('RIGHT')}
                       >
-                        <ChevronRight size={16} strokeWidth={2.4} />
+                        <ChevronRight size={16} strokeWidth={1.75} />
                       </button>
                     </div>
                   </div>
@@ -1174,7 +1174,7 @@ export default function FloatingCalculator({
                         className="demo-lesson-btn is-active"
                         onClick={handleCheckPractice}
                       >
-                        <Check size={12} /> 核对
+                        <Check size={14} strokeWidth={1.75} /> 核对
                       </button>
                     </div>
                     {practiceRecord && (
@@ -1244,7 +1244,7 @@ export default function FloatingCalculator({
                     <div className="calc-history-overlay" id="calcHistoryDrawer">
                       <div className="calc-history-head">
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                          <History size={13} /> 计算历史（点击回填 · 共 {history.length} 条）
+                          <History size={14} strokeWidth={1.75} /> 计算历史（点击回填 · 共 {history.length} 条）
                         </span>
                         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                           {history.length > 0 && (
@@ -1254,7 +1254,7 @@ export default function FloatingCalculator({
                               onClick={() => onUpdateTools({ calcHistory: [] })}
                               title="清空计算历史"
                             >
-                              <Trash2 size={12} />
+                              <Trash2 size={14} strokeWidth={1.75} />
                             </button>
                           )}
                           <button
@@ -1264,7 +1264,7 @@ export default function FloatingCalculator({
                             title="返回按键"
                             aria-label="关闭历史返回按键"
                           >
-                            <X size={12} />
+                            <X size={14} strokeWidth={1.75} />
                           </button>
                         </div>
                       </div>
@@ -1471,7 +1471,7 @@ export default function FloatingCalculator({
                           });
                         }}
                       >
-                        <Calculator size={13} /> 送入公式计算器
+                        <Calculator size={14} strokeWidth={1.75} /> 送入公式计算器
                       </button>
                       {tplComputed.demoLessonId && (
                         <button
@@ -1479,7 +1479,7 @@ export default function FloatingCalculator({
                           className="demo-lesson-btn"
                           onClick={() => startDemoLesson(tplComputed.demoLessonId)}
                         >
-                          <Sparkles size={12} /> 演示按键过程
+                          <Sparkles size={14} strokeWidth={1.75} /> 演示按键过程
                         </button>
                       )}
                     </div>

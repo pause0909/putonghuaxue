@@ -61,11 +61,11 @@ export default function Drawer({
                 </div>
                 <div className="theme-choice-meta">
                   <div className="theme-choice-title">
-                    <Moon size={14} strokeWidth={2.2} />
+                    <Moon size={14} strokeWidth={1.75} />
                     <span>深色 · 原版渐变</span>
                     {theme === 'dark' && (
                       <span className="theme-active-check">
-                        <Check size={12} strokeWidth={2.8} />
+                        <Check size={14} strokeWidth={1.75} />
                         使用中
                       </span>
                     )}
@@ -91,11 +91,11 @@ export default function Drawer({
                 </div>
                 <div className="theme-choice-meta">
                   <div className="theme-choice-title">
-                    <Sun size={14} strokeWidth={2.2} />
+                    <Sun size={14} strokeWidth={1.75} />
                     <span>浅色 · Claude 暖纸</span>
                     {theme === 'light' && (
                       <span className="theme-active-check">
-                        <Check size={12} strokeWidth={2.8} />
+                        <Check size={14} strokeWidth={1.75} />
                         使用中
                       </span>
                     )}
@@ -111,7 +111,7 @@ export default function Drawer({
           <div className="settings-group">
             <div className="settings-group-head">
               <strong>
-                <Type size={15} strokeWidth={2.2} style={{ verticalAlign: '-2px', marginRight: 6 }} />
+                <Type size={16} strokeWidth={1.75} style={{ verticalAlign: '-2px', marginRight: 6 }} />
                 全站字号调节
               </strong>
               <span>全站与公式同步缩放，自动保存</span>
@@ -158,7 +158,7 @@ export default function Drawer({
               aria-pressed={!soundMuted}
               onClick={() => onToggleSoundMuted?.()}
             >
-              {soundMuted ? <VolumeX size={16} strokeWidth={2.2} /> : <Volume2 size={16} strokeWidth={2.2} />}
+              {soundMuted ? <VolumeX size={16} strokeWidth={1.75} /> : <Volume2 size={16} strokeWidth={1.75} />}
               <span>{soundMuted ? '已静音' : '音效开启'}</span>
             </button>
           </div>
@@ -177,7 +177,7 @@ export default function Drawer({
               style={{ marginBottom: 0 }}
               onClick={() => onOpenReset?.()}
             >
-              <RotateCcw size={14} strokeWidth={2.1} />
+              <RotateCcw size={14} strokeWidth={1.75} />
               <span>去重置</span>
             </KeyPressButton>
           </div>
@@ -259,7 +259,7 @@ export default function Drawer({
           >
             <AlertTriangle
               size={20}
-              strokeWidth={2.2}
+              strokeWidth={1.75}
               style={{ color: 'var(--dawn-err)', flexShrink: 0, marginTop: 2 }}
             />
             <div>
@@ -292,7 +292,7 @@ export default function Drawer({
               }}
               onClick={handleResetConfirmed}
             >
-              <RotateCcw size={15} strokeWidth={2.2} />
+              <RotateCcw size={16} strokeWidth={1.75} />
               <span>确认重置全部进度</span>
             </KeyPressButton>
           </div>

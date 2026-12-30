@@ -44,10 +44,6 @@
   border-color: var(--border-med);
 }
 
-.tool-icon-badge.is-terracotta {
-  background: linear-gradient(135deg, #b24727, #983a1e);
-}
-
 .example-badge-chip {
   background: var(--surface-chip);
   color: var(--accent-text-3);
@@ -433,10 +429,10 @@ html[data-theme="light"] {
   --accent-solid: #A84223;
   --accent-solid-hover: #8F361B;
 
-  /* Bili & cinema theater tokens */
-  --bili-badge-bg: linear-gradient(135deg, #B24727, #983A1E);
-  --bili-badge-ink: #FFFFFF;
-  --bili-sub-ink: #9A3B1E;
+  /* Bili & cinema theater tokens (Claude terracotta solid, zero gradient noise) */
+  --bili-badge-bg: rgba(178, 71, 39, 0.12);
+  --bili-badge-ink: #983A1E;
+  --bili-sub-ink: #59534C;
   --bili-fs-btn-bg: #F6EAE3;
   --bili-fs-btn-border: rgba(178, 71, 39, 0.42);
   --bili-fs-btn-ink: #843118;
@@ -469,14 +465,14 @@ html[data-theme="light"] {
   --dawn-ring-track: #E8E0D5;
   --dawn-orbit-stroke: #D6C9B8;
 
-  --accent-indigo: #A84223;
-  --accent-violet: #8F361B;
-  --accent-magenta: #A84223;
-  --grad-primary: linear-gradient(135deg, #B24727 0%, #983A1E 100%);
-  --grad-progress: linear-gradient(90deg, #B24727 0%, #D97757 100%);
-  --shadow-card: 0 2px 12px rgba(31, 30, 29, 0.045), 0 1px 2px rgba(31, 30, 29, 0.03);
-  --shadow-hover: 0 10px 26px rgba(31, 30, 29, 0.075), 0 2px 6px rgba(31, 30, 29, 0.035);
-  --shadow-btn: 0 4px 14px rgba(178, 71, 39, 0.24), 0 1px 3px rgba(31, 30, 29, 0.06);
+  --accent-indigo: #B24727;
+  --accent-violet: #983A1E;
+  --accent-magenta: #B24727;
+  --grad-primary: #B24727;
+  --grad-progress: #D97757;
+  --shadow-card: none;
+  --shadow-hover: 0 4px 14px rgba(31, 30, 29, 0.06);
+  --shadow-btn: none;
 
   /* Locked quiz feedback palette: Green correct / Red wrong (high contrast on light paper) */
   --ok-border: #15803D;
@@ -501,14 +497,14 @@ html[data-theme="light"] {
   --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
   --font-sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei UI", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Radii & generous Claude whitespace */
-  --radius-btn: 12px;
+  /* Radii & Claude 8px spacing scale */
+  --radius-btn: 10px;
   --radius-card: 16px;
   --radius-lg: 16px;
-  --u-gap: 20px;
+  --u-gap: 16px;
   --u-radius: 16px;
-  --u-shadow: 0 2px 12px rgba(31, 30, 29, 0.042), 0 1px 2px rgba(31, 30, 29, 0.028);
-  --u-shadow-hover: 0 10px 26px rgba(31, 30, 29, 0.075), 0 0 0 1px rgba(178, 71, 39, 0.30);
+  --u-shadow: none;
+  --u-shadow-hover: 0 4px 14px rgba(31, 30, 29, 0.06);
 
   /* DawnUI variable overrides */
   --dawn-s1: #FFFFFF;
@@ -522,12 +518,12 @@ html[data-theme="light"] {
   --dawn-dim: #3D3935;
   --dawn-mu: #59534C;
 
-  --dawn-accent: #A84223;
-  --dawn-accent-2: #8F361B;
-  --dawn-accent-3: #C65A38;
+  --dawn-accent: #B24727;
+  --dawn-accent-2: #983A1E;
+  --dawn-accent-3: #D97757;
   --dawn-accent-bg: #F6EAE3;
-  --dawn-accent-border: rgba(178, 71, 39, 0.42);
-  --dawn-accent-grad: linear-gradient(135deg, #B24727 0%, #983A1E 100%);
+  --dawn-accent-border: rgba(178, 71, 39, 0.34);
+  --dawn-accent-grad: #B24727;
   --dawn-accent-wall: #8A3318;
   --dawn-accent-wall-deep: #6E2610;
 
@@ -732,41 +728,18 @@ html[data-theme="light"] .meta-chip.is-section:hover {
   color: var(--accent-text-hi);
 }
 
-html[data-theme="light"] .tool-icon-badge {
-  box-shadow: inset 0 0 0 1px rgba(31, 30, 29, 0.06);
-}
-
+html[data-theme="light"] .tool-icon-badge,
 html[data-theme="light"] .tool-icon-badge.is-violet,
 html[data-theme="light"] .tool-icon-badge.is-terracotta,
-html[data-theme="light"] .tool-icon-badge.is-pink {
-  background: rgba(217, 119, 87, 0.13);
-  color: var(--accent-text);
-  box-shadow: inset 0 0 0 1px rgba(217, 119, 87, 0.24);
-}
-
+html[data-theme="light"] .tool-icon-badge.is-pink,
 html[data-theme="light"] .tool-icon-badge.is-blue,
-html[data-theme="light"] .tool-icon-badge.is-indigo {
-  background: rgba(74, 107, 130, 0.12);
-  color: var(--accent-text-cyan);
-  box-shadow: inset 0 0 0 1px rgba(74, 107, 130, 0.22);
-}
-
-html[data-theme="light"] .tool-icon-badge.is-emerald {
-  background: rgba(45, 125, 82, 0.11);
-  color: var(--ok-text-strong);
-  box-shadow: inset 0 0 0 1px rgba(45, 125, 82, 0.22);
-}
-
-html[data-theme="light"] .tool-icon-badge.is-rose {
-  background: rgba(185, 28, 28, 0.09);
-  color: var(--err-text-strong);
-  box-shadow: inset 0 0 0 1px rgba(185, 28, 28, 0.20);
-}
-
+html[data-theme="light"] .tool-icon-badge.is-indigo,
+html[data-theme="light"] .tool-icon-badge.is-emerald,
+html[data-theme="light"] .tool-icon-badge.is-rose,
 html[data-theme="light"] .tool-icon-badge.is-slate {
-  background: var(--claude-paper-2);
-  color: var(--ink-2);
-  box-shadow: inset 0 0 0 1px #E8E0D5;
+  background: #F4EFE6;
+  color: #983A1E;
+  box-shadow: none;
 }
 
 html[data-theme="light"] .home-eyebrow {
@@ -777,13 +750,13 @@ html[data-theme="light"] .home-eyebrow {
 html[data-theme="light"] .minimal-topbar {
   background: #FAF8F3;
   border-bottom: 1px solid #E8E0D5;
-  box-shadow: 0 1px 0 rgba(31, 30, 29, 0.04);
+  box-shadow: none;
 }
 
 html[data-theme="light"] .minimal-brand-dot {
-  background: var(--accent-solid);
-  color: var(--ink-on-accent);
-  box-shadow: 0 3px 10px rgba(217, 119, 87, 0.25);
+  background: #B24727;
+  color: #FFFFFF;
+  box-shadow: none;
 }
 
 html[data-theme="light"] .minimal-icon-btn {
@@ -869,8 +842,6 @@ html[data-theme="light"] .theme-seg-btn.is-active {
 /* ---------- 7. DawnUI Components in Light Mode ---------- */
 html[data-theme="light"] .dawn-tilt-card {
   background: var(--claude-card);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
   border-radius: 16px;
   box-shadow:
     inset 0 0 0 1px #E8E0D5,
@@ -1198,9 +1169,9 @@ html[data-theme="light"] .concept-mastered-pill {
 }
 
 html[data-theme="light"] .concept-pitfall {
-  background: #FDF5F0;
-  border-left: 3px solid #D97757;
-  border-color: rgba(217, 119, 87, 0.28);
+  background: #FAF8F3;
+  border: none;
+  border-left: 2px solid #D97757;
   color: var(--ink-2);
 }
 
@@ -1209,20 +1180,21 @@ html[data-theme="light"] .concept-pitfall strong {
 }
 
 html[data-theme="light"] .concept-mnemonic-row {
-  background: #FBF6EC;
-  border: 1px solid #EADCC5;
-  color: var(--warn-text);
+  background: #FAF8F3;
+  border: none;
+  border-left: 2px solid #B24727;
+  color: var(--ink-1);
 }
 
 html[data-theme="light"] .concept-mnemonic-row svg {
-  color: var(--warn-icon);
+  color: #B24727;
 }
 
 /* Formula boxes */
 html[data-theme="light"] .formula-box {
   background: var(--claude-paper);
   border: 1px solid #E8E0D5;
-  border-radius: 14px;
+  border-radius: 12px;
 }
 
 html[data-theme="light"] .formula-name {
@@ -1239,17 +1211,17 @@ html[data-theme="light"] .formula-expr {
 html[data-theme="light"] .bili-card-box {
   border: 1px solid #E8E0D5;
   background: var(--claude-paper);
-  border-radius: 14px;
+  border-radius: 12px;
 }
 
 html[data-theme="light"] .bili-card-header {
   border-bottom: 1px solid #E8E0D5;
-  background: var(--claude-paper-2);
+  background: transparent;
 }
 
 html[data-theme="light"] .bili-badge {
-  color: var(--ink-on-accent);
-  background: var(--accent-solid);
+  color: #983A1E;
+  background: rgba(178, 71, 39, 0.10);
 }
 
 html[data-theme="light"] .bili-meta-pill {

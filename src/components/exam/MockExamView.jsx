@@ -178,11 +178,11 @@ export default function MockExamView({
         }
         if (left <= 600 && left > 595 && !reminded10) {
           setReminded10(true);
-          onNotify?.('最后 10 分钟提醒：请核对未答题目与计算题单位！', 'info');
+          onNotify?.('剩余 10 分钟，请核对未答题目与计算题单位。', 'info');
         }
         if (next >= totalLimitSec) {
           setPhase('self-grade');
-          onNotify?.('120 分钟考试时间到，已自动收卷并进入自评环节！', 'info');
+          onNotify?.('120 分钟考试时间到，已自动收卷并进入自评。', 'info');
         }
         return next;
       });
@@ -389,7 +389,7 @@ export default function MockExamView({
                   size="sm"
                   onClick={() => startPaper(savedDraftInfo.paperId, savedDraftInfo)}
                 >
-                  <Play size={15} />
+                  <Play size={16} strokeWidth={1.75} />
                   <span>继续上次作答</span>
                 </KeyPressButton>
               </div>
@@ -430,7 +430,7 @@ export default function MockExamView({
                       disabled={isBusy}
                       onClick={() => startPaper(p.id)}
                     >
-                      <GraduationCap size={16} />
+                      <GraduationCap size={16} strokeWidth={1.75} />
                       <span>{isBusy ? '正在按需加载试卷…' : best !== undefined ? '重新模考' : '开始 120 分钟模考'}</span>
                     </KeyPressButton>
                   </div>
@@ -483,7 +483,7 @@ export default function MockExamView({
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                 <strong style={{ color: 'var(--ink-1)' }}>{paper.title}</strong>
                 <span className={`me-timer-pill ${remainingSec <= 600 ? 'is-warn' : ''}`} id="examTimer">
-                  <Clock size={15} />
+                  <Clock size={16} strokeWidth={1.75} />
                   <span>剩余 {formatClock(remainingSec)}</span>
                 </span>
                 <span className="u-pill-badge num-tab">
@@ -498,7 +498,7 @@ export default function MockExamView({
                   size="sm"
                   onClick={() => onOpenCalculator?.({ openOnly: true })}
                 >
-                  <Calculator size={15} />
+                  <Calculator size={16} strokeWidth={1.75} />
                   <span>计算器</span>
                 </KeyPressButton>
                 <KeyPressButton
@@ -508,7 +508,7 @@ export default function MockExamView({
                   id="btnSubmitMockExam"
                   onClick={handleRequestSubmit}
                 >
-                  <Send size={15} />
+                  <Send size={16} strokeWidth={1.75} />
                   <span>交卷</span>
                 </KeyPressButton>
               </div>
@@ -537,7 +537,7 @@ export default function MockExamView({
                   style={{ minHeight: 36, padding: '4px 12px' }}
                   onClick={() => setFlags((p) => ({ ...p, [activeQ.id]: !p[activeQ.id] }))}
                 >
-                  <Flag size={14} />
+                  <Flag size={14} strokeWidth={1.75} />
                   <span>{flags[activeQ.id] ? '已标记疑问' : '标记待查'}</span>
                 </button>
               </div>
@@ -633,7 +633,7 @@ export default function MockExamView({
                   disabled={curIdx === 0}
                   onClick={() => setCurIdx((i) => Math.max(0, i - 1))}
                 >
-                  <ChevronLeft size={16} />
+                  <ChevronLeft size={16} strokeWidth={1.75} />
                   <span>上一题</span>
                 </KeyPressButton>
 
@@ -645,11 +645,11 @@ export default function MockExamView({
                     onClick={() => setCurIdx((i) => Math.min(flatQs.length - 1, i + 1))}
                   >
                     <span>下一题</span>
-                    <ChevronRight size={16} />
+                    <ChevronRight size={16} strokeWidth={1.75} />
                   </KeyPressButton>
                 ) : (
                   <KeyPressButton variant="primary" weight="light" size="sm" onClick={handleRequestSubmit}>
-                    <Send size={15} />
+                    <Send size={16} strokeWidth={1.75} />
                     <span>全部完成 · 交卷</span>
                   </KeyPressButton>
                 )}
@@ -659,8 +659,12 @@ export default function MockExamView({
             {/* 题号导航卡 */}
             <aside className="u-card me-nav-card" aria-label="题号导航">
               <div className="home-block-head">
-                <strong style={{ color: 'var(--ink-1)' }}>答题卡导航</strong>
-                <span className="t-caption">绿=已答 · 黄=待查</span>
+                <strong style={{ color: 'var(--ink-1)' }}>答题卡</strong>
+                <div className="me-nav-legend" aria-label="题号状态图例">
+                  <span className="me-legend-item"><i className="me-legend-dot is-current" />当前</span>
+                  <span className="me-legend-item"><i className="me-legend-dot is-answered" />已答</span>
+                  <span className="me-legend-item"><i className="me-legend-dot is-flagged" />待查</span>
+                </div>
               </div>
               {(paper.sections || []).map((sec) => {
                 const secItems = flatQs.filter((q) => q.sectionId === sec.id);
@@ -699,7 +703,7 @@ export default function MockExamView({
               <div className="me-modal-mask" style={{ zIndex: 10380 }} role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
                 <div className="me-modal-box">
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <AlertTriangle size={22} color="#f59e0b" />
+                    <AlertTriangle size={20} color="#f59e0b" strokeWidth={1.75} />
                     <h2 id="submitModalTitle" className="t-h3" style={{ margin: 0 }}>
                       {usedMin < minSubmitMin ? '提前交卷确认（真实考试规则提醒）' : '确认提交本套模拟试卷？'}
                     </h2>
@@ -725,7 +729,7 @@ export default function MockExamView({
                       id="btnConfirmSubmitNow"
                       onClick={enterSelfGrade}
                     >
-                      <CheckCircle2 size={15} />
+                      <CheckCircle2 size={16} strokeWidth={1.75} />
                       <span>确认交卷并自评</span>
                     </KeyPressButton>
                   </div>
@@ -762,7 +766,7 @@ export default function MockExamView({
                 id="btnGenerateScoreReport"
                 onClick={finalizeReport}
               >
-                <FileCheck2 size={17} />
+                <FileCheck2 size={18} strokeWidth={1.75} />
                 <span>完成自评 · 生成成绩单</span>
               </KeyPressButton>
             </div>
@@ -795,7 +799,7 @@ export default function MockExamView({
                       });
                     }}
                   >
-                    <Award size={14} />
+                    <Award size={14} strokeWidth={1.75} />
                     <span>一键全选 / 取消</span>
                   </button>
                 </div>
@@ -841,7 +845,7 @@ export default function MockExamView({
                             color: checked ? '#ffffff' : 'transparent',
                           }}
                         >
-                          <Check size={15} strokeWidth={3} />
+                          <Check size={16} strokeWidth={1.75} />
                         </span>
                         <span
                           style={{ flex: '1 1 0', minWidth: 0 }}
@@ -860,7 +864,7 @@ export default function MockExamView({
 
           <div style={{ display: 'flex', justifyContent: 'center', padding: '6px 0' }}>
             <KeyPressButton variant="primary" weight="light" onClick={finalizeReport}>
-              <FileCheck2 size={18} />
+              <FileCheck2 size={18} strokeWidth={1.75} />
               <span>确认自评结果 · 生成正式成绩单</span>
             </KeyPressButton>
           </div>

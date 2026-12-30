@@ -250,7 +250,7 @@ export default function LibraryNotesDeck({
           <div className="lazy-view-loader">正在按章加载并合并去重知识点卡…</div>
         ) : cards.length === 0 ? (
           <div className="u-card sym-empty-state">
-            <BookOpen size={24} />
+            <BookOpen size={24} strokeWidth={1.75} />
             <p>本章暂无知识点卡。</p>
           </div>
         ) : (
@@ -275,7 +275,7 @@ export default function LibraryNotesDeck({
                   }}
                 >
                   <span className={`concept-row-status ${mastered ? 'is-mastered' : ''}`}>
-                    {mastered ? <Check size={14} strokeWidth={2.8} /> : <BookOpen size={14} strokeWidth={2} />}
+                    {mastered ? <Check size={14} strokeWidth={1.75} /> : <BookOpen size={14} strokeWidth={1.75} />}
                   </span>
                   <div className="concept-row-body">
                     <div className="concept-row-top">
@@ -286,11 +286,11 @@ export default function LibraryNotesDeck({
                       </div>
                     </div>
                     <div className="concept-row-preview">
-                      <Sparkles size={12} strokeWidth={2.2} />
+                      <Sparkles size={14} strokeWidth={1.75} />
                       <span>{preview}</span>
                     </div>
                   </div>
-                  <ChevronRight size={18} strokeWidth={2.2} className="concept-row-arrow" />
+                  <ChevronRight size={18} strokeWidth={1.75} className="concept-row-arrow" />
                 </button>
               );
             })}
@@ -310,7 +310,7 @@ export default function LibraryNotesDeck({
           className="detail-back-btn"
           onClick={onBackFromDetail}
         >
-          <ArrowLeft size={17} strokeWidth={2.3} />
+          <ArrowLeft size={18} strokeWidth={1.75} />
           <span>返回</span>
         </button>
         <div className="detail-topbar-mid">
@@ -328,7 +328,7 @@ export default function LibraryNotesDeck({
         <div className="lazy-view-loader">正在按章加载并合并去重知识点卡…</div>
       ) : !activeCard ? (
         <div className="u-card sym-empty-state">
-          <BookOpen size={24} />
+          <BookOpen size={24} strokeWidth={1.75} />
           <p>本章暂无知识点卡。</p>
         </div>
       ) : (
@@ -355,7 +355,7 @@ export default function LibraryNotesDeck({
               className={`lib-master-btn ${masteredMap[activeCard.id] ? 'is-done' : ''}`}
               onClick={() => toggleMastered(activeCard.id)}
             >
-              <Check size={14} />
+              <Check size={14} strokeWidth={1.75} />
               <span>{masteredMap[activeCard.id] ? '已掌握' : '标记掌握'}</span>
             </button>
           </div>
@@ -394,7 +394,7 @@ export default function LibraryNotesDeck({
 
           {activeCard.pitfall && (
             <div className="lib-uncertain-banner">
-              <AlertTriangle size={15} />
+              <AlertTriangle size={16} strokeWidth={1.75} />
               <div>
                 <strong>易错避坑：</strong>
                 <span dangerouslySetInnerHTML={chemHtml(activeCard.pitfall)} />
@@ -404,7 +404,7 @@ export default function LibraryNotesDeck({
 
           {activeCard.mnemonic && (
             <div className="sym-arch-mnemonic">
-              <Lightbulb size={15} />
+              <Lightbulb size={16} strokeWidth={1.75} />
               <div>
                 <span className="sym-arch-mnemonic-tag">记忆口诀</span>
                 <p
@@ -425,7 +425,7 @@ export default function LibraryNotesDeck({
                   onJumpConcept?.(activeCard.chapterId, activeCard.sectionId, activeCard.conceptId)
                 }
               >
-                <Video size={14} />
+                <Video size={14} strokeWidth={1.75} />
                 <span>去原章看 B 站讲解</span>
               </button>
             )}
@@ -434,7 +434,7 @@ export default function LibraryNotesDeck({
               className="lib-link-btn"
               onClick={() => onJumpBankChapter?.(chapterId)}
             >
-              <GraduationCap size={14} />
+              <GraduationCap size={14} strokeWidth={1.75} />
               <span>刷本章题库</span>
             </button>
             <button
@@ -442,7 +442,7 @@ export default function LibraryNotesDeck({
               className="lib-link-btn"
               onClick={() => onJumpTeacher?.(chapterId)}
             >
-              <Award size={14} />
+              <Award size={14} strokeWidth={1.75} />
               <span>看老师重点</span>
             </button>
           </div>
@@ -456,11 +456,11 @@ export default function LibraryNotesDeck({
               disabled={safeIdx <= 0}
               onClick={() => setActiveIdx(safeIdx - 1)}
             >
-              <ChevronLeft size={16} />
+              <ChevronLeft size={16} strokeWidth={1.75} />
               <span>上一张</span>
             </button>
             <span className="lib-swipe-hint">
-              <Sparkles size={12} /> 支持左右滑动切卡
+              <Sparkles size={14} strokeWidth={1.75} /> 支持左右滑动切卡
             </span>
             <button
               type="button"
@@ -470,7 +470,7 @@ export default function LibraryNotesDeck({
               onClick={() => setActiveIdx(safeIdx + 1)}
             >
               <span>下一张</span>
-              <ChevronRight size={16} />
+              <ChevronRight size={16} strokeWidth={1.75} />
             </button>
           </div>
         </article>

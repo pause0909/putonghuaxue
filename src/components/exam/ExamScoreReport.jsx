@@ -99,7 +99,8 @@ function ChapterRadarSvg({ chapterScores }) {
               textAnchor="middle"
               fill="var(--accent-text)"
               fontSize="10.5"
-              fontWeight="700"
+              fontWeight="600"
+              style={{ fontVariantNumeric: 'tabular-nums' }}
             >
               {pct}% ({got}/{ch.max})
             </text>
@@ -109,12 +110,12 @@ function ChapterRadarSvg({ chapterScores }) {
 
       <polygon
         points={dataPts.map((p) => p.join(',')).join(' ')}
-        fill="rgba(129, 140, 248, 0.28)"
+        fill="color-mix(in srgb, var(--accent-indigo) 22%, transparent)"
         stroke="var(--accent-indigo)"
-        strokeWidth="2.4"
+        strokeWidth="2"
       />
       {dataPts.map(([x, y], idx) => (
-        <circle key={idx} cx={x} cy={y} r="4.2" fill="var(--accent-magenta)" stroke="#fff" strokeWidth="1.5" />
+        <circle key={idx} cx={x} cy={y} r="3.5" fill="var(--accent-indigo)" stroke="var(--surface-card)" strokeWidth="1.5" />
       ))}
     </svg>
   );
@@ -160,31 +161,31 @@ export default function ExamScoreReport({
     if (totalScore >= 90) {
       return {
         cls: 'tier-ace',
-        badge: totalScore >= 100 ? '满分学神 · 巅峰通关' : '90+ 卓越学霸',
-        title: totalScore >= 100 ? '100 分大满贯！考场稳如泰山！' : '实力超群，90+ 稳拿高绩点！',
+        badge: totalScore >= 100 ? '满分 100' : '90 分以上',
+        title: totalScore >= 100 ? '全部题目均已答对，知识掌握完整' : '发挥稳定，各章核心考点均已掌握',
         celebrate: true,
       };
     }
     if (totalScore >= 80) {
       return {
         cls: 'tier-good',
-        badge: '80+ 稳健优良',
-        title: '表现非常出色！再补几道错题直冲 90+！',
+        badge: '80 分以上',
+        title: '整体表现良好，复盘错题后可冲击 90 分',
         celebrate: true,
       };
     }
     if (totalScore >= 60) {
       return {
         cls: 'tier-pass',
-        badge: '60+ 顺利达标',
-        title: '已经达标及格！重点复盘错题清单，下一套冲 80+！',
+        badge: '60 分达标',
+        title: '已达到及格线，建议优先复盘下方错题清单',
         celebrate: true,
       };
     }
     return {
       cls: 'tier-keep',
-      badge: '精准定位薄弱点',
-      title: '模拟考的价值就是提前暴露盲区，把错题一键进记忆队列马上翻盘！',
+      badge: '薄弱点诊断',
+      title: '已定位薄弱环节，可将错题加入记忆队列集中复习',
       celebrate: false,
     };
   }, [totalScore]);
@@ -214,7 +215,7 @@ export default function ExamScoreReport({
 
         <div className="me-paper-top">
           <span className="u-pill-badge is-accent">
-            {totalScore >= 90 ? <Crown size={14} /> : <Award size={14} />}
+            {totalScore >= 90 ? <Crown size={14} strokeWidth={1.75} /> : <Award size={14} strokeWidth={1.75} />}
             <span>{tierInfo.badge}</span>
           </span>
           <span className="u-pill-badge num-tab">+{report?.xpGained || 0} XP</span>
@@ -227,7 +228,7 @@ export default function ExamScoreReport({
           </div>
           {report?.delta !== null && report?.delta !== undefined ? (
             <span className="u-pill-badge is-accent">
-              <TrendingUp size={14} />
+              <TrendingUp size={14} strokeWidth={1.75} />
               <span>
                 较上一套 {report.delta >= 0 ? `进步 +${report.delta} 分` : `波动 ${report.delta} 分`}
               </span>
@@ -244,7 +245,7 @@ export default function ExamScoreReport({
             <span>返回 5 套模拟卷</span>
           </KeyPressButton>
           <KeyPressButton variant="secondary" weight="light" size="sm" onClick={onRetry}>
-            <RotateCcw size={15} />
+            <RotateCcw size={16} strokeWidth={1.75} />
             <span>重考本套</span>
           </KeyPressButton>
           {wrongItems.length > 0 && (
@@ -258,7 +259,7 @@ export default function ExamScoreReport({
                 setSynced(true);
               }}
             >
-              <BookmarkPlus size={15} />
+              <BookmarkPlus size={16} strokeWidth={1.75} />
               <span>{synced ? '已全部同步至错题本与 FSRS' : `将 ${wrongItems.length} 道错题入记忆队列`}</span>
             </KeyPressButton>
           )}
@@ -292,7 +293,7 @@ export default function ExamScoreReport({
             })}
           </div>
           <p className="t-caption" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <Sparkles size={14} />
+            <Sparkles size={14} strokeWidth={1.75} />
             <span>
               本卷用时约 {report?.usedMinutes || 1} 分钟 · 卷名：{paper?.title}
             </span>
@@ -316,7 +317,7 @@ export default function ExamScoreReport({
 
         {wrongItems.length === 0 ? (
           <div className="eg-calc-chain" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <CheckCircle2 size={20} color="#10b981" />
+            <CheckCircle2 size={20} color="#10b981" strokeWidth={1.75} />
             <strong>零失分！整套试卷全部拿满，太强了！</strong>
           </div>
         ) : (
@@ -324,7 +325,7 @@ export default function ExamScoreReport({
             {wrongItems.map((item, idx) => (
               <article key={item.id || idx} className="eg-check-row" style={{ flexDirection: 'column' }}>
                 <div className="eg-check-head">
-                  <XCircle size={17} color="#fb7185" />
+                  <XCircle size={18} color="#fb7185" strokeWidth={1.75} />
                   <span className="u-pill-badge">{item.sectionTitle}</span>
                   <span className="u-pill-badge num-tab">
                     得分 {item.got}/{item.max}

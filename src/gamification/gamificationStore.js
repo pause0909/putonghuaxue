@@ -121,11 +121,11 @@ export const REALM_TITLES = [
 ];
 
 export const ENCOURAGEMENTS = [
-  '错题是最值钱的提分点，已自动记进错题本！',
-  '现在错一次，考场上就少踩一次坑！',
-  '看一眼核心解析，下次就是你的「复仇成功」！',
-  '没关系，把这道题记进 FSRS 队列，三天后一定稳过！',
-  '每揪出一个易错点，离突破下一境界又近了一步！',
+  '已加入错题本，复习时优先回看。',
+  '这道题已记入错题本，下次避开同类型失误。',
+  '看一眼核心解析，下次答对可触发复仇徽章。',
+  '已加入 FSRS 记忆队列，系统将按间隔提醒重练。',
+  '已收录至错题本，巩固后可快速补齐薄弱点。',
 ];
 
 function todayStr() {
@@ -660,9 +660,9 @@ export function applyPracticeAnswer(prevState, { questionId, chapterId, isCorrec
       chCorrect[chapterId] = (chCorrect[chapterId] || 0) + 1;
     }
 
-    if (nextCombo === 5) milestoneTitle = '五连暴击 · 斗气沸腾！';
-    else if (nextCombo === 10) milestoneTitle = '十连超神 · 零活化能催化态！';
-    else if (nextCombo > 10 && nextCombo % 10 === 0) milestoneTitle = `${nextCombo} 连击 · 化境无双！`;
+    if (nextCombo === 5) milestoneTitle = '5 连对 · 手感稳定';
+    else if (nextCombo === 10) milestoneTitle = '10 连对 · 零活化能态';
+    else if (nextCombo > 10 && nextCombo % 10 === 0) milestoneTitle = `${nextCombo} 连对 · 连续破关`;
   } else {
     nextCombo = 0;
     if (qKey) everWrong[qKey] = true;

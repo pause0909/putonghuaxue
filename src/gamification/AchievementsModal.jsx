@@ -51,7 +51,7 @@ export default function AchievementsModal({ open, gameState, onEquipTitle, onClo
             <strong className="ach-realm-star-label">{levelInfo.starLabel}</strong>
             {activeTitle && (
               <span className="ach-equipped-title">
-                <Crown size={12} strokeWidth={2.4} />
+                <Crown size={14} strokeWidth={1.75} />
                 <span>{activeTitle.label}</span>
               </span>
             )}
@@ -69,7 +69,7 @@ export default function AchievementsModal({ open, gameState, onEquipTitle, onClo
               className={`ach-star-pip ${idx < levelInfo.star ? 'is-lit' : ''}`}
               title={`${levelInfo.realmName} 第 ${idx + 1} ${levelInfo.unit}`}
             >
-              <Star size={11} strokeWidth={2.4} />
+              <Star size={14} strokeWidth={1.75} />
             </span>
           ))}
         </div>
@@ -113,23 +113,28 @@ export default function AchievementsModal({ open, gameState, onEquipTitle, onClo
         </div>
       </div>
 
-      {/* 2. 核心战绩摘要 */}
+      {/* 2. 核心战绩摘要（大号等宽数字 + 弱化副标签，手机 3 列紧凑不挤压首屏） */}
       <div className="ach-summary-grid">
         <div className="ach-stat-box">
-          <strong className="num-tab">{gameState?.maxCombo || 0} 连击</strong>
-          <span>历史最高连对 · 复仇 {gameState?.revengeCount || 0} 次</span>
+          <div className="ach-stat-val num-tab">
+            <strong>{gameState?.maxCombo || 0}</strong>
+            <small>连击</small>
+          </div>
+          <span>连对 · 复仇 {gameState?.revengeCount || 0}</span>
         </div>
         <div className="ach-stat-box">
-          <strong className="num-tab">{gameState?.streakDays || 0} 天</strong>
-          <span>
-            今日 {gameState?.dailyXp || 0}/{gameState?.dailyGoalXp || 150} 经验
-          </span>
+          <div className="ach-stat-val num-tab">
+            <strong>{gameState?.streakDays || 0}</strong>
+            <small>天</small>
+          </div>
+          <span>今日 {gameState?.dailyXp || 0}/{gameState?.dailyGoalXp || 150}</span>
         </div>
         <div className="ach-stat-box">
-          <strong className="num-tab">
-            {unlockedCount}/{ACHIEVEMENTS.length}
-          </strong>
-          <span>已解锁徽章 · 称号 {unlockedTitles.length}/{REALM_TITLES.length}</span>
+          <div className="ach-stat-val num-tab">
+            <strong>{unlockedCount}</strong>
+            <small>/{ACHIEVEMENTS.length}</small>
+          </div>
+          <span>徽章 · {unlockedTitles.length}/{REALM_TITLES.length} 称号</span>
         </div>
       </div>
 
@@ -142,7 +147,7 @@ export default function AchievementsModal({ open, gameState, onEquipTitle, onClo
           className={`ach-tab-btn ${activeTab === 'wall' ? 'is-active' : ''}`}
           onClick={() => setActiveTab('wall')}
         >
-          <Trophy size={14} strokeWidth={2.2} />
+          <Trophy size={14} strokeWidth={1.75} />
           <span>成就徽章墙</span>
         </button>
         <button
@@ -152,7 +157,7 @@ export default function AchievementsModal({ open, gameState, onEquipTitle, onClo
           className={`ach-tab-btn ${activeTab === 'titles' ? 'is-active' : ''}`}
           onClick={() => setActiveTab('titles')}
         >
-          <Crown size={14} strokeWidth={2.2} />
+          <Crown size={14} strokeWidth={1.75} />
           <span>境界称号（{unlockedTitles.length}）</span>
         </button>
         <button
@@ -162,7 +167,7 @@ export default function AchievementsModal({ open, gameState, onEquipTitle, onClo
           className={`ach-tab-btn ${activeTab === 'rules' ? 'is-active' : ''}`}
           onClick={() => setActiveTab('rules')}
         >
-          <Info size={14} strokeWidth={2.2} />
+          <Info size={14} strokeWidth={1.75} />
           <span>经验与防刷规则</span>
         </button>
       </div>
@@ -180,14 +185,14 @@ export default function AchievementsModal({ open, gameState, onEquipTitle, onClo
                 <span className="ach-icon-box" aria-hidden="true">
                   {isUnlocked ? (
                     ach.tier === 'legend' ? (
-                      <Trophy size={18} strokeWidth={2.2} />
+                      <Trophy size={18} strokeWidth={1.75} />
                     ) : ach.tier === 'gold' ? (
-                      <Award size={18} strokeWidth={2.2} />
+                      <Award size={18} strokeWidth={1.75} />
                     ) : (
-                      <Sparkles size={18} strokeWidth={2.2} />
+                      <Sparkles size={18} strokeWidth={1.75} />
                     )
                   ) : (
-                    <Lock size={16} strokeWidth={2} />
+                    <Lock size={16} strokeWidth={1.75} />
                   )}
                 </span>
                 <div className="ach-card-body">
@@ -195,7 +200,7 @@ export default function AchievementsModal({ open, gameState, onEquipTitle, onClo
                     <span>{ach.name}</span>
                     {isUnlocked && (
                       <span className="u-pill-badge is-accent">
-                        <Check size={11} strokeWidth={2.8} />
+                        <Check size={14} strokeWidth={1.75} />
                         已解锁
                       </span>
                     )}
@@ -224,7 +229,7 @@ export default function AchievementsModal({ open, gameState, onEquipTitle, onClo
                   className={`ach-card ${unlocked ? 'is-unlocked tier-gold' : ''}`}
                 >
                   <span className="ach-icon-box" aria-hidden="true">
-                    {unlocked ? <Crown size={18} strokeWidth={2.2} /> : <Lock size={16} strokeWidth={2} />}
+                    {unlocked ? <Crown size={18} strokeWidth={1.75} /> : <Lock size={16} strokeWidth={1.75} />}
                   </span>
                   <div className="ach-card-body">
                     <div className="ach-card-title">
@@ -254,7 +259,7 @@ export default function AchievementsModal({ open, gameState, onEquipTitle, onClo
         <div className="ach-rules-panel" id="achRulesPanel">
           <div className="ach-rules-section">
             <h3 className="ach-rules-heading">
-              <Sparkles size={15} strokeWidth={2.2} />
+              <Sparkles size={16} strokeWidth={1.75} />
               <span>全局学习行为经验明码标价</span>
             </h3>
             <div className="ach-rules-table">
@@ -278,7 +283,7 @@ export default function AchievementsModal({ open, gameState, onEquipTitle, onClo
 
           <div className="ach-rules-section is-antifarm">
             <h3 className="ach-rules-heading">
-              <ShieldAlert size={15} strokeWidth={2.2} />
+              <ShieldAlert size={16} strokeWidth={1.75} />
               <span>防刷递减与真实修炼规则</span>
             </h3>
             <ul className="ach-antifarm-list">
@@ -294,7 +299,7 @@ export default function AchievementsModal({ open, gameState, onEquipTitle, onClo
       )}
 
       <p className="t-caption" style={{ marginTop: 14, display: 'flex', alignItems: 'center', gap: 6 }}>
-        <Flame size={14} strokeWidth={2.2} />
+        <Flame size={14} strokeWidth={1.75} />
         <span>所有经验、斗破境界、称号与历史成就均自动本地保存，旧存档经验无损继承。</span>
       </p>
     </BottomSheet>

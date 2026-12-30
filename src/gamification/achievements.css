@@ -1,25 +1,21 @@
 /* 斗破苍穹境界卡片 & 成就徽章墙独立样式（仅随 AchievementsModal 懒加载，不进首屏） */
 
 .ach-realm-hero {
-  padding: 16px 18px;
-  border-radius: 18px;
-  margin-bottom: 14px;
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--realm-color, #2563eb) 22%, var(--surface-subtle)) 0%,
-    var(--surface-subtle) 100%
-  );
-  border: 1.5px solid color-mix(in srgb, var(--realm-accent, #3b82f6) 45%, var(--border-subtle));
+  padding: 16px;
+  border-radius: 16px;
+  margin-bottom: 16px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .ach-realm-hero-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
@@ -31,18 +27,18 @@
 }
 
 .ach-realm-pill {
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: var(--fs-base);
-  font-weight: 900;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
   color: #ffffff;
-  background: linear-gradient(135deg, var(--realm-color, #2563eb), var(--realm-accent, #3b82f6));
-  letter-spacing: 0.06em;
+  background: var(--grad-primary);
+  letter-spacing: 0.02em;
 }
 
 .ach-realm-star-label {
   font-size: var(--fs-h3);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--ink-1);
 }
 
@@ -50,18 +46,17 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 9px;
-  border-radius: 999px;
+  padding: 2px 8px;
+  border-radius: 6px;
   font-size: var(--fs-xs);
-  font-weight: 800;
-  color: #fef3c7;
-  background: rgba(217, 119, 6, 0.28);
-  border: 1px solid rgba(251, 191, 36, 0.5);
+  font-weight: 600;
+  color: var(--accent-text-hi);
+  background: var(--surface-chip);
 }
 
 .ach-realm-xp-total {
   font-size: var(--fs-sm);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--ink-1);
 }
 
@@ -81,18 +76,16 @@
 .ach-star-pip {
   width: 22px;
   height: 22px;
-  border-radius: 50%;
+  border-radius: 6px;
   display: grid;
   place-items: center;
   background: var(--glass-2);
-  color: var(--ink-3, #64748b);
-  border: 1px solid var(--border-subtle);
+  color: var(--ink-3);
 }
 
 .ach-star-pip.is-lit {
-  background: linear-gradient(135deg, var(--realm-color, #2563eb), var(--realm-accent, #3b82f6));
+  background: var(--grad-primary);
   color: #ffffff;
-  border-color: transparent;
 }
 
 .ach-progress-block {
@@ -117,8 +110,8 @@
 
 .ach-progress-track {
   width: 100%;
-  height: 9px;
-  border-radius: 999px;
+  height: 6px;
+  border-radius: 4px;
   background: var(--glass-2);
   overflow: hidden;
 }
@@ -126,123 +119,151 @@
 .ach-progress-fill {
   width: 100%;
   height: 100%;
-  border-radius: 999px;
+  border-radius: 4px;
   transform-origin: left center;
-  background: linear-gradient(90deg, var(--realm-color, #2563eb), var(--realm-accent, #3b82f6));
-  transition: transform 300ms ease;
+  background: var(--grad-progress);
+  transition: transform 280ms ease;
 }
 
 .ach-progress-sub {
   font-size: var(--fs-xs);
-  color: var(--ink-2);
+  color: var(--ink-3);
 }
 
 .ach-realm-ladder {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 4px;
   margin-top: 4px;
 }
 
 .ach-ladder-node {
-  padding: 2px 7px;
+  padding: 2px 6px;
   border-radius: 6px;
   font-size: 11px;
-  font-weight: 700;
-  color: var(--ink-2);
-  background: var(--glass-1);
-  border: 1px solid var(--border-subtle);
-  opacity: 0.65;
+  font-weight: 600;
+  color: var(--ink-3);
+  background: transparent;
 }
 
 .ach-ladder-node.is-passed {
-  opacity: 0.92;
-  color: var(--ink-1);
-  border-color: var(--border-indigo);
+  color: var(--ink-2);
+  background: var(--glass-2);
 }
 
 .ach-ladder-node.is-current {
-  opacity: 1;
   color: #ffffff;
-  background: var(--realm-color, #2563eb);
-  border-color: transparent;
+  background: var(--grad-primary);
 }
 
 .ach-summary-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-@media (max-width: 520px) {
-  .ach-summary-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  gap: 8px;
+  margin-bottom: 16px;
 }
 
 .ach-stat-box {
-  padding: 11px 12px;
-  border-radius: 14px;
+  padding: 12px;
+  border-radius: 12px;
   background: var(--surface-subtle);
   border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
 }
 
-.ach-stat-box strong {
-  font-size: var(--fs-h3);
+.ach-stat-val {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  line-height: 1.2;
+}
+
+.ach-stat-val strong {
+  font-size: var(--fs-h2);
+  font-weight: 700;
   color: var(--ink-1);
 }
 
-.ach-stat-box span {
+.ach-stat-val small {
   font-size: var(--fs-xs);
-  color: var(--ink-2);
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.ach-stat-box > span {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  line-height: 1.35;
+}
+
+@media (max-width: 520px) {
+  .ach-stat-box {
+    padding: 8px;
+  }
+  .ach-stat-val strong {
+    font-size: 18px;
+  }
+  .ach-stat-box > span {
+    font-size: 11px;
+  }
 }
 
 /* Tab 切换栏 */
 .ach-tabs {
   display: flex;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   flex-wrap: wrap;
-}
-
-@media (max-width: 480px) {
-  .ach-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5px;
-  }
-
-  .ach-tab-btn {
-    justify-content: center;
-    padding: 7px 4px;
-    font-size: 11px;
-    gap: 3px;
-    white-space: nowrap;
-  }
 }
 
 .ach-tab-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 8px 13px;
+  padding: 8px 12px;
   border-radius: 10px;
   border: 1px solid var(--border-subtle);
   background: var(--glass-1);
   color: var(--ink-2);
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
+  min-width: 0;
+}
+
+.ach-tab-btn svg {
+  flex-shrink: 0;
 }
 
 .ach-tab-btn.is-active {
   background: var(--grad-primary);
   border-color: transparent;
   color: #ffffff;
+}
+
+@media (max-width: 520px) {
+  .ach-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .ach-tab-btn {
+    padding: 8px 4px;
+    font-size: 11.5px;
+    gap: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ach-tab-btn svg {
+    display: none;
+  }
 }
 
 .ach-wall-grid {
@@ -425,90 +446,87 @@
   line-height: 1.5;
 }
 
-/* ===== Claude 浅色主题完整适配 ===== */
+/* ===== Claude 浅色主题完整适配（单主色陶土橘收敛，零串色） ===== */
 html[data-theme="light"] .ach-realm-hero {
-  background: linear-gradient(145deg, #fff8f2 0%, #f7f1e8 100%);
-  border-color: #dfd2c3;
+  background: #FAF8F3;
+  border-color: #E8E0D5;
 }
 
 html[data-theme="light"] .ach-equipped-title {
-  color: #9a3412;
-  background: #ffedd5;
-  border-color: #fdba74;
+  color: #983A1E;
+  background: rgba(178, 71, 39, 0.10);
 }
 
 html[data-theme="light"] .ach-star-pip {
-  background: #ebe3d8;
-  color: #78716c;
-  border-color: #d6cabd;
+  background: #EFE9DF;
+  color: #78716C;
 }
 
 html[data-theme="light"] .ach-star-pip.is-lit {
-  background: linear-gradient(135deg, var(--realm-color, #2563eb), var(--realm-accent, #3b82f6));
-  color: #ffffff;
-  border-color: transparent;
+  background: #D97757;
+  color: #FFFFFF;
 }
 
 html[data-theme="light"] .ach-progress-track {
-  background: #e6ddd2;
+  background: #E8E0D5;
 }
 
 html[data-theme="light"] .ach-ladder-node {
-  background: #f5f0e8;
-  color: #57534e;
-  border-color: #dfd6ca;
+  color: #78716C;
+  background: transparent;
 }
 
 html[data-theme="light"] .ach-ladder-node.is-passed {
-  color: #1f1e1d;
-  border-color: #d97757;
+  color: #1F1E1D;
+  background: #EFE9DF;
+}
+
+html[data-theme="light"] .ach-ladder-node.is-current {
+  color: #FFFFFF;
+  background: #B24727;
 }
 
 html[data-theme="light"] .ach-stat-box,
 html[data-theme="light"] .ach-rules-section {
-  background: #f8f4ed;
-  border-color: #e4dbd0;
+  background: #FAF8F3;
+  border-color: #E8E0D5;
 }
 
 html[data-theme="light"] .ach-tab-btn {
-  background: #f5f0e8;
-  color: #44403c;
-  border-color: #dfd6ca;
+  background: #FAF8F3;
+  color: #44403C;
+  border-color: #E8E0D5;
 }
 
 html[data-theme="light"] .ach-tab-btn.is-active {
-  background: #d97757;
-  color: #ffffff;
+  background: #B24727;
+  color: #FFFFFF;
 }
 
 html[data-theme="light"] .ach-rule-row,
 html[data-theme="light"] .ach-pace-note {
-  background: #ffffff;
-  border-color: #e5dcd0;
+  background: #FFFFFF;
+  border-color: #E8E0D5;
 }
 
 html[data-theme="light"] .ach-card {
-  background: #f5f1ea;
-  border-color: #e4dbd0;
+  background: #FAF8F3;
+  border-color: #E8E0D5;
 }
 
 html[data-theme="light"] .ach-card.is-unlocked {
-  background: #fdf3ee;
-  border-color: #d97757;
+  background: #FFFFFF;
+  border-color: rgba(178, 71, 39, 0.36);
 }
 
-html[data-theme="light"] .ach-card.is-unlocked.tier-gold {
-  background: #fef3c7;
-  border-color: #d97706;
-}
-
+html[data-theme="light"] .ach-card.is-unlocked.tier-gold,
 html[data-theme="light"] .ach-card.is-unlocked.tier-legend {
-  background: #fce7f3;
-  border-color: #db2777;
+  background: #FDF7F4;
+  border-color: #D97757;
 }
 
 html[data-theme="light"] .ach-equip-btn {
-  background: #ffffff;
-  color: #9a3412;
-  border-color: #d97757;
+  background: #FFFFFF;
+  color: #983A1E;
+  border-color: rgba(178, 71, 39, 0.4);
 }

@@ -224,7 +224,7 @@ function SingleSectionCard({
           <div className="concept-deck-topbar">
             <div className="concept-deck-status">
               <span className="concept-deck-counter" data-concept-progress={sec.id}>
-                <BookOpen size={13} strokeWidth={2.2} />
+                <BookOpen size={14} strokeWidth={1.75} />
                 <span>
                   第 <strong>{safeIdx + 1}</strong> / {total} 张
                 </span>
@@ -292,7 +292,7 @@ function SingleSectionCard({
                 )}
                 {isMastered && (
                   <span className="concept-mastered-pill">
-                    <Check size={12} strokeWidth={2.8} />
+                    <Check size={14} strokeWidth={1.75} />
                     <span>已掌握</span>
                   </span>
                 )}
@@ -314,7 +314,7 @@ function SingleSectionCard({
             {/* 2. 记忆口诀 */}
             {extra?.mnemonic && (
               <div className="concept-mnemonic-row">
-                <Sparkles size={14} strokeWidth={2.2} />
+                <Sparkles size={14} strokeWidth={1.75} />
                 <div>
                   <strong>记忆口诀：</strong>
                   <span dangerouslySetInnerHTML={html(extra.mnemonic)} />
@@ -346,7 +346,7 @@ function SingleSectionCard({
               <div className="concept-recall-box" data-recall-box={conceptId}>
                 <div className="concept-recall-head">
                   <span className="concept-recall-badge">
-                    <Brain size={13} strokeWidth={2.2} />
+                    <Brain size={14} strokeWidth={1.75} />
                     <span>即时回忆自测（先想再揭晓）</span>
                   </span>
                 </div>
@@ -368,12 +368,12 @@ function SingleSectionCard({
                         >
                           {shown ? (
                             <>
-                              <EyeOff size={12} strokeWidth={2.2} />
+                              <EyeOff size={14} strokeWidth={1.75} />
                               <span>收起答案</span>
                             </>
                           ) : (
                             <>
-                              <Eye size={12} strokeWidth={2.2} />
+                              <Eye size={14} strokeWidth={1.75} />
                               <span>揭晓答案</span>
                             </>
                           )}
@@ -399,7 +399,7 @@ function SingleSectionCard({
                 className="concept-ghost-btn"
                 onClick={() => onToggleConceptMastered?.(conceptId)}
               >
-                <Check size={13} strokeWidth={2.3} />
+                <Check size={14} strokeWidth={1.75} />
                 <span>{isMastered ? '取消已掌握' : '标为已掌握'}</span>
               </button>
 
@@ -418,9 +418,9 @@ function SingleSectionCard({
                     })
                   }
                 >
-                  <Target size={13} strokeWidth={2.3} />
+                  <Target size={14} strokeWidth={1.75} />
                   <span>练这道（第 {targetExId} 题）</span>
-                  <ArrowRight size={13} strokeWidth={2.2} />
+                  <ArrowRight size={14} strokeWidth={1.75} />
                 </button>
               )}
             </div>
@@ -436,7 +436,7 @@ function SingleSectionCard({
                 disabled={safeIdx <= 0}
                 onClick={() => goToCard(safeIdx - 1)}
               >
-                <ChevronLeft size={16} strokeWidth={2.3} />
+                <ChevronLeft size={16} strokeWidth={1.75} />
                 <span>上一张</span>
               </button>
 
@@ -452,7 +452,7 @@ function SingleSectionCard({
                 onClick={() => goToCard(safeIdx + 1)}
               >
                 <span>下一张</span>
-                <ChevronRight size={16} strokeWidth={2.3} />
+                <ChevronRight size={16} strokeWidth={1.75} />
               </button>
             </div>
           )}
@@ -469,7 +469,7 @@ function SingleSectionCard({
             onClick={() => setRefsExpanded((v) => !v)}
           >
             <span className="concept-refs-toggle-left">
-              <FlaskConical size={14} strokeWidth={2.1} />
+              <FlaskConical size={14} strokeWidth={1.75} />
               <span>
                 本节公式与配套习题
                 {formulas.length > 0 ? ` · ${formulas.length} 条公式` : ''}
@@ -477,8 +477,8 @@ function SingleSectionCard({
               </span>
             </span>
             <ChevronDown
-              size={15}
-              strokeWidth={2.2}
+              size={16}
+              strokeWidth={1.75}
               className={`concept-refs-chevron${refsExpanded ? ' is-open' : ''}`}
             />
           </button>
@@ -488,7 +488,7 @@ function SingleSectionCard({
               {formulas.length > 0 && (
                 <>
                   <div className="note-section-label is-formula">
-                    <FlaskConical size={15} strokeWidth={2} />
+                    <FlaskConical size={16} strokeWidth={1.75} />
                     <span>必背公式卡片（含单位与使用边界）</span>
                   </div>
                   <div className="formula-list">
@@ -517,7 +517,7 @@ function SingleSectionCard({
               {questionPatterns.length > 0 && (
                 <>
                   <div className="note-section-label">
-                    <Layers size={15} strokeWidth={2} />
+                    <Layers size={16} strokeWidth={1.75} />
                     <span>课后习题常见设问方式</span>
                   </div>
                   <ul className="pattern-list">
@@ -542,8 +542,8 @@ function SingleSectionCard({
                         onClick={() => onJumpExercise(chapter.id, exId)}
                       >
                         <span>第 {exObj ? exObj.num : exId} 题</span>
-                        {st === 'mastered' && <Check size={13} strokeWidth={2.5} />}
-                        {st === 'stuck' && <AlertCircle size={13} strokeWidth={2.2} />}
+                        {st === 'mastered' && <Check size={14} strokeWidth={1.75} />}
+                        {st === 'stuck' && <AlertCircle size={14} strokeWidth={1.75} />}
                       </button>
                     );
                   })
@@ -597,9 +597,9 @@ export default function TocStage({
 
       <div className="stage-footer-cta">
         <KeyPressButton variant="primary" weight="light" onClick={onNextToExamples}>
-          <Sparkles size={16} strokeWidth={2} />
+          <Sparkles size={16} strokeWidth={1.75} />
           <span>概念与公式过了一遍，进入典型母题带做</span>
-          <ArrowRight size={16} strokeWidth={2} />
+          <ArrowRight size={16} strokeWidth={1.75} />
         </KeyPressButton>
       </div>
     </div>

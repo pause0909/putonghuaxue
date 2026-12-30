@@ -121,7 +121,7 @@ export default function LibraryGlossaryView({
       <section className="u-card lib-filter-card">
         <div className="lib-glossary-top">
           <div className="lib-search-bar" style={{ flex: 1 }}>
-            <Search size={16} className="lib-search-icon" />
+            <Search size={16} className="lib-search-icon" strokeWidth={1.75} />
             <input
               type="search"
               id="libGlossarySearch"
@@ -139,7 +139,7 @@ export default function LibraryGlossaryView({
                   setQuery('');
                 }}
               >
-                <X size={14} />
+                <X size={14} strokeWidth={1.75} />
               </button>
             )}
           </div>
@@ -156,7 +156,7 @@ export default function LibraryGlossaryView({
               }));
             }}
           >
-            {recallMode ? <EyeOff size={15} /> : <Eye size={15} />}
+            {recallMode ? <EyeOff size={16} strokeWidth={1.75} /> : <Eye size={16} strokeWidth={1.75} />}
             <span>{recallMode ? '遮盖回忆中' : '开启遮盖回忆'}</span>
           </button>
         </div>
@@ -199,7 +199,7 @@ export default function LibraryGlossaryView({
         <div className="lazy-view-loader">正在按需加载前五章名词解释…</div>
       ) : filtered.length === 0 ? (
         <div className="u-card sym-empty-state">
-          <Sparkles size={24} />
+          <Sparkles size={24} strokeWidth={1.75} />
           <p>没有找到匹配的名词解释，换个关键词试试。</p>
         </div>
       ) : (
@@ -229,7 +229,7 @@ export default function LibraryGlossaryView({
                         aria-label={isQueued ? '移出记忆复习' : '加入记忆复习'}
                         onClick={() => onToggleMemoryTerm?.(item)}
                       >
-                        <Brain size={15} />
+                        <Brain size={16} strokeWidth={1.75} />
                       </button>
                       <button
                         type="button"
@@ -238,7 +238,7 @@ export default function LibraryGlossaryView({
                         aria-label="标记已掌握"
                         onClick={() => toggleMastered(item.id)}
                       >
-                        <Check size={15} />
+                        <Check size={16} strokeWidth={1.75} />
                       </button>
                     </div>
                   </div>
@@ -249,7 +249,7 @@ export default function LibraryGlossaryView({
                       className="lib-term-veil"
                       onClick={() => setRevealedIds((p) => ({ ...p, [item.id]: true }))}
                     >
-                      <Eye size={16} />
+                      <Eye size={16} strokeWidth={1.75} />
                       <span>先在脑中复述定义，点击揭晓答案</span>
                     </button>
                   ) : (
@@ -260,7 +260,7 @@ export default function LibraryGlossaryView({
                       )}
                       {item.keyCue && (
                         <div className="sym-pop-cue" style={{ marginBottom: 0 }}>
-                          <Lightbulb size={13} />
+                          <Lightbulb size={14} strokeWidth={1.75} />
                           <span dangerouslySetInnerHTML={chemHtml(item.keyCue)} />
                         </div>
                       )}
@@ -285,7 +285,7 @@ export default function LibraryGlossaryView({
                           className="lib-link-btn"
                           onClick={() => onJumpConcept?.(item.chapterId, item.sectionId, item.conceptId)}
                         >
-                          <BookOpen size={12} />
+                          <BookOpen size={14} strokeWidth={1.75} />
                           <span>概念卡</span>
                         </button>
                       )}

@@ -924,7 +924,6 @@ body.lab-fullscreen-open .layered-page,
 body.lab-fullscreen-open .orb-page {
   transform: none !important;
   filter: none !important;
-  backdrop-filter: none !important;
   animation: none !important;
   contain: none !important;
 }

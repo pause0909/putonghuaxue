@@ -431,7 +431,7 @@ export default function Calc3DSurface({
               style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
               onClick={() => setAutoRotate((v) => !v)}
             >
-              <RefreshCw size={11} /> {autoRotate ? '停转' : '旋转'}
+              <RefreshCw size={14} strokeWidth={1.75} /> {autoRotate ? '停转' : '旋转'}
             </button>
             <button
               type="button"
@@ -439,7 +439,7 @@ export default function Calc3DSurface({
               style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
               onClick={() => engineRef.current?.resetCamera()}
             >
-              <RotateCcw size={11} /> 重置
+              <RotateCcw size={14} strokeWidth={1.75} /> 重置
             </button>
           </div>
         </div>

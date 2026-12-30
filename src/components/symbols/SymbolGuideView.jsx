@@ -375,7 +375,7 @@ export default function SymbolGuideView({
 
         {/* 搜索框 */}
         <div className="sym-search-bar">
-          <Search size={16} className="sym-search-icon" aria-hidden="true" />
+          <Search size={16} className="sym-search-icon" aria-hidden="true" strokeWidth={1.75} />
           <input
             type="search"
             id="symSearchInput"
@@ -396,7 +396,7 @@ export default function SymbolGuideView({
                 setQuery('');
               }}
             >
-              <X size={14} />
+              <X size={14} strokeWidth={1.75} />
             </button>
           )}
         </div>
@@ -417,7 +417,7 @@ export default function SymbolGuideView({
                   setVisibleLimit(24);
                 }}
               >
-                {cat.id === 'fav' && <Star size={12} fill="currentColor" />}
+                {cat.id === 'fav' && <Star size={14} fill="currentColor" strokeWidth={1.75} />}
                 <span>{cat.label}</span>
                 <span className="sym-chip-count num-tab">{categoryCounts[cat.id] || 0}</span>
               </button>
@@ -451,7 +451,7 @@ export default function SymbolGuideView({
         </span>
         {(query || category !== 'all' || chapter !== 'all') && (
           <button type="button" className="sym-chip" onClick={resetFilters}>
-            <RotateCcw size={12} />
+            <RotateCcw size={14} strokeWidth={1.75} />
             <span>重置筛选</span>
           </button>
         )}
@@ -460,7 +460,7 @@ export default function SymbolGuideView({
       {/* 符号卡片网格 */}
       {filtered.length === 0 ? (
         <div className="u-card sym-empty-state">
-          <Sparkles size={24} />
+          <Sparkles size={24} strokeWidth={1.75} />
           <p>当前筛选条件下没有匹配的符号，试试换个关键词或清空筛选。</p>
           <button type="button" className="sym-chip is-active" onClick={resetFilters}>
             查看全部 {allSymbols.length} 个符号
@@ -499,11 +499,11 @@ export default function SymbolGuideView({
                       <span className="sym-card-copy-hint">
                         {isCopied ? (
                           <>
-                            <Check size={10} style={{ display: 'inline', verticalAlign: '-1px' }} /> 已复制
+                            <Check size={14} style={{ display: 'inline', verticalAlign: '-1px' }} strokeWidth={1.75} /> 已复制
                           </>
                         ) : (
                           <>
-                            <Copy size={10} style={{ display: 'inline', verticalAlign: '-1px' }} /> 复制
+                            <Copy size={14} style={{ display: 'inline', verticalAlign: '-1px' }} strokeWidth={1.75} /> 复制
                           </>
                         )}
                       </span>
@@ -528,7 +528,7 @@ export default function SymbolGuideView({
                         title={isFav ? '取消收藏' : '收藏并置顶'}
                         onClick={() => onToggleFavorite?.(item.id)}
                       >
-                        <Star size={15} fill={isFav ? 'currentColor' : 'none'} strokeWidth={2.1} />
+                        <Star size={16} fill={isFav ? 'currentColor' : 'none'} strokeWidth={1.75} />
                       </button>
                       {onToggleMemorySymbol && (
                         <button
@@ -539,7 +539,7 @@ export default function SymbolGuideView({
                           title={isInMem ? '已在 FSRS 记忆复习队列（点击移出）' : '加入 FSRS 记忆复习'}
                           onClick={() => onToggleMemorySymbol(item, arch)}
                         >
-                          <Brain size={15} strokeWidth={2.1} />
+                          <Brain size={16} strokeWidth={1.75} />
                         </button>
                       )}
                     </div>
@@ -575,7 +575,7 @@ export default function SymbolGuideView({
                       onClick={() => setExpandedId((prev) => (prev === item.id ? null : item.id))}
                     >
                       <span>{isOpen ? '收起完整详情' : '展开详情（意思·全套公式·课本例题·易混·位置）'}</span>
-                      {isOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                      {isOpen ? <ChevronUp size={14} strokeWidth={1.75} /> : <ChevronDown size={14} strokeWidth={1.75} />}
                     </button>
                   </div>
 
@@ -618,7 +618,7 @@ export default function SymbolGuideView({
                                       className="sym-mini-calc-btn"
                                       onClick={() => handleCalcFormula(fm)}
                                     >
-                                      <Calculator size={11} />
+                                      <Calculator size={14} strokeWidth={1.75} />
                                       <span>代入计算</span>
                                     </button>
                                   )}
@@ -727,7 +727,7 @@ export default function SymbolGuideView({
                       {/* 记忆口诀（补充速记） */}
                       {arch.mnemonic && (
                         <div className="sym-arch-mnemonic">
-                          <Lightbulb size={15} strokeWidth={2.2} />
+                          <Lightbulb size={16} strokeWidth={1.75} />
                           <div>
                             <span className="sym-arch-mnemonic-tag">速记口诀</span>
                             <p
@@ -757,7 +757,7 @@ export default function SymbolGuideView({
                               className="sym-arch-jump-chip"
                               onClick={() => onJumpConcept?.(cl.chapterId, cl.sectionId, cl.conceptId)}
                             >
-                              <BookOpen size={11} />
+                              <BookOpen size={14} strokeWidth={1.75} />
                               <span>概念：{cl.label}</span>
                             </button>
                           ))}
@@ -768,7 +768,7 @@ export default function SymbolGuideView({
                               className="sym-arch-jump-chip is-ex"
                               onClick={() => onJumpExercise?.(el.chapterId, el.sectionId, el.exerciseId)}
                             >
-                              <FileText size={11} />
+                              <FileText size={14} strokeWidth={1.75} />
                               <span>{el.label}</span>
                             </button>
                           ))}
@@ -790,7 +790,7 @@ export default function SymbolGuideView({
                 onClick={() => setVisibleLimit((n) => n + 36)}
               >
                 <span>加载更多符号（已显示 {visibleItems.length} / {filtered.length}）</span>
-                <ChevronDown size={15} />
+                <ChevronDown size={16} strokeWidth={1.75} />
               </button>
               <button
                 type="button"

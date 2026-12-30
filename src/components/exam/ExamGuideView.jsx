@@ -129,7 +129,7 @@ export default function ExamGuideView({
               className="detail-back-btn"
               onClick={onBackFromDetail}
             >
-              <ArrowLeft size={17} strokeWidth={2.3} />
+              <ArrowLeft size={18} strokeWidth={1.75} />
               <span>返回</span>
             </button>
             <div className="detail-topbar-mid">
@@ -183,7 +183,7 @@ export default function ExamGuideView({
                     })
                   }
                 >
-                  <Calculator size={15} />
+                  <Calculator size={16} strokeWidth={1.75} />
                   <span>打开对应计算器模板验算</span>
                 </KeyPressButton>
               </div>
@@ -208,7 +208,7 @@ export default function ExamGuideView({
               className="detail-back-btn"
               onClick={onBackFromDetail}
             >
-              <ArrowLeft size={17} strokeWidth={2.3} />
+              <ArrowLeft size={18} strokeWidth={1.75} />
               <span>返回</span>
             </button>
             <div className="detail-topbar-mid">
@@ -234,7 +234,7 @@ export default function ExamGuideView({
                 size="sm"
                 onClick={() => setRevealedSa((p) => ({ ...p, [sa.id]: !p[sa.id] }))}
               >
-                {shown ? <EyeOff size={15} /> : <Eye size={15} />}
+                {shown ? <EyeOff size={16} strokeWidth={1.75} /> : <Eye size={16} strokeWidth={1.75} />}
                 <span>{shown ? '隐藏答案继续背' : '揭晓参考答案与得分点'}</span>
               </KeyPressButton>
               <KeyPressButton
@@ -253,7 +253,7 @@ export default function ExamGuideView({
                   onNotify?.('已加入 FSRS 记忆复习队列', 'success');
                 }}
               >
-                <BookmarkPlus size={15} />
+                <BookmarkPlus size={16} strokeWidth={1.75} />
                 <span>加入 FSRS 记忆</span>
               </KeyPressButton>
             </div>
@@ -318,7 +318,7 @@ export default function ExamGuideView({
             id="btnGuideToMockExam"
             onClick={() => onOpenMockExam?.()}
           >
-            <GraduationCap size={18} strokeWidth={2.2} />
+            <GraduationCap size={18} strokeWidth={1.75} />
             <span>进入 5 套全真模拟考</span>
           </KeyPressButton>
         </div>
@@ -352,8 +352,8 @@ export default function ExamGuideView({
           {/* 必背两个常数醒目卡 */}
           <section className="eg-constants-box" id="mustMemorizeConstants">
             <div className="eg-constants-head">
-              <AlertTriangle size={22} strokeWidth={2.4} />
-              <span>老师明确强调：以下两个常数考试不提供，必须死背！</span>
+              <AlertTriangle size={20} strokeWidth={1.75} />
+              <span>以下两个常数考场不提供，需提前熟记</span>
             </div>
             <div className="eg-constants-grid">
               {EXAM_SUMMARY_META.mustMemorizeConstants.map((c) => (
@@ -473,7 +473,7 @@ export default function ExamGuideView({
                       }}
                     >
                       <span>看完整计算示范</span>
-                      <ArrowRight size={14} />
+                      <ArrowRight size={14} strokeWidth={1.75} />
                     </KeyPressButton>
                     <KeyPressButton
                       variant="secondary"
@@ -486,7 +486,7 @@ export default function ExamGuideView({
                         })
                       }
                     >
-                      <Calculator size={14} />
+                      <Calculator size={14} strokeWidth={1.75} />
                       <span>计算器练手</span>
                     </KeyPressButton>
                   </div>
@@ -545,7 +545,7 @@ export default function ExamGuideView({
               <div>
                 <h2 className="t-h2">期末复习必做清单（按章分组）</h2>
                 <p className="t-body-sm">
-                  勾选自动保存、刷新不丢，每完成 1 项额外奖励 +15 XP，全部完成解锁「必做全通关」传奇徽章！
+                  勾选自动保存，每完成 1 项获得 +15 经验，全部完成可解锁「必做全通关」徽章。
                 </p>
               </div>
               <span className="u-pill-badge is-accent num-tab">
@@ -585,7 +585,7 @@ export default function ExamGuideView({
                         className="eg-check-box"
                         onClick={() => onToggleMustDo?.(item.id)}
                       >
-                        <Check size={16} strokeWidth={3} />
+                        <Check size={16} strokeWidth={1.75} />
                       </button>
                       <div className="eg-check-body">
                         <div className="eg-check-head">
@@ -604,7 +604,7 @@ export default function ExamGuideView({
                         onClick={() => handleJumpMustDo(item)}
                       >
                         <span>直达</span>
-                        <ArrowRight size={13} />
+                        <ArrowRight size={14} strokeWidth={1.75} />
                       </KeyPressButton>
                     </div>
                   );
@@ -633,7 +633,7 @@ export default function ExamGuideView({
                   onClick={() => onOpenExamDetail?.('demo', demo.id)}
                 >
                   <span className="concept-row-status">
-                    <Calculator size={15} strokeWidth={2.1} />
+                    <Calculator size={16} strokeWidth={1.75} />
                   </span>
                   <div className="concept-row-body">
                     <div className="concept-row-top">
@@ -647,7 +647,7 @@ export default function ExamGuideView({
                       <span>{stripChemToPlain(demo.problem).slice(0, 62)}</span>
                     </div>
                   </div>
-                  <ChevronRight size={18} strokeWidth={2.2} className="concept-row-arrow" />
+                  <ChevronRight size={18} strokeWidth={1.75} className="concept-row-arrow" />
                 </button>
               ))}
             </div>
@@ -673,7 +673,7 @@ export default function ExamGuideView({
                   onClick={() => onOpenExamDetail?.('short', sa.id)}
                 >
                   <span className="concept-row-status">
-                    <FileText size={15} strokeWidth={2.1} />
+                    <FileText size={16} strokeWidth={1.75} />
                   </span>
                   <div className="concept-row-body">
                     <div className="concept-row-top">
@@ -686,7 +686,7 @@ export default function ExamGuideView({
                       <span>{stripChemToPlain(sa.question).slice(0, 64)}</span>
                     </div>
                   </div>
-                  <ChevronRight size={18} strokeWidth={2.2} className="concept-row-arrow" />
+                  <ChevronRight size={18} strokeWidth={1.75} className="concept-row-arrow" />
                 </button>
               ))}
             </div>
@@ -695,7 +695,7 @@ export default function ExamGuideView({
           <div className="home-block-head" style={{ marginTop: 10 }}>
             <h2 className="t-h2">高频判断题 10 道（即时判分 + 经验连击）</h2>
             <span className="u-pill-badge is-accent">
-              <Flame size={13} />
+              <Flame size={14} strokeWidth={1.75} />
               <span>联动游戏化反馈</span>
             </span>
           </div>
@@ -732,8 +732,8 @@ export default function ExamGuideView({
                         className={`eg-tf-btn ${cls}`}
                         onClick={() => handlePickTf(q, opt.val)}
                       >
-                        {locked && opt.val === q.isTrue && <CheckCircle2 size={17} />}
-                        {locked && opt.val === chosen && opt.val !== q.isTrue && <XCircle size={17} />}
+                        {locked && opt.val === q.isTrue && <CheckCircle2 size={18} strokeWidth={1.75} />}
+                        {locked && opt.val === chosen && opt.val !== q.isTrue && <XCircle size={18} strokeWidth={1.75} />}
                         <span>{opt.label}</span>
                       </button>
                     );
@@ -747,7 +747,7 @@ export default function ExamGuideView({
                     }}
                   >
                     <strong style={{ marginRight: 6 }}>
-                      {isCorrect ? '回答正确！' : '注意辨析：'}
+                      {isCorrect ? '回答正确' : '注意辨析：'}
                     </strong>
                     <span dangerouslySetInnerHTML={html(q.explain)} />
                   </div>
@@ -791,7 +791,7 @@ export default function ExamGuideView({
             </table>
           </div>
           <p className="t-caption" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <Sparkles size={14} />
+            <Sparkles size={14} strokeWidth={1.75} />
             <span>提示：没有明确标注删除的内容不直接判定为绝对不考，学有余力可快速过一遍核心结论。</span>
           </p>
         </section>

@@ -505,7 +505,7 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
         headerLeft={
           <div className="mol3d-summary-left">
             <span className="mol3d-icon-badge" aria-hidden="true">
-              <Atom size={18} strokeWidth={1.9} />
+              <Atom size={18} strokeWidth={1.75} />
             </span>
             <div>
               <span className="mol3d-title">3D 分子实验室（全收录 {MOLECULES.length} 种教材分子）</span>
@@ -526,7 +526,7 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
           {isFullscreen && (
             <div className="mol3d-fs-topbar" id="mol3dFsTopbar">
               <div className="mol3d-fs-title-group">
-                <Atom size={16} aria-hidden="true" />
+                <Atom size={16} aria-hidden="true" strokeWidth={1.75} />
                 <strong className="mol3d-fs-title">
                   3D 分子 · {activeMol.plainFormula || activeMol.id}
                 </strong>
@@ -538,7 +538,7 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
                   className="mol3d-fs-btn"
                   onClick={() => engineRef.current?.resetView?.()}
                 >
-                  <RotateCcw size={14} />
+                  <RotateCcw size={14} strokeWidth={1.75} />
                   <span>重置视角</span>
                 </button>
                 <button
@@ -547,7 +547,7 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
                   className="mol3d-fs-btn is-exit"
                   onClick={exitFullscreen}
                 >
-                  <Minimize2 size={14} />
+                  <Minimize2 size={14} strokeWidth={1.75} />
                   <span>退出全屏</span>
                 </button>
               </div>
@@ -559,7 +559,7 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
           <div className="mol3d-toolbar">
             <div className="mol3d-search-row">
               <div className="mol3d-search-box">
-                <Search size={15} className="mol3d-search-icon" aria-hidden="true" />
+                <Search size={16} className="mol3d-search-icon" aria-hidden="true" strokeWidth={1.75} />
                 <input
                   id="mol3dSearchInput"
                   type="text"
@@ -582,7 +582,7 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
                     aria-label="清空分子搜索"
                     onClick={() => setSearchQuery('')}
                   >
-                    <X size={13} />
+                    <X size={14} strokeWidth={1.75} />
                   </button>
                 )}
               </div>
@@ -650,7 +650,7 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
                 aria-label={isFullscreen ? '退出全屏' : '进入全屏'}
                 onClick={toggleFullscreen}
               >
-                {isFullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
+                {isFullscreen ? <Minimize2 size={14} strokeWidth={1.75} /> : <Maximize2 size={14} strokeWidth={1.75} />}
                 <span>{isFullscreen ? '退出' : '全屏'}</span>
               </button>
               {status !== 'ready' && (
@@ -732,7 +732,7 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
                       style={{ marginBottom: 0 }}
                       onClick={() => engineRef.current?.resetView()}
                     >
-                      <RotateCcw size={14} strokeWidth={2} />
+                      <RotateCcw size={14} strokeWidth={1.75} />
                       <span>重置视角</span>
                     </KeyPressButton>
                     <KeyPressButton
@@ -743,7 +743,7 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
                       style={{ marginBottom: 0 }}
                       onClick={toggleFullscreen}
                     >
-                      {isFullscreen ? <Minimize2 size={14} strokeWidth={2} /> : <Maximize2 size={14} strokeWidth={2} />}
+                      {isFullscreen ? <Minimize2 size={14} strokeWidth={1.75} /> : <Maximize2 size={14} strokeWidth={1.75} />}
                       <span>{isFullscreen ? '退出全屏' : '全屏'}</span>
                     </KeyPressButton>
                   </div>

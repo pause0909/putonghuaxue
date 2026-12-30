@@ -58,7 +58,7 @@ export default function ToolsHubView({
         <div className="u-card tools-theme-card" id="toolsThemeSwitcher">
           <div className="tools-theme-info">
             <span className="tool-icon-badge is-terracotta" aria-hidden="true">
-              <Palette size={19} strokeWidth={2.1} />
+              <Palette size={18} strokeWidth={1.75} />
             </span>
             <div className="tools-theme-text">
               <h2 className="t-h3">外观主题</h2>
@@ -77,7 +77,7 @@ export default function ToolsHubView({
               className={`theme-seg-btn ${theme === 'dark' ? 'is-active' : ''}`}
               onClick={() => onChangeTheme?.('dark')}
             >
-              <Moon size={14} strokeWidth={2.2} />
+              <Moon size={14} strokeWidth={1.75} />
               <span>深色渐变</span>
             </button>
             <button
@@ -88,7 +88,7 @@ export default function ToolsHubView({
               className={`theme-seg-btn ${theme === 'light' ? 'is-active' : ''}`}
               onClick={() => onChangeTheme?.('light')}
             >
-              <Sun size={14} strokeWidth={2.2} />
+              <Sun size={14} strokeWidth={1.75} />
               <span>浅色暖纸</span>
             </button>
           </div>
@@ -103,7 +103,7 @@ export default function ToolsHubView({
           >
             <div className="tool-hub-top">
               <span className="tool-icon-badge is-rose">
-                <ListChecks size={19} strokeWidth={2.1} />
+                <ListChecks size={18} strokeWidth={1.75} />
               </span>
               <span className="u-pill-badge is-accent num-tab">必做 {mustDoPercent}%</span>
             </div>
@@ -121,7 +121,7 @@ export default function ToolsHubView({
           >
             <div className="tool-hub-top">
               <span className="tool-icon-badge is-indigo">
-                <GraduationCap size={19} strokeWidth={2.1} />
+                <GraduationCap size={18} strokeWidth={1.75} />
               </span>
               <span className="u-pill-badge is-accent">5 套 100 分</span>
             </div>
@@ -139,7 +139,7 @@ export default function ToolsHubView({
           >
             <div className="tool-hub-top">
               <span className="tool-icon-badge is-emerald">
-                <Trophy size={19} strokeWidth={2.1} />
+                <Trophy size={18} strokeWidth={1.75} />
               </span>
               <span className="u-pill-badge num-tab">
                 {unlockedAchievementsCount}/{totalAchievementsCount}
@@ -159,7 +159,7 @@ export default function ToolsHubView({
           >
             <div className="tool-hub-top">
               <span className="tool-icon-badge is-terracotta">
-                <Library size={19} strokeWidth={2.1} />
+                <Library size={18} strokeWidth={1.75} />
               </span>
               <span className="u-pill-badge">五块合一</span>
             </div>
@@ -177,7 +177,7 @@ export default function ToolsHubView({
           >
             <div className="tool-hub-top">
               <span className="tool-icon-badge is-terracotta">
-                <Award size={19} strokeWidth={2.1} />
+                <Award size={18} strokeWidth={1.75} />
               </span>
               <span className="u-pill-badge num-tab">{teacherMasteredCount}/30 页</span>
             </div>
@@ -195,9 +195,9 @@ export default function ToolsHubView({
           >
             <div className="tool-hub-top">
               <span className="tool-icon-badge is-indigo">
-                <Sparkles size={19} strokeWidth={2.1} />
+                <Sparkles size={18} strokeWidth={1.75} />
               </span>
-              <ArrowRight size={16} className="tool-arrow" />
+              <ArrowRight size={16} className="tool-arrow" strokeWidth={1.75} />
             </div>
             <h2 className="t-h3">3D 电子云交互实验室</h2>
             <p className="t-body-sm">
@@ -213,9 +213,9 @@ export default function ToolsHubView({
           >
             <div className="tool-hub-top">
               <span className="tool-icon-badge is-violet">
-                <Compass size={19} strokeWidth={2.1} />
+                <Compass size={18} strokeWidth={1.75} />
               </span>
-              <ArrowRight size={16} className="tool-arrow" />
+              <ArrowRight size={16} className="tool-arrow" strokeWidth={1.75} />
             </div>
             <h2 className="t-h3">杂化轨道速判器</h2>
             <p className="t-body-sm">
@@ -231,7 +231,7 @@ export default function ToolsHubView({
           >
             <div className="tool-hub-top">
               <span className="tool-icon-badge is-terracotta">
-                <Sigma size={19} strokeWidth={2.1} />
+                <Sigma size={18} strokeWidth={1.75} />
               </span>
               <span className="u-pill-badge num-tab">315+ 符号</span>
             </div>
@@ -249,9 +249,9 @@ export default function ToolsHubView({
           >
             <div className="tool-hub-top">
               <span className="tool-icon-badge is-blue">
-                <BookOpen size={19} strokeWidth={2.1} />
+                <BookOpen size={18} strokeWidth={1.75} />
               </span>
-              <ArrowRight size={16} className="tool-arrow" />
+              <ArrowRight size={16} className="tool-arrow" strokeWidth={1.75} />
             </div>
             <h2 className="t-h3">附录数据速查</h2>
             <p className="t-body-sm">
@@ -267,9 +267,9 @@ export default function ToolsHubView({
           >
             <div className="tool-hub-top">
               <span className="tool-icon-badge is-emerald">
-                <Calculator size={19} strokeWidth={2.1} />
+                <Calculator size={18} strokeWidth={1.75} />
               </span>
-              <ArrowRight size={16} className="tool-arrow" />
+              <ArrowRight size={16} className="tool-arrow" strokeWidth={1.75} />
             </div>
             <h2 className="t-h3">悬浮科学计算器</h2>
             <p className="t-body-sm">
@@ -285,9 +285,9 @@ export default function ToolsHubView({
           >
             <div className="tool-hub-top">
               <span className="tool-icon-badge is-indigo">
-                <Atom size={19} strokeWidth={2.1} />
+                <Atom size={18} strokeWidth={1.75} />
               </span>
-              <ArrowRight size={16} className="tool-arrow" />
+              <ArrowRight size={16} className="tool-arrow" strokeWidth={1.75} />
             </div>
             <h2 className="t-h3">3D 分子实验室</h2>
             <p className="t-body-sm">
@@ -303,9 +303,9 @@ export default function ToolsHubView({
           >
             <div className="tool-hub-top">
               <span className="tool-icon-badge is-pink">
-                <Target size={19} strokeWidth={2.1} />
+                <Target size={18} strokeWidth={1.75} />
               </span>
-              <ArrowRight size={16} className="tool-arrow" />
+              <ArrowRight size={16} className="tool-arrow" strokeWidth={1.75} />
             </div>
             <h2 className="t-h3">一题一屏刷题模式</h2>
             <p className="t-body-sm">
@@ -321,7 +321,7 @@ export default function ToolsHubView({
           >
             <div className="tool-hub-top">
               <span className="tool-icon-badge is-rose">
-                <AlertCircle size={19} strokeWidth={2.1} />
+                <AlertCircle size={18} strokeWidth={1.75} />
               </span>
               <span className="u-pill-badge">{wrongBookCount} 题</span>
             </div>
@@ -339,9 +339,9 @@ export default function ToolsHubView({
           >
             <div className="tool-hub-top">
               <span className="tool-icon-badge is-slate">
-                <RotateCcw size={19} strokeWidth={2.1} />
+                <RotateCcw size={18} strokeWidth={1.75} />
               </span>
-              <ArrowRight size={16} className="tool-arrow" />
+              <ArrowRight size={16} className="tool-arrow" strokeWidth={1.75} />
             </div>
             <h2 className="t-h3">重置学习进度</h2>
             <p className="t-body-sm">

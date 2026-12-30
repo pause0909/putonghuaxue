@@ -148,7 +148,7 @@ export default function FullScreenSearch({
     if (item.kind === 'appendix') {
       return (
         <span className="search-kind-tag kind-appendix">
-          <BookOpen size={11} strokeWidth={2.2} />
+          <BookOpen size={14} strokeWidth={1.75} />
           <span>{item.badge}</span>
         </span>
       );
@@ -156,7 +156,7 @@ export default function FullScreenSearch({
     if (item.kind === 'section') {
       return (
         <span className="search-kind-tag kind-section">
-          <FlaskConical size={11} strokeWidth={2.2} />
+          <FlaskConical size={14} strokeWidth={1.75} />
           <span>{item.badge}</span>
         </span>
       );
@@ -164,14 +164,14 @@ export default function FullScreenSearch({
     if (item.kind === 'example') {
       return (
         <span className="search-kind-tag kind-example">
-          <GraduationCap size={11} strokeWidth={2.2} />
+          <GraduationCap size={14} strokeWidth={1.75} />
           <span>{item.badge}</span>
         </span>
       );
     }
     return (
       <span className="search-kind-tag kind-exercise">
-        <FileText size={11} strokeWidth={2.2} />
+        <FileText size={14} strokeWidth={1.75} />
         <span>{item.badge}</span>
       </span>
     );
@@ -188,7 +188,7 @@ export default function FullScreenSearch({
       <div className="fs-search-shell">
         {/* 顶部搜索输入栏 */}
         <div className="fs-search-bar">
-          <Search size={18} strokeWidth={2.2} className="fs-search-icon" />
+          <Search size={18} strokeWidth={1.75} className="fs-search-icon" />
           <input
             ref={inputRef}
             id="fullScreenSearchInput"
@@ -213,7 +213,7 @@ export default function FullScreenSearch({
                 inputRef.current?.focus();
               }}
             >
-              <X size={15} strokeWidth={2.3} />
+              <X size={16} strokeWidth={1.75} />
             </button>
           )}
           <button
@@ -279,7 +279,7 @@ export default function FullScreenSearch({
         <div className="fs-search-results-wrap">
           {!debouncedQuery.trim() && (
             <div className="fs-section-caption">
-              <Sparkles size={13} strokeWidth={2.2} />
+              <Sparkles size={14} strokeWidth={1.75} />
               <span>推荐直达</span>
             </div>
           )}

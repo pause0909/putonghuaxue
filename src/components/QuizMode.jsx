@@ -364,7 +364,7 @@ export default function QuizMode({
         <TiltCard className="quiz-setup-card" tiltStrength={2.5} glareColor="rgba(129, 140, 248, 0.14)">
           <div className="quiz-setup-head">
             <span className="mol3d-icon-badge" aria-hidden="true">
-              <Target size={20} strokeWidth={2} />
+              <Target size={20} strokeWidth={1.75} />
             </span>
             <div>
               <h1 className="dawn-grad-title">一题一屏 · 自由刷题</h1>
@@ -499,7 +499,7 @@ export default function QuizMode({
               disabled={availablePool.length === 0}
               onClick={handleStart}
             >
-              <Play size={16} strokeWidth={2.2} />
+              <Play size={16} strokeWidth={1.75} />
               <span>
                 {availablePool.length === 0
                   ? '当前组合暂无题目'
@@ -526,7 +526,7 @@ export default function QuizMode({
         <TiltCard className="quiz-setup-card" tiltStrength={2.5} glareColor="rgba(16, 185, 129, 0.16)">
           <div className="quiz-summary-left" style={{ marginBottom: 16 }}>
             <div className="quiz-trophy-badge" aria-hidden="true">
-              <Award size={24} strokeWidth={2} />
+              <Award size={24} strokeWidth={1.75} />
             </div>
             <div>
               <h1 style={{ fontSize: 26 }}>
@@ -537,7 +537,7 @@ export default function QuizMode({
                 答对 {correctCount} 题，答错 {wrongItems.length} 题。
                 {wrongItems.length > 0
                   ? '全部错题已自动收录错题本并加入 FSRS 记忆复习队列。'
-                  : '本轮全对，保持这个手感！'}
+                  : '本轮全部答对，可进入下一组练习。'}
               </p>
             </div>
           </div>
@@ -549,13 +549,13 @@ export default function QuizMode({
                 weight="light"
                 onClick={() => setReviewWrongOnly((v) => !v)}
               >
-                <AlertCircle size={15} strokeWidth={2.2} />
+                <AlertCircle size={16} strokeWidth={1.75} />
                 <span>{reviewWrongOnly ? '收起本轮错题' : `回顾本轮错题 (${wrongItems.length})`}</span>
               </KeyPressButton>
             )}
             {wrongItems.length > 0 && onOpenMemory && (
               <KeyPressButton variant="secondary" weight="light" onClick={onOpenMemory}>
-                <Brain size={15} strokeWidth={2} />
+                <Brain size={16} strokeWidth={1.75} />
                 <span>去记忆队列复习</span>
               </KeyPressButton>
             )}
@@ -563,7 +563,7 @@ export default function QuizMode({
               打开全局错题本
             </KeyPressButton>
             <KeyPressButton variant="ghost" weight="light" onClick={() => setPhase('setup')}>
-              <RotateCcw size={14} strokeWidth={2} />
+              <RotateCcw size={14} strokeWidth={1.75} />
               <span>重新选题再练</span>
             </KeyPressButton>
           </div>
@@ -746,7 +746,7 @@ export default function QuizMode({
             {isLocked && (
               <KeyPressButton variant="primary" weight="light" onClick={handleNext}>
                 <span>{currentIdx + 1 < total ? '下一题' : '查看总分与错题回顾'}</span>
-                <ArrowRight size={16} strokeWidth={2} />
+                <ArrowRight size={16} strokeWidth={1.75} />
               </KeyPressButton>
             )}
           </div>

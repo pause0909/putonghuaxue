@@ -136,9 +136,9 @@ export function StepProgress({ statuses = [], className = '' }) {
           }`}
         >
           {st === 'done' ? (
-            <Check size={12} strokeWidth={3} />
+            <Check size={14} strokeWidth={1.75} />
           ) : st === 'wrong' ? (
-            <X size={12} strokeWidth={3} />
+            <X size={14} strokeWidth={1.75} />
           ) : (
             <span>{idx + 1}</span>
           )}
@@ -205,7 +205,7 @@ export function QuizOption({
 
       {state === 'wrong' && (
         <span className="dawn-qopt-mark" aria-hidden="true">
-          <X size={14} strokeWidth={3} />
+          <X size={14} strokeWidth={1.75} />
         </span>
       )}
     </button>
@@ -250,7 +250,7 @@ export function BottomSheet({ open = false, title = '', onClose, children }) {
             onClick={onClose}
             aria-label="关闭"
           >
-            <X size={15} strokeWidth={2.2} />
+            <X size={16} strokeWidth={1.75} />
             <span>关闭</span>
           </button>
         </div>
@@ -280,11 +280,11 @@ export function ToastStack({ toasts = [] }) {
         >
           <span className="dawn-toast-badge" aria-hidden="true">
             {t.tone === 'ok' ? (
-              <Check size={14} strokeWidth={2.6} />
+              <Check size={14} strokeWidth={1.75} />
             ) : t.tone === 'err' ? (
-              <X size={14} strokeWidth={2.6} />
+              <X size={14} strokeWidth={1.75} />
             ) : (
-              <Bell size={13} strokeWidth={2.2} />
+              <Bell size={14} strokeWidth={1.75} />
             )}
           </span>
           <span>{t.text}</span>

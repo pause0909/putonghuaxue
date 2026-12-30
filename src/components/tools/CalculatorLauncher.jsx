@@ -20,7 +20,7 @@ function CalcFabShell({ onOpen, pressing, onPointerDown, onPointerUp }) {
         onPointerLeave={onPointerUp}
       >
         <span className="calc-fab-ring" aria-hidden="true" />
-        <Calculator size={22} strokeWidth={2.2} />
+        <Calculator size={20} strokeWidth={1.75} />
         <span className="calc-fab-kbd">C</span>
       </button>
     </div>

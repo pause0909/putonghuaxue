@@ -49,7 +49,7 @@ export default function WrongBookView({
         </div>
         {wrongCards.length > 0 && (
           <KeyPressButton variant="primary" weight="light" onClick={onStartWrongQuiz}>
-            <Play size={15} strokeWidth={2.2} />
+            <Play size={16} strokeWidth={1.75} />
             <span>错题一题一屏复测</span>
           </KeyPressButton>
         )}
@@ -57,7 +57,7 @@ export default function WrongBookView({
 
       {wrongCards.length === 0 ? (
         <div className="empty-state">
-          <CheckCircle2 size={32} strokeWidth={1.8} style={{ color: 'var(--dawn-ok)', marginBottom: 10 }} />
+          <CheckCircle2 size={32} strokeWidth={1.75} style={{ color: 'var(--dawn-ok)', marginBottom: 10 }} />
           <p style={{ fontSize: 15, color: 'var(--ink-1)', fontWeight: 700, marginBottom: 6 }}>
             目前没有错题或卡壳题
           </p>
@@ -79,7 +79,7 @@ export default function WrongBookView({
                   <span className="meta-chip">{chapter.title}</span>
                   {isStuck && (
                     <span className="meta-chip is-errata">
-                      <AlertCircle size={13} strokeWidth={2} />
+                      <AlertCircle size={14} strokeWidth={1.75} />
                       <span>已标卡壳</span>
                     </span>
                   )}
@@ -96,7 +96,7 @@ export default function WrongBookView({
                     onClick={() => onJumpToExercise(chapter.id, ex.sectionIds?.[0], ex.id)}
                   >
                     <span>定位到原章节</span>
-                    <ArrowRight size={14} strokeWidth={2} />
+                    <ArrowRight size={14} strokeWidth={1.75} />
                   </KeyPressButton>
                   <FollowButton
                     active={false}

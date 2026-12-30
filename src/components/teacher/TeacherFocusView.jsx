@@ -248,7 +248,7 @@ export default function TeacherFocusView({
               className="tf-toggle-chart-btn"
               onClick={() => setChartCollapsed((v) => !v)}
             >
-              <BarChart3 size={15} strokeWidth={2.2} />
+              <BarChart3 size={16} strokeWidth={1.75} />
               <span>{chartCollapsed ? '展开分值版图' : '收起版图'}</span>
             </button>
           </div>
@@ -379,7 +379,7 @@ export default function TeacherFocusView({
                 >
                   <span className={`concept-row-status ${mastered ? 'is-mastered' : ''}`}>
                     {mastered ? (
-                      <Check size={14} strokeWidth={2.8} />
+                      <Check size={14} strokeWidth={1.75} />
                     ) : (
                       <span className="num-tab" style={{ fontSize: 11, fontWeight: 800 }}>
                         P{String(card.page).padStart(2, '0')}
@@ -398,11 +398,11 @@ export default function TeacherFocusView({
                       </div>
                     </div>
                     <div className="concept-row-preview">
-                      <Sparkles size={12} strokeWidth={2.2} />
+                      <Sparkles size={14} strokeWidth={1.75} />
                       <span>{preview}</span>
                     </div>
                   </div>
-                  <ChevronRight size={18} strokeWidth={2.2} className="concept-row-arrow" />
+                  <ChevronRight size={18} strokeWidth={1.75} className="concept-row-arrow" />
                 </button>
               );
             })}
@@ -422,7 +422,7 @@ export default function TeacherFocusView({
           className="detail-back-btn"
           onClick={onBackFromDetail}
         >
-          <ArrowLeft size={17} strokeWidth={2.3} />
+          <ArrowLeft size={18} strokeWidth={1.75} />
           <span>返回</span>
         </button>
         <div className="detail-topbar-mid">
@@ -469,7 +469,7 @@ export default function TeacherFocusView({
             className={`tf-master-btn ${isMastered ? 'is-done' : ''}`}
             onClick={() => toggleMastered(activeCard.id)}
           >
-            {isMastered ? <CheckCircle2 size={15} strokeWidth={2.3} /> : <Check size={15} strokeWidth={2.3} />}
+            {isMastered ? <CheckCircle2 size={16} strokeWidth={1.75} /> : <Check size={16} strokeWidth={1.75} />}
             <span>{isMastered ? '已掌握' : '标记已掌握'}</span>
           </button>
         </div>
@@ -482,7 +482,7 @@ export default function TeacherFocusView({
 
         <div className="tf-takeaway-box">
           <div className="tf-box-label">
-            <Sparkles size={14} strokeWidth={2.2} />
+            <Sparkles size={14} strokeWidth={1.75} />
             <span>结论先行</span>
           </div>
           <p className="tf-takeaway-text" dangerouslySetInnerHTML={html(activeCard.takeaway)} />
@@ -557,9 +557,9 @@ export default function TeacherFocusView({
                             className={cls}
                             onClick={() => answerCheck(q.id, opt.val)}
                           >
-                            {answered && opt.val === q.isTrue && <Check size={14} strokeWidth={2.5} />}
+                            {answered && opt.val === q.isTrue && <Check size={14} strokeWidth={1.75} />}
                             {answered && opt.val === chosen && opt.val !== q.isTrue && (
-                              <X size={14} strokeWidth={2.5} />
+                              <X size={14} strokeWidth={1.75} />
                             )}
                             <span>{opt.label}</span>
                           </button>
@@ -583,7 +583,7 @@ export default function TeacherFocusView({
         {activeCard.mnemonic && (
           <div className="tf-mnemonic-box">
             <div className="tf-box-label">
-              <Lightbulb size={14} strokeWidth={2.2} />
+              <Lightbulb size={14} strokeWidth={1.75} />
               <span>速记口诀</span>
             </div>
             <p className="tf-mnemonic-text" dangerouslySetInnerHTML={html(activeCard.mnemonic)} />
@@ -599,9 +599,9 @@ export default function TeacherFocusView({
               className="tf-link-chip"
               onClick={() => onJumpExercise?.(ex.chapterId, ex.sectionId, ex.exerciseId)}
             >
-              <BookOpen size={14} strokeWidth={2.1} />
+              <BookOpen size={14} strokeWidth={1.75} />
               <span>练题：{ex.label}</span>
-              <ArrowRight size={13} />
+              <ArrowRight size={14} strokeWidth={1.75} />
             </button>
           ))}
 
@@ -611,9 +611,9 @@ export default function TeacherFocusView({
               className="tf-link-chip is-lab"
               onClick={() => onOpenOrbitalLab?.()}
             >
-              <Atom size={14} strokeWidth={2.1} />
+              <Atom size={14} strokeWidth={1.75} />
               <span>打开 3D 电子云实验室</span>
-              <ArrowRight size={13} />
+              <ArrowRight size={14} strokeWidth={1.75} />
             </button>
           )}
 
@@ -623,9 +623,9 @@ export default function TeacherFocusView({
               className="tf-link-chip is-lab"
               onClick={() => onOpenHybridPredictor?.()}
             >
-              <Award size={14} strokeWidth={2.1} />
+              <Award size={14} strokeWidth={1.75} />
               <span>打开杂化速判器</span>
-              <ArrowRight size={13} />
+              <ArrowRight size={14} strokeWidth={1.75} />
             </button>
           )}
 
@@ -635,9 +635,9 @@ export default function TeacherFocusView({
               className="tf-link-chip is-lab"
               onClick={() => onOpenAppendix?.()}
             >
-              <Database size={14} strokeWidth={2.1} />
+              <Database size={14} strokeWidth={1.75} />
               <span>查教材附录常数</span>
-              <ArrowRight size={13} />
+              <ArrowRight size={14} strokeWidth={1.75} />
             </button>
           )}
 
@@ -651,9 +651,9 @@ export default function TeacherFocusView({
                 )
               }
             >
-              <Sparkles size={14} strokeWidth={2.1} />
+              <Sparkles size={14} strokeWidth={1.75} />
               <span>刷本板块题库</span>
-              <ArrowRight size={13} />
+              <ArrowRight size={14} strokeWidth={1.75} />
             </button>
           )}
 
@@ -667,9 +667,9 @@ export default function TeacherFocusView({
                 )
               }
             >
-              <BookOpen size={14} strokeWidth={2.1} />
+              <BookOpen size={14} strokeWidth={1.75} />
               <span>本板块知识点卡</span>
-              <ArrowRight size={13} />
+              <ArrowRight size={14} strokeWidth={1.75} />
             </button>
           )}
 
@@ -683,9 +683,9 @@ export default function TeacherFocusView({
                 )
               }
             >
-              <Lightbulb size={14} strokeWidth={2.1} />
+              <Lightbulb size={14} strokeWidth={1.75} />
               <span>背本板块名词</span>
-              <ArrowRight size={13} />
+              <ArrowRight size={14} strokeWidth={1.75} />
             </button>
           )}
         </div>
@@ -699,7 +699,7 @@ export default function TeacherFocusView({
             disabled={safeIdx <= 0}
             onClick={() => goToIdx(safeIdx - 1)}
           >
-            <ChevronLeft size={17} strokeWidth={2.3} />
+            <ChevronLeft size={18} strokeWidth={1.75} />
             <span>上一张</span>
           </button>
 
@@ -718,7 +718,7 @@ export default function TeacherFocusView({
             onClick={() => goToIdx(safeIdx + 1)}
           >
             <span>下一张</span>
-            <ChevronRight size={17} strokeWidth={2.3} />
+            <ChevronRight size={18} strokeWidth={1.75} />
           </button>
         </div>
       </section>

@@ -42,7 +42,7 @@ p {
 }
 
 .layered-main {
-  padding: 20px 24px calc(var(--bottom-nav-h) + 124px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: 24px 24px calc(var(--bottom-nav-h) + 124px + env(safe-area-inset-bottom, 0px)) !important;
 }
 
 .minimal-topbar {
@@ -75,26 +75,43 @@ p {
   font-size: calc(clamp(11.5px, 0.14vw + 11px, 13.5px) * min(var(--font-scale, 1), 1.12));
 }
 
-/* 大屏多列网格，不缩在中间一小条 */
+/* 大屏多列网格，遵循 8px 基准阶梯（16px 卡片间距 / 24px 模块间距） */
 @media (min-width: 1024px) {
   .home-four-blocks .chapter-cards-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    gap: 16px;
   }
 
   .home-tools-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    gap: 16px;
+  }
+
+  .home-tools-grid.home-sprint-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
 
   .tools-hub-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    gap: 16px;
   }
 
   .home-four-blocks {
-    gap: 22px;
+    gap: 24px;
   }
+}
+
+.home-tools-grid.home-sprint-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.chapter-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 @media (max-width: 640px) {
@@ -106,11 +123,36 @@ p {
     padding: 16px 16px calc(var(--bottom-nav-h) + 124px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
+  .home-four-blocks {
+    gap: 16px;
+  }
+
   .home-four-blocks .chapter-cards-grid,
   .home-tools-grid,
+  .home-tools-grid.home-sprint-grid,
   .tools-hub-grid {
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: 14px;
+    gap: 12px;
+  }
+
+  .chapter-hero-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .chapter-hero-actions > * {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .chapter-hero-actions > :last-child {
+    grid-column: 1 / -1;
   }
 }
 
@@ -301,60 +343,60 @@ td .katex {
   overflow-wrap: break-word;
 }
 
-/* ---------- 4. 重要程度星级 & 降权（「了解即可/非重点」）全局统一徽章 ---------- */
+/* ---------- 4. 重要程度星级 & 降权（「了解即可/非重点」）收敛微标签 ---------- */
 .priority-star-badge {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 2px 9px;
-  border-radius: 999px;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
   font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   flex-shrink: 0;
-  background: rgba(245, 158, 11, 0.16);
-  border: 1px solid rgba(251, 191, 36, 0.42);
-  color: #fde68a;
+  background: var(--glass-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-2);
 }
 
 .priority-star-badge.is-top {
-  background: rgba(244, 63, 94, 0.18);
-  border-color: rgba(251, 113, 133, 0.48);
-  color: #fecdd3;
+  background: var(--surface-chip);
+  border-color: transparent;
+  color: var(--accent-text-hi);
 }
 
 .priority-low-badge {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 9px;
-  border-radius: 999px;
+  padding: 2px 8px;
+  border-radius: 6px;
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
-  background: rgba(148, 163, 184, 0.14);
-  border: 1px dashed rgba(148, 163, 184, 0.42);
-  color: var(--ink-2);
+  background: transparent;
+  border: 1px dashed var(--border-med);
+  color: var(--ink-3);
 }
 
 html[data-theme="light"] .priority-star-badge {
-  background: #fef3c7;
-  border-color: #d97706;
-  color: #92400e;
+  background: #F4EFE6;
+  border-color: transparent;
+  color: #59534C;
 }
 
 html[data-theme="light"] .priority-star-badge.is-top {
-  background: #fee2e2;
-  border-color: #dc2626;
-  color: #991b1b;
+  background: rgba(178, 71, 39, 0.10);
+  border-color: transparent;
+  color: #983A1E;
 }
 
 html[data-theme="light"] .priority-low-badge {
-  background: #f1ece4;
-  border-color: #a89f93;
-  color: #57534e;
+  background: transparent;
+  border-color: #D6C9B8;
+  color: #59534C;
 }
 
 /* ---------- 5. 设置抽屉：四档字号调节 + 音效开关 ---------- */

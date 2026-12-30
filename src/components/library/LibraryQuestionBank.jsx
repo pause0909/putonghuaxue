@@ -277,7 +277,7 @@ export default function LibraryQuestionBank({
 
         if (!pool.length) {
           onNotify?.(
-            wrongOnly ? '错题本目前为空，先刷几道题吧！' : '当前筛选组合下暂无匹配题目，请放宽条件。',
+            wrongOnly ? '错题本目前为空，先去刷几道题。' : '当前筛选条件下暂无匹配题目，请放宽条件。',
             'info'
           );
           setLoading(false);
@@ -330,7 +330,7 @@ export default function LibraryQuestionBank({
           nextRightStreak += 1;
           if (nextInWrong && nextRightStreak >= 2) {
             nextInWrong = false;
-            onNotify?.('已连续答对 2 次，该题自动移出错题本！', 'success');
+            onNotify?.('已连续答对 2 次，该题已自动移出错题本', 'success');
           }
         } else {
           nextWrongCount += 1;
@@ -449,7 +449,7 @@ export default function LibraryQuestionBank({
           className={`lib-subnav-btn ${subMode === 'setup' || subMode === 'playing' || subMode === 'summary' ? 'is-active' : ''}`}
           onClick={() => setSubMode('setup')}
         >
-          <SlidersHorizontal size={14} />
+          <SlidersHorizontal size={14} strokeWidth={1.75} />
           <span>自选刷题</span>
         </button>
         <button
@@ -460,7 +460,7 @@ export default function LibraryQuestionBank({
           className={`lib-subnav-btn ${subMode === 'wrongbook' ? 'is-active' : ''}`}
           onClick={() => setSubMode('wrongbook')}
         >
-          <AlertCircle size={14} />
+          <AlertCircle size={14} strokeWidth={1.75} />
           <span>题库错题本</span>
           <span className="lib-mini-badge num-tab">{stats.wrongBookCount}</span>
         </button>
@@ -472,7 +472,7 @@ export default function LibraryQuestionBank({
           className={`lib-subnav-btn ${subMode === 'search' ? 'is-active' : ''}`}
           onClick={() => setSubMode('search')}
         >
-          <Search size={14} />
+          <Search size={14} strokeWidth={1.75} />
           <span>搜题直达</span>
         </button>
       </div>
@@ -593,7 +593,7 @@ export default function LibraryQuestionBank({
                       setFilterField('order', filter.order === 'random' ? 'sequential' : 'random')
                     }
                   >
-                    <Shuffle size={12} />
+                    <Shuffle size={14} strokeWidth={1.75} />
                     <span>{filter.order === 'random' ? '随机抽题' : '顺序刷题'}</span>
                   </button>
                 </div>
@@ -619,7 +619,7 @@ export default function LibraryQuestionBank({
                   disabled={loading}
                   onClick={() => startQuiz({ wrongOnly: false })}
                 >
-                  <Play size={16} fill="currentColor" />
+                  <Play size={16} fill="currentColor" strokeWidth={1.75} />
                   <span>{loading ? '正在按章加载题库…' : '立即开始刷题'}</span>
                 </button>
                 {stats.wrongBookCount > 0 && (
@@ -629,7 +629,7 @@ export default function LibraryQuestionBank({
                     disabled={loading}
                     onClick={() => startQuiz({ wrongOnly: true })}
                   >
-                    <Flame size={15} />
+                    <Flame size={16} strokeWidth={1.75} />
                     <span>只刷错题（{stats.wrongBookCount}）</span>
                   </button>
                 )}
@@ -693,7 +693,7 @@ export default function LibraryQuestionBank({
               })()}
               {activeQ.uncertain && (
                 <span className="lib-uncertain-badge">
-                  <AlertTriangle size={12} />
+                  <AlertTriangle size={14} strokeWidth={1.75} />
                   <span>答案待核对</span>
                 </span>
               )}
@@ -706,7 +706,7 @@ export default function LibraryQuestionBank({
 
             {activeQ.uncertain && (
               <div className="lib-uncertain-banner">
-                <AlertTriangle size={15} />
+                <AlertTriangle size={16} strokeWidth={1.75} />
                 <div>
                   <strong>不编造答案提示：</strong>
                   <span>{activeQ.uncertainReason || '原扫描件该题未附明确参考答案或关键数值模糊，请结合课本/老师重点自行核对。'}</span>
@@ -745,10 +745,10 @@ export default function LibraryQuestionBank({
                         dangerouslySetInnerHTML={chemHtml(opt)}
                       />
                       {locked && isCorrectOpt && (
-                        <CheckCircle2 size={18} className="lib-opt-icon is-ok" />
+                        <CheckCircle2 size={18} className="lib-opt-icon is-ok" strokeWidth={1.75} />
                       )}
                       {locked && isPicked && !isCorrectOpt && (
-                        <XCircle size={18} className="lib-opt-icon is-bad" />
+                        <XCircle size={18} className="lib-opt-icon is-bad" strokeWidth={1.75} />
                       )}
                     </button>
                   );
@@ -782,8 +782,8 @@ export default function LibraryQuestionBank({
                       onClick={() => handleToggleMulti(key)}
                     >
                       <span className="lib-opt-text" dangerouslySetInnerHTML={chemHtml(opt)} />
-                      {locked && isCorrectOpt && <CheckCircle2 size={18} className="lib-opt-icon is-ok" />}
-                      {locked && isPicked && !isCorrectOpt && <XCircle size={18} className="lib-opt-icon is-bad" />}
+                      {locked && isCorrectOpt && <CheckCircle2 size={18} className="lib-opt-icon is-ok" strokeWidth={1.75} />}
+                      {locked && isPicked && !isCorrectOpt && <XCircle size={18} className="lib-opt-icon is-bad" strokeWidth={1.75} />}
                     </button>
                   );
                 })}
@@ -794,7 +794,7 @@ export default function LibraryQuestionBank({
                     disabled={!multiDraft.length}
                     onClick={() => handleSubmitMulti(activeQ)}
                   >
-                    <Check size={16} />
+                    <Check size={16} strokeWidth={1.75} />
                     <span>提交多选答案（已选 {multiDraft.sort().join('') || '无'}）</span>
                   </button>
                 )}
@@ -810,7 +810,7 @@ export default function LibraryQuestionBank({
                     className="lib-primary-btn"
                     onClick={() => setRevealedOpen((p) => ({ ...p, [activeQ.id]: true }))}
                   >
-                    <Eye size={16} />
+                    <Eye size={16} strokeWidth={1.75} />
                     <span>查看参考答案与解析</span>
                   </button>
                 ) : (
@@ -828,7 +828,7 @@ export default function LibraryQuestionBank({
                           className="lib-grade-btn is-ok"
                           onClick={() => commitAnswer(activeQ, 'self_right', true)}
                         >
-                          <Check size={15} />
+                          <Check size={16} strokeWidth={1.75} />
                           <span>我做对了</span>
                         </button>
                         <button
@@ -836,7 +836,7 @@ export default function LibraryQuestionBank({
                           className="lib-grade-btn is-bad"
                           onClick={() => commitAnswer(activeQ, 'self_wrong', false)}
                         >
-                          <X size={15} />
+                          <X size={16} strokeWidth={1.75} />
                           <span>做错/不会（进错题本）</span>
                         </button>
                       </div>
@@ -852,12 +852,12 @@ export default function LibraryQuestionBank({
                 <div className="lib-explain-head">
                   {activeAns?.isCorrect === true && (
                     <span className="lib-verdict is-ok">
-                      <CheckCircle2 size={15} /> 回答正确
+                      <CheckCircle2 size={16} strokeWidth={1.75} /> 回答正确
                     </span>
                   )}
                   {activeAns?.isCorrect === false && (
                     <span className="lib-verdict is-bad">
-                      <XCircle size={15} /> 回答错误 · 已自动加入错题本
+                      <XCircle size={16} strokeWidth={1.75} /> 回答错误 · 已自动加入错题本
                     </span>
                   )}
                   {!activeQ.uncertain &&
@@ -888,7 +888,7 @@ export default function LibraryQuestionBank({
                     onJumpConcept?.(activeQ.chapterId, activeQ.sectionId, activeQ.conceptId)
                   }
                 >
-                  <BookOpen size={14} />
+                  <BookOpen size={14} strokeWidth={1.75} />
                   <span>看概念卡与 B 站讲解</span>
                 </button>
               )}
@@ -897,7 +897,7 @@ export default function LibraryQuestionBank({
                 className="lib-link-btn"
                 onClick={() => onJumpTeacher?.(activeQ.chapterId)}
               >
-                <Sparkles size={14} />
+                <Sparkles size={14} strokeWidth={1.75} />
                 <span>看老师重点</span>
               </button>
             </div>
@@ -910,12 +910,12 @@ export default function LibraryQuestionBank({
                 disabled={curIdx === 0}
                 onClick={goPrevQuestion}
               >
-                <ChevronLeft size={16} />
+                <ChevronLeft size={16} strokeWidth={1.75} />
                 <span>上一题</span>
               </button>
               <button type="button" className="lib-primary-btn" onClick={goNextQuestion}>
                 <span>{curIdx + 1 >= deck.length ? '查看本轮成绩' : '下一题'}</span>
-                <ChevronRight size={16} />
+                <ChevronRight size={16} strokeWidth={1.75} />
               </button>
             </div>
           </article>
@@ -925,7 +925,7 @@ export default function LibraryQuestionBank({
       {/* 3. 本轮结算 */}
       {subMode === 'summary' && (
         <section className="u-card lib-summary-card">
-          <Sparkles size={28} className="lib-summary-icon" />
+          <Sparkles size={24} className="lib-summary-icon" strokeWidth={1.75} />
           <h3 className="t-h2">本轮刷题完成</h3>
           <p className="t-sub">
             共刷 {deck.length} 题 · 答对 {sessionStats.right} 题 · 答错 {sessionStats.wrong} 题
@@ -939,7 +939,7 @@ export default function LibraryQuestionBank({
               className="lib-primary-btn"
               onClick={() => startQuiz({ wrongOnly: false })}
             >
-              <RotateCcw size={15} />
+              <RotateCcw size={16} strokeWidth={1.75} />
               <span>再来一轮</span>
             </button>
             {stats.wrongBookCount > 0 && (
@@ -948,7 +948,7 @@ export default function LibraryQuestionBank({
                 className="lib-ghost-btn"
                 onClick={() => setSubMode('wrongbook')}
               >
-                <AlertCircle size={15} />
+                <AlertCircle size={16} strokeWidth={1.75} />
                 <span>去错题本复盘（{stats.wrongBookCount}）</span>
               </button>
             )}
@@ -975,7 +975,7 @@ export default function LibraryQuestionBank({
                 className="lib-primary-btn"
                 onClick={() => startQuiz({ wrongOnly: true })}
               >
-                <Play size={15} fill="currentColor" />
+                <Play size={16} fill="currentColor" strokeWidth={1.75} />
                 <span>只刷这 {wrongQuestionsList.length} 道错题</span>
               </button>
             )}
@@ -985,8 +985,8 @@ export default function LibraryQuestionBank({
             <div className="lazy-view-loader">正在按需加载错题详情…</div>
           ) : wrongQuestionsList.length === 0 ? (
             <div className="u-card sym-empty-state">
-              <CheckCircle2 size={26} />
-              <p>太棒了，当前题库错题本已清空！</p>
+              <CheckCircle2 size={24} strokeWidth={1.75} />
+              <p>当前题库错题本已清空。</p>
             </div>
           ) : (
             <div className="lib-search-results">
@@ -1022,7 +1022,7 @@ export default function LibraryQuestionBank({
                           className="lib-link-btn"
                           onClick={() => onJumpConcept?.(q.chapterId, q.sectionId, q.conceptId)}
                         >
-                          <BookOpen size={13} />
+                          <BookOpen size={14} strokeWidth={1.75} />
                           <span>看讲解与 B 站视频</span>
                         </button>
                       )}
@@ -1040,7 +1040,7 @@ export default function LibraryQuestionBank({
         <div className="lib-stack">
           <div className="u-card lib-search-bar-card">
             <div className="lib-search-bar">
-              <Search size={16} className="lib-search-icon" />
+              <Search size={16} className="lib-search-icon" strokeWidth={1.75} />
               <input
                 type="search"
                 id="libBankSearchInput"
@@ -1058,7 +1058,7 @@ export default function LibraryQuestionBank({
                     setQuery('');
                   }}
                 >
-                  <X size={14} />
+                  <X size={14} strokeWidth={1.75} />
                 </button>
               )}
             </div>
@@ -1096,7 +1096,7 @@ export default function LibraryQuestionBank({
                       className="lib-link-btn is-primary"
                       onClick={() => setSearchOpenQId(isExpanded ? null : q.id)}
                     >
-                      <Eye size={13} />
+                      <Eye size={14} strokeWidth={1.75} />
                       <span>{isExpanded ? '收起答案解析' : '查看答案解析'}</span>
                     </button>
                     {q.sectionId && (
@@ -1105,7 +1105,7 @@ export default function LibraryQuestionBank({
                         className="lib-link-btn"
                         onClick={() => onJumpConcept?.(q.chapterId, q.sectionId, q.conceptId)}
                       >
-                        <BookOpen size={13} />
+                        <BookOpen size={14} strokeWidth={1.75} />
                         <span>看概念卡 & B 站讲解</span>
                       </button>
                     )}
@@ -1123,7 +1123,7 @@ export default function LibraryQuestionBank({
                       }}
                     >
                       <span>单题练习</span>
-                      <ArrowRight size={13} />
+                      <ArrowRight size={14} strokeWidth={1.75} />
                     </button>
                   </div>
                   {isExpanded && (

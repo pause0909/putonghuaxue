@@ -1,23 +1,22 @@
-/* 全站可点选符号极简触发样式（常驻首屏，不足 1 KB） */
+/* 全站可点选符号极简触发样式（克制低噪音点线，悬停高亮主色） */
 .chem-sym-hit,
 .katex-html [data-sym] {
   cursor: pointer;
   border-radius: 4px;
-  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
   text-decoration-line: underline;
   text-decoration-style: dotted;
   text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-  text-decoration-color: rgba(129, 140, 248, 0.55);
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(148, 163, 184, 0.36);
 }
 
 .chem-sym-hit:hover,
 .katex-html [data-sym]:hover,
 .chem-sym-hit:focus-visible,
 .katex-html [data-sym]:focus-visible {
-  background-color: rgba(129, 140, 248, 0.22);
-  box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.22);
-  text-decoration-color: rgba(165, 180, 252, 0.95);
+  background-color: rgba(129, 140, 248, 0.16);
+  text-decoration-color: rgba(165, 180, 252, 0.88);
   outline: none;
 }
 
@@ -30,15 +29,14 @@
 
 html[data-theme='light'] .chem-sym-hit,
 html[data-theme='light'] .katex-html [data-sym] {
-  text-decoration-color: rgba(217, 119, 87, 0.62);
+  text-decoration-color: rgba(120, 113, 108, 0.32);
 }
 
 html[data-theme='light'] .chem-sym-hit:hover,
 html[data-theme='light'] .katex-html [data-sym]:hover,
 html[data-theme='light'] .chem-sym-hit:focus-visible,
 html[data-theme='light'] .katex-html [data-sym]:focus-visible {
-  background-color: rgba(217, 119, 87, 0.16);
-  box-shadow: 0 0 0 2px rgba(217, 119, 87, 0.16);
+  background-color: rgba(217, 119, 87, 0.12);
   text-decoration-color: #c15f3c;
 }
 

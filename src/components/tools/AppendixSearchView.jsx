@@ -296,7 +296,7 @@ export default function AppendixSearchView({
       <TiltCard className="appendix-hero" tiltStrength={2.2}>
         <div style={{ minWidth: 0, flex: '1 1 280px' }}>
           <div className="home-eyebrow" style={{ marginBottom: 6 }}>
-            <BookOpen size={13} strokeWidth={2} />
+            <BookOpen size={14} strokeWidth={1.75} />
             <span>Fuse.js 模糊检索 · KaTeX 课本印刷版 · 一键联动悬浮计算器</span>
           </div>
           <h1 className="dawn-grad-title" style={{ fontSize: 26, marginBottom: 6 }}>
@@ -315,7 +315,7 @@ export default function AppendixSearchView({
             style={{ marginBottom: 0 }}
             onClick={() => (demoActive ? stopDemo() : runAppendixDemo())}
           >
-            <Sparkles size={14} strokeWidth={2.2} />
+            <Sparkles size={14} strokeWidth={1.75} />
             <span>{demoActive ? '退出演示' : '演示怎么查并算'}</span>
           </KeyPressButton>
           <KeyPressButton
@@ -325,7 +325,7 @@ export default function AppendixSearchView({
             style={{ marginBottom: 0 }}
             onClick={() => onFillCalculator({ openOnly: true })}
           >
-            <Calculator size={14} strokeWidth={2} />
+            <Calculator size={14} strokeWidth={1.75} />
             <span>呼唤计算器</span>
           </KeyPressButton>
         </div>
@@ -342,10 +342,10 @@ export default function AppendixSearchView({
                 className="demo-lesson-btn"
                 onClick={() => setDemoPaused((p) => !p)}
               >
-                {demoPaused ? <Play size={12} /> : <Pause size={12} />} {demoPaused ? '继续' : '暂停'}
+                {demoPaused ? <Play size={14} strokeWidth={1.75} /> : <Pause size={14} strokeWidth={1.75} />} {demoPaused ? '继续' : '暂停'}
               </button>
               <button type="button" className="demo-lesson-btn" onClick={runAppendixDemo}>
-                <RotateCcw size={12} /> 重播
+                <RotateCcw size={14} strokeWidth={1.75} /> 重播
               </button>
             </div>
             <div className="demo-speed-group">
@@ -360,7 +360,7 @@ export default function AppendixSearchView({
                 </button>
               ))}
               <button type="button" className="demo-lesson-btn" onClick={stopDemo}>
-                <X size={12} /> 退出
+                <X size={14} strokeWidth={1.75} /> 退出
               </button>
             </div>
           </div>
@@ -380,7 +380,7 @@ export default function AppendixSearchView({
         className={`appendix-search-bar ${demoHighlight === 'search' ? 'is-demo-target' : ''}`}
         data-appendix-demo="search"
       >
-        <Search size={18} strokeWidth={2} style={{ color: 'var(--dawn-accent)', flexShrink: 0 }} />
+        <Search size={18} strokeWidth={1.75} style={{ color: 'var(--dawn-accent)', flexShrink: 0 }} />
         <input
           ref={searchInputRef}
           id="appendixSearchInput"
@@ -402,7 +402,7 @@ export default function AppendixSearchView({
             aria-label="清空搜索"
             onClick={() => handleQueryChange('')}
           >
-            <X size={14} />
+            <X size={14} strokeWidth={1.75} />
           </button>
         )}
       </div>
@@ -432,7 +432,7 @@ export default function AppendixSearchView({
       {/* 最近搜索自动留存 */}
       {recentSearches.length > 0 && (
         <div className="appendix-recent-row">
-          <History size={13} />
+          <History size={14} strokeWidth={1.75} />
           <span>最近搜索：</span>
           {recentSearches.map((term) => (
             <button
@@ -467,7 +467,7 @@ export default function AppendixSearchView({
               aria-label="收起物质详情"
               onClick={() => setExpandedId(null)}
             >
-              <X size={15} />
+              <X size={16} strokeWidth={1.75} />
             </button>
           </div>
           <div className="appendix-row-detail">
@@ -500,7 +500,7 @@ export default function AppendixSearchView({
                         });
                       }}
                     >
-                      <Calculator size={13} />
+                      <Calculator size={14} strokeWidth={1.75} />
                       <span>填入计算器</span>
                     </button>
                     {val.templateHint && (
@@ -516,7 +516,7 @@ export default function AppendixSearchView({
                           });
                         }}
                       >
-                        <Sparkles size={13} />
+                        <Sparkles size={14} strokeWidth={1.75} />
                         <span>带入模板</span>
                       </button>
                     )}
@@ -584,8 +584,7 @@ export default function AppendixSearchView({
                       color: 'var(--dawn-mu)',
                       transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
                       transition: 'transform 200ms var(--dawn-spring)',
-                    }}
-                  />
+                    }} strokeWidth={1.75} />
                 </button>
               </div>
             );

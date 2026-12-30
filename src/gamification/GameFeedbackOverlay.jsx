@@ -71,7 +71,7 @@ export default function GameFeedbackOverlay({
         <div className="gf-hud-root" aria-live="polite" aria-atomic="true">
           {combo >= 2 && (
             <div className="gf-combo-pill" key={`combo-${combo}`} id="gameComboBadge">
-              <Flame size={15} strokeWidth={2.4} />
+              <Flame size={16} strokeWidth={1.75} />
               <span>连击 x{combo}</span>
             </div>
           )}
@@ -83,9 +83,9 @@ export default function GameFeedbackOverlay({
               className={`gf-xp-float ${event.isRevenge ? 'is-revenge' : ''}`}
             >
               {event.isRevenge ? (
-                <Swords size={15} strokeWidth={2.4} />
+                <Swords size={16} strokeWidth={1.75} />
               ) : (
-                <Sparkles size={15} strokeWidth={2.4} />
+                <Sparkles size={16} strokeWidth={1.75} />
               )}
               <span>
                 +{event.xpGained} 经验
@@ -108,14 +108,14 @@ export default function GameFeedbackOverlay({
               className="gf-starup-banner"
               style={{ '--realm-color': event.starUp.color, '--realm-accent': event.starUp.accent }}
             >
-              <Star size={16} strokeWidth={2.4} />
+              <Star size={16} strokeWidth={1.75} />
               <span>升星突破！{event.starUp.fullTitle}</span>
             </div>
           )}
 
           {event && event.milestoneTitle && (
             <div key={`ms-${event.id}`} className="gf-milestone-banner" id="gameMilestoneBanner">
-              <Flame size={16} strokeWidth={2.3} />
+              <Flame size={16} strokeWidth={1.75} />
               <span>{event.milestoneTitle}</span>
             </div>
           )}
@@ -123,7 +123,7 @@ export default function GameFeedbackOverlay({
           {event &&
             (event.newlyUnlocked || []).slice(0, 2).map((ach) => (
               <div key={`ach-${event.id}-${ach.id}`} className="gf-milestone-banner">
-                <Award size={16} strokeWidth={2.3} />
+                <Award size={16} strokeWidth={1.75} />
                 <span>成就解锁：{ach.name}</span>
               </div>
             ))}
@@ -154,7 +154,7 @@ export default function GameFeedbackOverlay({
           <div className="gf-realm-ring" aria-hidden="true" />
           <div className="gf-realm-card">
             <div className="gf-realm-kicker">
-              <Crown size={18} strokeWidth={2.2} />
+              <Crown size={18} strokeWidth={1.75} />
               <span>境界突破</span>
             </div>
             <div className="gf-realm-name">{realmModal.realm.realmName}</div>

@@ -35,7 +35,6 @@
   font-size: var(--fs-xs);
   font-weight: 700;
   cursor: pointer;
-  backdrop-filter: blur(8px);
   box-shadow: 0 6px 16px rgba(2, 6, 23, 0.25);
   transition: transform 180ms ease, opacity 180ms ease;
 }
@@ -52,8 +51,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--realm-accent, #3b82f6);
-  box-shadow: 0 0 8px var(--realm-accent, #3b82f6);
+  background: var(--accent-indigo);
   flex-shrink: 0;
 }
 
@@ -143,21 +141,19 @@ html[data-theme="light"] .gf-corner-val {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 14px;
+  padding: 6px 12px;
   border-radius: 999px;
   font-size: var(--fs-sm);
-  font-weight: 800;
+  font-weight: 700;
   color: #ecfdf5;
-  background: linear-gradient(135deg, #059669, #10b981);
-  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.36);
+  background: #059669;
   will-change: transform, opacity;
   animation: gfXpRise 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .gf-xp-float.is-revenge {
-  background: linear-gradient(135deg, #d97706, #f59e0b);
+  background: #d97706;
   color: #fffbeb;
-  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.42);
 }
 
 .gf-diminished-pill {
@@ -185,13 +181,12 @@ html[data-theme="light"] .gf-diminished-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 13px;
+  padding: 4px 12px;
   border-radius: 999px;
   font-size: var(--fs-sm);
-  font-weight: 800;
-  color: #fff7ed;
-  background: linear-gradient(135deg, #ea580c, #f43f5e);
-  box-shadow: 0 8px 20px rgba(244, 63, 94, 0.36);
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--grad-primary);
   will-change: transform, opacity;
   animation: gfPopIn 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -200,13 +195,12 @@ html[data-theme="light"] .gf-diminished-pill {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 15px;
-  border-radius: 14px;
+  padding: 8px 16px;
+  border-radius: 12px;
   font-size: var(--fs-sm);
-  font-weight: 800;
+  font-weight: 700;
   color: #ffffff;
-  background: linear-gradient(135deg, var(--realm-color, #d97706), var(--realm-accent, #f59e0b));
-  box-shadow: 0 10px 26px rgba(245, 158, 11, 0.38);
+  background: var(--grad-primary);
   will-change: transform, opacity;
   animation: gfBannerSlide 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -215,13 +209,12 @@ html[data-theme="light"] .gf-diminished-pill {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 15px;
-  border-radius: 14px;
+  padding: 8px 16px;
+  border-radius: 12px;
   font-size: var(--fs-sm);
-  font-weight: 800;
+  font-weight: 700;
   color: #ffffff;
-  background: linear-gradient(135deg, #4f46e5 0%, #9333ea 55%, #ec4899 100%);
-  box-shadow: 0 12px 30px rgba(139, 92, 246, 0.42);
+  background: var(--grad-primary);
   will-change: transform, opacity;
   animation: gfBannerSlide 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -323,7 +316,6 @@ html[data-theme="light"] .gf-encourage-toast {
   line-height: 1.12;
   letter-spacing: 0.12em;
   color: #ffffff;
-  text-shadow: 0 4px 28px color-mix(in srgb, var(--realm-accent, #f59e0b) 72%, transparent);
 }
 
 .gf-realm-star {
@@ -407,23 +399,22 @@ html[data-theme="light"] .gf-encourage-toast {
   }
 }
 
-/* ===== 总览页顶部常驻《斗破苍穹》境界进度条卡片 ===== */
+/* ===== 总览页顶部常驻《斗破苍穹》境界进度条卡片（紧凑单主色收敛） ===== */
 .home-realm-bar {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 14px 18px;
+  gap: 8px;
+  padding: 16px;
   width: 100%;
   text-align: left;
   cursor: pointer;
-  border-left: 4px solid var(--realm-color, #3b82f6);
 }
 
 .home-realm-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
@@ -438,20 +429,20 @@ html[data-theme="light"] .gf-encourage-toast {
 .home-realm-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 11px;
-  border-radius: 999px;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
   font-size: var(--fs-sm);
-  font-weight: 900;
-  color: #ffffff;
-  background: linear-gradient(135deg, var(--realm-color, #2563eb), var(--realm-accent, #3b82f6));
-  letter-spacing: 0.04em;
+  font-weight: 700;
+  color: var(--ink-on-accent);
+  background: var(--grad-primary);
+  letter-spacing: 0.02em;
   flex-shrink: 0;
 }
 
 .home-realm-star-text {
   font-size: var(--fs-base);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--ink-1);
 }
 
@@ -459,19 +450,17 @@ html[data-theme="light"] .gf-encourage-toast {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 9px;
-  border-radius: 999px;
+  padding: 2px 8px;
+  border-radius: 6px;
   font-size: var(--fs-xs);
-  font-weight: 800;
-  color: #fef3c7;
-  background: rgba(217, 119, 6, 0.25);
-  border: 1px solid rgba(251, 191, 36, 0.45);
+  font-weight: 600;
+  color: var(--accent-text-hi);
+  background: var(--surface-chip);
 }
 
 html[data-theme="light"] .home-realm-title-chip {
-  color: #9a3412;
-  background: #ffedd5;
-  border-color: #fdba74;
+  color: #983A1E;
+  background: rgba(178, 71, 39, 0.10);
 }
 
 .home-realm-metrics {
@@ -485,7 +474,7 @@ html[data-theme="light"] .home-realm-title-chip {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
@@ -496,57 +485,52 @@ html[data-theme="light"] .home-realm-title-chip {
 }
 
 .home-realm-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--glass-2);
-  border: 1px solid var(--border-subtle);
 }
 
 .home-realm-dot.is-lit {
-  background: var(--realm-accent, #3b82f6);
-  border-color: var(--realm-color, #2563eb);
-  box-shadow: 0 0 6px color-mix(in srgb, var(--realm-accent, #3b82f6) 55%, transparent);
+  background: var(--accent-indigo);
 }
 
 html[data-theme="light"] .home-realm-dot {
-  background: #e7dfd5;
-  border-color: #d6cabd;
+  background: #E8E0D5;
 }
 
 html[data-theme="light"] .home-realm-dot.is-lit {
-  background: var(--realm-color, #2563eb);
-  border-color: var(--realm-color, #2563eb);
+  background: #D97757;
 }
 
 .home-realm-sub {
   font-size: var(--fs-xs);
-  color: var(--ink-2);
+  color: var(--ink-3);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
 .home-realm-track {
   width: 100%;
-  height: 8px;
-  border-radius: 999px;
+  height: 6px;
+  border-radius: 4px;
   background: var(--glass-2);
   overflow: hidden;
 }
 
 html[data-theme="light"] .home-realm-track {
-  background: #e8dfd4;
+  background: #E8E0D5;
 }
 
 .home-realm-fill {
   width: 100%;
   height: 100%;
-  border-radius: 999px;
+  border-radius: 4px;
   transform-origin: left center;
-  background: linear-gradient(90deg, var(--realm-color, #2563eb), var(--realm-accent, #3b82f6));
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--grad-progress);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* 保留旧类兼容 */

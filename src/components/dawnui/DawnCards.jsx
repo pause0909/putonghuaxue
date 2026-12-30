@@ -166,7 +166,7 @@ export function AccordionItem({
         <div className="acc-left">{headerLeft}</div>
         <div className="acc-right">
           {headerRight}
-          <ChevronDown size={18} strokeWidth={2.2} className="dawn-acc-chev" aria-hidden="true" />
+          <ChevronDown size={18} strokeWidth={1.75} className="dawn-acc-chev" aria-hidden="true" />
         </div>
       </button>
 
@@ -202,7 +202,7 @@ export function ShowMore({
           <span>{label}</span>
         </span>
         <span className="dawn-showmore-circle" aria-hidden="true">
-          <ChevronDown size={15} strokeWidth={2.4} />
+          <ChevronDown size={16} strokeWidth={1.75} />
         </span>
       </button>
 

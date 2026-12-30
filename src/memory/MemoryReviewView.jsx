@@ -346,9 +346,9 @@ export default function MemoryReviewView({
 
   const modeTabs = useMemo(
     () => [
-      { id: 'custom', label: '自选记忆', icon: <SlidersHorizontal size={14} strokeWidth={2} /> },
-      { id: 'recall', label: `今日FSRS(${todayQueue.length})`, icon: <Brain size={14} strokeWidth={2} /> },
-      { id: 'overview', label: '全部状态', icon: <Layers size={14} strokeWidth={2} /> },
+      { id: 'custom', label: '自选记忆', icon: <SlidersHorizontal size={14} strokeWidth={1.75} /> },
+      { id: 'recall', label: `今日FSRS(${todayQueue.length})`, icon: <Brain size={14} strokeWidth={1.75} /> },
+      { id: 'overview', label: '全部状态', icon: <Layers size={14} strokeWidth={1.75} /> },
     ],
     [todayQueue.length]
   );
@@ -378,7 +378,7 @@ export default function MemoryReviewView({
                 setRevealed(false);
               }}
             >
-              <ArrowLeft size={13} strokeWidth={2.2} />
+              <ArrowLeft size={14} strokeWidth={1.75} />
               <span>重选范围</span>
             </button>
           </div>
@@ -442,7 +442,7 @@ export default function MemoryReviewView({
               id="btnRevealMemoryAnswer"
               onClick={() => setRevealed(true)}
             >
-              <Eye size={16} strokeWidth={2.2} />
+              <Eye size={16} strokeWidth={1.75} />
               <span>揭晓答案与口诀（空格）</span>
             </KeyPressButton>
           </div>
@@ -458,7 +458,7 @@ export default function MemoryReviewView({
 
             {card.mnemonic && (
               <div className="memory-mnemonic-strip" id="memoryMnemonicStrip">
-                <Sparkles size={15} strokeWidth={2.2} />
+                <Sparkles size={16} strokeWidth={1.75} />
                 <div>
                   <strong>记忆口诀：</strong>
                   <span dangerouslySetInnerHTML={html(card.mnemonic)} />
@@ -514,7 +514,7 @@ export default function MemoryReviewView({
                   className="mem-link-btn"
                   onClick={() => onJumpToConcept?.(card.chapterId, card.sectionId, card.conceptId)}
                 >
-                  <BookOpen size={13} strokeWidth={2} />
+                  <BookOpen size={14} strokeWidth={1.75} />
                   <span>回到概念卡看讲解</span>
                 </button>
               )}
@@ -524,7 +524,7 @@ export default function MemoryReviewView({
                   className="mem-link-btn"
                   onClick={() => onJumpToExercise?.(card.chapterId, card.sectionId, card.exerciseId)}
                 >
-                  <Target size={13} strokeWidth={2} />
+                  <Target size={14} strokeWidth={1.75} />
                   <span>练对应习题（{card.exerciseId}）</span>
                 </button>
               )}
@@ -547,7 +547,7 @@ export default function MemoryReviewView({
         <div className="memory-hero-top">
           <div>
             <div className="home-eyebrow" style={{ marginBottom: 6 }}>
-              <Brain size={14} strokeWidth={2} />
+              <Brain size={14} strokeWidth={1.75} />
               <span>自选范围记忆 + FSRS 间隔重复 · 双轨独立互不影响</span>
             </div>
             <h1 className="dawn-grad-title">主动回忆与记忆调度</h1>
@@ -576,7 +576,7 @@ export default function MemoryReviewView({
             }}
           >
             <span className="memory-kpi-label">
-              <Target size={14} strokeWidth={2} />
+              <Target size={14} strokeWidth={1.75} />
               <span>今日 FSRS 待复习</span>
             </span>
             <strong className="num-tab" id="memoryDueCount">
@@ -587,7 +587,7 @@ export default function MemoryReviewView({
 
           <div className="memory-kpi-box is-mastered">
             <span className="memory-kpi-label">
-              <CheckCircle2 size={14} strokeWidth={2} />
+              <CheckCircle2 size={14} strokeWidth={1.75} />
               <span>已掌握卡片</span>
             </span>
             <strong className="num-tab" id="memoryMasteredCount">
@@ -598,7 +598,7 @@ export default function MemoryReviewView({
 
           <div className="memory-kpi-box is-streak">
             <span className="memory-kpi-label">
-              <Flame size={14} strokeWidth={2} />
+              <Flame size={14} strokeWidth={1.75} />
               <span>连续学习天数</span>
             </span>
             <strong className="num-tab" id="memoryStreakDays">
@@ -626,7 +626,7 @@ export default function MemoryReviewView({
                   className="mem-link-btn"
                   onClick={() => updateConfig({ ...DEFAULT_CUSTOM_MEMORY_CONFIG })}
                 >
-                  <RotateCcw size={13} strokeWidth={2} />
+                  <RotateCcw size={14} strokeWidth={1.75} />
                   <span>恢复默认</span>
                 </button>
               </div>
@@ -733,7 +733,7 @@ export default function MemoryReviewView({
                       className={`mem-sel-chip ${customConfig.order === 'random' ? 'is-active' : ''}`}
                       onClick={() => updateConfig({ order: 'random' })}
                     >
-                      <Shuffle size={13} strokeWidth={2.2} />
+                      <Shuffle size={14} strokeWidth={1.75} />
                       <span>随机抽选</span>
                     </button>
                     <button
@@ -742,7 +742,7 @@ export default function MemoryReviewView({
                       className={`mem-sel-chip ${customConfig.order === 'sequential' ? 'is-active' : ''}`}
                       onClick={() => updateConfig({ order: 'sequential' })}
                     >
-                      <ListOrdered size={13} strokeWidth={2.2} />
+                      <ListOrdered size={14} strokeWidth={1.75} />
                       <span>按章节顺序</span>
                     </button>
                   </div>
@@ -779,7 +779,7 @@ export default function MemoryReviewView({
                   disabled={customMatchedPool.length === 0}
                   onClick={handleStartCustomSession}
                 >
-                  <Play size={15} strokeWidth={2.3} />
+                  <Play size={16} strokeWidth={1.75} />
                   <span>开始记忆（{plannedDrawCount} 张）</span>
                 </KeyPressButton>
               </div>
@@ -788,7 +788,7 @@ export default function MemoryReviewView({
             renderRecallCard(currentCustomCard, 'custom')
           ) : (
             <div className="memory-done-card glass-card" id="memoryCustomComplete">
-              <CheckCircle2 size={42} strokeWidth={1.8} className="memory-done-icon" />
+              <CheckCircle2 size={42} strokeWidth={1.75} className="memory-done-icon" />
               <h2>本轮自选记忆已完成！</h2>
               <p>
                 范围：{customSession.summaryLabel}。共完成 {customSession.initialTotal} 张卡片：
@@ -797,7 +797,7 @@ export default function MemoryReviewView({
               </p>
               <div className="memory-done-actions">
                 <KeyPressButton variant="primary" weight="light" onClick={handleStartCustomSession}>
-                  <RotateCcw size={15} strokeWidth={2.2} />
+                  <RotateCcw size={16} strokeWidth={1.75} />
                   <span>按相同条件再来一轮</span>
                 </KeyPressButton>
                 <KeyPressButton
@@ -808,7 +808,7 @@ export default function MemoryReviewView({
                     setRevealed(false);
                   }}
                 >
-                  <SlidersHorizontal size={15} strokeWidth={2} />
+                  <SlidersHorizontal size={16} strokeWidth={1.75} />
                   <span>调整记忆范围</span>
                 </KeyPressButton>
               </div>
@@ -824,7 +824,7 @@ export default function MemoryReviewView({
             renderRecallCard(currentFsrsCard, 'fsrs')
           ) : (
             <div className="memory-done-card glass-card" id="memoryQueueComplete">
-              <CheckCircle2 size={42} strokeWidth={1.8} className="memory-done-icon" />
+              <CheckCircle2 size={42} strokeWidth={1.75} className="memory-done-icon" />
               <h2>今日 FSRS 复习队列已全部清空！</h2>
               <p>
                 本次完成 {sessionDoneCount} 张主动回忆，当前已掌握 {summary.masteredCount} 张，连续学习{' '}
@@ -833,12 +833,12 @@ export default function MemoryReviewView({
               <div className="memory-done-actions">
                 {summary.unseenNewCount > 0 && (
                   <KeyPressButton variant="primary" weight="light" onClick={() => onAddNewBatch?.(5)}>
-                    <PlusCircle size={15} strokeWidth={2.2} />
+                    <PlusCircle size={16} strokeWidth={1.75} />
                     <span>再加 5 张新概念卡</span>
                   </KeyPressButton>
                 )}
                 <KeyPressButton variant="secondary" weight="light" onClick={() => setTab('custom')}>
-                  <SlidersHorizontal size={15} strokeWidth={2} />
+                  <SlidersHorizontal size={16} strokeWidth={1.75} />
                   <span>去自选章节强化记忆</span>
                 </KeyPressButton>
               </div>
@@ -882,7 +882,7 @@ export default function MemoryReviewView({
                   <div className="memory-deck-q" dangerouslySetInnerHTML={html(card.question)} />
                   {card.mnemonic && (
                     <div className="memory-deck-mnemonic">
-                      <Sparkles size={12} strokeWidth={2} />
+                      <Sparkles size={14} strokeWidth={1.75} />
                       <span dangerouslySetInnerHTML={html(card.mnemonic)} />
                     </div>
                   )}
@@ -899,7 +899,7 @@ export default function MemoryReviewView({
             })}
             {filteredOverview.length === 0 && (
               <div className="empty-state" style={{ gridColumn: '1 / -1' }}>
-                <AlertCircle size={18} strokeWidth={2} style={{ marginBottom: 6 }} />
+                <AlertCircle size={18} strokeWidth={1.75} style={{ marginBottom: 6 }} />
                 <div>当前筛选条件下暂无记忆卡片。</div>
               </div>
             )}

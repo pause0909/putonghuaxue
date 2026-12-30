@@ -1286,7 +1286,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
 
         <div className="orb-search-wrap">
           <div className="orb-search-box">
-            <Search size={15} className="orb-search-icon" aria-hidden="true" />
+            <Search size={16} className="orb-search-icon" aria-hidden="true" strokeWidth={1.75} />
             <input
               id="orbitalSearchInput"
               type="text"
@@ -1309,7 +1309,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
                 aria-label="清空搜索"
                 onClick={() => setOrbSearch('')}
               >
-                <X size={13} />
+                <X size={14} strokeWidth={1.75} />
               </button>
             )}
           </div>
@@ -1345,7 +1345,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
             className={`orb-mode-tab ${labTab === 'cloud' ? 'is-active' : ''}`}
             onClick={() => setLabTab('cloud')}
           >
-            <Atom size={15} strokeWidth={2.2} />
+            <Atom size={16} strokeWidth={1.75} />
             <span>电子云与量子数</span>
           </button>
           <button
@@ -1359,7 +1359,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
               setHybridPlaying(true);
             }}
           >
-            <Sparkles size={15} strokeWidth={2.2} />
+            <Sparkles size={16} strokeWidth={1.75} />
             <span>杂化拼合动画</span>
           </button>
           <button
@@ -1373,7 +1373,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
               setBondPlaying(true);
             }}
           >
-            <Layers size={15} strokeWidth={2.2} />
+            <Layers size={16} strokeWidth={1.75} />
             <span>σ / π 键重叠</span>
           </button>
         </div>
@@ -1389,7 +1389,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
         {isFullscreen && (
           <div className="orb-fs-topbar" id="orbitalFsTopbar">
             <div className="orb-fs-title-group">
-              <Atom size={16} aria-hidden="true" />
+              <Atom size={16} aria-hidden="true" strokeWidth={1.75} />
               <strong className="orb-fs-title">
                 电子云实验室 ·{' '}
                 {labTab === 'cloud'
@@ -1437,7 +1437,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
                 className="orb-fs-action-btn"
                 onClick={() => engineRef.current?.resetCamera?.()}
               >
-                <RotateCcw size={14} />
+                <RotateCcw size={14} strokeWidth={1.75} />
                 <span>重置视角</span>
               </button>
               <button
@@ -1446,7 +1446,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
                 className="orb-fs-action-btn is-exit"
                 onClick={exitFullscreen}
               >
-                <Minimize2 size={14} />
+                <Minimize2 size={14} strokeWidth={1.75} />
                 <span>退出全屏</span>
               </button>
             </div>
@@ -1595,7 +1595,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
                   aria-label={isFullscreen ? '退出全屏' : '进入全屏'}
                   onClick={toggleFullscreen}
                 >
-                  {isFullscreen ? <Minimize2 size={12} /> : <Maximize2 size={12} />}
+                  {isFullscreen ? <Minimize2 size={14} strokeWidth={1.75} /> : <Maximize2 size={14} strokeWidth={1.75} />}
                   <span>{isFullscreen ? '退出' : '全屏'}</span>
                 </button>
               </div>
@@ -1642,7 +1642,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
                 className="orb-ctrl-btn is-active"
                 onClick={() => setHybridPlaying((p) => !p)}
               >
-                {hybridPlaying ? <Pause size={14} /> : <Play size={14} />}
+                {hybridPlaying ? <Pause size={14} strokeWidth={1.75} /> : <Play size={14} strokeWidth={1.75} />}
                 <span>{hybridPlaying ? '暂停' : '播放'}</span>
               </button>
               <input
@@ -1670,7 +1670,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
                 className="orb-ctrl-btn is-active"
                 onClick={() => setBondPlaying((p) => !p)}
               >
-                {bondPlaying ? <Pause size={14} /> : <Play size={14} />}
+                {bondPlaying ? <Pause size={14} strokeWidth={1.75} /> : <Play size={14} strokeWidth={1.75} />}
                 <span>{bondPlaying ? '暂停' : '播放'}</span>
               </button>
               <input
@@ -1696,7 +1696,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
               className={`orb-ctrl-btn ${autoRotate ? 'is-active' : ''}`}
               onClick={() => setAutoRotate((v) => !v)}
             >
-              {autoRotate ? <Pause size={14} /> : <Play size={14} />}
+              {autoRotate ? <Pause size={14} strokeWidth={1.75} /> : <Play size={14} strokeWidth={1.75} />}
               <span>{autoRotate ? '自转：开' : '自转：关'}</span>
             </button>
 
@@ -1706,7 +1706,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
                 className={`orb-ctrl-btn ${showNodes ? 'is-active' : ''}`}
                 onClick={() => setShowNodes((v) => !v)}
               >
-                {showNodes ? <Eye size={14} /> : <EyeOff size={14} />}
+                {showNodes ? <Eye size={14} strokeWidth={1.75} /> : <EyeOff size={14} strokeWidth={1.75} />}
                 <span>{showNodes ? '节面标注：显' : '节面标注：隐'}</span>
               </button>
             )}
@@ -1717,7 +1717,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
               className={`orb-ctrl-btn ${showAxes ? 'is-active' : ''}`}
               onClick={() => setShowAxes((v) => !v)}
             >
-              <Axis3d size={14} />
+              <Axis3d size={14} strokeWidth={1.75} />
               <span>{showAxes ? '坐标轴：显' : '坐标轴：隐'}</span>
             </button>
 
@@ -1727,7 +1727,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
               className="orb-ctrl-btn"
               onClick={() => engineRef.current?.resetCamera?.()}
             >
-              <RotateCcw size={14} />
+              <RotateCcw size={14} strokeWidth={1.75} />
               <span>重置视角</span>
             </button>
 
@@ -1737,7 +1737,7 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
               className={`orb-ctrl-btn ${isFullscreen ? 'is-active' : ''}`}
               onClick={toggleFullscreen}
             >
-              {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+              {isFullscreen ? <Minimize2 size={14} strokeWidth={1.75} /> : <Maximize2 size={14} strokeWidth={1.75} />}
               <span>{isFullscreen ? '退出全屏' : '全屏'}</span>
             </button>
           </div>
@@ -2023,8 +2023,8 @@ export default function OrbitalLabView({ initialTab = 'cloud', initialHybridId =
                         className={cls}
                         onClick={() => setQnAnswers((prev) => ({ ...prev, [q.id]: opt.val }))}
                       >
-                        {answered && opt.val === q.isTrue && <Check size={13} strokeWidth={2.5} />}
-                        {answered && opt.val === chosen && opt.val !== q.isTrue && <X size={13} strokeWidth={2.5} />}
+                        {answered && opt.val === q.isTrue && <Check size={14} strokeWidth={1.75} />}
+                        {answered && opt.val === chosen && opt.val !== q.isTrue && <X size={14} strokeWidth={1.75} />}
                         <span>{opt.label}</span>
                       </button>
                     );

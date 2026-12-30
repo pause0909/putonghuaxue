@@ -28,11 +28,11 @@ export default function TopNav({
               title="返回上一级"
               onClick={onGoBack}
             >
-              <ArrowLeft size={19} strokeWidth={2.2} />
+              <ArrowLeft size={18} strokeWidth={1.75} />
             </button>
           ) : (
             <span className="minimal-brand-dot" aria-hidden="true">
-              <FlaskConical size={16} strokeWidth={2.2} />
+              <FlaskConical size={16} strokeWidth={1.75} />
             </span>
           )}
 
@@ -59,9 +59,9 @@ export default function TopNav({
               onClick={onToggleSoundMuted}
             >
               {soundMuted ? (
-                <VolumeX size={18} strokeWidth={2.1} />
+                <VolumeX size={18} strokeWidth={1.75} />
               ) : (
-                <Volume2 size={18} strokeWidth={2.1} />
+                <Volume2 size={18} strokeWidth={1.75} />
               )}
             </button>
           )}
@@ -74,7 +74,7 @@ export default function TopNav({
             title="主题外观与设置"
             onClick={onOpenSettings}
           >
-            <Settings size={18} strokeWidth={2.1} />
+            <Settings size={18} strokeWidth={1.75} />
           </button>
 
           <button
@@ -85,7 +85,7 @@ export default function TopNav({
             title="搜索物质、知识点与习题（/）"
             onClick={onOpenSearch}
           >
-            <Search size={19} strokeWidth={2.2} />
+            <Search size={18} strokeWidth={1.75} />
             <span className="minimal-search-label">搜索</span>
           </button>
         </div>

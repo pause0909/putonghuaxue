@@ -294,7 +294,7 @@ export function HoldConfirmButton({
     >
       <span className="dawn-hold-liquid" ref={liqRef} style={{ clipPath: 'inset(100% 0 0 0)' }} />
       <span className="dawn-hold-layer">
-        {phase === 'done' ? <Check size={16} strokeWidth={2.6} /> : <Trash2 size={15} strokeWidth={2} />}
+        {phase === 'done' ? <Check size={16} strokeWidth={1.75} /> : <Trash2 size={16} strokeWidth={1.75} />}
         <span>{text}</span>
       </span>
       <span
@@ -303,7 +303,7 @@ export function HoldConfirmButton({
         style={{ clipPath: 'inset(100% 0 0 0)' }}
         aria-hidden="true"
       >
-        {phase === 'done' ? <Check size={16} strokeWidth={2.6} /> : <Trash2 size={15} strokeWidth={2} />}
+        {phase === 'done' ? <Check size={16} strokeWidth={1.75} /> : <Trash2 size={16} strokeWidth={1.75} />}
         <span>{text}</span>
       </span>
     </button>
@@ -360,7 +360,7 @@ export function DownloadRingButton({ label = '导出学习记录 JSON', onDownlo
       onClick={handleClick}
     >
       <span className="dawn-dl-txt">
-        <Download size={15} strokeWidth={2.2} />
+        <Download size={16} strokeWidth={1.75} />
         <span>{label}</span>
       </span>
       <svg className="dawn-dl-ring" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
@@ -375,7 +375,7 @@ export function DownloadRingButton({ label = '导出学习记录 JSON', onDownlo
         />
       </svg>
       <span className="dawn-dl-ok" aria-hidden="true">
-        <Check size={19} strokeWidth={2.8} />
+        <Check size={18} strokeWidth={1.75} />
       </span>
     </button>
   );
@@ -705,7 +705,7 @@ export function ChipSelect({ selected = false, onClick, children, className = ''
       onClick={onClick}
     >
       <span className="dawn-chip-chk" aria-hidden="true">
-        <Check size={13} strokeWidth={3} />
+        <Check size={14} strokeWidth={1.75} />
       </span>
       <span>{children}</span>
     </button>

@@ -113,7 +113,7 @@ function ExerciseCard({
           })}
           {ex.errata && (
             <span className="meta-chip is-errata">
-              <AlertCircle size={13} strokeWidth={2.2} />
+              <AlertCircle size={14} strokeWidth={1.75} />
               <span>含教材勘误提示</span>
             </span>
           )}
@@ -131,7 +131,7 @@ function ExerciseCard({
         <ShowMore
           isOpen={openPrereq}
           onToggle={() => setOpenPrereq((v) => !v)}
-          icon={<BookOpen size={14} strokeWidth={2} style={{ color: 'var(--dawn-accent)' }} />}
+          icon={<BookOpen size={14} strokeWidth={1.75} style={{ color: 'var(--dawn-accent)' }} />}
           label="查看本题涉及的概念与公式批注"
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13.5, color: 'var(--ink-2)' }}>
@@ -235,7 +235,7 @@ function ExerciseCard({
                       disabled={evalRes.selectedList.length === 0}
                       onClick={() => onCommitMulti(key)}
                     >
-                      <Check size={14} strokeWidth={2.4} />
+                      <Check size={14} strokeWidth={1.75} />
                       <span>确认提交并锁定答案</span>
                     </KeyPressButton>
                   </div>
@@ -268,7 +268,7 @@ function ExerciseCard({
                 <ShowMore
                   isOpen={open}
                   onToggle={() => onFillToggle(key)}
-                  icon={<Sparkles size={14} strokeWidth={2} style={{ color: 'var(--dawn-accent)' }} />}
+                  icon={<Sparkles size={14} strokeWidth={1.75} style={{ color: 'var(--dawn-accent)' }} />}
                   label={open ? '收起本空答案与解析' : '核对本空答案与解析'}
                 >
                   <div className="subitem-explain" style={{ marginTop: 0 }}>
@@ -302,7 +302,7 @@ function ExerciseCard({
           <ShowMore
             isOpen={openH1}
             onToggle={() => setOpenH1((v) => !v)}
-            icon={<Lightbulb size={14} strokeWidth={2} style={{ color: 'var(--warn-icon)' }} />}
+            icon={<Lightbulb size={14} strokeWidth={1.75} style={{ color: 'var(--warn-icon)' }} />}
             label="提示 1：考点与公式"
           >
             <div style={{ fontSize: 13.5, color: 'var(--ink-2)', lineHeight: 1.7 }}>
@@ -315,7 +315,7 @@ function ExerciseCard({
           <ShowMore
             isOpen={openH2}
             onToggle={() => setOpenH2((v) => !v)}
-            icon={<Lightbulb size={14} strokeWidth={2} style={{ color: 'var(--warn-icon)' }} />}
+            icon={<Lightbulb size={14} strokeWidth={1.75} style={{ color: 'var(--warn-icon)' }} />}
             label="提示 2：列式思路"
           >
             <div style={{ fontSize: 13.5, color: 'var(--ink-2)', lineHeight: 1.7 }}>
@@ -327,7 +327,7 @@ function ExerciseCard({
         <ShowMore
           isOpen={openSol}
           onToggle={() => setOpenSol((v) => !v)}
-          icon={<Sparkles size={14} strokeWidth={2} style={{ color: 'var(--dawn-accent-2)' }} />}
+          icon={<Sparkles size={14} strokeWidth={1.75} style={{ color: 'var(--dawn-accent-2)' }} />}
           label={openSol ? '收起完整分步解析与答案' : '展开完整分步解析与答案'}
         >
           <div className="solution-box" style={{ marginTop: 0 }}>
@@ -495,7 +495,7 @@ export default function ExercisesStage({
         <div className="quiz-summary-card glass-card">
           <div className="quiz-summary-left">
             <div className="quiz-trophy-badge" aria-hidden="true">
-              <Award size={22} strokeWidth={2} />
+              <Award size={20} strokeWidth={1.75} />
             </div>
             <div>
               <div className="quiz-summary-title">
@@ -504,7 +504,7 @@ export default function ExercisesStage({
               <div className="quiz-summary-sub">
                 {quizStats.wrong > 0
                   ? `共有 ${quizStats.wrong} 道小题答错，可直接打开「仅看错题」复盘。`
-                  : '全部小题一次全对，掌握非常扎实！'}
+                  : '全部小题一次答对，已掌握。'}
               </div>
             </div>
           </div>
@@ -515,7 +515,7 @@ export default function ExercisesStage({
                 weight="light"
                 onClick={() => onSetFilterStatus('wrongQuiz')}
               >
-                <AlertCircle size={15} strokeWidth={2.2} />
+                <AlertCircle size={16} strokeWidth={1.75} />
                 <span>进入错题回顾 ({quizStats.wrongExIds.size} 题)</span>
               </KeyPressButton>
             )}
@@ -524,7 +524,7 @@ export default function ExercisesStage({
               weight="light"
               onClick={() => onResetChapterObjectiveAnswers(chapter)}
             >
-              <RotateCcw size={14} strokeWidth={2} />
+              <RotateCcw size={14} strokeWidth={1.75} />
               <span>重置客观题</span>
             </KeyPressButton>
           </div>

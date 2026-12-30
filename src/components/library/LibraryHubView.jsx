@@ -154,7 +154,7 @@ export default function LibraryHubView({
         <div className="lib-hub-hero-top">
           <div className="lib-hub-title-wrap">
             <span className="tool-icon-badge is-terracotta" aria-hidden="true">
-              <Library size={20} strokeWidth={2.1} />
+              <Library size={20} strokeWidth={1.75} />
             </span>
             <div>
               <span className="u-kicker">前五章资料库 · 分章懒加载 · 与站内全打通</span>

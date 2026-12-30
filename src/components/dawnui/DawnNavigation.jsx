@@ -89,7 +89,7 @@ export function SiblingCrumbs({ crumbs = [] }) {
 
         return (
           <span key={`${crumb.label}-${idx}`} className="dawn-crumb-node">
-            {idx > 0 && <ChevronRight size={14} strokeWidth={2} className="dawn-crumb-sep" />}
+            {idx > 0 && <ChevronRight size={14} strokeWidth={1.75} className="dawn-crumb-sep" />}
             <button
               ref={(el) => {
                 btnRefs.current[idx] = el;
@@ -109,7 +109,7 @@ export function SiblingCrumbs({ crumbs = [] }) {
               onKeyDown={(e) => handleKeyDown(e, idx)}
             >
               <span>{crumb.label}</span>
-              {hasSiblings && <ChevronDown size={13} strokeWidth={2.2} className="dawn-crumb-caret" />}
+              {hasSiblings && <ChevronDown size={14} strokeWidth={1.75} className="dawn-crumb-caret" />}
             </button>
 
             {isOpen && hasSiblings && (
@@ -130,7 +130,7 @@ export function SiblingCrumbs({ crumbs = [] }) {
                     }}
                   >
                     <span>{sib.label}</span>
-                    {sib.active && <Check size={14} strokeWidth={2.4} />}
+                    {sib.active && <Check size={14} strokeWidth={1.75} />}
                   </button>
                 ))}
               </div>
@@ -230,7 +230,7 @@ export function ExpandingSearch({
             inputRef.current?.focus();
           }}
         >
-          <Search size={15} strokeWidth={2.2} />
+          <Search size={16} strokeWidth={1.75} />
         </button>
         <input
           ref={inputRef}
@@ -256,7 +256,7 @@ export function ExpandingSearch({
               inputRef.current?.focus();
             }}
           >
-            <X size={13} strokeWidth={2.4} />
+            <X size={14} strokeWidth={1.75} />
           </button>
         ) : (
           !open && <span className="dawn-search-kbd" aria-hidden="true">/</span>
@@ -278,7 +278,7 @@ export function ExpandingSearch({
                 marginBottom: 4,
               }}
             >
-              <Sparkles size={13} strokeWidth={2} />
+              <Sparkles size={14} strokeWidth={1.75} />
               <span>未精确命中「{query}」，为你推荐高频章节入口（↑↓ 选定回车直达）：</span>
             </div>
           )}
@@ -364,7 +364,7 @@ export function BackToTop() {
         />
       </svg>
       <span className="dawn-btt-arrow" aria-hidden="true">
-        <ArrowUp size={17} strokeWidth={2.4} />
+        <ArrowUp size={18} strokeWidth={1.75} />
       </span>
     </button>
   );

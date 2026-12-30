@@ -64,12 +64,12 @@ export default function HybridPredictorView({
                 aria-label="清空输入"
                 onClick={() => setInputVal('')}
               >
-                <X size={15} />
+                <X size={16} strokeWidth={1.75} />
               </button>
             )}
           </div>
           <button type="submit" id="btnRunHybridPredict" className="hyb-submit-btn">
-            <Search size={15} strokeWidth={2.3} />
+            <Search size={16} strokeWidth={1.75} />
             <span>分步速判</span>
           </button>
         </form>
@@ -91,7 +91,7 @@ export default function HybridPredictorView({
         {/* 最近查询历史（自动留存，印刷版化学式渲染） */}
         {hybridHistory.length > 0 && (
           <div className="hyb-history-row">
-            <History size={13} />
+            <History size={14} strokeWidth={1.75} />
             <span>最近查询：</span>
             {hybridHistory.slice(0, 8).map((item) => {
               const formatted = `$\\ce{${item.replace(/\^(\d+[+-])$/, '^{$1}')}}$`;
@@ -139,9 +139,9 @@ export default function HybridPredictorView({
               className="hyb-lab-jump-btn"
               onClick={() => onOpenOrbitalHybrid?.(result.labHybridId)}
             >
-              <Atom size={15} strokeWidth={2.2} />
+              <Atom size={16} strokeWidth={1.75} />
               <span>看 3D 杂化拼合动画</span>
-              <ArrowRight size={14} />
+              <ArrowRight size={14} strokeWidth={1.75} />
             </button>
           </div>
 
@@ -192,7 +192,7 @@ export default function HybridPredictorView({
       {/* PDF 第 6 页《典型分子杂化类型速查表》 */}
       <section className="u-card hyb-table-card">
         <div className="hyb-step-head">
-          <Calculator size={16} strokeWidth={2.2} />
+          <Calculator size={16} strokeWidth={1.75} />
           <h2 className="t-h2">典型分子杂化类型速查表（PDF 第 6 页）</h2>
         </div>
         <p className="t-body-sm">点击任意一行，立即代入上方公式引擎查看完整分步推导</p>

@@ -93,7 +93,7 @@ import {
   getRouteScrollKey,
   parseHashPath,
 } from './utils/hashRouter';
-import AuroraBackground from './components/reactbits/AuroraBackground';
+// AuroraBackground removed for clean neutral canvas & lower GPU/bundle overhead
 import {
   BackToTop,
   ChapterBar,
@@ -1383,7 +1383,7 @@ export default function App() {
           ...prev,
           conceptMastered: { ...(prev.conceptMastered || {}), [conceptId]: true },
         }));
-        pushToast('已记住！FSRS 已拉长复习间隔并标为已掌握', 'ok');
+        pushToast('已记住，复习间隔已拉长并标为已掌握', 'ok');
       } else if (ratingNum === 1) {
         pushToast('已记入「忘了」，明天优先推送复习', 'info');
       } else {
@@ -1506,7 +1506,7 @@ export default function App() {
             : prev.mastery,
       }));
       setMemoryState((prev) => markConceptCardPracticed(prev, conceptId));
-      pushToast('练习完成！已回到概念卡并自动标记「已掌握」', 'ok');
+      pushToast('练习完成，已回到概念卡并标记为已掌握', 'ok');
     }
     navigateTo('chapter', {
       chapterId,
@@ -1847,13 +1847,12 @@ export default function App() {
           <SplashIntro />
         </Suspense>
       )}
-      <AuroraBackground theme="indigo" />
       <ToastStack toasts={toasts} />
       <GameFeedbackOverlay
         event={gameEvent}
         combo={view === 'mock-exam' ? 0 : gameState.combo || 0}
         levelInfo={levelInfo}
-        showCornerChip={view !== 'home'}
+        showCornerChip={view !== 'home' && view !== 'mock-exam'}
         onOpenAchievements={() => setAchievementsOpen(true)}
         onClear={() => setGameEvent(null)}
       />
@@ -1887,7 +1886,7 @@ export default function App() {
                 <div className="home-realm-top">
                   <div className="home-realm-identity">
                     <span className="home-realm-badge" id="homeRealmName">
-                      <Crown size={14} strokeWidth={2.3} />
+                      <Crown size={14} strokeWidth={1.75} />
                       <span>{levelInfo.realmName}</span>
                     </span>
                     <strong className="home-realm-star-text" id="homeRealmStar">
@@ -1901,15 +1900,15 @@ export default function App() {
                   </div>
                   <div className="home-realm-metrics">
                     <span className="u-pill-badge num-tab" id="homeTotalXpBadge">
-                      <Sparkles size={13} strokeWidth={2.2} />
+                      <Sparkles size={14} strokeWidth={1.75} />
                       <span>{levelInfo.xp} 经验</span>
                     </span>
                     <span className="u-pill-badge num-tab">
-                      <Flame size={13} strokeWidth={2.2} />
+                      <Flame size={14} strokeWidth={1.75} />
                       <span>今日 {gameState.dailyXp || 0}/{gameState.dailyGoalXp || 150}</span>
                     </span>
                     <span className="u-pill-badge is-accent num-tab">
-                      <Trophy size={13} strokeWidth={2.2} />
+                      <Trophy size={14} strokeWidth={1.75} />
                       <span>成就 {unlockedAchCount}/{ACHIEVEMENTS.length}</span>
                     </span>
                   </div>
@@ -1948,11 +1947,9 @@ export default function App() {
               <section id="homeBlockContinue" className="home-block u-card home-continue-card">
                 <div className="home-continue-top">
                   <div className="home-continue-titles">
-                    <h1 className="t-h1">
-                      普通化学 <span className="dawn-grad-title">精讲手账</span>
-                    </h1>
+                    <h1 className="t-h1">普通化学</h1>
                     <p className="t-sub">
-                      已掌握 <strong className="num-tab">{totals.totalMastered}</strong>/{totals.totalEx} 题 · 连续学习{' '}
+                      已掌握 <strong className="num-tab">{totals.totalMastered}/{totals.totalEx}</strong> 题 · 连续学习{' '}
                       <strong className="num-tab">{memorySummary.streakDays}</strong> 天
                     </p>
                   </div>
@@ -1974,7 +1971,7 @@ export default function App() {
                     <small className="t-body-sm">
                       {lastStudyInfo
                         ? lastStudyInfo.detail
-                        : '进度与答题记录全自动保存，随时回来续学'}
+                        : '进度与答题记录自动保存，下次直接继续'}
                     </small>
                   </div>
                   <KeyPressButton
@@ -1990,20 +1987,20 @@ export default function App() {
                         : () => navigateTo('chapter', { chapterId: courseSummary[0]?.id })
                     }
                   >
-                    <Play size={14} strokeWidth={2.3} />
+                    <Play size={14} strokeWidth={1.75} />
                     <span>{lastStudyInfo ? '继续学习' : '开始第 1 章'}</span>
                   </KeyPressButton>
                 </div>
               </section>
 
-              {/* 块 1.2：考试导航 & 模拟考试双核心冲刺入口 + 化学等级进度条 */}
+              {/* 块 1.2：考试导航与模拟考入口 */}
               <section id="homeBlockExamSprint" className="home-block">
                 <div className="home-block-head">
-                  <h2 className="t-h2">期末冲刺 · 考试导航与全真模考</h2>
-                  <span className="priority-star-badge is-top">★★★★★ 权威重整版</span>
+                  <h2 className="t-h2">考试导航与模拟考</h2>
+                  <span className="priority-star-badge is-top">课堂重点版</span>
                 </div>
 
-                <div className="home-tools-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+                <div className="home-tools-grid home-sprint-grid">
                   <button
                     type="button"
                     id="entryExamGuide"
@@ -2015,15 +2012,15 @@ export default function App() {
                   >
                     <div className="tool-hub-top">
                       <span className="tool-icon-badge is-rose" aria-hidden="true">
-                        <ListChecks size={19} strokeWidth={2.2} />
+                        <ListChecks size={18} strokeWidth={1.75} />
                       </span>
                       <span className="u-pill-badge is-accent num-tab">
                         必做 {mustDoStats.done}/{mustDoStats.total}（{mustDoStats.percent}%）
                       </span>
                     </div>
-                    <h3 className="t-h3">期末考试导航 · 必做清单</h3>
+                    <h3 className="t-h3">考试导航与必做清单</h3>
                     <p className="t-body-sm">
-                      必背常数 R=8.314 / F=96485 · 三道计算方向 · 120 分钟题型分值 · 27 项必做打卡
+                      必背常数 R、F · 三道计算方向 · 27 项必做题清单
                     </p>
                   </button>
 
@@ -2035,13 +2032,13 @@ export default function App() {
                   >
                     <div className="tool-hub-top">
                       <span className="tool-icon-badge is-indigo" aria-hidden="true">
-                        <GraduationCap size={19} strokeWidth={2.2} />
+                        <GraduationCap size={18} strokeWidth={1.75} />
                       </span>
-                      <span className="u-pill-badge is-accent">5 套 · 100 分</span>
+                      <span className="u-pill-badge is-accent num-tab">5 套 · 100 分</span>
                     </div>
-                    <h3 className="t-h3">全真模拟考试专区</h3>
+                    <h3 className="t-h3">全真模拟考试</h3>
                     <p className="t-body-sm">
-                      15选+10判+10填+4简答+3计算 · 90 分钟交卷规则 · 逐项自评与五章雷达图成绩单
+                      15选 10判 10填 4简答 3计算 · 120 分钟计时自评
                     </p>
                   </button>
                 </div>
@@ -2050,27 +2047,27 @@ export default function App() {
               {/* 块 1.5：老师重点 · 命题分值版图条形图入口（轻量元数据，30 页详卡按需懒加载） */}
               <section id="homeBlockTeacher" className="home-block">
                 <div className="home-block-head">
-                  <h2 className="t-h2">老师重点 · 命题分值版图</h2>
+                  <h2 className="t-h2">老师重点</h2>
                   <button
                     type="button"
                     id="entryTeacherFocus"
                     className="home-more-link"
                     onClick={() => navigateTo('teacher')}
                   >
-                    <span>进入 30 页精讲</span>
-                    <ArrowRight size={13} />
+                    <span>查看全部 30 页</span>
+                    <ArrowRight size={14} strokeWidth={1.75} />
                   </button>
                 </div>
                 <div className="u-card home-teacher-card" id="homeTeacherScoreCard">
                   <div className="home-teacher-head">
                     <div className="home-teacher-head-left">
                       <span className="tool-icon-badge is-terracotta" aria-hidden="true">
-                        <Award size={19} strokeWidth={2.1} />
+                        <Award size={18} strokeWidth={1.75} />
                       </span>
                       <div>
-                        <h3 className="t-h3">七大板块按分值排序（热电双核心）</h3>
+                        <h3 className="t-h3">七大板块分值占比</h3>
                         <p className="t-body-sm">
-                          点任意板块直达对应 PDF 重点卡 · 已掌握{' '}
+                          按命题权重排序 · 已掌握{' '}
                           <strong className="num-tab">
                             {teacherMasteredCount}/{TEACHER_TOTAL_PAGES}
                           </strong>{' '}
@@ -2084,22 +2081,14 @@ export default function App() {
                       className="u-pill-badge is-accent"
                       onClick={() => navigateTo('teacher')}
                     >
-                      <span>逐页刷重点</span>
-                      <ArrowRight size={12} />
+                      <span>逐页复习</span>
+                      <ArrowRight size={14} strokeWidth={1.75} />
                     </button>
                   </div>
 
                   <div className="home-score-bars" role="list" aria-label="七大板块命题分值条形图">
-                    {TEACHER_SECTORS.map((sec) => {
-                      const barColors = {
-                        indigo: 'linear-gradient(90deg, #4f46e5, #818cf8)',
-                        violet: 'linear-gradient(90deg, #7c3aed, #a78bfa)',
-                        rose: 'linear-gradient(90deg, #e11d48, #fb7185)',
-                        cyan: 'linear-gradient(90deg, #0284c7, #38bdf8)',
-                        amber: 'linear-gradient(90deg, #d97706, #fbbf24)',
-                        emerald: 'linear-gradient(90deg, #059669, #34d399)',
-                        pink: 'linear-gradient(90deg, #db2777, #f472b6)',
-                      };
+                    {TEACHER_SECTORS.map((sec, sIdx) => {
+                      const barOpacity = Math.max(0.38, 1 - sIdx * 0.095);
                       return (
                         <button
                           key={sec.id}
@@ -2118,11 +2107,11 @@ export default function App() {
                               style={{
                                 display: 'block',
                                 width: `${sec.barPercent}%`,
-                                background: barColors[sec.colorKey] || barColors.indigo,
+                                opacity: barOpacity,
                               }}
                             />
                           </span>
-                          <span className="home-score-tier">{sec.tier.slice(0, 2)}</span>
+                          <span className="home-score-tier num-tab">{sec.barPercent}%</span>
                         </button>
                       );
                     })}
@@ -2144,11 +2133,11 @@ export default function App() {
                 >
                   <div className="home-review-left">
                     <span className="tool-icon-badge is-violet" aria-hidden="true">
-                      <Brain size={20} strokeWidth={2.1} />
+                      <Brain size={20} strokeWidth={1.75} />
                     </span>
                     <div className="home-review-text">
-                      <h3 className="t-h3">进入今日回忆队列</h3>
-                      <p className="t-body-sm">
+                      <h3 className="t-h3">今日记忆队列</h3>
+                      <p className="t-body-sm num-tab">
                         已掌握 {memorySummary.masteredCount} 张 · 连续 {memorySummary.streakDays} 天 · 错题自动入队
                       </p>
                     </div>
@@ -2157,7 +2146,7 @@ export default function App() {
                     <span className="u-pill-badge is-accent num-tab" id="homeMemoryBadge">
                       <Odometer value={memorySummary.todayQueueCount} /> 张待复习
                     </span>
-                    <ArrowRight size={16} className="tool-arrow" />
+                    <ArrowRight size={16} className="tool-arrow" strokeWidth={1.75} />
                   </div>
                 </button>
               </section>
@@ -2166,7 +2155,7 @@ export default function App() {
               <section id="homeBlockChapters" className="home-block">
                 <div className="home-block-head">
                   <h2 className="t-h2">章节列表</h2>
-                  <span className="t-caption">共 5 章 · 点进看 B 站讲解与习题</span>
+                  <span className="t-caption">共 5 章 · 概念、视频与习题</span>
                 </div>
                 <div className="chapter-cards-grid">
                   {courseSummary.map((ch) => {
@@ -2192,11 +2181,11 @@ export default function App() {
 
                         <div className="chapter-card-metrics">
                           <span className="meta-chip">
-                            <Layers size={12} strokeWidth={2} />
+                            <Layers size={14} strokeWidth={1.75} />
                             <span>{ch.tocSections.length} 节 · {ch.conceptCount} 概念</span>
                           </span>
                           <span className="meta-chip">
-                            <GraduationCap size={12} strokeWidth={2} />
+                            <GraduationCap size={14} strokeWidth={1.75} />
                             <span>{ch.exercises.length} 习题</span>
                           </span>
                         </div>
@@ -2228,7 +2217,7 @@ export default function App() {
                     onClick={() => navigateTo('tools')}
                   >
                     <span>全部工具</span>
-                    <ArrowRight size={13} />
+                    <ArrowRight size={14} strokeWidth={1.75} />
                   </button>
                 </div>
                 <div className="home-tools-grid">
@@ -2240,7 +2229,7 @@ export default function App() {
                   >
                     <div className="tool-hub-top">
                       <span className="tool-icon-badge is-terracotta" aria-hidden="true">
-                        <Library size={19} strokeWidth={2.1} />
+                        <Library size={18} strokeWidth={1.75} />
                       </span>
                       <span className="u-pill-badge is-accent">五块合一</span>
                     </div>
@@ -2259,7 +2248,7 @@ export default function App() {
                   >
                     <div className="tool-hub-top">
                       <span className="tool-icon-badge is-indigo" aria-hidden="true">
-                        <Sparkles size={19} strokeWidth={2.1} />
+                        <Sparkles size={18} strokeWidth={1.75} />
                       </span>
                       <span className="u-pill-badge">Three.js 3D</span>
                     </div>
@@ -2275,9 +2264,9 @@ export default function App() {
                   >
                     <div className="tool-hub-top">
                       <span className="tool-icon-badge is-violet" aria-hidden="true">
-                        <Compass size={19} strokeWidth={2.1} />
+                        <Compass size={18} strokeWidth={1.75} />
                       </span>
-                      <ArrowRight size={16} className="tool-arrow" />
+                      <ArrowRight size={16} className="tool-arrow" strokeWidth={1.75} />
                     </div>
                     <h3 className="t-h3">杂化速判器</h3>
                     <p className="t-body-sm">输入 CO₂/SO₂/NH₃ 等分步算出孤对、杂化与构型</p>
@@ -2291,7 +2280,7 @@ export default function App() {
                   >
                     <div className="tool-hub-top">
                       <span className="tool-icon-badge is-terracotta" aria-hidden="true">
-                        <Sigma size={19} strokeWidth={2.1} />
+                        <Sigma size={18} strokeWidth={1.75} />
                       </span>
                       <span className="u-pill-badge num-tab">315+ 符号</span>
                     </div>
@@ -2307,9 +2296,9 @@ export default function App() {
                   >
                     <div className="tool-hub-top">
                       <span className="tool-icon-badge is-blue" aria-hidden="true">
-                        <Database size={19} strokeWidth={2.1} />
+                        <Database size={18} strokeWidth={1.75} />
                       </span>
-                      <ArrowRight size={16} className="tool-arrow" />
+                      <ArrowRight size={16} className="tool-arrow" strokeWidth={1.75} />
                     </div>
                     <h3 className="t-h3">附录数据搜索</h3>
                     <p className="t-body-sm">电势、Ka/Kb、Ksp、热力学数据毫秒速查</p>
@@ -2323,7 +2312,7 @@ export default function App() {
                   >
                     <div className="tool-hub-top">
                       <span className="tool-icon-badge is-emerald" aria-hidden="true">
-                        <Calculator size={19} strokeWidth={2.1} />
+                        <Calculator size={18} strokeWidth={1.75} />
                       </span>
                       <span className="u-pill-badge">快捷键 C</span>
                     </div>

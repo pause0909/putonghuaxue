@@ -169,7 +169,7 @@ export default function ConceptDetailView({
       <div className="layered-page rb-page-enter">
         <div className="detail-topbar-sticky">
           <button type="button" id="btnDetailBack" className="detail-back-btn" onClick={onBack}>
-            <ArrowLeft size={17} strokeWidth={2.3} />
+            <ArrowLeft size={18} strokeWidth={1.75} />
             <span>返回</span>
           </button>
         </div>
@@ -221,7 +221,7 @@ export default function ConceptDetailView({
           onClick={onBack}
           aria-label={`返回${chapter.title}列表`}
         >
-          <ArrowLeft size={17} strokeWidth={2.3} />
+          <ArrowLeft size={18} strokeWidth={1.75} />
           <span>返回</span>
         </button>
 
@@ -241,7 +241,7 @@ export default function ConceptDetailView({
           title="复制本卡片直达链接"
           aria-label="复制直达链接"
         >
-          <Share2 size={15} strokeWidth={2.1} />
+          <Share2 size={16} strokeWidth={1.75} />
         </button>
       </div>
 
@@ -282,7 +282,7 @@ export default function ConceptDetailView({
             )}
             {isMastered && (
               <span className="concept-mastered-pill">
-                <Check size={12} strokeWidth={2.8} />
+                <Check size={14} strokeWidth={1.75} />
                 <span>已掌握</span>
               </span>
             )}
@@ -302,7 +302,7 @@ export default function ConceptDetailView({
         {/* 3. 记忆口诀 */}
         {extra?.mnemonic && (
           <div className="concept-mnemonic-row">
-            <Sparkles size={15} strokeWidth={2.2} />
+            <Sparkles size={16} strokeWidth={1.75} />
             <div>
               <strong>记忆口诀：</strong>
               <span dangerouslySetInnerHTML={html(extra.mnemonic)} />
@@ -332,7 +332,7 @@ export default function ConceptDetailView({
           <div className="concept-recall-box" data-recall-box={activeCid}>
             <div className="concept-recall-head">
               <span className="concept-recall-badge">
-                <Brain size={14} strokeWidth={2.2} />
+                <Brain size={14} strokeWidth={1.75} />
                 <span>遮盖回忆 · 三档自评（接入 FSRS 间隔复习）</span>
               </span>
               {memCard?.interval > 0 && (
@@ -358,12 +358,12 @@ export default function ConceptDetailView({
                     >
                       {shown ? (
                         <>
-                          <EyeOff size={13} strokeWidth={2.2} />
+                          <EyeOff size={14} strokeWidth={1.75} />
                           <span>收起答案</span>
                         </>
                       ) : (
                         <>
-                          <Eye size={13} strokeWidth={2.2} />
+                          <Eye size={14} strokeWidth={1.75} />
                           <span>先想再点 · 揭晓答案</span>
                         </>
                       )}
@@ -419,7 +419,7 @@ export default function ConceptDetailView({
         {formulas.length > 0 && (
           <div className="detail-formulas-sec">
             <div className="note-section-label is-formula">
-              <FlaskConical size={15} strokeWidth={2} />
+              <FlaskConical size={16} strokeWidth={1.75} />
               <span>本节核心公式（点击公式内任意符号查详情）</span>
             </div>
             <div className="formula-list">
@@ -453,7 +453,7 @@ export default function ConceptDetailView({
             className={`concept-ghost-btn ${isMastered ? 'is-active' : ''}`}
             onClick={() => onToggleConceptMastered?.(activeCid)}
           >
-            <Check size={14} strokeWidth={2.3} />
+            <Check size={14} strokeWidth={1.75} />
             <span>{isMastered ? '已掌握（点击取消）' : '标为已掌握'}</span>
           </button>
 
@@ -472,9 +472,9 @@ export default function ConceptDetailView({
                 })
               }
             >
-              <Target size={14} strokeWidth={2.3} />
+              <Target size={14} strokeWidth={1.75} />
               <span>练这道（第 {targetExId} 题）</span>
-              <ArrowRight size={14} strokeWidth={2.2} />
+              <ArrowRight size={14} strokeWidth={1.75} />
             </button>
           )}
         </div>
@@ -489,7 +489,7 @@ export default function ConceptDetailView({
                 className="ex-jump-pill"
                 onClick={() => onJumpExercise?.(chapter.id, exId, sec.id)}
               >
-                <BookOpen size={12} />
+                <BookOpen size={14} strokeWidth={1.75} />
                 <span>第 {exId} 题</span>
               </button>
             ))}
@@ -507,7 +507,7 @@ export default function ConceptDetailView({
             disabled={currentIdx <= 0}
             onClick={() => goByOffset(-1)}
           >
-            <ChevronLeft size={16} strokeWidth={2.3} />
+            <ChevronLeft size={16} strokeWidth={1.75} />
             <span>上一张</span>
           </button>
 
@@ -523,7 +523,7 @@ export default function ConceptDetailView({
             onClick={() => goByOffset(1)}
           >
             <span>下一张</span>
-            <ChevronRight size={16} strokeWidth={2.3} />
+            <ChevronRight size={16} strokeWidth={1.75} />
           </button>
         </div>
       )}

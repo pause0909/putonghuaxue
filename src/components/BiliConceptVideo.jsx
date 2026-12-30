@@ -508,7 +508,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                       disabled={zoomScale <= 1}
                       title="缩小画面"
                     >
-                      <ZoomOut size={14} strokeWidth={2.2} />
+                      <ZoomOut size={14} strokeWidth={1.75} />
                     </button>
                     <button
                       type="button"
@@ -525,7 +525,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                       disabled={zoomScale >= 2.2}
                       title="放大画面"
                     >
-                      <ZoomIn size={14} strokeWidth={2.2} />
+                      <ZoomIn size={14} strokeWidth={1.75} />
                     </button>
                   </div>
 
@@ -536,7 +536,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                       onClick={() => setRotateLandscape((v) => !v)}
                       title={rotateLandscape ? '切换竖屏铺满' : '旋转为横屏全屏'}
                     >
-                      <RotateCw size={14} strokeWidth={2.2} />
+                      <RotateCw size={14} strokeWidth={1.75} />
                       <span>{rotateLandscape ? '竖屏' : '横屏'}</span>
                     </button>
                   )}
@@ -549,7 +549,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                       className="bili-fs-btn"
                       onClick={handleExternalClick}
                     >
-                      <ExternalLink size={14} strokeWidth={2.2} />
+                      <ExternalLink size={14} strokeWidth={1.75} />
                       <span>去B站看</span>
                     </a>
                   )}
@@ -560,7 +560,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                     data-bili-fs-exit={conceptId}
                     onClick={exitFullscreenMode}
                   >
-                    <Minimize2 size={14} strokeWidth={2.3} />
+                    <Minimize2 size={14} strokeWidth={1.75} />
                     <span>退出全屏</span>
                   </button>
                 </div>
@@ -592,7 +592,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
               <div className="bili-fs-rate-bar" data-bili-fs-rate-bar={conceptId}>
                 <div className="bili-rate-group" role="group" aria-label="全屏倍速控制">
                   <span className="bili-rate-label">
-                    <Gauge size={12} strokeWidth={2.2} />
+                    <Gauge size={14} strokeWidth={1.75} />
                     <span>倍速</span>
                   </span>
                   {BILI_PLAYBACK_RATES.map((rate) => (
@@ -630,29 +630,22 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
       <div className="bili-card-header">
         <div className="bili-badge-group">
           <span className="bili-badge">
-            <Tv size={12} strokeWidth={2.3} />
+            <Tv size={14} strokeWidth={1.75} />
             <span>B站讲解</span>
           </span>
-          {(video.subCode || secCode) && (
-            <span className="bili-meta-pill">
-              {video.subCode
-                ? `${video.subCode}${video.subTitle ? ` ${video.subTitle}` : ''}`
-                : `${secCode} 小节`}
-            </span>
-          )}
-          <span className="bili-meta-pill">
+          <span className="bili-meta-line num-tab">
+            {[
+              video.subCode ? `${video.subCode}${video.subTitle ? ` ${video.subTitle}` : ''}` : secCode ? `${secCode} 小节` : '',
+              video.year ? `${video.year}年` : '',
+              video.durationText || '',
+              hasSavedResume ? `上次看到 ${formatSec(watchedSec)}` : `从 ${video.startText} 起讲`,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </span>
+          <span className="bili-bvid-code num-tab">
             {video.bvid}
-            {video.p > 1 ? ` · P${video.p}` : ''}
-          </span>
-          {video.year && <span className="bili-meta-pill">{video.year}年</span>}
-          <span className="bili-meta-pill">
-            <Clock size={11} strokeWidth={2.2} />
-            <span>{video.durationText}</span>
-          </span>
-          <span className="bili-meta-pill is-ts">
-            {hasSavedResume
-              ? `上次看到 ${formatSec(watchedSec)}`
-              : `从 ${video.startText} 起讲`}
+            {video.p > 1 ? ` P${video.p}` : ''}
           </span>
         </div>
       </div>
@@ -663,7 +656,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
             <div className="bili-cover-course">{video.course}</div>
             <div className="bili-cover-title">{video.title}</div>
             <div className="bili-cover-up">
-              <User size={12} strokeWidth={2.1} />
+              <User size={14} strokeWidth={1.75} />
               <span>{video.up}</span>
               {video.views && <span className="bili-views-dot">· {video.views} 播放</span>}
             </div>
@@ -677,7 +670,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
               data-bili-play-btn={conceptId}
               onClick={handleOpenPlayer}
             >
-              <Play size={14} strokeWidth={2.4} fill="currentColor" />
+              <Play size={14} strokeWidth={1.75} fill="currentColor" />
               <span>
                 {hasSavedResume
                   ? `继续播放（${formatSec(watchedSec)}）`
@@ -690,7 +683,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
               data-bili-cover-fs-btn={conceptId}
               onClick={() => enterFullscreenMode(false)}
             >
-              <Maximize2 size={12} strokeWidth={2.3} />
+              <Maximize2 size={14} strokeWidth={1.75} />
               <span>全屏观看</span>
             </button>
           </div>
@@ -723,7 +716,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
               />
             ) : (
               <div className="bili-fs-placeholder">
-                <Maximize2 size={18} strokeWidth={2.1} />
+                <Maximize2 size={18} strokeWidth={1.75} />
                 <span>正在站内全屏播放中…</span>
                 <button
                   type="button"
@@ -748,7 +741,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                 onClick={() => enterFullscreenMode(false)}
                 title="站内横屏全屏播放"
               >
-                <Maximize2 size={12} strokeWidth={2.3} />
+                <Maximize2 size={14} strokeWidth={1.75} />
                 <span>全屏观看</span>
               </button>
               <button
@@ -771,7 +764,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                 onClick={() => handleJumpSec(video.startSec || 0)}
                 title="回到本概念推荐起讲时间"
               >
-                <RotateCcw size={12} strokeWidth={2.2} />
+                <RotateCcw size={14} strokeWidth={1.75} />
                 <span>起点</span>
               </button>
               {isWeChat && !weChatFallbackVisible && (
@@ -781,7 +774,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                   data-bili-wx-trouble={conceptId}
                   onClick={() => setWeChatFallbackVisible(true)}
                 >
-                  <AlertTriangle size={12} strokeWidth={2.2} />
+                  <AlertTriangle size={14} strokeWidth={1.75} />
                   <span>播不了？</span>
                 </button>
               )}
@@ -800,7 +793,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                 data-bili-close-btn={conceptId}
                 onClick={handleClosePlayer}
               >
-                <X size={13} strokeWidth={2.4} />
+                <X size={14} strokeWidth={1.75} />
                 <span>收起</span>
               </button>
             </div>
@@ -810,7 +803,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
           <div className="bili-rate-bar" data-bili-rate-bar={conceptId}>
             <div className="bili-rate-group" role="group" aria-label="视频播放倍速选择">
               <span className="bili-rate-label">
-                <Gauge size={12} strokeWidth={2.2} />
+                <Gauge size={14} strokeWidth={1.75} />
                 <span>倍速（已存 {playbackRate}x）</span>
               </span>
               {BILI_PLAYBACK_RATES.map((rate) => (
@@ -840,7 +833,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                       data-bili-rate-jump={conceptId}
                       onClick={handleExternalClick}
                     >
-                      <ExternalLink size={12} strokeWidth={2.3} />
+                      <ExternalLink size={14} strokeWidth={1.75} />
                       <span>微信兜底去B站</span>
                     </a>
                   )}
@@ -850,7 +843,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                     aria-label="收起倍速提示"
                     onClick={() => setRateNoticeVisible(false)}
                   >
-                    <X size={12} />
+                    <X size={14} strokeWidth={1.75} />
                   </button>
                 </div>
               </div>
@@ -867,7 +860,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                 className="bili-action-btn is-fullscreen"
                 onClick={handleExternalClick}
               >
-                <ExternalLink size={12} strokeWidth={2.3} />
+                <ExternalLink size={14} strokeWidth={1.75} />
                 <span>去B站看</span>
               </a>
             </div>

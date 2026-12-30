@@ -64,7 +64,7 @@ export default function ExamplesStage({
         id: String(i),
         label: <span dangerouslySetInnerHTML={html(item.title)} />,
         badge: isExampleDone(state, item) ? (
-          <Check size={13} strokeWidth={2.8} style={{ color: 'var(--dawn-ok-text)' }} />
+          <Check size={14} strokeWidth={1.75} style={{ color: 'var(--dawn-ok-text)' }} />
         ) : null,
       })),
     [chapter.workedExamples, state]
@@ -76,7 +76,7 @@ export default function ExamplesStage({
         id: String(i),
         label: v.label,
         badge: isExampleVariantDone(state, ex.id, i, v.steps.length) ? (
-          <Check size={13} strokeWidth={2.8} style={{ color: 'var(--dawn-ok)' }} />
+          <Check size={14} strokeWidth={1.75} style={{ color: 'var(--dawn-ok)' }} />
         ) : null,
       })),
     [ex, state]
@@ -146,7 +146,7 @@ export default function ExamplesStage({
             <div style={{ fontSize: 13, color: 'var(--ink-3)', marginTop: 4 }}>{ex.sourceHint}</div>
           </div>
           <span className="meta-chip example-badge-chip">
-            <Sparkles size={13} strokeWidth={2} />
+            <Sparkles size={14} strokeWidth={1.75} />
             <span>{ex.badge || '典型母题'}</span>
           </span>
         </div>
@@ -179,7 +179,7 @@ export default function ExamplesStage({
                 onUnlockAll(recKey, variant);
               }}
             >
-              <Eye size={14} strokeWidth={2} />
+              <Eye size={14} strokeWidth={1.75} />
               <span>直接展开全步讲解</span>
             </KeyPressButton>
             <KeyPressButton
@@ -192,7 +192,7 @@ export default function ExamplesStage({
                 onResetVariant(recKey);
               }}
             >
-              <RotateCcw size={14} strokeWidth={2} />
+              <RotateCcw size={14} strokeWidth={1.75} />
               <span>清空重练</span>
             </KeyPressButton>
           </div>
@@ -225,19 +225,19 @@ export default function ExamplesStage({
                   <span className="step-status-tag">
                     {isRight ? (
                       <>
-                        <CheckCircle2 size={14} strokeWidth={2.2} style={{ color: 'var(--dawn-ok)' }} />
+                        <CheckCircle2 size={14} strokeWidth={1.75} style={{ color: 'var(--dawn-ok)' }} />
                         <span style={{ color: 'var(--dawn-ok-text)' }}>回答正确</span>
                       </>
                     ) : isAnswered ? (
                       <>
-                        <X size={14} strokeWidth={2.4} style={{ color: 'var(--dawn-err)' }} />
+                        <X size={14} strokeWidth={1.75} style={{ color: 'var(--dawn-err)' }} />
                         <span style={{ color: 'var(--dawn-err-text)' }}>已作答（待复盘）</span>
                       </>
                     ) : unlocked ? (
                       <span>请先作答（选中即锁定）</span>
                     ) : (
                       <>
-                        <Lock size={13} strokeWidth={2} />
+                        <Lock size={14} strokeWidth={1.75} />
                         <span>完成上一步解锁</span>
                       </>
                     )}
@@ -294,7 +294,7 @@ export default function ExamplesStage({
           <div className="quiz-summary-card glass-card" style={{ marginTop: 18 }}>
             <div className="quiz-summary-left">
               <div className="quiz-trophy-badge" aria-hidden="true">
-                <Award size={22} strokeWidth={2} />
+                <Award size={20} strokeWidth={1.75} />
               </div>
               <div>
                 <div className="quiz-summary-title">
@@ -317,7 +317,7 @@ export default function ExamplesStage({
                   }}
                 >
                   <span>换数变式再练一遍</span>
-                  <ArrowRight size={15} strokeWidth={2} />
+                  <ArrowRight size={16} strokeWidth={1.75} />
                 </KeyPressButton>
               )}
               <KeyPressButton
@@ -328,7 +328,7 @@ export default function ExamplesStage({
                   onResetVariant(recKey);
                 }}
               >
-                <RotateCcw size={14} strokeWidth={2} />
+                <RotateCcw size={14} strokeWidth={1.75} />
                 <span>重练一遍</span>
               </KeyPressButton>
               <KeyPressButton
@@ -340,7 +340,7 @@ export default function ExamplesStage({
                 }}
               >
                 <span>去实战课后习题</span>
-                <ArrowRight size={14} strokeWidth={2} />
+                <ArrowRight size={14} strokeWidth={1.75} />
               </KeyPressButton>
             </div>
           </div>

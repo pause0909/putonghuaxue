@@ -137,7 +137,7 @@ export default function ChapterView({
             className="detail-back-btn"
             onClick={onBackFromDetail}
           >
-            <ArrowLeft size={17} strokeWidth={2.3} />
+            <ArrowLeft size={18} strokeWidth={1.75} />
             <span>返回</span>
           </button>
           <div className="detail-topbar-mid">
@@ -153,7 +153,7 @@ export default function ChapterView({
         {practiceReturn && practiceReturn.chapterId === chapter.id && (
           <div className="practice-return-bar" id="practiceReturnBar">
             <div className="practice-return-text">
-              <Target size={14} strokeWidth={2.3} />
+              <Target size={14} strokeWidth={1.75} />
               <span>
                 正在练习概念卡「<strong>{stripChemToPlain(practiceReturn.conceptTerm || '')}</strong>」对应习题
               </span>
@@ -164,7 +164,7 @@ export default function ChapterView({
               className="practice-return-btn"
               onClick={onCompletePracticeReturn}
             >
-              <Check size={13} strokeWidth={2.6} />
+              <Check size={14} strokeWidth={1.75} />
               <span>做完了，回卡片标已掌握</span>
             </button>
           </div>
@@ -201,7 +201,7 @@ export default function ChapterView({
             className="detail-back-btn"
             onClick={onBackFromDetail}
           >
-            <ArrowLeft size={17} strokeWidth={2.3} />
+            <ArrowLeft size={18} strokeWidth={1.75} />
             <span>返回</span>
           </button>
           <div className="detail-topbar-mid">
@@ -255,24 +255,21 @@ export default function ChapterView({
       <TiltCard
         as="section"
         className="chapter-hero-compact"
-        tiltStrength={2.2}
-        glareColor="rgba(236, 72, 153, 0.14)"
+        tiltStrength={0}
+        glareColor="transparent"
       >
         <div style={{ minWidth: 0 }}>
-          <div className="home-eyebrow" style={{ marginBottom: 6 }}>
-            <BookOpen size={13} strokeWidth={2} />
+          <div className="home-eyebrow num-tab" style={{ marginBottom: 8 }}>
+            <BookOpen size={14} strokeWidth={1.75} />
             <span>
               教材 {chapterSummary.pageRange} · 已掌握 {chapterConceptStats.mastered}/
-              {chapterConceptStats.total || chapterSummary.conceptsCount || '—'} 张概念卡 ·{' '}
+              {chapterConceptStats.total || chapterSummary.conceptsCount || '—'} 张 ·{' '}
               {chapterSummary.exercises.length} 道习题
             </span>
           </div>
-          <h1 className="dawn-grad-title">{chapterSummary.title}</h1>
-          <p style={{ marginTop: 6 }}>
-            点击任意概念卡进入独立精讲界面（概念 + 口诀 + B 站讲解 + 遮盖回忆三档自评），返回自动回到当前位置。
-          </p>
+          <h1 className="t-h2">{chapterSummary.title}</h1>
         </div>
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+        <div className="chapter-hero-actions">
           {chapter?.workedExamples?.length > 0 && (
             <KeyPressButton
               variant="secondary"
@@ -280,22 +277,22 @@ export default function ChapterView({
               id="btnOpenChapterExamples"
               onClick={() => onOpenChapterExamples?.(chapter.id)}
             >
-              <GraduationCap size={15} strokeWidth={2.2} />
-              <span>
+              <GraduationCap size={16} strokeWidth={1.75} />
+              <span className="num-tab">
                 母题精讲 ({workedDoneCount}/{chapter.workedExamples.length})
               </span>
             </KeyPressButton>
           )}
           <KeyPressButton variant="secondary" weight="light" onClick={onNavigateMemory}>
-            <Flame size={15} strokeWidth={2.2} />
-            <span>今日记忆 ({memoryDueCount})</span>
+            <Flame size={16} strokeWidth={1.75} />
+            <span className="num-tab">今日记忆 ({memoryDueCount})</span>
           </KeyPressButton>
           <KeyPressButton
             variant="primary"
             weight="light"
             onClick={() => onStartChapterQuiz(chapterSummary.id)}
           >
-            <Play size={15} strokeWidth={2.2} />
+            <Play size={16} strokeWidth={1.75} />
             <span>本章刷题</span>
           </KeyPressButton>
         </div>
@@ -309,7 +306,7 @@ export default function ChapterView({
             id: 'unmastered',
             label: `待掌握 (${Math.max(0, chapterConceptStats.total - chapterConceptStats.mastered)})`,
           },
-          { id: 'top', label: '★★★★★ 核心必考' },
+          { id: 'top', label: '核心必考' },
         ].map((f) => (
           <button
             key={f.id}
@@ -363,7 +360,7 @@ export default function ChapterView({
                   <div className="chapter-sec-group-title">
                     <span className={`acc-status-dot ${done ? 'is-done' : ''}`}>
                       {done ? (
-                        <Check size={13} strokeWidth={2.8} />
+                        <Check size={14} strokeWidth={1.75} />
                       ) : (
                         <span className="num-tab">{sec.code}</span>
                       )}
@@ -396,7 +393,7 @@ export default function ChapterView({
                         id={`btnSecEx-${sec.id}`}
                         onClick={() => onOpenSectionExercises?.(chapter.id, sec.id)}
                       >
-                        <Target size={13} strokeWidth={2.2} />
+                        <Target size={14} strokeWidth={1.75} />
                         <span>
                           本节习题 ({masteredExCount}/{secExercises.length})
                         </span>
@@ -408,7 +405,7 @@ export default function ChapterView({
                       onClick={() => onToggleToc?.(sec.id)}
                       title={done ? '取消已吃透标记' : '标记本节已吃透'}
                     >
-                      <Check size={13} strokeWidth={2.5} />
+                      <Check size={14} strokeWidth={1.75} />
                       <span>{done ? '已吃透' : '标已懂'}</span>
                     </button>
                   </div>
@@ -438,7 +435,7 @@ export default function ChapterView({
                           className={`concept-row-status ${mastered ? 'is-mastered' : ''}`}
                           aria-label={mastered ? '已掌握' : '待掌握'}
                         >
-                          {mastered ? <Check size={14} strokeWidth={2.8} /> : <BookOpen size={14} strokeWidth={2} />}
+                          {mastered ? <Check size={14} strokeWidth={1.75} /> : <BookOpen size={14} strokeWidth={1.75} />}
                         </span>
 
                         <div className="concept-row-body">
@@ -456,7 +453,7 @@ export default function ChapterView({
                               )}
                               {hasVideo && (
                                 <span className="concept-row-video-pill" title="含 B 站名师讲解">
-                                  <Video size={11} strokeWidth={2.2} />
+                                  <Video size={14} strokeWidth={1.75} />
                                   <span>讲解</span>
                                 </span>
                               )}
@@ -468,12 +465,12 @@ export default function ChapterView({
                           </div>
 
                           <div className="concept-row-preview">
-                            {extra?.mnemonic && <Sparkles size={12} strokeWidth={2.2} />}
+                            {extra?.mnemonic && <Sparkles size={14} strokeWidth={1.75} />}
                             <span>{mnemonicPreview}</span>
                           </div>
                         </div>
 
-                        <ChevronRight size={18} strokeWidth={2.2} className="concept-row-arrow" />
+                        <ChevronRight size={18} strokeWidth={1.75} className="concept-row-arrow" />
                       </button>
                     );
                   })}

@@ -28,7 +28,7 @@ export default function BottomNav({ activeTab, memoryDueCount = 0, onSelectTab }
               onClick={() => onSelectTab(id)}
             >
               <span className="bnav-icon-wrap">
-                <Icon size={20} strokeWidth={isActive ? 2.4 : 1.9} />
+                <Icon size={20} strokeWidth={1.75} />
                 {id === 'memory' && memoryDueCount > 0 && (
                   <span className="bnav-badge" aria-label={`待复习 ${memoryDueCount} 张`}>
                     {memoryDueCount > 99 ? '99+' : memoryDueCount}

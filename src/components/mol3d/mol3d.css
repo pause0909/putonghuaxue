@@ -239,7 +239,6 @@ body.lab-fullscreen-open .dawn-acc-body,
 body.lab-fullscreen-open .dawn-acc-panel {
   transform: none !important;
   filter: none !important;
-  backdrop-filter: none !important;
   animation: none !important;
   contain: none !important;
   overflow: visible !important;
