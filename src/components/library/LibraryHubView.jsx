@@ -42,6 +42,13 @@ function TabLoader({ text }) {
 export default function LibraryHubView({
   libState,
   onUpdateLibState,
+  activeNoteId = null,
+  onOpenNoteDetail,
+  onSwitchNoteDetail,
+  activeTeacherCardId = null,
+  onOpenTeacherCardDetail,
+  onSwitchTeacherCardDetail,
+  onBackFromDetail,
   teacherState,
   onUpdateTeacher,
   favoriteSymbols = [],
@@ -135,9 +142,14 @@ export default function LibraryHubView({
     symbols: `${LIBRARY_META.totalSymbols}`,
   };
 
+  const hideHeroForDetail =
+    (activeTab === 'notes' && Boolean(activeNoteId)) ||
+    (activeTab === 'teacher' && Boolean(activeTeacherCardId));
+
   return (
     <div className="lib-hub-page rb-page-enter" id="libraryHubPage">
-      {/* 专区统一头 */}
+      {/* 专区统一头（进入子卡片独立详情页时隐藏，让详情页顶部直接是「← 返回」栏） */}
+      {!hideHeroForDetail && (
       <section className="u-card lib-hub-hero">
         <div className="lib-hub-hero-top">
           <div className="lib-hub-title-wrap">
@@ -176,6 +188,7 @@ export default function LibraryHubView({
           })}
         </div>
       </section>
+      )}
 
       {/* 五大板块内容区（各自独立懒加载） */}
       {activeTab === 'bank' && (
@@ -200,6 +213,10 @@ export default function LibraryHubView({
             libState={libState}
             onUpdateLibState={onUpdateLibState}
             initialChapterId={notesJumpCh}
+            activeNoteId={activeNoteId}
+            onOpenNoteDetail={onOpenNoteDetail}
+            onSwitchNoteDetail={onSwitchNoteDetail}
+            onBackFromDetail={onBackFromDetail}
             onClearInitialChapter={() => setNotesJumpCh(null)}
             onJumpConcept={onJumpConcept}
             onJumpBankChapter={handleJumpBankByChapter}
@@ -226,6 +243,10 @@ export default function LibraryHubView({
         <Suspense fallback={<TabLoader text="正在加载老师 30 页重点精讲…" />}>
           <TeacherFocusView
             teacherState={teacherState}
+            activeCardId={activeTeacherCardId}
+            onOpenCardDetail={onOpenTeacherCardDetail}
+            onSwitchCardDetail={onSwitchTeacherCardDetail}
+            onBackFromDetail={onBackFromDetail}
             onUpdateTeacher={onUpdateTeacher}
             onJumpExercise={onJumpExercise}
             onOpenOrbitalLab={onOpenOrbitalLab}

@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowLeft,
   ArrowRight,
   BookmarkPlus,
   Calculator,
   Check,
   CheckCircle2,
+  ChevronRight,
   ClipboardList,
   Compass,
   Eye,
@@ -33,7 +35,7 @@ import {
   WORKED_DEMOS,
 } from '../../data/examGuideData';
 import { KeyPressButton } from '../dawnui';
-import { chemHtml as html, useKatexReady } from '../../utils/katex';
+import { chemHtml as html, stripChemToPlain, useKatexReady } from '../../utils/katex';
 import './examGuide.css';
 
 const CHAPTER_NAMES = {
@@ -55,6 +57,10 @@ const TABS = [
 export default function ExamGuideView({
   initialTab = 'overview',
   initialDemoId = null,
+  detailType = null, // null | 'demo' | 'short'
+  detailId = null,
+  onOpenExamDetail,
+  onBackFromDetail,
   mustDoDone = {},
   onToggleMustDo,
   onOpenMockExam,
@@ -100,16 +106,174 @@ export default function ExamGuideView({
     const t = item.target;
     if (!t) return;
     if (t.view === 'exam-guide') {
-      setTab(t.tab || 'demos');
-      if (t.demoId) {
-        window.setTimeout(() => {
-          document.getElementById(t.demoId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 100);
+      if (t.demoId && onOpenExamDetail) {
+        onOpenExamDetail('demo', t.demoId);
+        return;
       }
+      setTab(t.tab || 'demos');
       return;
     }
     onNavigateTarget?.(t);
   };
+
+  // 独立计算示范详情界面（总览 → 考试导航 → 计算示范详情）
+  if (detailType === 'demo' && detailId) {
+    const demo = WORKED_DEMOS.find((d) => d.id === detailId) || WORKED_DEMOS[0];
+    if (demo) {
+      return (
+        <div className="eg-page detail-page-root rb-page-enter" id="examDemoDetailView">
+          <div className="detail-topbar-sticky">
+            <button
+              type="button"
+              id="btnDetailBack"
+              className="detail-back-btn"
+              onClick={onBackFromDetail}
+            >
+              <ArrowLeft size={17} strokeWidth={2.3} />
+              <span>返回</span>
+            </button>
+            <div className="detail-topbar-mid">
+              <span className="detail-topbar-crumb">考试导航 · 核心计算示范</span>
+              <span className="detail-topbar-progress num-tab">{renderStarsText(demo.stars)}</span>
+            </div>
+          </div>
+
+          <article id={demo.id} className="u-card eg-demo-card">
+            <div className="eg-check-head">
+              <span className="priority-star-badge is-top">{renderStarsText(demo.stars)}</span>
+              <span className="u-kicker">{demo.badge}</span>
+            </div>
+            <h1 className="t-h2" dangerouslySetInnerHTML={html(demo.title)} />
+            <div className="eg-calc-chain" dangerouslySetInnerHTML={html(demo.problem)} />
+
+            <div className="eg-formula-list">
+              {demo.formulas.map((f, i) => (
+                <div key={i} className="eg-formula-line" dangerouslySetInnerHTML={html(f)} />
+              ))}
+            </div>
+
+            <div>
+              <strong style={{ color: 'var(--ink-1)', display: 'block', marginBottom: 8 }}>
+                标准解题步骤：
+              </strong>
+              <ol className="eg-step-list">
+                {demo.steps.map((st, idx) => (
+                  <li key={idx} dangerouslySetInnerHTML={html(st)} />
+                ))}
+              </ol>
+            </div>
+
+            <div className="eg-pitfall-box">
+              <strong style={{ color: 'var(--ink-1)' }}>易错点提醒：</strong>
+              {demo.pitfalls.map((pf, idx) => (
+                <p key={idx} style={{ margin: 0 }} dangerouslySetInnerHTML={html(`• ${pf}`)} />
+              ))}
+            </div>
+
+            {demo.calcTemplateId && (
+              <div className="eg-card-actions">
+                <KeyPressButton
+                  variant="secondary"
+                  weight="light"
+                  size="sm"
+                  onClick={() =>
+                    onOpenCalcTemplate?.({
+                      templateId: demo.calcTemplateId,
+                      chapterId: demo.calcChapterId,
+                    })
+                  }
+                >
+                  <Calculator size={15} />
+                  <span>打开对应计算器模板验算</span>
+                </KeyPressButton>
+              </div>
+            )}
+          </article>
+        </div>
+      );
+    }
+  }
+
+  // 独立简答模板详情界面（总览 → 考试导航 → 简答参考答案详情）
+  if (detailType === 'short' && detailId) {
+    const sa = SHORT_ANSWER_TEMPLATES.find((s) => s.id === detailId) || SHORT_ANSWER_TEMPLATES[0];
+    if (sa) {
+      const shown = Boolean(revealedSa[sa.id]);
+      return (
+        <div className="eg-page detail-page-root rb-page-enter" id="examShortDetailView">
+          <div className="detail-topbar-sticky">
+            <button
+              type="button"
+              id="btnDetailBack"
+              className="detail-back-btn"
+              onClick={onBackFromDetail}
+            >
+              <ArrowLeft size={17} strokeWidth={2.3} />
+              <span>返回</span>
+            </button>
+            <div className="detail-topbar-mid">
+              <span className="detail-topbar-crumb">考试导航 · 简答参考答案</span>
+              <span className="detail-topbar-progress">{sa.category}</span>
+            </div>
+          </div>
+
+          <article className="u-card eg-sa-card">
+            <div className="eg-check-head">
+              <span className="priority-star-badge is-top">{renderStarsText(sa.stars)}</span>
+              <span className="u-pill-badge">{sa.category}</span>
+            </div>
+            <h1
+              className="t-h2"
+              style={{ margin: 0 }}
+              dangerouslySetInnerHTML={html(sa.question)}
+            />
+            <div className="eg-card-actions">
+              <KeyPressButton
+                variant="secondary"
+                weight="light"
+                size="sm"
+                onClick={() => setRevealedSa((p) => ({ ...p, [sa.id]: !p[sa.id] }))}
+              >
+                {shown ? <EyeOff size={15} /> : <Eye size={15} />}
+                <span>{shown ? '隐藏答案继续背' : '揭晓参考答案与得分点'}</span>
+              </KeyPressButton>
+              <KeyPressButton
+                variant="secondary"
+                weight="light"
+                size="sm"
+                onClick={() => {
+                  onPushStudyToMemory?.({
+                    id: `sa_${sa.id}`,
+                    chapterId: sa.chapterId,
+                    title: `简答：${sa.category}`,
+                    front: sa.question,
+                    back: sa.answer,
+                    mnemonic: sa.points.join('；'),
+                  });
+                  onNotify?.('已加入 FSRS 记忆复习队列', 'success');
+                }}
+              >
+                <BookmarkPlus size={15} />
+                <span>加入 FSRS 记忆</span>
+              </KeyPressButton>
+            </div>
+
+            {shown && (
+              <div className="eg-calc-chain">
+                <p style={{ margin: '0 0 10px' }} dangerouslySetInnerHTML={html(sa.answer)} />
+                <strong style={{ display: 'block', marginBottom: 6 }}>评分采分点：</strong>
+                <ul className="eg-step-list" style={{ gap: 4 }}>
+                  {sa.points.map((pt, i) => (
+                    <li key={i} dangerouslySetInnerHTML={html(pt)} />
+                  ))}
+                </ul>
+              </div>
+            )}
+          </article>
+        </div>
+      );
+    }
+  }
 
   const handlePickTf = (q, chosenBool) => {
     if (tfPicked[q.id] !== undefined) return;
@@ -451,130 +615,82 @@ export default function ExamGuideView({
         </section>
       )}
 
-      {/* ========== TAB 3: 五章核心计算示范 ========== */}
+      {/* ========== TAB 3: 五章核心计算示范（列表 → 点击进独立详情页） ========== */}
       {tab === 'demos' && (
         <section className="home-block">
-          {WORKED_DEMOS.map((demo) => (
-            <article key={demo.id} id={demo.id} className="u-card eg-demo-card">
-              <div className="eg-check-head">
-                <span className="priority-star-badge is-top">{renderStarsText(demo.stars)}</span>
-                <span className="u-kicker">{demo.badge}</span>
-              </div>
-              <h2 className="t-h2" dangerouslySetInnerHTML={html(demo.title)} />
-              <div className="eg-calc-chain" dangerouslySetInnerHTML={html(demo.problem)} />
-
-              <div className="eg-formula-list">
-                {demo.formulas.map((f, i) => (
-                  <div key={i} className="eg-formula-line" dangerouslySetInnerHTML={html(f)} />
-                ))}
-              </div>
-
-              <div>
-                <strong style={{ color: 'var(--ink-1)', display: 'block', marginBottom: 8 }}>
-                  标准解题步骤：
-                </strong>
-                <ol className="eg-step-list">
-                  {demo.steps.map((st, idx) => (
-                    <li key={idx} dangerouslySetInnerHTML={html(st)} />
-                  ))}
-                </ol>
-              </div>
-
-              <div className="eg-pitfall-box">
-                <strong style={{ color: 'var(--ink-1)' }}>易错点提醒：</strong>
-                {demo.pitfalls.map((pf, idx) => (
-                  <p key={idx} style={{ margin: 0 }} dangerouslySetInnerHTML={html(`• ${pf}`)} />
-                ))}
-              </div>
-
-              {demo.calcTemplateId && (
-                <div className="eg-card-actions">
-                  <KeyPressButton
-                    variant="secondary"
-                    weight="light"
-                    size="sm"
-                    onClick={() =>
-                      onOpenCalcTemplate?.({
-                        templateId: demo.calcTemplateId,
-                        chapterId: demo.calcChapterId,
-                      })
-                    }
-                  >
-                    <Calculator size={15} />
-                    <span>打开对应计算器模板验算</span>
-                  </KeyPressButton>
-                </div>
-              )}
-            </article>
-          ))}
+          <div className="u-card" style={{ padding: 16 }}>
+            <div className="home-block-head" style={{ marginBottom: 12 }}>
+              <h2 className="t-h3">核心计算示范（点击任意示范进独立精讲界面）</h2>
+              <span className="priority-star-badge is-top">★★★★★ 必会模板</span>
+            </div>
+            <div className="concept-list-cards">
+              {WORKED_DEMOS.map((demo) => (
+                <button
+                  key={demo.id}
+                  type="button"
+                  id={`demo-row-${demo.id}`}
+                  className="concept-list-card"
+                  onClick={() => onOpenExamDetail?.('demo', demo.id)}
+                >
+                  <span className="concept-row-status">
+                    <Calculator size={15} strokeWidth={2.1} />
+                  </span>
+                  <div className="concept-row-body">
+                    <div className="concept-row-top">
+                      <span className="concept-row-title">{stripChemToPlain(demo.title)}</span>
+                      <div className="concept-row-badges">
+                        <span className="priority-star-badge is-top">{renderStarsText(demo.stars)}</span>
+                        <span className="u-pill-badge">{demo.badge}</span>
+                      </div>
+                    </div>
+                    <div className="concept-row-preview">
+                      <span>{stripChemToPlain(demo.problem).slice(0, 62)}</span>
+                    </div>
+                  </div>
+                  <ChevronRight size={18} strokeWidth={2.2} className="concept-row-arrow" />
+                </button>
+              ))}
+            </div>
+          </div>
         </section>
       )}
 
-      {/* ========== TAB 4: 四类简答题 + 10 道高频判断题 ========== */}
+      {/* ========== TAB 4: 四类简答题（点击进详情） + 10 道高频判断题 ========== */}
       {tab === 'shorts' && (
         <section className="home-block">
-          <div className="home-block-head">
-            <h2 className="t-h2">四类高频简答题参考答案（点开遮盖背诵）</h2>
-            <span className="priority-star-badge is-top">★★★★★ 4 题共 20 分</span>
-          </div>
-
-          {SHORT_ANSWER_TEMPLATES.map((sa) => {
-            const shown = Boolean(revealedSa[sa.id]);
-            return (
-              <article key={sa.id} className="u-card eg-sa-card">
-                <div className="eg-check-head">
-                  <span className="priority-star-badge is-top">{renderStarsText(sa.stars)}</span>
-                  <span className="u-pill-badge">{sa.category}</span>
-                </div>
-                <div
-                  style={{ fontWeight: 700, color: 'var(--ink-1)' }}
-                  dangerouslySetInnerHTML={html(sa.question)}
-                />
-                <div className="eg-card-actions">
-                  <KeyPressButton
-                    variant="secondary"
-                    weight="light"
-                    size="sm"
-                    onClick={() => setRevealedSa((p) => ({ ...p, [sa.id]: !p[sa.id] }))}
-                  >
-                    {shown ? <EyeOff size={15} /> : <Eye size={15} />}
-                    <span>{shown ? '隐藏答案继续背' : '揭晓参考答案与得分点'}</span>
-                  </KeyPressButton>
-                  <KeyPressButton
-                    variant="secondary"
-                    weight="light"
-                    size="sm"
-                    onClick={() => {
-                      onPushStudyToMemory?.({
-                        id: `sa_${sa.id}`,
-                        chapterId: sa.chapterId,
-                        title: `简答：${sa.category}`,
-                        front: sa.question,
-                        back: sa.answer,
-                        mnemonic: sa.points.join('；'),
-                      });
-                      onNotify?.('已加入 FSRS 记忆复习队列', 'success');
-                    }}
-                  >
-                    <BookmarkPlus size={15} />
-                    <span>加入 FSRS 记忆</span>
-                  </KeyPressButton>
-                </div>
-
-                {shown && (
-                  <div className="eg-calc-chain">
-                    <p style={{ margin: '0 0 10px' }} dangerouslySetInnerHTML={html(sa.answer)} />
-                    <strong style={{ display: 'block', marginBottom: 6 }}>评分采分点：</strong>
-                    <ul className="eg-step-list" style={{ gap: 4 }}>
-                      {sa.points.map((pt, i) => (
-                        <li key={i} dangerouslySetInnerHTML={html(pt)} />
-                      ))}
-                    </ul>
+          <div className="u-card" style={{ padding: 16 }}>
+            <div className="home-block-head" style={{ marginBottom: 12 }}>
+              <h2 className="t-h3">四类高频简答题参考答案（点击进入背诵详情页）</h2>
+              <span className="priority-star-badge is-top">★★★★★ 4 题共 20 分</span>
+            </div>
+            <div className="concept-list-cards">
+              {SHORT_ANSWER_TEMPLATES.map((sa) => (
+                <button
+                  key={sa.id}
+                  type="button"
+                  id={`short-row-${sa.id}`}
+                  className="concept-list-card"
+                  onClick={() => onOpenExamDetail?.('short', sa.id)}
+                >
+                  <span className="concept-row-status">
+                    <FileText size={15} strokeWidth={2.1} />
+                  </span>
+                  <div className="concept-row-body">
+                    <div className="concept-row-top">
+                      <span className="concept-row-title">{sa.category}</span>
+                      <div className="concept-row-badges">
+                        <span className="priority-star-badge is-top">{renderStarsText(sa.stars)}</span>
+                      </div>
+                    </div>
+                    <div className="concept-row-preview">
+                      <span>{stripChemToPlain(sa.question).slice(0, 64)}</span>
+                    </div>
                   </div>
-                )}
-              </article>
-            );
-          })}
+                  <ChevronRight size={18} strokeWidth={2.2} className="concept-row-arrow" />
+                </button>
+              ))}
+            </div>
+          </div>
 
           <div className="home-block-head" style={{ marginTop: 10 }}>
             <h2 className="t-h2">高频判断题 10 道（即时判分 + 经验连击）</h2>

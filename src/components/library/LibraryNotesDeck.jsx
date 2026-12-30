@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowLeft,
   Award,
   BookOpen,
   Check,
@@ -13,7 +14,7 @@ import {
 } from 'lucide-react';
 import { LIBRARY_CHAPTERS, loadLibraryNotes } from '../../data/library/libraryLoader';
 import { loadChapter } from '../../data/courseLoader';
-import { chemHtml, useKatexReady } from '../../utils/katex';
+import { chemHtml, stripChemToPlain, useKatexReady } from '../../utils/katex';
 
 let extrasCache = null;
 async function loadConceptExtrasMap() {
@@ -37,6 +38,10 @@ export default function LibraryNotesDeck({
   libState,
   onUpdateLibState,
   initialChapterId = null,
+  activeNoteId = null,
+  onOpenNoteDetail,
+  onSwitchNoteDetail,
+  onBackFromDetail,
   onClearInitialChapter,
   onJumpConcept,
   onJumpBankChapter,
@@ -146,8 +151,15 @@ export default function LibraryNotesDeck({
     };
   }, [chapterId]);
 
-  const safeIdx = cards.length ? Math.max(0, Math.min(cards.length - 1, savedIdx)) : 0;
+  const foundNoteIdx = activeNoteId ? cards.findIndex((c) => c.id === activeNoteId) : -1;
+  const safeIdx =
+    foundNoteIdx >= 0
+      ? foundNoteIdx
+      : cards.length
+        ? Math.max(0, Math.min(cards.length - 1, savedIdx))
+        : 0;
   const activeCard = cards[safeIdx] || null;
+  const isDetailMode = Boolean(activeNoteId);
 
   const setActiveIdx = useCallback(
     (nextIdx) => {
@@ -160,8 +172,12 @@ export default function LibraryNotesDeck({
           [chapterId]: clamped,
         },
       }));
+      if (isDetailMode && cards[clamped]) {
+        onSwitchNoteDetail?.(chapterId, cards[clamped].id);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
     },
-    [cards.length, chapterId, onUpdateLibState]
+    [cards, chapterId, onUpdateLibState, isDetailMode, onSwitchNoteDetail]
   );
 
   const toggleMastered = (cardId) => {
@@ -196,40 +212,114 @@ export default function LibraryNotesDeck({
     }
   };
 
-  return (
-    <div className="lib-panel" id="libNotesDeckPanel">
-      {/* 章节切换栏 */}
-      <div className="lib-chapter-strip" role="tablist" aria-label="按章切换知识点卡">
-        {LIBRARY_CHAPTERS.map((ch) => (
-          <button
-            key={ch.id}
-            type="button"
-            id={`libNotesCh-${ch.id}`}
-            role="tab"
-            aria-selected={chapterId === ch.id}
-            className={`lib-chip ${chapterId === ch.id ? 'is-active' : ''}`}
-            onClick={() => onUpdateLibState((prev) => ({ ...prev, notesChapter: ch.id }))}
-          >
-            {ch.short}
-          </button>
-        ))}
-      </div>
+  // 列表模式：按章展示精简知识点卡片列表，点击进入独立详情界面
+  if (!isDetailMode) {
+    return (
+      <div className="lib-panel" id="libNotesDeckPanel">
+        <div className="lib-chapter-strip" role="tablist" aria-label="按章切换知识点卡">
+          {LIBRARY_CHAPTERS.map((ch) => (
+            <button
+              key={ch.id}
+              type="button"
+              id={`libNotesCh-${ch.id}`}
+              role="tab"
+              aria-selected={chapterId === ch.id}
+              className={`lib-chip ${chapterId === ch.id ? 'is-active' : ''}`}
+              onClick={() => onUpdateLibState((prev) => ({ ...prev, notesChapter: ch.id }))}
+            >
+              {ch.short}
+            </button>
+          ))}
+        </div>
 
-      {/* 单卡顶部进度栏 */}
-      <div className="u-card lib-play-topbar">
-        <div className="lib-play-top-row">
-          <span className="t-body-sm">
-            本章已掌握 <strong className="num-tab">{masteredInCh}</strong> / {cards.length} 张（与站内概念卡合并去重）
+        <div className="u-card lib-play-topbar">
+          <div className="lib-play-top-row">
+            <span className="t-body-sm">
+              本章已掌握 <strong className="num-tab">{masteredInCh}</strong> / {cards.length} 张（点击卡片进入独立详情）
+            </span>
+          </div>
+          <div className="lib-progress-track">
+            <div
+              className="lib-progress-fill"
+              style={{ transform: `scaleX(${cards.length ? masteredInCh / cards.length : 0})` }}
+            />
+          </div>
+        </div>
+
+        {loading ? (
+          <div className="lazy-view-loader">正在按章加载并合并去重知识点卡…</div>
+        ) : cards.length === 0 ? (
+          <div className="u-card sym-empty-state">
+            <BookOpen size={24} />
+            <p>本章暂无知识点卡。</p>
+          </div>
+        ) : (
+          <div className="concept-list-cards" id="libNotesCardList">
+            {cards.map((card, idx) => {
+              const mastered = Boolean(masteredMap[card.id]);
+              const preview = card.mnemonic
+                ? stripChemToPlain(card.mnemonic)
+                : stripChemToPlain(card.conclusion || '').slice(0, 52);
+              return (
+                <button
+                  key={card.id}
+                  type="button"
+                  id={`lib-note-row-${card.id}`}
+                  className={`concept-list-card ${mastered ? 'is-mastered' : ''}`}
+                  onClick={() => {
+                    onUpdateLibState((prev) => ({
+                      ...prev,
+                      notesIdxByCh: { ...(prev.notesIdxByCh || {}), [chapterId]: idx },
+                    }));
+                    onOpenNoteDetail?.(chapterId, card.id);
+                  }}
+                >
+                  <span className={`concept-row-status ${mastered ? 'is-mastered' : ''}`}>
+                    {mastered ? <Check size={14} strokeWidth={2.8} /> : <BookOpen size={14} strokeWidth={2} />}
+                  </span>
+                  <div className="concept-row-body">
+                    <div className="concept-row-top">
+                      <span className="concept-row-title">{stripChemToPlain(card.title)}</span>
+                      <div className="concept-row-badges">
+                        <span className="lib-tag is-ch">{card.sectionLabel}</span>
+                        {mastered && <span className="concept-row-done-pill">已掌握</span>}
+                      </div>
+                    </div>
+                    <div className="concept-row-preview">
+                      <Sparkles size={12} strokeWidth={2.2} />
+                      <span>{preview}</span>
+                    </div>
+                  </div>
+                  <ChevronRight size={18} strokeWidth={2.2} className="concept-row-arrow" />
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // 独立详情页模式
+  return (
+    <div className="lib-panel detail-page-root" id="libNotesDetailPanel">
+      <div className="detail-topbar-sticky">
+        <button
+          type="button"
+          id="btnDetailBack"
+          className="detail-back-btn"
+          onClick={onBackFromDetail}
+        >
+          <ArrowLeft size={17} strokeWidth={2.3} />
+          <span>返回</span>
+        </button>
+        <div className="detail-topbar-mid">
+          <span className="detail-topbar-crumb">
+            知识点卡 · {activeCard?.sectionLabel || chapterId}
           </span>
-          <span className="lib-play-counter num-tab">
+          <span className="detail-topbar-progress num-tab">
             {cards.length ? `${safeIdx + 1} / ${cards.length}` : '0 / 0'}
           </span>
-        </div>
-        <div className="lib-progress-track">
-          <div
-            className="lib-progress-fill"
-            style={{ transform: `scaleX(${cards.length ? (safeIdx + 1) / cards.length : 0})` }}
-          />
         </div>
       </div>
 

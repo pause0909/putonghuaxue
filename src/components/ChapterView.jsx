@@ -1,20 +1,25 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   BookOpen,
   Check,
+  ChevronRight,
   Flame,
   GraduationCap,
   Play,
+  Sparkles,
   Target,
+  Video,
 } from 'lucide-react';
-import { getSectionVideoList } from '../data/biliVideos';
-import { getSectionPriority, renderStarsText } from '../data/examMeta';
+import { getConceptExtra } from '../data/conceptExtras';
+import { getConceptVideo } from '../data/biliVideos';
+import { getConceptPriority, getSectionPriority, renderStarsText } from '../data/examMeta';
 import { getMastery, isExampleDone } from '../utils/storage';
-import { AccordionItem, ElasticTabs, KeyPressButton, TiltCard } from './dawnui';
-import { ChemText } from '../utils/katex';
+import { KeyPressButton, TiltCard } from './dawnui';
+import { ChemText, stripChemToPlain } from '../utils/katex';
+import '../styles/concept-card.css';
 
-const TocStage = lazy(() => import('./TocStage'));
+const ConceptDetailView = lazy(() => import('./ConceptDetailView'));
 const ExamplesStage = lazy(() => import('./ExamplesStage'));
 const ExercisesStage = lazy(() => import('./ExercisesStage'));
 
@@ -27,20 +32,24 @@ export default function ChapterView({
   chapterSummary,
   chapter,
   state,
-  expandedKey,
-  sectionTab,
+  memoryState,
+  activeConceptId = null,
+  subView = null, // null | 'concept' | 'exercises' | 'examples'
+  activeSecId = null,
   memoryDueCount,
   highlightedSecId,
-  highlightedConceptId,
   practiceReturn,
   onSelectChapter,
-  onSetExpandedByChapter,
-  onSetSectionTab,
+  onOpenConceptDetail,
+  onSwitchConceptDetail,
+  onOpenSectionExercises,
+  onOpenChapterExamples,
+  onBackFromDetail,
   onNavigateMemory,
   onStartChapterQuiz,
   onToggleToc,
   onToggleConceptMastered,
-  onChangeConceptIndex,
+  onRateConceptMemory,
   onPracticeConcept,
   onCompletePracticeReturn,
   onSetFilterStatus,
@@ -57,11 +66,177 @@ export default function ChapterView({
   onPickOption,
   onUnlockAllSteps,
   onResetVariant,
-  onScrollToElement,
+  onJumpExercise,
+  onNotify,
 }) {
+  const [listFilter, setListFilter] = useState('all'); // all | unmastered | top
+
+  const sortedSections = useMemo(() => {
+    if (!chapter?.tocSections) return [];
+    return [...chapter.tocSections].sort((a, b) => {
+      const pa = getSectionPriority(a.id);
+      const pb = getSectionPriority(b.id);
+      if (pa.lowPriority !== pb.lowPriority) return pa.lowPriority ? 1 : -1;
+      return 0;
+    });
+  }, [chapter]);
+
+  const chapterConceptStats = useMemo(() => {
+    if (!chapter?.tocSections) return { total: 0, mastered: 0 };
+    let total = 0;
+    let mastered = 0;
+    chapter.tocSections.forEach((sec) => {
+      (sec.concepts || []).forEach((_, idx) => {
+        total += 1;
+        if (state.conceptMastered?.[`${sec.id}_c${idx}`]) mastered += 1;
+      });
+    });
+    return { total, mastered };
+  }, [chapter, state.conceptMastered]);
+
+  // 1. 独立概念卡详情界面（总览 → 章节列表 → 卡片详情）
+  if (activeConceptId) {
+    return (
+      <Suspense fallback={<StageFallback text="正在加载概念卡详情…" />}>
+        <ConceptDetailView
+          chapter={chapter}
+          conceptId={activeConceptId}
+          state={state}
+          memoryState={memoryState}
+          onBack={onBackFromDetail}
+          onSwitchConcept={onSwitchConceptDetail}
+          onToggleConceptMastered={onToggleConceptMastered}
+          onRateConceptMemory={onRateConceptMemory}
+          onPracticeConcept={onPracticeConcept}
+          onJumpExercise={onJumpExercise}
+          onNotify={onNotify}
+        />
+      </Suspense>
+    );
+  }
+
+  // 2. 本节习题独立子界面（总览 → 章节列表 → 小节习题）
+  if (subView === 'exercises' && chapter) {
+    const targetSec =
+      chapter.tocSections.find((s) => s.id === activeSecId) || chapter.tocSections[0];
+    const secExercises = chapter.exercises.filter(
+      (e) => (e.sectionIds?.[0] || chapter.tocSections[0]?.id) === targetSec?.id
+    );
+    const miniChapter = {
+      ...chapter,
+      tocSections: targetSec ? [targetSec] : [],
+      exercises: secExercises,
+    };
+
+    return (
+      <div className="layered-page detail-page-root rb-page-enter" id="sectionExercisesView">
+        <div className="detail-topbar-sticky">
+          <button
+            type="button"
+            id="btnDetailBack"
+            className="detail-back-btn"
+            onClick={onBackFromDetail}
+          >
+            <ArrowLeft size={17} strokeWidth={2.3} />
+            <span>返回</span>
+          </button>
+          <div className="detail-topbar-mid">
+            <span className="detail-topbar-crumb">
+              第 {chapter.number} 章 · {targetSec?.code} {targetSec?.title}
+            </span>
+            <span className="detail-topbar-progress num-tab">
+              共 {secExercises.length} 题
+            </span>
+          </div>
+        </div>
+
+        {practiceReturn && practiceReturn.chapterId === chapter.id && (
+          <div className="practice-return-bar" id="practiceReturnBar">
+            <div className="practice-return-text">
+              <Target size={14} strokeWidth={2.3} />
+              <span>
+                正在练习概念卡「<strong>{stripChemToPlain(practiceReturn.conceptTerm || '')}</strong>」对应习题
+              </span>
+            </div>
+            <button
+              type="button"
+              id="btnCompletePracticeReturn"
+              className="practice-return-btn"
+              onClick={onCompletePracticeReturn}
+            >
+              <Check size={13} strokeWidth={2.6} />
+              <span>做完了，回卡片标已掌握</span>
+            </button>
+          </div>
+        )}
+
+        <Suspense fallback={<StageFallback text="正在加载本节课后习题…" />}>
+          <ExercisesStage
+            chapter={miniChapter}
+            state={state}
+            onSetFilterStatus={onSetFilterStatus}
+            onSetSearchQuery={onSetSearchQuery}
+            onResetFilters={onResetFilters}
+            onResetChapterObjectiveAnswers={onResetChapterObjectiveAnswers}
+            onSetMastery={onSetMastery}
+            onSubChoice={onSubChoice}
+            onCommitMulti={onCommitMulti}
+            onFillToggle={onFillToggle}
+            onDraftChange={onDraftChange}
+            onJumpToToc={onBackFromDetail}
+          />
+        </Suspense>
+      </div>
+    );
+  }
+
+  // 3. 母题与例题精讲独立子界面（总览 → 章节列表 → 母题例题）
+  if (subView === 'examples' && chapter) {
+    return (
+      <div className="layered-page detail-page-root rb-page-enter" id="chapterExamplesView">
+        <div className="detail-topbar-sticky">
+          <button
+            type="button"
+            id="btnDetailBack"
+            className="detail-back-btn"
+            onClick={onBackFromDetail}
+          >
+            <ArrowLeft size={17} strokeWidth={2.3} />
+            <span>返回</span>
+          </button>
+          <div className="detail-topbar-mid">
+            <span className="detail-topbar-crumb">
+              {chapter.title} · 母题例题精讲
+            </span>
+            <span className="detail-topbar-progress num-tab">
+              {chapter.workedExamples?.length || 0} 道母题
+            </span>
+          </div>
+        </div>
+
+        <Suspense fallback={<StageFallback text="正在加载母题与变式分步练习…" />}>
+          <ExamplesStage
+            chapter={chapter}
+            state={state}
+            onSelectExample={onSelectExample}
+            onSelectVariant={onSelectVariant}
+            onPickOption={onPickOption}
+            onUnlockAllSteps={onUnlockAllSteps}
+            onResetVariant={onResetVariant}
+          />
+        </Suspense>
+      </div>
+    );
+  }
+
+  // 4. 章节主视图：清爽的卡片列表（只显示标题、口诀预览、掌握状态、星级；点击进入独立详情页）
+  const workedDoneCount = chapter
+    ? (chapter.workedExamples || []).filter((ex) => isExampleDone(state, ex)).length
+    : 0;
+
   return (
-    <div className="layered-page rb-page-enter" key={`view-chapter-${chapterSummary.id}`}>
-      {/* 章节横向快捷切换条（手机底部点「章节」也能直切任意章） */}
+    <div className="layered-page rb-page-enter" id="chapterListView" key={`view-chapter-${chapterSummary.id}`}>
+      {/* 章节横向快捷切换条 */}
       <div className="chapter-switcher-strip" role="tablist" aria-label="切换章节">
         {courseSummary.map((ch) => (
           <button
@@ -80,23 +255,37 @@ export default function ChapterView({
       <TiltCard
         as="section"
         className="chapter-hero-compact"
-        tiltStrength={2.5}
+        tiltStrength={2.2}
         glareColor="rgba(236, 72, 153, 0.14)"
       >
         <div style={{ minWidth: 0 }}>
           <div className="home-eyebrow" style={{ marginBottom: 6 }}>
             <BookOpen size={13} strokeWidth={2} />
             <span>
-              教材 {chapterSummary.pageRange} · 课后习题 {chapterSummary.exercisePageRange}（共{' '}
-              {chapterSummary.exercises.length} 题）
+              教材 {chapterSummary.pageRange} · 已掌握 {chapterConceptStats.mastered}/
+              {chapterConceptStats.total || chapterSummary.conceptsCount || '—'} 张概念卡 ·{' '}
+              {chapterSummary.exercises.length} 道习题
             </span>
           </div>
           <h1 className="dawn-grad-title">{chapterSummary.title}</h1>
           <p style={{ marginTop: 6 }}>
-            展开任意小节看概念、口诀、B 站名师讲解与即时回忆题，再用「练这道」直跳对应习题，做完回卡片自动标已掌握。
+            点击任意概念卡进入独立精讲界面（概念 + 口诀 + B 站讲解 + 遮盖回忆三档自评），返回自动回到当前位置。
           </p>
         </div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          {chapter?.workedExamples?.length > 0 && (
+            <KeyPressButton
+              variant="secondary"
+              weight="light"
+              id="btnOpenChapterExamples"
+              onClick={() => onOpenChapterExamples?.(chapter.id)}
+            >
+              <GraduationCap size={15} strokeWidth={2.2} />
+              <span>
+                母题精讲 ({workedDoneCount}/{chapter.workedExamples.length})
+              </span>
+            </KeyPressButton>
+          )}
           <KeyPressButton variant="secondary" weight="light" onClick={onNavigateMemory}>
             <Flame size={15} strokeWidth={2.2} />
             <span>今日记忆 ({memoryDueCount})</span>
@@ -112,44 +301,66 @@ export default function ChapterView({
         </div>
       </TiltCard>
 
+      {/* 轻量列表筛选栏 */}
+      <div className="chapter-filter-bar" role="tablist" aria-label="概念卡筛选">
+        {[
+          { id: 'all', label: `全部概念 (${chapterConceptStats.total})` },
+          {
+            id: 'unmastered',
+            label: `待掌握 (${Math.max(0, chapterConceptStats.total - chapterConceptStats.mastered)})`,
+          },
+          { id: 'top', label: '★★★★★ 核心必考' },
+        ].map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            role="tab"
+            aria-selected={listFilter === f.id}
+            className={`chapter-filter-chip ${listFilter === f.id ? 'is-active' : ''}`}
+            onClick={() => setListFilter(f.id)}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
       {!chapter ? (
-        <StageFallback text={`正在按需加载 ${chapterSummary.title} 精讲内容…`} />
+        <StageFallback text={`正在按需加载 ${chapterSummary.title} 概念列表…`} />
       ) : (
-        <div className="accordion-list">
-          {[...chapter.tocSections]
-            .sort((a, b) => {
-              const pa = getSectionPriority(a.id);
-              const pb = getSectionPriority(b.id);
-              if (pa.lowPriority !== pb.lowPriority) return pa.lowPriority ? 1 : -1;
-              return 0;
-            })
-            .map((sec) => {
-            const isOpen = expandedKey === sec.id;
+        <div className="chapter-sections-list" id="chapterSectionsList">
+          {sortedSections.map((sec) => {
             const done = Boolean(state.tocDone?.[sec.id]);
             const secPri = getSectionPriority(sec.id);
             const secExercises = chapter.exercises.filter(
               (e) => (e.sectionIds?.[0] || chapter.tocSections[0]?.id) === sec.id
             );
-            const masteredCount = secExercises.filter(
+            const masteredExCount = secExercises.filter(
               (e) => getMastery(state, e.id) === 'mastered'
             ).length;
-            const secVideoCount = getSectionVideoList(sec).length;
-            const miniChapter = { ...chapter, tocSections: [sec], exercises: secExercises };
+
+            const filteredConcepts = (sec.concepts || [])
+              .map((c, idx) => {
+                const cid = `${sec.id}_c${idx}`;
+                const pri = getConceptPriority(cid);
+                const mastered = Boolean(state.conceptMastered?.[cid]);
+                return { c, idx, cid, pri, mastered };
+              })
+              .filter((item) => {
+                if (listFilter === 'unmastered') return !item.mastered;
+                if (listFilter === 'top') return !item.pri.lowPriority && item.pri.stars >= 5;
+                return true;
+              });
+
+            if (filteredConcepts.length === 0) return null;
 
             return (
-              <AccordionItem
+              <section
                 key={sec.id}
-                id={`acc-${sec.id}`}
-                isOpen={isOpen}
-                className={highlightedSecId === sec.id ? 'is-highlighted' : ''}
-                onToggle={() =>
-                  onSetExpandedByChapter((prev) => ({
-                    ...prev,
-                    [chapter.id]: isOpen ? null : sec.id,
-                  }))
-                }
-                headerLeft={
-                  <>
+                id={`sec-group-${sec.id}`}
+                className={`chapter-sec-group ${highlightedSecId === sec.id ? 'is-highlighted' : ''}`}
+              >
+                <div className="chapter-sec-group-head">
+                  <div className="chapter-sec-group-title">
                     <span className={`acc-status-dot ${done ? 'is-done' : ''}`}>
                       {done ? (
                         <Check size={13} strokeWidth={2.8} />
@@ -157,8 +368,8 @@ export default function ChapterView({
                         <span className="num-tab">{sec.code}</span>
                       )}
                     </span>
-                    <div className="acc-titles">
-                      <strong style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                    <div className="chapter-sec-meta">
+                      <h2>
                         <span>
                           {sec.code} <ChemText text={sec.title} />
                         </span>
@@ -169,181 +380,107 @@ export default function ChapterView({
                             {renderStarsText(secPri.stars)}
                           </span>
                         )}
-                      </strong>
+                      </h2>
                       <small>
-                        {(sec.concepts || []).length} 核心概念 · {secVideoCount} 节B站讲解 ·{' '}
-                        {(sec.formulas || []).length} 公式 · {secExercises.length} 道课后习题（已吃透{' '}
-                        {masteredCount}/{secExercises.length}）
+                        教材 {sec.page} · {sec.concepts.length} 张概念卡 ·{' '}
+                        {(sec.formulas || []).length} 条公式
                       </small>
                     </div>
-                  </>
-                }
-                headerRight={
-                  <span className={`acc-badge ${done ? 'is-done' : ''}`}>
-                    {done ? '已吃透' : '未标记'}
-                  </span>
-                }
-              >
-                <div className="accordion-body">
-                  <div className="acc-inner-tabs">
-                    <ElasticTabs
-                      tabs={[
-                        {
-                          id: 'notes',
-                          label: '概念与B站讲解',
-                          icon: <BookOpen size={14} strokeWidth={2} />,
-                        },
-                        {
-                          id: 'exercises',
-                          label: `本节习题 (${secExercises.length})`,
-                          icon: <Target size={14} strokeWidth={2} />,
-                        },
-                      ]}
-                      activeId={sectionTab}
-                      onChange={onSetSectionTab}
-                      ariaLabel="切换本节内容"
-                    />
                   </div>
 
-                  <Suspense fallback={<StageFallback text="正在加载本节内容…" />}>
-                    {sectionTab === 'notes' ? (
-                      <TocStage
-                        chapter={miniChapter}
-                        state={state}
-                        highlightedSecId={highlightedSecId}
-                        highlightedConceptId={highlightedConceptId}
-                        onToggleToc={onToggleToc}
-                        onToggleConceptMastered={onToggleConceptMastered}
-                        onChangeConceptIndex={onChangeConceptIndex}
-                        onPracticeConcept={onPracticeConcept}
-                        onJumpExercise={(cid, exId) => {
-                          const targetEx = chapter.exercises.find((x) => x.id === exId);
-                          const targetSec = targetEx?.sectionIds?.[0] || sec.id;
-                          onSetExpandedByChapter((prev) => ({ ...prev, [cid]: targetSec }));
-                          onSetSectionTab('exercises');
-                          onScrollToElement(`ex-card-${exId}`);
-                        }}
-                        onNextToExamples={() =>
-                          onSetExpandedByChapter((prev) => ({
-                            ...prev,
-                            [chapter.id]: '__examples__',
-                          }))
-                        }
-                      />
-                    ) : secExercises.length > 0 ? (
-                      <>
-                        {practiceReturn && practiceReturn.chapterId === chapter.id && (
-                          <div className="practice-return-banner" id="practiceReturnBanner">
-                            <div className="practice-return-info">
-                              <strong>
-                                正在练概念卡「{practiceReturn.conceptTerm}」对应习题（第{' '}
-                                {practiceReturn.exerciseId} 题）
-                              </strong>
-                              <small>完成本题后点击右侧按钮，自动返回概念卡并标记为「已掌握」</small>
-                            </div>
-                            <div className="practice-return-actions">
-                              <KeyPressButton
-                                variant="primary"
-                                weight="light"
-                                size="sm"
-                                id="btnFinishPracticeReturn"
-                                style={{ marginBottom: 0 }}
-                                onClick={() => onCompletePracticeReturn(true)}
-                              >
-                                <Check size={14} strokeWidth={2.5} />
-                                <span>做完回卡片标已掌握</span>
-                              </KeyPressButton>
-                              <KeyPressButton
-                                variant="ghost"
-                                weight="light"
-                                size="sm"
-                                style={{ marginBottom: 0 }}
-                                onClick={() => onCompletePracticeReturn(false)}
-                              >
-                                <ArrowLeft size={14} strokeWidth={2} />
-                                <span>仅返回</span>
-                              </KeyPressButton>
+                  <div className="chapter-sec-group-actions">
+                    {secExercises.length > 0 && (
+                      <button
+                        type="button"
+                        className="chapter-sec-ex-btn"
+                        id={`btnSecEx-${sec.id}`}
+                        onClick={() => onOpenSectionExercises?.(chapter.id, sec.id)}
+                      >
+                        <Target size={13} strokeWidth={2.2} />
+                        <span>
+                          本节习题 ({masteredExCount}/{secExercises.length})
+                        </span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className={`chapter-sec-done-btn ${done ? 'is-done' : ''}`}
+                      onClick={() => onToggleToc?.(sec.id)}
+                      title={done ? '取消已吃透标记' : '标记本节已吃透'}
+                    >
+                      <Check size={13} strokeWidth={2.5} />
+                      <span>{done ? '已吃透' : '标已懂'}</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* 概念卡精简列表（点击任意项进入独立详情页，绝不原地下拉展开） */}
+                <div className="concept-list-cards">
+                  {filteredConcepts.map(({ c, cid, pri, mastered }) => {
+                    const extra = getConceptExtra(cid);
+                    const hasVideo = Boolean(getConceptVideo(cid));
+                    const mnemonicPreview = extra?.mnemonic
+                      ? stripChemToPlain(extra.mnemonic)
+                      : stripChemToPlain(c.explain || '').slice(0, 48);
+
+                    return (
+                      <button
+                        key={cid}
+                        type="button"
+                        id={`concept-row-${cid}`}
+                        data-concept-row={cid}
+                        className={`concept-list-card ${mastered ? 'is-mastered' : ''} ${
+                          state.lastStudy?.conceptId === cid ? 'is-last-read' : ''
+                        }`}
+                        onClick={() => onOpenConceptDetail?.(chapter.id, cid)}
+                      >
+                        <span
+                          className={`concept-row-status ${mastered ? 'is-mastered' : ''}`}
+                          aria-label={mastered ? '已掌握' : '待掌握'}
+                        >
+                          {mastered ? <Check size={14} strokeWidth={2.8} /> : <BookOpen size={14} strokeWidth={2} />}
+                        </span>
+
+                        <div className="concept-row-body">
+                          <div className="concept-row-top">
+                            <span className="concept-row-title">
+                              <ChemText text={c.term} interactive={false} />
+                            </span>
+                            <div className="concept-row-badges">
+                              {pri.lowPriority ? (
+                                <span className="priority-low-badge">了解即可</span>
+                              ) : (
+                                <span className={`priority-star-badge ${pri.stars >= 5 ? 'is-top' : ''}`}>
+                                  {renderStarsText(pri.stars)}
+                                </span>
+                              )}
+                              {hasVideo && (
+                                <span className="concept-row-video-pill" title="含 B 站名师讲解">
+                                  <Video size={11} strokeWidth={2.2} />
+                                  <span>讲解</span>
+                                </span>
+                              )}
+                              {mastered && <span className="concept-row-done-pill">已掌握</span>}
+                              {state.lastStudy?.conceptId === cid && (
+                                <span className="concept-row-last-pill">上次看到</span>
+                              )}
                             </div>
                           </div>
-                        )}
-                        <ExercisesStage
-                          chapter={miniChapter}
-                          state={state}
-                          onSetFilterStatus={onSetFilterStatus}
-                          onSetFilterSection={() => {}}
-                          onSetSearchQuery={onSetSearchQuery}
-                          onResetFilters={onResetFilters}
-                          onResetChapterObjectiveAnswers={onResetChapterObjectiveAnswers}
-                          onSetMastery={onSetMastery}
-                          onBackToSection={() => onSetSectionTab('notes')}
-                          onSubChoice={onSubChoice}
-                          onCommitMulti={onCommitMulti}
-                          onFillToggle={onFillToggle}
-                          onDraftChange={onDraftChange}
-                        />
-                      </>
-                    ) : (
-                      <div className="empty-state">
-                        本节侧重背景与定性理解，课后无单独归属习题。
-                      </div>
-                    )}
-                  </Suspense>
+
+                          <div className="concept-row-preview">
+                            {extra?.mnemonic && <Sparkles size={12} strokeWidth={2.2} />}
+                            <span>{mnemonicPreview}</span>
+                          </div>
+                        </div>
+
+                        <ChevronRight size={18} strokeWidth={2.2} className="concept-row-arrow" />
+                      </button>
+                    );
+                  })}
                 </div>
-              </AccordionItem>
+              </section>
             );
           })}
-
-          {/* Worked Examples Accordion Entry */}
-          <AccordionItem
-            id="acc-__examples__"
-            isOpen={expandedKey === '__examples__'}
-            onToggle={() =>
-              onSetExpandedByChapter((prev) => ({
-                ...prev,
-                [chapter.id]: expandedKey === '__examples__' ? null : '__examples__',
-              }))
-            }
-            headerLeft={
-              <>
-                <span className="acc-status-dot is-accent">
-                  <GraduationCap size={15} strokeWidth={2.2} />
-                </span>
-                <div className="acc-titles">
-                  <strong>本章典型母题带做与换数变式</strong>
-                  <small>
-                    {chapter.workedExamples.length} 道高频母题 · 含分步互动引导与通法复盘
-                  </small>
-                </div>
-              </>
-            }
-            headerRight={
-              <span className="acc-badge">
-                已完成 {chapter.workedExamples.filter((e) => isExampleDone(state, e)).length} /{' '}
-                {chapter.workedExamples.length}
-              </span>
-            }
-          >
-            <div className="accordion-body">
-              <Suspense fallback={<StageFallback text="正在加载典型母题…" />}>
-                <ExamplesStage
-                  chapter={chapter}
-                  state={state}
-                  onSelectExample={onSelectExample}
-                  onSelectVariant={onSelectVariant}
-                  onPickOption={onPickOption}
-                  onUnlockAll={onUnlockAllSteps}
-                  onResetVariant={onResetVariant}
-                  onJumpExercise={(cid, exId) => {
-                    const targetEx = chapter.exercises.find((x) => x.id === exId);
-                    const targetSec = targetEx?.sectionIds?.[0] || chapter.tocSections[0]?.id;
-                    onSetExpandedByChapter((prev) => ({ ...prev, [cid]: targetSec }));
-                    onSetSectionTab('exercises');
-                    onScrollToElement(`ex-card-${exId}`);
-                  }}
-                />
-              </Suspense>
-            </div>
-          </AccordionItem>
         </div>
       )}
     </div>

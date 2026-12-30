@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   Atom,
   Award,
@@ -17,7 +18,7 @@ import {
 import { TEACHER_SECTORS, TEACHER_SECTOR_MAP, TEACHER_TOTAL_PAGES } from './teacherSectors';
 import { TEACHER_FOCUS_CARDS } from './teacherFocusData';
 import { getTeacherCardPriority, renderStarsText } from '../../data/examMeta';
-import { chemHtml as html, useKatexReady } from '../../utils/katex';
+import { chemHtml as html, stripChemToPlain, useKatexReady } from '../../utils/katex';
 import './teacher.css';
 
 const BAR_GRADIENTS = {
@@ -32,6 +33,10 @@ const BAR_GRADIENTS = {
 
 export default function TeacherFocusView({
   teacherState,
+  activeCardId = null,
+  onOpenCardDetail,
+  onSwitchCardDetail,
+  onBackFromDetail,
   onUpdateTeacher,
   onJumpExercise,
   onOpenOrbitalLab,
@@ -69,10 +74,24 @@ export default function TeacherFocusView({
     return copy;
   }, [sectorFilter, sortMode]);
 
-  const safeIdx = visibleCards.length
-    ? Math.max(0, Math.min(visibleCards.length - 1, savedIdx))
-    : 0;
-  const activeCard = visibleCards[safeIdx] || TEACHER_FOCUS_CARDS[0];
+  const detailIdx = useMemo(() => {
+    if (!activeCardId) return -1;
+    const idx = visibleCards.findIndex((c) => c.id === activeCardId);
+    return idx;
+  }, [activeCardId, visibleCards]);
+
+  const safeIdx =
+    detailIdx >= 0
+      ? detailIdx
+      : visibleCards.length
+        ? Math.max(0, Math.min(visibleCards.length - 1, savedIdx))
+        : 0;
+  const activeCard =
+    (activeCardId && TEACHER_FOCUS_CARDS.find((c) => c.id === activeCardId)) ||
+    visibleCards[safeIdx] ||
+    TEACHER_FOCUS_CARDS[0];
+
+  const isDetailMode = Boolean(activeCardId);
 
   const totalMastered = useMemo(
     () => TEACHER_FOCUS_CARDS.filter((c) => Boolean(masteredMap[c.id])).length,
@@ -100,8 +119,12 @@ export default function TeacherFocusView({
       if (clamped === safeIdx) return;
       setSlideDir(clamped > safeIdx ? 'next' : 'prev');
       onUpdateTeacher?.({ activeIdx: clamped });
+      if (isDetailMode) {
+        onSwitchCardDetail?.(visibleCards[clamped].id);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
     },
-    [visibleCards.length, safeIdx, onUpdateTeacher]
+    [visibleCards, safeIdx, onUpdateTeacher, isDetailMode, onSwitchCardDetail]
   );
 
   const selectSector = useCallback(
@@ -210,127 +233,207 @@ export default function TeacherFocusView({
     (q) => tfAnswers[q.id] !== undefined
   );
 
-  return (
-    <div className="tf-page rb-page-enter" id="teacherFocusPage">
-      {/* 顶部总进度与命题分值版图 */}
-      <section className="u-card tf-header-card">
-        <div className="tf-header-top">
-          <div className="tf-header-titles">
-            <span className="u-kicker">老师《无机化学复习重点》· 30 页逐页精讲</span>
-            <h1 className="t-h1">老师重点与命题分值版图</h1>
-          </div>
-          <button
-            type="button"
-            className="tf-toggle-chart-btn"
-            onClick={() => setChartCollapsed((v) => !v)}
-          >
-            <BarChart3 size={15} strokeWidth={2.2} />
-            <span>{chartCollapsed ? '展开分值版图' : '收起版图'}</span>
-          </button>
-        </div>
-
-        {/* 全站 30 页掌握进度条 */}
-        <div className="tf-mastery-bar-wrap">
-          <div className="tf-mastery-meta">
-            <span>
-              总掌握进度 <strong className="num-tab">{totalMastered}</strong> / {TEACHER_TOTAL_PAGES} 页
-            </span>
-            <strong className="num-tab tf-mastery-pct">{Math.round(masteredRatio * 100)}%</strong>
-          </div>
-          <div className="quiz-track" aria-hidden="true">
-            <div className="quiz-fill" style={{ transform: `scaleX(${masteredRatio})` }} />
-          </div>
-        </div>
-
-        {/* 七大板块命题分值条形图（按分值从高到低排序，点击筛选） */}
-        {!chartCollapsed && (
-          <div className="tf-score-chart" id="teacherScoreChart" role="region" aria-label="七大板块命题分值版图">
-            <div className="tf-chart-head">
-              <span>七大板块按命题分值排序（点击直达对应卡片）</span>
-              <span className="tf-chart-note">热力学 + 电化学为双核心</span>
+  // 列表模式：七大板块分值版图 + 筛选排序 + 重点卡片列表（点击进入独立详情页）
+  if (!isDetailMode) {
+    return (
+      <div className="tf-page rb-page-enter" id="teacherFocusPage">
+        <section className="u-card tf-header-card">
+          <div className="tf-header-top">
+            <div className="tf-header-titles">
+              <span className="u-kicker">老师《无机化学复习重点》· 30 页逐页精讲</span>
+              <h1 className="t-h1">老师重点与命题分值版图</h1>
             </div>
-            <div className="tf-chart-rows">
-              {TEACHER_SECTORS.map((sec, idx) => {
-                const stat = sectorMasteredCounts[sec.id] || { done: 0, total: 0 };
-                const active = sectorFilter === sec.id;
-                return (
-                  <button
-                    key={sec.id}
-                    type="button"
-                    id={`tfSectorBar-${sec.id}`}
-                    className={`tf-bar-row ${active ? 'is-active' : ''}`}
-                    onClick={() => selectSector(active ? 'all' : sec.id)}
-                  >
-                    <div className="tf-bar-label">
-                      <span className="tf-bar-rank num-tab">{idx + 1}</span>
-                      <span className="tf-bar-name">{sec.name}</span>
-                      <span className={`tf-tier-tag tier-${sec.tierLevel}`}>{sec.tier}</span>
-                    </div>
-                    <div className="tf-bar-track-wrap">
-                      <div className="tf-bar-track">
-                        <div
-                          className="tf-bar-fill"
-                          style={{
-                            width: `${sec.barPercent}%`,
-                            background: BAR_GRADIENTS[sec.colorKey] || BAR_GRADIENTS.indigo,
-                          }}
-                        />
-                      </div>
-                      <span className="tf-bar-stat num-tab">
-                        {stat.done}/{stat.total}页
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* 筛选与排序工具条 */}
-        <div className="tf-filter-toolbar">
-          <div className="tf-sector-pills" role="tablist" aria-label="板块筛选">
             <button
               type="button"
-              role="tab"
-              aria-selected={sectorFilter === 'all'}
-              className={`tf-pill ${sectorFilter === 'all' ? 'is-active' : ''}`}
-              onClick={() => selectSector('all')}
+              className="tf-toggle-chart-btn"
+              onClick={() => setChartCollapsed((v) => !v)}
             >
-              全部 30 页
+              <BarChart3 size={15} strokeWidth={2.2} />
+              <span>{chartCollapsed ? '展开分值版图' : '收起版图'}</span>
             </button>
-            {TEACHER_SECTORS.map((sec) => (
+          </div>
+
+          <div className="tf-mastery-bar-wrap">
+            <div className="tf-mastery-meta">
+              <span>
+                总掌握进度 <strong className="num-tab">{totalMastered}</strong> / {TEACHER_TOTAL_PAGES} 页
+              </span>
+              <strong className="num-tab tf-mastery-pct">{Math.round(masteredRatio * 100)}%</strong>
+            </div>
+            <div className="quiz-track" aria-hidden="true">
+              <div className="quiz-fill" style={{ transform: `scaleX(${masteredRatio})` }} />
+            </div>
+          </div>
+
+          {!chartCollapsed && (
+            <div className="tf-score-chart" id="teacherScoreChart" role="region" aria-label="七大板块命题分值版图">
+              <div className="tf-chart-head">
+                <span>七大板块按命题分值排序（点击筛选对应卡片）</span>
+                <span className="tf-chart-note">热力学 + 电化学为双核心</span>
+              </div>
+              <div className="tf-chart-rows">
+                {TEACHER_SECTORS.map((sec, idx) => {
+                  const stat = sectorMasteredCounts[sec.id] || { done: 0, total: 0 };
+                  const active = sectorFilter === sec.id;
+                  return (
+                    <button
+                      key={sec.id}
+                      type="button"
+                      id={`tfSectorBar-${sec.id}`}
+                      className={`tf-bar-row ${active ? 'is-active' : ''}`}
+                      onClick={() => selectSector(active ? 'all' : sec.id)}
+                    >
+                      <div className="tf-bar-label">
+                        <span className="tf-bar-rank num-tab">{idx + 1}</span>
+                        <span className="tf-bar-name">{sec.name}</span>
+                        <span className={`tf-tier-tag tier-${sec.tierLevel}`}>{sec.tier}</span>
+                      </div>
+                      <div className="tf-bar-track-wrap">
+                        <div className="tf-bar-track">
+                          <div
+                            className="tf-bar-fill"
+                            style={{
+                              width: `${sec.barPercent}%`,
+                              background: BAR_GRADIENTS[sec.colorKey] || BAR_GRADIENTS.indigo,
+                            }}
+                          />
+                        </div>
+                        <span className="tf-bar-stat num-tab">
+                          {stat.done}/{stat.total}页
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          <div className="tf-filter-toolbar">
+            <div className="tf-sector-pills" role="tablist" aria-label="板块筛选">
               <button
-                key={sec.id}
                 type="button"
                 role="tab"
-                aria-selected={sectorFilter === sec.id}
-                className={`tf-pill ${sectorFilter === sec.id ? 'is-active' : ''}`}
-                onClick={() => selectSector(sec.id)}
+                aria-selected={sectorFilter === 'all'}
+                className={`tf-pill ${sectorFilter === 'all' ? 'is-active' : ''}`}
+                onClick={() => selectSector('all')}
               >
-                {sec.shortName}
+                全部 30 页
               </button>
-            ))}
-          </div>
+              {TEACHER_SECTORS.map((sec) => (
+                <button
+                  key={sec.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={sectorFilter === sec.id}
+                  className={`tf-pill ${sectorFilter === sec.id ? 'is-active' : ''}`}
+                  onClick={() => selectSector(sec.id)}
+                >
+                  {sec.shortName}
+                </button>
+              ))}
+            </div>
 
-          <div className="tf-sort-group" role="group" aria-label="排序方式">
-            <button
-              type="button"
-              className={`tf-sort-btn ${sortMode === 'score' ? 'is-active' : ''}`}
-              onClick={() => selectSort('score')}
-            >
-              按分值排序
-            </button>
-            <button
-              type="button"
-              className={`tf-sort-btn ${sortMode === 'page' ? 'is-active' : ''}`}
-              onClick={() => selectSort('page')}
-            >
-              按 PDF 页码
-            </button>
+            <div className="tf-sort-group" role="group" aria-label="排序方式">
+              <button
+                type="button"
+                className={`tf-sort-btn ${sortMode === 'score' ? 'is-active' : ''}`}
+                onClick={() => selectSort('score')}
+              >
+                按分值排序
+              </button>
+              <button
+                type="button"
+                className={`tf-sort-btn ${sortMode === 'page' ? 'is-active' : ''}`}
+                onClick={() => selectSort('page')}
+              >
+                按 PDF 页码
+              </button>
+            </div>
           </div>
+        </section>
+
+        {/* 老师重点卡片精简列表（点击进入独立详情页） */}
+        <section className="u-card" style={{ padding: 16 }}>
+          <div className="home-block-head" style={{ marginBottom: 12 }}>
+            <h2 className="t-h3">重点精讲卡片列表（共 {visibleCards.length} 页 · 点卡片进独立详情）</h2>
+          </div>
+          <div className="concept-list-cards" id="teacherCardList">
+            {visibleCards.map((card, idx) => {
+              const mastered = Boolean(masteredMap[card.id]);
+              const pri = getTeacherCardPriority(card.id);
+              const secInfo = TEACHER_SECTOR_MAP[card.sector];
+              const preview = card.mnemonic
+                ? stripChemToPlain(card.mnemonic)
+                : stripChemToPlain(card.takeaway || '').slice(0, 52);
+              return (
+                <button
+                  key={card.id}
+                  type="button"
+                  id={`teacher-row-${card.id}`}
+                  className={`concept-list-card ${mastered ? 'is-mastered' : ''}`}
+                  onClick={() => {
+                    onUpdateTeacher?.({ activeIdx: idx });
+                    onOpenCardDetail?.(card.id);
+                  }}
+                >
+                  <span className={`concept-row-status ${mastered ? 'is-mastered' : ''}`}>
+                    {mastered ? (
+                      <Check size={14} strokeWidth={2.8} />
+                    ) : (
+                      <span className="num-tab" style={{ fontSize: 11, fontWeight: 800 }}>
+                        P{String(card.page).padStart(2, '0')}
+                      </span>
+                    )}
+                  </span>
+                  <div className="concept-row-body">
+                    <div className="concept-row-top">
+                      <span className="concept-row-title">{stripChemToPlain(card.title)}</span>
+                      <div className="concept-row-badges">
+                        {secInfo && <span className="tf-sector-badge">{secInfo.shortName}</span>}
+                        <span className={`priority-star-badge ${pri.stars >= 5 ? 'is-top' : ''}`}>
+                          {renderStarsText(pri.stars)}
+                        </span>
+                        {mastered && <span className="concept-row-done-pill">已掌握</span>}
+                      </div>
+                    </div>
+                    <div className="concept-row-preview">
+                      <Sparkles size={12} strokeWidth={2.2} />
+                      <span>{preview}</span>
+                    </div>
+                  </div>
+                  <ChevronRight size={18} strokeWidth={2.2} className="concept-row-arrow" />
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  // 独立详情页模式（顶部返回栏 + 完整卡片精讲 + 上一张/下一张切换）
+  return (
+    <div className="tf-page detail-page-root rb-page-enter" id="teacherFocusDetailPage">
+      <div className="detail-topbar-sticky">
+        <button
+          type="button"
+          id="btnDetailBack"
+          className="detail-back-btn"
+          onClick={onBackFromDetail}
+        >
+          <ArrowLeft size={17} strokeWidth={2.3} />
+          <span>返回</span>
+        </button>
+        <div className="detail-topbar-mid">
+          <span className="detail-topbar-crumb">
+            老师重点 · PDF 第 {String(activeCard.page).padStart(2, '0')} 页
+          </span>
+          <span className="detail-topbar-progress num-tab" id="teacherCardProgress">
+            {safeIdx + 1} / {visibleCards.length}
+          </span>
         </div>
-      </section>
+      </div>
 
       {/* 单卡聚焦区（一次只显示一张，上一张/下一张 + 进度 x/总数 + 左右滑动） */}
       <section
@@ -343,9 +446,6 @@ export default function TeacherFocusView({
         {/* 卡片顶部进度条与导航 */}
         <div className="tf-card-nav-top">
           <div className="tf-card-badges">
-            <span className="tf-progress-pill num-tab" id="teacherCardProgress">
-              第 {safeIdx + 1} / {visibleCards.length} 张
-            </span>
             <span className="tf-pdf-page-pill num-tab">
               PDF 第 {String(activeCard.page).padStart(2, '0')} / 30 页
             </span>

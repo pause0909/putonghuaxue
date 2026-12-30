@@ -7,6 +7,8 @@
 
 import { EXTRA_SYMBOL_ARCHIVES } from './symbolExtraArchives.js';
 import { getDynamicArchiveById } from './dynamicSymbolRegistry.js';
+import { enrichSymbolArchive } from './symbolPedagogy.js';
+import { getSymbolById } from './symbolsData.js';
 
 const CORE_SYMBOL_ARCHIVES = {
   "delta-h": {
@@ -63,10 +65,6 @@ const CORE_SYMBOL_ARCHIVES = {
       {
         "text": "等压反应热 $Q_p = \\Delta H$，状态函数仅取决于始态和终态。",
         "source": "第 1 章 · 热化学与能源"
-      },
-      {
-        "text": "判断下列叙述是否正确，正确的填“+”，错误的填“−”。",
-        "source": "教材课后习题 1-1"
       }
     ],
     "chapters": [
@@ -78,7 +76,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch1",
         "sectionId": "1.1",
         "conceptId": "1.1_c2",
-        "label": "1.1 反应进度 ξ 与化学计量数 $\\nu_{\\m"
+        "label": "1.1 反应进度 ξ 与化学计量数 νB"
       },
       {
         "chapterId": "ch1",
@@ -90,7 +88,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch1",
         "sectionId": "1.2",
         "conceptId": "1.2_c1",
-        "label": "1.2 焓（H）的定义与 $Q_{p} = \\Del"
+        "label": "1.2 焓（H）的定义与 Qp = ΔH 的前提"
       }
     ],
     "exerciseLinks": [
@@ -157,10 +155,6 @@ const CORE_SYMBOL_ARCHIVES = {
       {
         "text": "$\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} = \\sum \\nu_{\\mathrm{B}}\\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus}(\\mathrm{B})$。",
         "source": "第 1 章 · 热化学与能源"
-      },
-      {
-        "text": "判断下列叙述是否正确，正确的填“+”，错误的填“−”。",
-        "source": "教材课后习题 1-1"
       }
     ],
     "chapters": [
@@ -172,7 +166,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch1",
         "sectionId": "1.1",
         "conceptId": "1.1_c2",
-        "label": "1.1 反应进度 ξ 与化学计量数 $\\nu_{\\m"
+        "label": "1.1 反应进度 ξ 与化学计量数 νB"
       },
       {
         "chapterId": "ch1",
@@ -184,7 +178,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch1",
         "sectionId": "1.2",
         "conceptId": "1.2_c1",
-        "label": "1.2 焓（H）的定义与 $Q_{p} = \\Del"
+        "label": "1.2 焓（H）的定义与 Qp = ΔH 的前提"
       }
     ],
     "exerciseLinks": [
@@ -254,13 +248,13 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch1",
         "sectionId": "1.2",
         "conceptId": "1.2_c1",
-        "label": "1.2 焓（H）的定义与 $Q_{p} = \\Del"
+        "label": "1.2 焓（H）的定义与 Qp = ΔH 的前提"
       },
       {
         "chapterId": "ch1",
         "sectionId": "1.2",
         "conceptId": "1.2_c2",
-        "label": "1.2 $Q_{p}$ 与 $Q_{V}$ 的差值判"
+        "label": "1.2 Q_p 与 Q_V 的差值判据"
       }
     ],
     "exerciseLinks": [
@@ -323,13 +317,13 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch1",
         "sectionId": "1.2",
         "conceptId": "1.2_c1",
-        "label": "1.2 焓（H）的定义与 $Q_{p} = \\Del"
+        "label": "1.2 焓（H）的定义与 Qp = ΔH 的前提"
       },
       {
         "chapterId": "ch1",
         "sectionId": "1.2",
         "conceptId": "1.2_c2",
-        "label": "1.2 $Q_{p}$ 与 $Q_{V}$ 的差值判"
+        "label": "1.2 Q_p 与 Q_V 的差值判据"
       }
     ],
     "exerciseLinks": [
@@ -397,7 +391,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.1",
         "conceptId": "2.1_c0",
-        "label": "2.1 熵（S）与标准摩尔熵 $S_{\\mathrm"
+        "label": "2.1 熵（S）与标准摩尔熵 Sm°"
       }
     ],
     "exerciseLinks": [
@@ -458,7 +452,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.1",
         "conceptId": "2.1_c0",
-        "label": "2.1 熵（S）与标准摩尔熵 $S_{\\mathrm"
+        "label": "2.1 熵（S）与标准摩尔熵 Sm°"
       },
       {
         "chapterId": "ch2",
@@ -531,7 +525,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.1",
         "conceptId": "2.1_c0",
-        "label": "2.1 熵（S）与标准摩尔熵 $S_{\\mathrm"
+        "label": "2.1 熵（S）与标准摩尔熵 Sm°"
       },
       {
         "chapterId": "ch2",
@@ -692,7 +686,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.1",
         "conceptId": "2.1_c0",
-        "label": "2.1 熵（S）与标准摩尔熵 $S_{\\mathrm"
+        "label": "2.1 熵（S）与标准摩尔熵 Sm°"
       },
       {
         "chapterId": "ch2",
@@ -766,7 +760,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.1",
         "conceptId": "2.1_c0",
-        "label": "2.1 熵（S）与标准摩尔熵 $S_{\\mathrm"
+        "label": "2.1 熵（S）与标准摩尔熵 Sm°"
       },
       {
         "chapterId": "ch2",
@@ -833,10 +827,6 @@ const CORE_SYMBOL_ARCHIVES = {
       {
         "text": "热力学第一定律：$\\Delta U = Q + W$（或 $\\Delta U = q + w$）。",
         "source": "第 1 章 · 热化学与能源"
-      },
-      {
-        "text": "判断下列叙述是否正确，正确的填“+”，错误的填“−”。",
-        "source": "教材课后习题 1-1"
       }
     ],
     "chapters": [
@@ -853,13 +843,13 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch1",
         "sectionId": "1.2",
         "conceptId": "1.2_c1",
-        "label": "1.2 焓（H）的定义与 $Q_{p} = \\Del"
+        "label": "1.2 焓（H）的定义与 Qp = ΔH 的前提"
       },
       {
         "chapterId": "ch1",
         "sectionId": "1.2",
         "conceptId": "1.2_c2",
-        "label": "1.2 $Q_{p}$ 与 $Q_{V}$ 的差值判"
+        "label": "1.2 Q_p 与 Q_V 的差值判据"
       }
     ],
     "exerciseLinks": [
@@ -969,10 +959,6 @@ const CORE_SYMBOL_ARCHIVES = {
       {
         "text": "$Q_p = Q_V + \\Delta n_{\\mathrm{g}}RT = \\Delta H$。",
         "source": "第 1 章 · 热化学与能源"
-      },
-      {
-        "text": "判断下列叙述是否正确，正确的填“+”，错误的填“−”。",
-        "source": "教材课后习题 1-1"
       }
     ],
     "chapters": [
@@ -989,13 +975,13 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch1",
         "sectionId": "1.2",
         "conceptId": "1.2_c1",
-        "label": "1.2 焓（H）的定义与 $Q_{p} = \\Del"
+        "label": "1.2 焓（H）的定义与 Qp = ΔH 的前提"
       },
       {
         "chapterId": "ch1",
         "sectionId": "1.2",
         "conceptId": "1.2_c2",
-        "label": "1.2 $Q_{p}$ 与 $Q_{V}$ 的差值判"
+        "label": "1.2 Q_p 与 Q_V 的差值判据"
       }
     ],
     "exerciseLinks": [
@@ -1042,10 +1028,6 @@ const CORE_SYMBOL_ARCHIVES = {
       {
         "text": "弹式量热计测得 $Q_V = -C_{\\text{总}}\\Delta T = \\Delta U$。",
         "source": "第 1 章 · 热化学与能源"
-      },
-      {
-        "text": "判断下列叙述是否正确，正确的填“+”，错误的填“−”。",
-        "source": "教材课后习题 1-1"
       }
     ],
     "chapters": [
@@ -1068,7 +1050,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch1",
         "sectionId": "1.1",
         "conceptId": "1.1_c2",
-        "label": "1.1 反应进度 ξ 与化学计量数 $\\nu_{\\m"
+        "label": "1.1 反应进度 ξ 与化学计量数 νB"
       }
     ],
     "exerciseLinks": [
@@ -1166,10 +1148,6 @@ const CORE_SYMBOL_ARCHIVES = {
       {
         "text": "原电池对外所做最大电功 $-W_{\\max}' = -\\Delta_{\\mathrm{r}}G_{\\mathrm{m}} = nFE$。",
         "source": "第 1 章 · 热化学与能源"
-      },
-      {
-        "text": "判断下列叙述是否正确，正确的填“+”，错误的填“−”。",
-        "source": "教材课后习题 1-1"
       }
     ],
     "chapters": [
@@ -1187,13 +1165,13 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch1",
         "sectionId": "1.2",
         "conceptId": "1.2_c1",
-        "label": "1.2 焓（H）的定义与 $Q_{p} = \\Del"
+        "label": "1.2 焓（H）的定义与 Qp = ΔH 的前提"
       },
       {
         "chapterId": "ch1",
         "sectionId": "1.2",
         "conceptId": "1.2_c2",
-        "label": "1.2 $Q_{p}$ 与 $Q_{V}$ 的差值判"
+        "label": "1.2 Q_p 与 Q_V 的差值判据"
       }
     ],
     "exerciseLinks": [
@@ -1342,10 +1320,6 @@ const CORE_SYMBOL_ARCHIVES = {
       {
         "text": "$\\xi = \\dfrac{n_{\\mathrm{B}} - n_{\\mathrm{B},0}}{\\nu_{\\mathrm{B}}}$，其数值依赖于反应方程式的写法。",
         "source": "第 1 章 · 热化学与能源"
-      },
-      {
-        "text": "判断下列叙述是否正确，正确的填“+”，错误的填“−”。",
-        "source": "教材课后习题 1-1"
       }
     ],
     "chapters": [
@@ -1368,7 +1342,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch1",
         "sectionId": "1.1",
         "conceptId": "1.1_c2",
-        "label": "1.1 反应进度 ξ 与化学计量数 $\\nu_{\\m"
+        "label": "1.1 反应进度 ξ 与化学计量数 νB"
       }
     ],
     "exerciseLinks": [
@@ -1409,10 +1383,6 @@ const CORE_SYMBOL_ARCHIVES = {
       {
         "text": "在 $\\ce{N2 + 3H2 <=> 2NH3}$ 中，$\\nu(\\ce{N2})=-1,\\;\\nu(\\ce{H2})=-3,\\;\\nu(\\ce{NH3})=+2$。",
         "source": "第 1 章 · 热化学与能源"
-      },
-      {
-        "text": "判断下列叙述是否正确，正确的填“+”，错误的填“−”。",
-        "source": "教材课后习题 1-1"
       }
     ],
     "chapters": [
@@ -1438,7 +1408,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch1",
         "sectionId": "1.1",
         "conceptId": "1.1_c2",
-        "label": "1.1 反应进度 ξ 与化学计量数 $\\nu_{\\m"
+        "label": "1.1 反应进度 ξ 与化学计量数 νB"
       }
     ],
     "exerciseLinks": [
@@ -1495,7 +1465,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.1",
         "conceptId": "2.1_c0",
-        "label": "2.1 熵（S）与标准摩尔熵 $S_{\\mathrm"
+        "label": "2.1 熵（S）与标准摩尔熵 Sm°"
       },
       {
         "chapterId": "ch2",
@@ -1673,7 +1643,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.1",
         "conceptId": "2.1_c0",
-        "label": "2.1 熵（S）与标准摩尔熵 $S_{\\mathrm"
+        "label": "2.1 熵（S）与标准摩尔熵 Sm°"
       }
     ],
     "exerciseLinks": [
@@ -1724,7 +1694,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.1",
         "conceptId": "2.1_c0",
-        "label": "2.1 熵（S）与标准摩尔熵 $S_{\\mathrm"
+        "label": "2.1 熵（S）与标准摩尔熵 Sm°"
       }
     ],
     "exerciseLinks": [
@@ -1802,7 +1772,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.2",
         "conceptId": "2.2_c0",
-        "label": "2.2 标准平衡常数 $K^{\\ominus}$"
+        "label": "2.2 标准平衡常数 K°"
       },
       {
         "chapterId": "ch2",
@@ -1889,7 +1859,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.2",
         "conceptId": "2.2_c0",
-        "label": "2.2 标准平衡常数 $K^{\\ominus}$"
+        "label": "2.2 标准平衡常数 K°"
       }
     ],
     "exerciseLinks": [
@@ -2230,7 +2200,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.2",
         "conceptId": "2.2_c0",
-        "label": "2.2 标准平衡常数 $K^{\\ominus}$"
+        "label": "2.2 标准平衡常数 K°"
       },
       {
         "chapterId": "ch2",
@@ -2422,7 +2392,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch3",
         "sectionId": "3.3",
         "conceptId": "3.3_c0",
-        "label": "3.3 溶度积 $K_{s}^{\\ominus}$ "
+        "label": "3.3 溶度积 K_s^ominus 与溶解度 s 的换算"
       },
       {
         "chapterId": "ch3",
@@ -2663,7 +2633,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch4",
         "sectionId": "4.2",
         "conceptId": "4.2_c0",
-        "label": "4.2 标准氢电极（SHE）与标准电极电势 $\\va"
+        "label": "4.2 标准氢电极（SHE）与标准电极电势 φ°"
       },
       {
         "chapterId": "ch4",
@@ -2796,10 +2766,6 @@ const CORE_SYMBOL_ARCHIVES = {
       {
         "text": "法拉第定律 $m = \\dfrac{MIt}{nF}$；吉布斯自由能 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} = -nFE^{\\ominus}$。",
         "source": "第 4 章 · 电化学基础（亦见第 1 章）"
-      },
-      {
-        "text": "判断下列叙述是否正确，正确的填“+”，错误的填“−”。",
-        "source": "教材课后习题 1-1"
       }
     ],
     "chapters": [
@@ -2824,7 +2790,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch1",
         "sectionId": "1.1",
         "conceptId": "1.1_c2",
-        "label": "1.1 反应进度 ξ 与化学计量数 $\\nu_{\\m"
+        "label": "1.1 反应进度 ξ 与化学计量数 νB"
       }
     ],
     "exerciseLinks": [
@@ -3001,7 +2967,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.1",
         "conceptId": "2.1_c0",
-        "label": "2.1 熵（S）与标准摩尔熵 $S_{\\mathrm"
+        "label": "2.1 熵（S）与标准摩尔熵 Sm°"
       }
     ],
     "exerciseLinks": [
@@ -3144,7 +3110,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.1",
         "conceptId": "2.1_c0",
-        "label": "2.1 熵（S）与标准摩尔熵 $S_{\\mathrm"
+        "label": "2.1 熵（S）与标准摩尔熵 Sm°"
       }
     ],
     "exerciseLinks": [
@@ -3208,7 +3174,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.3",
         "conceptId": "2.3_c2",
-        "label": "2.3 活化能（$E_{\\mathrm{a}}$）与"
+        "label": "2.3 活化能（E_a）与温度效应"
       }
     ],
     "exerciseLinks": [
@@ -3271,7 +3237,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.3",
         "conceptId": "2.3_c2",
-        "label": "2.3 活化能（$E_{\\mathrm{a}}$）与"
+        "label": "2.3 活化能（E_a）与温度效应"
       }
     ],
     "exerciseLinks": [
@@ -3339,7 +3305,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch5",
         "sectionId": "5.1",
         "conceptId": "5.1_c2",
-        "label": "5.1 四个量子数 (n, l, m, $m_{s}"
+        "label": "5.1 四个量子数 (n, l, m, m_s) 的相互制约"
       }
     ],
     "exerciseLinks": [
@@ -3402,7 +3368,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch5",
         "sectionId": "5.1",
         "conceptId": "5.1_c2",
-        "label": "5.1 四个量子数 (n, l, m, $m_{s}"
+        "label": "5.1 四个量子数 (n, l, m, m_s) 的相互制约"
       }
     ],
     "exerciseLinks": [
@@ -3455,7 +3421,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch5",
         "sectionId": "5.1",
         "conceptId": "5.1_c2",
-        "label": "5.1 四个量子数 (n, l, m, $m_{s}"
+        "label": "5.1 四个量子数 (n, l, m, m_s) 的相互制约"
       }
     ],
     "exerciseLinks": [
@@ -3507,7 +3473,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch5",
         "sectionId": "5.1",
         "conceptId": "5.1_c2",
-        "label": "5.1 四个量子数 (n, l, m, $m_{s}"
+        "label": "5.1 四个量子数 (n, l, m, m_s) 的相互制约"
       }
     ],
     "exerciseLinks": [
@@ -3639,13 +3605,13 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch5",
         "sectionId": "5.1",
         "conceptId": "5.1_c1",
-        "label": "5.1 电子云与概率密度 $|\\psi|^2$"
+        "label": "5.1 电子云与概率密度 |psi|^2"
       },
       {
         "chapterId": "ch5",
         "sectionId": "5.1",
         "conceptId": "5.1_c2",
-        "label": "5.1 四个量子数 (n, l, m, $m_{s}"
+        "label": "5.1 四个量子数 (n, l, m, m_s) 的相互制约"
       }
     ],
     "exerciseLinks": [
@@ -3769,7 +3735,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch5",
         "sectionId": "5.1",
         "conceptId": "5.1_c1",
-        "label": "5.1 电子云与概率密度 $|\\psi|^2$"
+        "label": "5.1 电子云与概率密度 |psi|^2"
       }
     ],
     "exerciseLinks": [
@@ -3824,7 +3790,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch5",
         "sectionId": "5.1",
         "conceptId": "5.1_c1",
-        "label": "5.1 电子云与概率密度 $|\\psi|^2$"
+        "label": "5.1 电子云与概率密度 |psi|^2"
       }
     ],
     "exerciseLinks": [
@@ -3888,13 +3854,13 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch5",
         "sectionId": "5.1",
         "conceptId": "5.1_c1",
-        "label": "5.1 电子云与概率密度 $|\\psi|^2$"
+        "label": "5.1 电子云与概率密度 |psi|^2"
       },
       {
         "chapterId": "ch5",
         "sectionId": "5.1",
         "conceptId": "5.1_c2",
-        "label": "5.1 四个量子数 (n, l, m, $m_{s}"
+        "label": "5.1 四个量子数 (n, l, m, m_s) 的相互制约"
       }
     ],
     "exerciseLinks": [
@@ -3935,10 +3901,6 @@ const CORE_SYMBOL_ARCHIVES = {
       {
         "text": "普朗克光子能量公式：$E = h\\nu = \\dfrac{hc}{\\lambda}$。",
         "source": "第 5 章 · 原子结构与分子结构"
-      },
-      {
-        "text": "判断下列叙述是否正确，正确的填“+”，错误的填“−”。",
-        "source": "教材课后习题 1-1"
       }
     ],
     "chapters": [
@@ -3964,7 +3926,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch1",
         "sectionId": "1.1",
         "conceptId": "1.1_c2",
-        "label": "1.1 反应进度 ξ 与化学计量数 $\\nu_{\\m"
+        "label": "1.1 反应进度 ξ 与化学计量数 νB"
       }
     ],
     "exerciseLinks": [
@@ -4524,7 +4486,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch5",
         "sectionId": "5.1",
         "conceptId": "5.1_c1",
-        "label": "5.1 电子云与概率密度 $|\\psi|^2$"
+        "label": "5.1 电子云与概率密度 |psi|^2"
       },
       {
         "chapterId": "ch5",
@@ -5582,13 +5544,13 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch3",
         "sectionId": "3.3",
         "conceptId": "3.3_c0",
-        "label": "3.3 溶度积 $K_{s}^{\\ominus}$ "
+        "label": "3.3 溶度积 K_s^ominus 与溶解度 s 的换算"
       },
       {
         "chapterId": "ch4",
         "sectionId": "4.2",
         "conceptId": "4.2_c0",
-        "label": "4.2 标准氢电极（SHE）与标准电极电势 $\\va"
+        "label": "4.2 标准氢电极（SHE）与标准电极电势 φ°"
       }
     ],
     "exerciseLinks": [
@@ -5708,7 +5670,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.1",
         "conceptId": "2.1_c0",
-        "label": "2.1 熵（S）与标准摩尔熵 $S_{\\mathrm"
+        "label": "2.1 熵（S）与标准摩尔熵 Sm°"
       }
     ],
     "exerciseLinks": [
@@ -6064,13 +6026,13 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.1",
         "conceptId": "2.1_c0",
-        "label": "2.1 熵（S）与标准摩尔熵 $S_{\\mathrm"
+        "label": "2.1 熵（S）与标准摩尔熵 Sm°"
       },
       {
         "chapterId": "ch3",
         "sectionId": "3.3",
         "conceptId": "3.3_c0",
-        "label": "3.3 溶度积 $K_{s}^{\\ominus}$ "
+        "label": "3.3 溶度积 K_s^ominus 与溶解度 s 的换算"
       },
       {
         "chapterId": "ch4",
@@ -6123,10 +6085,6 @@ const CORE_SYMBOL_ARCHIVES = {
       {
         "text": "燃烧焓指定产物水为液态 $\\ce{H2O(l)}$，不可与气态混淆。",
         "source": "第 1 章 · 热化学与能源"
-      },
-      {
-        "text": "判断下列叙述是否正确，正确的填“+”，错误的填“−”。",
-        "source": "教材课后习题 1-1"
       }
     ],
     "chapters": [
@@ -6140,7 +6098,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.1",
         "conceptId": "2.1_c0",
-        "label": "2.1 熵（S）与标准摩尔熵 $S_{\\mathrm"
+        "label": "2.1 熵（S）与标准摩尔熵 Sm°"
       },
       {
         "chapterId": "ch4",
@@ -6223,13 +6181,13 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch1",
         "sectionId": "1.2",
         "conceptId": "1.2_c2",
-        "label": "1.2 $Q_{p}$ 与 $Q_{V}$ 的差值判"
+        "label": "1.2 Q_p 与 Q_V 的差值判据"
       },
       {
         "chapterId": "ch2",
         "sectionId": "2.1",
         "conceptId": "2.1_c0",
-        "label": "2.1 熵（S）与标准摩尔熵 $S_{\\mathrm"
+        "label": "2.1 熵（S）与标准摩尔熵 Sm°"
       }
     ],
     "exerciseLinks": [
@@ -6464,7 +6422,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.2",
         "conceptId": "2.2_c0",
-        "label": "2.2 标准平衡常数 $K^{\\ominus}$"
+        "label": "2.2 标准平衡常数 K°"
       },
       {
         "chapterId": "ch2",
@@ -6517,10 +6475,6 @@ const CORE_SYMBOL_ARCHIVES = {
       {
         "text": "理想气体状态方程 $pV = nRT$；稀释定律 $c_1 V_1 = c_2 V_2$。",
         "source": "第 1 章 · 热化学与能源"
-      },
-      {
-        "text": "判断下列叙述是否正确，正确的填“+”，错误的填“−”。",
-        "source": "教材课后习题 1-1"
       }
     ],
     "chapters": [
@@ -6547,7 +6501,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch1",
         "sectionId": "1.2",
         "conceptId": "1.2_c1",
-        "label": "1.2 焓（H）的定义与 $Q_{p} = \\Del"
+        "label": "1.2 焓（H）的定义与 Qp = ΔH 的前提"
       }
     ],
     "exerciseLinks": [
@@ -6623,7 +6577,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch1",
         "sectionId": "1.1",
         "conceptId": "1.1_c2",
-        "label": "1.1 反应进度 ξ 与化学计量数 $\\nu_{\\m"
+        "label": "1.1 反应进度 ξ 与化学计量数 νB"
       }
     ],
     "exerciseLinks": [
@@ -6850,7 +6804,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch1",
         "sectionId": "1.1",
         "conceptId": "1.1_c2",
-        "label": "1.1 反应进度 ξ 与化学计量数 $\\nu_{\\m"
+        "label": "1.1 反应进度 ξ 与化学计量数 νB"
       }
     ],
     "exerciseLinks": [
@@ -7664,7 +7618,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.1",
         "conceptId": "2.1_c0",
-        "label": "2.1 熵（S）与标准摩尔熵 $S_{\\mathrm"
+        "label": "2.1 熵（S）与标准摩尔熵 Sm°"
       }
     ],
     "exerciseLinks": [
@@ -7817,7 +7771,7 @@ const CORE_SYMBOL_ARCHIVES = {
         "chapterId": "ch2",
         "sectionId": "2.2",
         "conceptId": "2.2_c0",
-        "label": "2.2 标准平衡常数 $K^{\\ominus}$"
+        "label": "2.2 标准平衡常数 K°"
       }
     ],
     "exerciseLinks": [
@@ -7837,6 +7791,18 @@ export const SYMBOL_ARCHIVES = {
   ...EXTRA_SYMBOL_ARCHIVES,
 };
 
+const ENRICHED_CACHE = new Map();
+
 export function getSymbolArchive(id) {
-  return SYMBOL_ARCHIVES[id] || getDynamicArchiveById(id) || null;
+  if (!id) return null;
+  if (ENRICHED_CACHE.has(id)) return ENRICHED_CACHE.get(id);
+  const raw = SYMBOL_ARCHIVES[id] || getDynamicArchiveById(id) || null;
+  const symItem = getSymbolById(id);
+  if (!raw && !symItem) return null;
+  const enriched = enrichSymbolArchive(id, raw, symItem);
+  // 静态符号永久缓存；动态兜底符号也可缓存并在更新时刷新
+  if (SYMBOL_ARCHIVES[id]) {
+    ENRICHED_CACHE.set(id, enriched);
+  }
+  return enriched;
 }

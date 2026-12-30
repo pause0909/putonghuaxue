@@ -103,6 +103,22 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
   const pinchStartDistRef = useRef(0);
   const pinchStartScaleRef = useRef(1);
   const lastTapRef = useRef(0);
+  const watchActiveSecRef = useRef(0);
+  const watchRewardedRef = useRef(false);
+  const [watchDone, setWatchDone] = useState(false);
+
+  const emitVideoWatched = useCallback(() => {
+    setWatchDone(true);
+    try {
+      window.dispatchEvent(
+        new CustomEvent('pt:bili-watched', {
+          detail: { conceptId, bvid: video.bvid, title: video.title },
+        })
+      );
+    } catch {
+      // ignore
+    }
+  }, [conceptId, video.bvid, video.title]);
 
   const mediaId = `bili:${conceptId}`;
 
@@ -317,9 +333,15 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
   // 播放期间每 2 秒按当前倍速估算进度并写入 localStorage（跨域 iframe 无法直读内部 currentTime）
   useEffect(() => {
     if (!isOpen) return undefined;
+    watchActiveSecRef.current = 0;
     persistProgress();
     const timer = window.setInterval(() => {
       if (document.hidden) return;
+      watchActiveSecRef.current += 2;
+      if (!watchRewardedRef.current && watchActiveSecRef.current >= 12) {
+        watchRewardedRef.current = true;
+        emitVideoWatched();
+      }
       const step = Math.max(1, Math.round(2 * (rateRef.current || 1)));
       const next =
         video.durationSec > 0
@@ -341,7 +363,7 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
       window.clearInterval(timer);
       persistProgress();
     };
-  }, [isOpen, conceptId, video.bvid, video.p, video.title, video.durationSec, persistProgress]);
+  }, [isOpen, conceptId, video.bvid, video.p, video.title, video.durationSec, persistProgress, emitVideoWatched]);
 
   const hasSavedResume = Boolean(
     saved &&
@@ -763,6 +785,15 @@ export default function BiliConceptVideo({ conceptId, secCode, video, isOpen, on
                   <span>播不了？</span>
                 </button>
               )}
+              <button
+                type="button"
+                className={`bili-action-btn ${watchDone ? 'is-done' : ''}`}
+                data-bili-complete-btn={conceptId}
+                onClick={emitVideoWatched}
+                title="标记看完本节 B 站讲解并领取学习经验"
+              >
+                <span>{watchDone ? '已打卡' : '看完领经验'}</span>
+              </button>
               <button
                 type="button"
                 className="bili-action-btn is-close"

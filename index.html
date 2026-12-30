@@ -202,7 +202,6 @@
         if (rawScale && scaleMap[rawScale]) savedScale = rawScale;
       } catch (e) {}
       html.dataset.fontScale = savedScale;
-      html.style.setProperty('--font-scale', String(scaleMap[savedScale]));
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', savedTheme === 'light' ? '#FAF8F3' : '#050816');
 

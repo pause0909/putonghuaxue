@@ -962,12 +962,16 @@ html[data-search-active="1"] [data-anim-type] * {
   text-overflow: ellipsis;
 }
 
-/* 9. 常驻悬浮科学计算器：z-index 最高，不被底部导航栏与启动层遮挡 */
+/* 9. 常驻悬浮科学计算器：高于底部导航栏(950)与顶栏(900)，但干净低于抽屉(10050)、符号浮窗(10350)与突破全屏层(10400) */
 .calc-fab-wrap {
   position: fixed !important;
   right: 16px !important;
   bottom: calc(var(--bottom-nav-h) + 14px + env(safe-area-inset-bottom, 0px)) !important;
-  z-index: 10200 !important;
+  z-index: 1080 !important;
+}
+
+.calc-fab.is-open .calc-fab-kbd {
+  display: none !important;
 }
 
 .calc-float-panel {
@@ -975,8 +979,8 @@ html[data-search-active="1"] [data-anim-type] * {
   right: 16px;
   bottom: calc(var(--bottom-nav-h) + 78px + env(safe-area-inset-bottom, 0px));
   width: min(440px, calc(100vw - 20px));
-  max-height: calc(100vh - var(--bottom-nav-h) - 104px);
-  z-index: 10210 !important;
+  max-height: min(86vh, calc(100vh - var(--bottom-nav-h) - 94px));
+  z-index: 1090 !important;
 }
 
 .dawn-btt {

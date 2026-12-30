@@ -565,7 +565,7 @@ export default function SymbolGuideView({
                     })}
                   />
 
-                  {/* 展开/收起 14 项完整档案切换条 */}
+                  {/* 展开/收起 固定五段教学档案切换条 */}
                   <div className="sym-archive-toggle-row">
                     <button
                       type="button"
@@ -574,99 +574,128 @@ export default function SymbolGuideView({
                       aria-expanded={isOpen}
                       onClick={() => setExpandedId((prev) => (prev === item.id ? null : item.id))}
                     >
-                      <span>{isOpen ? '收起完整档案' : '展开完整档案（公式·换算·辨析·口诀）'}</span>
+                      <span>{isOpen ? '收起完整详情' : '展开详情（意思·全套公式·课本例题·易混·位置）'}</span>
                       {isOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                     </button>
                   </div>
 
-                  {/* 14 项完整档案详情面板 */}
+                  {/* 固定五段教学档案详情面板 */}
                   {isOpen && (
                     <div className="sym-archive-panel" id={`symArchive-${item.id}`}>
-                      {/* 1. 出现的公式（可点一键代入悬浮计算器） */}
-                      {arch.formulas?.length > 0 && (
-                        <div className="sym-arch-block">
-                          <div className="sym-arch-label">
-                            <Calculator size={13} />
-                            <span>出现的公式（点击代入计算器）</span>
-                          </div>
-                          <div className="sym-arch-formulas">
-                            {arch.formulas.map((fm, fIdx) => (
-                              <button
-                                key={fIdx}
-                                type="button"
-                                className="sym-arch-formula-btn"
-                                onClick={() => handleCalcFormula(fm)}
-                              >
-                                <div className="sym-arch-formula-top">
-                                  <span className="sym-arch-formula-name">{fm.label}</span>
-                                  <span className="sym-arch-formula-cta">
-                                    代入计算 <ArrowRight size={11} />
-                                  </span>
-                                </div>
-                                <div
-                                  className="sym-arch-formula-math"
-                                  dangerouslySetInnerHTML={chemHtml(fm.latex, { interactive: false })}
-                                />
-                              </button>
-                            ))}
-                          </div>
+                      {/* ① 意思（完整定义 + 读法 + 单位及换算） */}
+                      <div className="sym-arch-block" data-sym-sec="1">
+                        <div className="sym-arch-label">
+                          <span className="sym-five-num">①</span>
+                          <span>意思 · 读法与单位换算</span>
                         </div>
-                      )}
-
-                      {/* 2. 单位及换算 + 正负号与方向约定 */}
-                      <div className="sym-arch-two-col">
+                        <p
+                          className="sym-arch-text"
+                          dangerouslySetInnerHTML={chemHtml(arch.definition || item.meaning, { interactive: false })}
+                        />
                         {arch.unitConversion && (
-                          <div className="sym-arch-block">
-                            <div className="sym-arch-label">
-                              <Ruler size={13} />
-                              <span>单位及换算</span>
-                            </div>
-                            <p
-                              className="sym-arch-text"
-                              dangerouslySetInnerHTML={chemHtml(arch.unitConversion, { interactive: false })}
-                            />
-                          </div>
-                        )}
-
-                        {arch.signConvention && (
-                          <div className="sym-arch-block">
-                            <div className="sym-arch-label">
-                              <Compass size={13} />
-                              <span>正负号与方向约定</span>
-                            </div>
-                            <p
-                              className="sym-arch-text"
-                              dangerouslySetInnerHTML={chemHtml(arch.signConvention, { interactive: false })}
-                            />
-                          </div>
+                          <p
+                            className="sym-arch-subnote"
+                            dangerouslySetInnerHTML={chemHtml(`<strong>单位与换算：</strong>${arch.unitConversion}`, { interactive: false })}
+                          />
                         )}
                       </div>
 
-                      {/* 3. 典型数值 / 标准值 */}
-                      {arch.typicalValues?.length > 0 && (
-                        <div className="sym-arch-block">
+                      {/* ② 核心公式给全（本章范围全收录，KaTeX 课本字体，公式内符号可继续点，标注使用条件） */}
+                      {arch.formulas?.length > 0 && (
+                        <div className="sym-arch-block" data-sym-sec="2">
                           <div className="sym-arch-label">
-                            <Sparkles size={13} />
-                            <span>典型数值 / 标准值</span>
+                            <span className="sym-five-num">②</span>
+                            <span>核心公式（共 {arch.formulas.length} 条 · 公式内符号可点击继续查）</span>
                           </div>
-                          <ul className="sym-arch-list">
-                            {arch.typicalValues.map((tv, idx) => (
-                              <li
-                                key={idx}
-                                dangerouslySetInnerHTML={chemHtml(tv, { interactive: false })}
-                              />
+                          <div className="sym-arch-formulas">
+                            {arch.formulas.map((fm, fIdx) => (
+                              <div key={fIdx} className="sym-arch-formula-card">
+                                <div className="sym-arch-formula-top no-sym-pop">
+                                  <span className="sym-arch-formula-name">{fm.label}</span>
+                                  {onOpenCalculator && (
+                                    <button
+                                      type="button"
+                                      className="sym-mini-calc-btn"
+                                      onClick={() => handleCalcFormula(fm)}
+                                    >
+                                      <Calculator size={11} />
+                                      <span>代入计算</span>
+                                    </button>
+                                  )}
+                                </div>
+                                <div
+                                  className="sym-arch-formula-math"
+                                  dangerouslySetInnerHTML={chemHtml(fm.latex, { interactive: true })}
+                                />
+                                {fm.condition && (
+                                  <div className="sym-formula-cond no-sym-pop">
+                                    <strong>适用条件：</strong>
+                                    <span dangerouslySetInnerHTML={chemHtml(fm.condition, { interactive: false })} />
+                                  </div>
+                                )}
+                              </div>
                             ))}
-                          </ul>
+                          </div>
                         </div>
                       )}
 
-                      {/* 4. 易混辨析（支持互相点击跳转） */}
-                      {arch.confusable?.length > 0 && (
-                        <div className="sym-arch-block is-warn">
+                      {/* ③ 正常课本式例题（已知 → 代入 → 结果 → 说明） */}
+                      {arch.workedExample && (
+                        <div className="sym-arch-block" data-sym-sec="3">
                           <div className="sym-arch-label">
-                            <AlertTriangle size={13} />
-                            <span>易混符号辨析</span>
+                            <span className="sym-five-num">③</span>
+                            <span>课本式例题 · 教你会用</span>
                           </div>
+                          <div className="sym-worked-card">
+                            <div
+                              className="sym-worked-heading"
+                              dangerouslySetInnerHTML={chemHtml(arch.workedExample.title, { interactive: false })}
+                            />
+                            <div className="sym-worked-row">
+                              <span className="sym-worked-tag">已知</span>
+                              <div
+                                className="sym-worked-val"
+                                dangerouslySetInnerHTML={chemHtml(arch.workedExample.given, { interactive: false })}
+                              />
+                            </div>
+                            <div className="sym-worked-row">
+                              <span className="sym-worked-tag is-sub">代入</span>
+                              <div
+                                className="sym-worked-val"
+                                dangerouslySetInnerHTML={chemHtml(arch.workedExample.substitute, { interactive: false })}
+                              />
+                            </div>
+                            <div className="sym-worked-row">
+                              <span className="sym-worked-tag is-res">结果</span>
+                              <div
+                                className="sym-worked-val"
+                                dangerouslySetInnerHTML={chemHtml(arch.workedExample.result, { interactive: false })}
+                              />
+                            </div>
+                            <div className="sym-worked-row">
+                              <span className="sym-worked-tag is-note">说明</span>
+                              <div
+                                className="sym-worked-val"
+                                dangerouslySetInnerHTML={chemHtml(arch.workedExample.note, { interactive: false })}
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* ④ 易混提醒一句（附易混符号点击互跳） */}
+                      <div className="sym-arch-block is-warn" data-sym-sec="4">
+                        <div className="sym-arch-label">
+                          <span className="sym-five-num">④</span>
+                          <span>易混提醒</span>
+                        </div>
+                        {arch.confusableTip && (
+                          <p
+                            className="sym-confusable-line"
+                            dangerouslySetInnerHTML={chemHtml(arch.confusableTip, { interactive: false })}
+                          />
+                        )}
+                        {arch.confusable?.length > 0 && (
                           <div className="sym-arch-confusable-list">
                             {arch.confusable.map((cf, idx) => {
                               const vsItem = cf.vsId ? getSymbolById(cf.vsId) : null;
@@ -692,28 +721,10 @@ export default function SymbolGuideView({
                               );
                             })}
                           </div>
-                        </div>
-                      )}
+                        )}
+                      </div>
 
-                      {/* 5. 站内真题 / 典型例句 */}
-                      {arch.examExamples?.length > 0 && (
-                        <div className="sym-arch-block">
-                          <div className="sym-arch-label">
-                            <BookOpen size={13} />
-                            <span>站内真题与课本例句</span>
-                          </div>
-                          <div className="sym-arch-examples">
-                            {arch.examExamples.map((ex, idx) => (
-                              <div key={idx} className="sym-card-example">
-                                <strong>{ex.source}</strong>
-                                <span dangerouslySetInnerHTML={chemHtml(ex.text, { interactive: false })} />
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {/* 6. 记忆口诀 */}
+                      {/* 记忆口诀（补充速记） */}
                       {arch.mnemonic && (
                         <div className="sym-arch-mnemonic">
                           <Lightbulb size={15} strokeWidth={2.2} />
@@ -727,11 +738,11 @@ export default function SymbolGuideView({
                         </div>
                       )}
 
-                      {/* 7. 出现章节 + 站内概念卡与习题直达链接 */}
-                      <div className="sym-arch-links-block">
+                      {/* ⑤ 出现位置链接（章节 + 概念卡与习题直达） */}
+                      <div className="sym-arch-links-block" data-sym-sec="5">
                         <div className="sym-arch-label">
-                          <Layers size={13} />
-                          <span>出现章节与站内直达</span>
+                          <span className="sym-five-num">⑤</span>
+                          <span>出现位置与站内直达</span>
                         </div>
                         <div className="sym-arch-link-chips">
                           {(arch.chapters || [item.firstChapter]).map((cid) => (

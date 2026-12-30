@@ -5,6 +5,7 @@ import {
   Brain,
   Calculator,
   Compass,
+  Crown,
   Database,
   Flame,
   GraduationCap,
@@ -27,11 +28,15 @@ import {
 } from './data/examMeta';
 import {
   ACHIEVEMENTS,
+  applyDailyCheckIn,
+  applyLearningAction,
   applyMockExamResult,
   applyMustDoProgress,
   applyPracticeAnswer,
   clearGameState,
   createDefaultGameState,
+  equipRealmTitle,
+  getActiveRealmTitle,
   getLevelInfo,
   loadGameState,
   saveGameState,
@@ -82,6 +87,12 @@ import {
 } from './components/tools/toolsStorage';
 import { clearVideoProgress } from './utils/biliProgress';
 import { applyTheme, loadSavedTheme, THEME_META } from './utils/theme';
+import {
+  buildHashPath,
+  getParentRoute,
+  getRouteScrollKey,
+  parseHashPath,
+} from './utils/hashRouter';
 import AuroraBackground from './components/reactbits/AuroraBackground';
 import {
   BackToTop,
@@ -142,6 +153,12 @@ function describeLastStudy(state, summaryList) {
       return {
         title: `${ch.title} · 典型母题带做`,
         detail: '继续上次展开的母题与换数变式',
+      };
+    }
+    if (ls.conceptId) {
+      return {
+        title: `${ch.title} · 概念卡 ${ls.conceptId}`,
+        detail: '继续上次阅读的概念卡详情（含口诀、B站讲解与回忆题）',
       };
     }
     const sec = ls.expandKey ? ch.tocSections.find((s) => s.id === ls.expandKey) : null;
@@ -216,7 +233,50 @@ function describeLastStudy(state, summaryList) {
 }
 
 export default function App() {
-  const [state, setState] = useState(() => loadInitialState(courseSummary));
+  const [initialHashRoute] = useState(() =>
+    typeof window !== 'undefined' && window.location.hash && window.location.hash !== '#/'
+      ? parseHashPath(window.location.hash)
+      : null
+  );
+  const [state, setState] = useState(() => {
+    const base = loadInitialState(courseSummary);
+    if (initialHashRoute && initialHashRoute.view) {
+      return {
+        ...base,
+        view: initialHashRoute.view,
+        chapterId: initialHashRoute.chapterId || base.chapterId,
+      };
+    }
+    return base;
+  });
+  const [detailRoute, setDetailRoute] = useState(() => {
+    if (initialHashRoute) {
+      return {
+        conceptId: initialHashRoute.conceptId || null,
+        subView: initialHashRoute.subView || null,
+        secId: initialHashRoute.secId || null,
+        teacherCardId: initialHashRoute.teacherCardId || null,
+        examDetailType: initialHashRoute.examDetailType || null,
+        examDetailId: initialHashRoute.examDetailId || null,
+        libNoteChapter: initialHashRoute.libNoteChapter || null,
+        libNoteId: initialHashRoute.libNoteId || null,
+      };
+    }
+    // 刷新后若无 hash，可保留上次在独立详情页的记录（由 lastStudy 控制）
+    return {
+      conceptId: null,
+      subView: null,
+      secId: null,
+      teacherCardId: null,
+      examDetailType: null,
+      examDetailId: null,
+      libNoteChapter: null,
+      libNoteId: null,
+    };
+  });
+  const historyDepthRef = useRef(0);
+  const detailRouteRef = useRef(detailRoute);
+  detailRouteRef.current = detailRoute;
   const [memoryState, setMemoryState] = useState(() => loadMemoryState());
   const [historyStack, setHistoryStack] = useState([]);
   const [quizInit, setQuizInit] = useState({ chapterId: null, mode: 'objective' });
@@ -249,12 +309,81 @@ export default function App() {
   soundMutedRef.current = soundMuted;
   const gameStateRef = useRef(gameState);
   gameStateRef.current = gameState;
+  const toolsStateRef = useRef(toolsState);
+  toolsStateRef.current = toolsState;
+
+  const playBreakthroughOrSound = useCallback((fb, fallbackKind = 'correct') => {
+    const muted = soundMutedRef.current;
+    if (!fb) return;
+    const hasAch = (fb.newlyUnlocked || []).length > 0;
+    if (fb.realmUp) {
+      playGameSound('realmUp', muted);
+    } else if (fb.starUp) {
+      playGameSound('starUp', muted);
+      if (hasAch) window.setTimeout(() => playGameSound('achievement', soundMutedRef.current), 280);
+    } else if (hasAch) {
+      playGameSound('achievement', muted);
+    } else if (fb.xpGained > 0 && fallbackKind) {
+      playGameSound(fallbackKind, muted);
+    }
+  }, []);
+
+  const triggerGameAction = useCallback(
+    (actionType, targetId, customLabel = null, extra = {}) => {
+      const res = applyLearningAction(gameStateRef.current, {
+        actionType,
+        targetId,
+        customLabel,
+        extra,
+      });
+      if (!res?.feedback) return res;
+      gameStateRef.current = res.nextState;
+      saveGameState(res.nextState);
+      setGameState(res.nextState);
+      setGameEvent(res.feedback);
+      if (res.feedback.xpGained > 0 || res.feedback.realmUp || res.feedback.starUp) {
+        playBreakthroughOrSound(res.feedback, 'correct');
+      }
+      return res;
+    },
+    [playBreakthroughOrSound]
+  );
+
+  const handleEquipRealmTitle = useCallback((titleId) => {
+    const next = equipRealmTitle(gameStateRef.current, titleId);
+    gameStateRef.current = next;
+    saveGameState(next);
+    setGameState(next);
+  }, []);
 
   useEffect(() => {
     applyTheme(theme, { animate: false });
     applyFontScale(fontScale);
     installAudioUnlock();
-  }, []); // sync initial DOM attribute, font-scale & Web Audio unlock once on mount
+
+    // 每日首次打开自动领取打卡与连签经验（每天仅触发一次）
+    const timer = window.setTimeout(() => {
+      const res = applyDailyCheckIn(gameStateRef.current);
+      if (res.awarded && res.feedback) {
+        gameStateRef.current = res.nextState;
+        saveGameState(res.nextState);
+        setGameState(res.nextState);
+        setGameEvent(res.feedback);
+      }
+    }, 650);
+    return () => window.clearTimeout(timer);
+  }, []); // sync initial DOM attribute, font-scale, Web Audio unlock & daily check-in once on mount
+
+  // 监听站内 B 站概念卡讲解观看打卡事件
+  useEffect(() => {
+    const onBiliWatched = (ev) => {
+      const d = ev?.detail || {};
+      const targetId = d.conceptId || d.bvid || 'bili';
+      triggerGameAction('bili_video', targetId, '看完 B 站讲解');
+    };
+    window.addEventListener('pt:bili-watched', onBiliWatched);
+    return () => window.removeEventListener('pt:bili-watched', onBiliWatched);
+  }, [triggerGameAction]);
 
   const openFullSearch = useCallback(() => {
     window.dispatchEvent(new Event('app:dismiss-splash'));
@@ -281,13 +410,27 @@ export default function App() {
   const [loadedChapter, setLoadedChapter] = useState(() => getCachedChapter(state.chapterId));
   const [allChapters, setAllChapters] = useState(null);
 
-  const updateToolsState = useCallback((patch) => {
-    setToolsState((prev) => {
+  const updateToolsState = useCallback(
+    (patch) => {
+      const prev = toolsStateRef.current;
       const next = typeof patch === 'function' ? patch(prev) : { ...prev, ...patch };
+      toolsStateRef.current = next;
       saveToolsState(next);
-      return next;
-    });
-  }, []);
+      setToolsState(next);
+      const prevTop = prev?.calcHistory?.[0];
+      const nextTop = next?.calcHistory?.[0];
+      if (
+        nextTop &&
+        nextTop.result &&
+        (!prevTop || nextTop.id !== prevTop.id) &&
+        !nextTop.fromDemo
+      ) {
+        const exprKey = `${nextTop.expr || ''}=${nextTop.result}`;
+        triggerGameAction('calc_compute', exprKey, '科学计算器演算');
+      }
+    },
+    [triggerGameAction]
+  );
 
   const updateLibState = useCallback((patch) => {
     setLibState((prev) => {
@@ -403,7 +546,12 @@ export default function App() {
         const muted = soundMutedRef.current;
         if (computedFeedback.isCorrect) {
           const hasAch = (computedFeedback.newlyUnlocked || []).length > 0;
-          if (computedFeedback.isRevenge) {
+          if (computedFeedback.realmUp) {
+            playGameSound('realmUp', muted);
+          } else if (computedFeedback.starUp) {
+            playGameSound('starUp', muted);
+            if (hasAch) window.setTimeout(() => playGameSound('achievement', soundMutedRef.current), 280);
+          } else if (computedFeedback.isRevenge) {
             playGameSound('revenge', muted);
             if (hasAch) window.setTimeout(() => playGameSound('achievement', soundMutedRef.current), 260);
           } else if (computedFeedback.combo >= 10 && computedFeedback.combo % 10 === 0) {
@@ -417,7 +565,7 @@ export default function App() {
             if (hasAch) window.setTimeout(() => playGameSound('achievement', soundMutedRef.current), 220);
           } else if (hasAch) {
             playGameSound('achievement', muted);
-          } else {
+          } else if (computedFeedback.xpGained > 0) {
             playGameSound('correct', muted);
           }
         } else {
@@ -451,21 +599,18 @@ export default function App() {
         saveMustDoDone(nextMap);
         const stats = getMustDoStats(nextMap);
         if (nextChecked) {
-          const res = applyMustDoProgress(gameStateRef.current, { checked: true, percent: stats.percent });
+          const res = applyMustDoProgress(gameStateRef.current, {
+            itemId,
+            checked: true,
+            percent: stats.percent,
+          });
           gameStateRef.current = res.nextState;
           saveGameState(res.nextState);
           setGameState(res.nextState);
-          setGameEvent({
-            id: `md-${Date.now()}`,
-            isCorrect: true,
-            xpGained: res.xpGained,
-            combo: res.nextState.combo,
-            newlyUnlocked: res.newlyUnlocked,
-          });
-          playGameSound(
-            res.newlyUnlocked?.length > 0 ? 'achievement' : 'correct',
-            soundMutedRef.current
-          );
+          if (res.feedback) {
+            setGameEvent(res.feedback);
+            playBreakthroughOrSound(res.feedback, 'correct');
+          }
         }
         return nextMap;
       });
@@ -487,18 +632,14 @@ export default function App() {
       setGameState(res.nextState);
 
       const resultMeta = { delta: res.delta, xpGained: res.xpGained };
-      if (res.newlyUnlocked?.length > 0) {
-        setGameEvent({
-          id: `ex-${Date.now()}`,
-          isCorrect: true,
-          xpGained: res.xpGained,
-          combo: res.nextState.combo,
-          newlyUnlocked: res.newlyUnlocked,
-        });
+      if (res.feedback) {
+        setGameEvent(res.feedback);
       }
 
       const muted = soundMutedRef.current;
-      if (score >= 80) playGameSound('examAce', muted);
+      if (res.realmUp) playGameSound('realmUp', muted);
+      else if (res.starUp) playGameSound('starUp', muted);
+      else if (score >= 80) playGameSound('examAce', muted);
       else if (score >= 60) playGameSound('examPass', muted);
       else playGameSound('examDone', muted);
       if (res.newlyUnlocked?.length > 0) {
@@ -565,7 +706,101 @@ export default function App() {
   }, [view, ensureAllChapters]);
 
   const chapter = loadedChapter && loadedChapter.id === state.chapterId ? loadedChapter : null;
-  const currentViewKey = view === 'chapter' ? `chapter:${state.chapterId}` : view;
+  const currentRouteObj = useMemo(
+    () => ({
+      view,
+      chapterId: state.chapterId,
+      conceptId: detailRoute.conceptId,
+      subView: detailRoute.subView,
+      secId: detailRoute.secId,
+      teacherCardId: detailRoute.teacherCardId,
+      examTab: examGuideInit.tab,
+      examDetailType: detailRoute.examDetailType,
+      examDetailId: detailRoute.examDetailId,
+      libTab: libState.activeTab,
+      libNoteChapter: detailRoute.libNoteChapter,
+      libNoteId: detailRoute.libNoteId,
+      focusSymbolId,
+    }),
+    [view, state.chapterId, detailRoute, examGuideInit.tab, libState.activeTab, focusSymbolId]
+  );
+  const currentViewKey = getRouteScrollKey(currentRouteObj);
+  const currentViewKeyRef = useRef(currentViewKey);
+  currentViewKeyRef.current = currentViewKey;
+
+  const restoreScrollForKey = useCallback((targetKey, explicitY = null) => {
+    const y =
+      typeof explicitY === 'number'
+        ? explicitY
+        : scrollMemoryRef.current[targetKey] ?? stateRef.current?.scrollByView?.[targetKey] ?? 0;
+    const clampedY = Math.max(0, Math.round(y || 0));
+    requestAnimationFrame(() => window.scrollTo({ top: clampedY, behavior: 'auto' }));
+    if (clampedY > 0) {
+      window.setTimeout(() => window.scrollTo({ top: clampedY, behavior: 'auto' }), 120);
+      window.setTimeout(() => window.scrollTo({ top: clampedY, behavior: 'auto' }), 280);
+    }
+  }, []);
+
+  // 初始化当前历史条目的 ptRoute 并监听浏览器/手机系统返回键（popstate）
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const initRoute = {
+      view: stateRef.current?.view || 'home',
+      chapterId: stateRef.current?.chapterId || 'ch1',
+      ...detailRouteRef.current,
+    };
+    const initHash = `#${buildHashPath(initRoute)}`;
+    try {
+      window.history.replaceState({ ptRoute: initRoute, depth: 0 }, '', initHash);
+    } catch {
+      // ignore
+    }
+
+    const onPopState = (e) => {
+      // 先存当前离开页的滚动位置
+      const leavingKey = currentViewKeyRef.current;
+      scrollMemoryRef.current[leavingKey] = Math.max(0, Math.round(window.scrollY || 0));
+
+      const target = e.state?.ptRoute || parseHashPath(window.location.hash);
+      const nextDepth = typeof e.state?.depth === 'number' ? e.state.depth : Math.max(0, historyDepthRef.current - 1);
+      historyDepthRef.current = nextDepth;
+
+      const nextDetail = {
+        conceptId: target.conceptId || null,
+        subView: target.subView || null,
+        secId: target.secId || null,
+        teacherCardId: target.teacherCardId || null,
+        examDetailType: target.examDetailType || null,
+        examDetailId: target.examDetailId || null,
+        libNoteChapter: target.libNoteChapter || null,
+        libNoteId: target.libNoteId || null,
+      };
+      setDetailRoute(nextDetail);
+      if (target.examTab) {
+        setExamGuideInit({ tab: target.examTab, demoId: target.examDetailId || null });
+      }
+      if (target.libTab) {
+        updateLibState((prev) => ({
+          ...prev,
+          activeTab: target.libTab,
+          notesChapter: target.libNoteChapter || prev.notesChapter,
+        }));
+      }
+      if (target.focusSymbolId) {
+        setFocusSymbolId(target.focusSymbolId);
+      }
+      setState((prev) => ({
+        ...prev,
+        view: target.view || 'home',
+        chapterId: target.chapterId || prev.chapterId,
+      }));
+      const targetKey = getRouteScrollKey(target);
+      restoreScrollForKey(targetKey);
+    };
+
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [restoreScrollForKey, updateLibState]);
 
   // Keep latestStudy synced whenever user is in a non-home study view, and persist immediately
   useEffect(() => {
@@ -581,13 +816,21 @@ export default function App() {
         prevLs.view !== view ||
         prevLs.chapterId !== state.chapterId ||
         prevLs.expandKey !== curExpand ||
-        prevLs.sectionTab !== sectionTab;
+        prevLs.sectionTab !== sectionTab ||
+        prevLs.conceptId !== (detailRoute.conceptId || null) ||
+        prevLs.subView !== (detailRoute.subView || null) ||
+        prevLs.secId !== (detailRoute.secId || null) ||
+        prevLs.teacherCardId !== (detailRoute.teacherCardId || null);
       if (changed) {
         const updatedLs = {
           view,
           chapterId: state.chapterId,
           expandKey: curExpand,
           sectionTab,
+          conceptId: detailRoute.conceptId || null,
+          subView: detailRoute.subView || null,
+          secId: detailRoute.secId || null,
+          teacherCardId: detailRoute.teacherCardId || null,
           scrollY: curScroll,
           updatedAt: Date.now(),
         };
@@ -600,7 +843,7 @@ export default function App() {
     }
     stateRef.current = nextToSave;
     saveStateNow(nextToSave);
-  }, [state, view, sectionTab, currentViewKey]);
+  }, [state, view, sectionTab, currentViewKey, detailRoute]);
 
   // Auto-save scroll position continuously + synchronously on tab close / mobile suspend
   useEffect(() => {
@@ -609,7 +852,7 @@ export default function App() {
       const y = Math.max(0, Math.round(window.scrollY || 0));
       const cur = stateRef.current;
       const v = cur.view || 'home';
-      const vKey = v === 'chapter' ? `chapter:${cur.chapterId}` : v;
+      const vKey = currentViewKeyRef.current || (v === 'chapter' ? `chapter:${cur.chapterId}:list` : v);
       scrollMemoryRef.current[vKey] = y;
       const nextScrollByView = { ...(cur.scrollByView || {}), [vKey]: y };
       const nextLastStudy =
@@ -627,9 +870,7 @@ export default function App() {
 
     const onScroll = () => {
       const y = Math.max(0, Math.round(window.scrollY || 0));
-      const cur = stateRef.current;
-      const v = cur.view || 'home';
-      const vKey = v === 'chapter' ? `chapter:${cur.chapterId}` : v;
+      const vKey = currentViewKeyRef.current;
       scrollMemoryRef.current[vKey] = y;
       if (timer) clearTimeout(timer);
       timer = setTimeout(flushScroll, 150);
@@ -713,11 +954,52 @@ export default function App() {
     if (opts.resetQuizSession) setQuizKey((k) => k + 1);
     if (!opts.keepPracticeReturn) setPracticeReturn(null);
 
+    const nextCid = opts.chapterId || stateRef.current?.chapterId || 'ch1';
+    const nextDetail = {
+      conceptId: opts.conceptId || null,
+      subView: opts.subView || (opts.conceptId ? 'concept' : null),
+      secId: opts.secId || null,
+      teacherCardId: opts.teacherCardId || null,
+      examDetailType: opts.examDetailType || null,
+      examDetailId: opts.examDetailId || null,
+      libNoteChapter: opts.libNoteChapter || null,
+      libNoteId: opts.libNoteId || null,
+    };
+    setDetailRoute(nextDetail);
+
+    const nextRouteObj = {
+      view: nextView,
+      chapterId: nextCid,
+      ...nextDetail,
+      examTab: opts.examTab || examGuideInit.tab,
+      libTab: opts.libTab || libState.activeTab,
+      focusSymbolId: opts.focusSymbolId || null,
+    };
+    const nextHash = `#${buildHashPath(nextRouteObj)}`;
+    try {
+      if (opts.replaceHistory) {
+        window.history.replaceState(
+          { ptRoute: nextRouteObj, depth: historyDepthRef.current },
+          '',
+          nextHash
+        );
+      } else {
+        historyDepthRef.current += 1;
+        window.history.pushState(
+          { ptRoute: nextRouteObj, depth: historyDepthRef.current },
+          '',
+          nextHash
+        );
+      }
+    } catch {
+      // ignore history errors in restricted frames
+    }
+
     setState((prev) => {
-      const nextCid = opts.chapterId || prev.chapterId;
+      const resolvedCid = opts.chapterId || prev.chapterId;
       const nextExpanded =
         opts.expandKey !== undefined
-          ? { ...(prev.expandedByChapter || {}), [nextCid]: opts.expandKey }
+          ? { ...(prev.expandedByChapter || {}), [resolvedCid]: opts.expandKey }
           : prev.expandedByChapter || {};
       const nextTab = opts.secTab || prev.sectionTab || 'notes';
       const nextScrollMap = { ...(prev.scrollByView || {}), [currentViewKey]: curY };
@@ -725,7 +1007,7 @@ export default function App() {
       return {
         ...prev,
         view: nextView,
-        chapterId: nextCid,
+        chapterId: resolvedCid,
         expandedByChapter: nextExpanded,
         sectionTab: nextTab,
         scrollByView: nextScrollMap,
@@ -744,14 +1026,84 @@ export default function App() {
     }
   };
 
+  // 层级返回：与浏览器/手机返回键 100% 同步；若直接打开分享链接则优雅回父级列表
+  const handleBackFromDetail = useCallback(() => {
+    const leavingKey = currentViewKeyRef.current;
+    scrollMemoryRef.current[leavingKey] = Math.max(0, Math.round(window.scrollY || 0));
+
+    if (typeof window !== 'undefined' && historyDepthRef.current > 0) {
+      window.history.back();
+      return;
+    }
+
+    const parent = getParentRoute({
+      view: stateRef.current?.view || 'home',
+      chapterId: stateRef.current?.chapterId || 'ch1',
+      ...detailRouteRef.current,
+      examTab: examGuideInit.tab,
+      libTab: libState.activeTab,
+    });
+    const nextDetail = {
+      conceptId: parent.conceptId || null,
+      subView: parent.subView || null,
+      secId: parent.secId || null,
+      teacherCardId: parent.teacherCardId || null,
+      examDetailType: parent.examDetailType || null,
+      examDetailId: parent.examDetailId || null,
+      libNoteChapter: parent.libNoteChapter || null,
+      libNoteId: parent.libNoteId || null,
+    };
+    setDetailRoute(nextDetail);
+    setState((prev) => ({
+      ...prev,
+      view: parent.view || 'home',
+      chapterId: parent.chapterId || prev.chapterId,
+    }));
+    try {
+      window.history.replaceState({ ptRoute: parent, depth: 0 }, '', `#${buildHashPath(parent)}`);
+    } catch {
+      // ignore
+    }
+    restoreScrollForKey(getRouteScrollKey(parent));
+  }, [examGuideInit.tab, libState.activeTab, restoreScrollForKey]);
+
+  // 详情页内上一张/下一张切卡：使用 replaceState 更新 URL 与状态，不改变返回目标！
+  const replaceDetailRoute = useCallback(
+    (patch) => {
+      const nextDetail = { ...detailRouteRef.current, ...patch };
+      setDetailRoute(nextDetail);
+      const nextRouteObj = {
+        view: stateRef.current?.view || 'home',
+        chapterId: patch.chapterId || stateRef.current?.chapterId || 'ch1',
+        ...nextDetail,
+        examTab: examGuideInit.tab,
+        libTab: libState.activeTab,
+      };
+      try {
+        window.history.replaceState(
+          { ptRoute: nextRouteObj, depth: historyDepthRef.current },
+          '',
+          `#${buildHashPath(nextRouteObj)}`
+        );
+      } catch {
+        // ignore
+      }
+    },
+    [examGuideInit.tab, libState.activeTab]
+  );
+
   const handleResumeLastStudy = () => {
     const ls = state.lastStudy;
     if (!ls || !ls.view || ls.view === 'home') return;
     navigateTo(ls.view, {
       chapterId: ls.chapterId,
+      conceptId: ls.conceptId || null,
+      subView: ls.subView || null,
+      secId: ls.secId || null,
+      teacherCardId: ls.teacherCardId || null,
       expandKey: ls.view === 'chapter' ? ls.expandKey : undefined,
       secTab: ls.view === 'chapter' ? ls.sectionTab : undefined,
-      restoreScrollY: ls.scrollY || 0,
+      restoreScrollY: ls.conceptId ? 0 : ls.scrollY || 0,
     });
   };
 
@@ -762,9 +1114,9 @@ export default function App() {
     });
   }, []);
 
-  const handleUpdateTeacherState = useCallback((patch) => {
-    setState((prev) => {
-      const cur = prev.teacherState || {
+  const handleUpdateTeacherState = useCallback(
+    (patch) => {
+      const cur = stateRef.current?.teacherState || {
         sector: 'all',
         sort: 'score',
         activeIdx: 0,
@@ -772,9 +1124,22 @@ export default function App() {
         tfAnswers: {},
       };
       const next = typeof patch === 'function' ? patch(cur) : { ...cur, ...patch };
-      return { ...prev, teacherState: next };
-    });
-  }, []);
+      const prevM = cur.mastered || {};
+      const nextM = next.mastered || {};
+      const newlyMasteredIds = Object.keys(nextM).filter((k) => Boolean(nextM[k]) && !prevM[k]);
+      setState((prev) => {
+        const merged = { ...prev, teacherState: next };
+        stateRef.current = merged;
+        return merged;
+      });
+      if (newlyMasteredIds.length > 0) {
+        newlyMasteredIds.forEach((cid) => {
+          triggerGameAction('teacher_master', cid, '老师重点掌握');
+        });
+      }
+    },
+    [triggerGameAction]
+  );
 
   const handlePushHybridHistory = useCallback((formula) => {
     setState((prev) => {
@@ -816,29 +1181,30 @@ export default function App() {
   const memorySummary = useMemo(() => getMemorySummary(memoryState), [memoryState]);
 
   const navigateBack = () => {
-    scrollMemoryRef.current[currentViewKey] = window.scrollY;
-    setHistoryStack((prev) => {
-      if (prev.length === 0) {
-        setView('home');
-        const y = scrollMemoryRef.current.home || 0;
-        requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'auto' }));
-        return [];
-      }
-      const last = prev[prev.length - 1];
-      if (last.chapterId) {
-        setState((s) => ({ ...s, chapterId: last.chapterId }));
-      }
-      setView(last.view);
-      requestAnimationFrame(() => window.scrollTo({ top: last.scrollY ?? 0, behavior: 'auto' }));
-      return prev.slice(0, -1);
-    });
+    handleBackFromDetail();
   };
 
   const jumpHome = () => {
     scrollMemoryRef.current[currentViewKey] = window.scrollY;
     setHistoryStack([]);
     setPracticeReturn(null);
+    setDetailRoute({
+      conceptId: null,
+      subView: null,
+      secId: null,
+      teacherCardId: null,
+      examDetailType: null,
+      examDetailId: null,
+      libNoteChapter: null,
+      libNoteId: null,
+    });
     setView('home');
+    try {
+      historyDepthRef.current += 1;
+      window.history.pushState({ ptRoute: { view: 'home' }, depth: historyDepthRef.current }, '', '#/');
+    } catch {
+      // ignore
+    }
     const y = scrollMemoryRef.current.home || 0;
     requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'auto' }));
   };
@@ -982,24 +1348,50 @@ export default function App() {
   const handleJumpToConceptCard = useCallback(
     (cid, secId, conceptId) => {
       if (conceptId) {
-        const m = String(conceptId).match(/_c(\d+)$/);
-        if (m && secId) {
-          setState((prev) => ({
-            ...prev,
-            activeConceptBySec: { ...(prev.activeConceptBySec || {}), [secId]: Number(m[1]) },
-          }));
-        }
-        setHighlightedConceptId(conceptId);
-        setTimeout(() => setHighlightedConceptId(null), 2200);
+        navigateTo('chapter', {
+          chapterId: cid || 'ch1',
+          conceptId,
+          subView: 'concept',
+          secId: secId || null,
+        });
+      } else {
+        navigateTo('chapter', {
+          chapterId: cid || 'ch1',
+          scrollTargetId: secId ? `sec-group-${secId}` : undefined,
+        });
       }
-      navigateTo('chapter', {
-        chapterId: cid || 'ch1',
-        expandKey: secId || undefined,
-        secTab: 'notes',
-        scrollTargetId: conceptId ? `concept-card-${conceptId}` : secId ? `acc-${secId}` : undefined,
-      });
     },
-    [navigateTo]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [currentViewKey]
+  );
+
+  // 概念卡详情页内三档回忆自评直连 FSRS 记忆调度 + 全局学习经验（记住 > 模糊 > 忘了）
+  const handleRateConceptMemory = useCallback(
+    (conceptId, ratingStr) => {
+      const ratingNum = ratingStr === 'forgot' ? 1 : ratingStr === 'fuzzy' ? 2 : 3;
+      let nextInterval = 1;
+      setMemoryState((prev) => {
+        const next = applyMemoryReview(prev, conceptId, ratingNum);
+        nextInterval = next.cards?.[conceptId]?.interval || 1;
+        return next;
+      });
+      const actionType =
+        ratingNum === 3 ? 'recall_good' : ratingNum === 2 ? 'recall_fuzzy' : 'recall_forgot';
+      triggerGameAction(actionType, conceptId);
+      if (ratingNum === 3) {
+        setState((prev) => ({
+          ...prev,
+          conceptMastered: { ...(prev.conceptMastered || {}), [conceptId]: true },
+        }));
+        pushToast('已记住！FSRS 已拉长复习间隔并标为已掌握', 'ok');
+      } else if (ratingNum === 1) {
+        pushToast('已记入「忘了」，明天优先推送复习', 'info');
+      } else {
+        pushToast('已记入「模糊」，近期将再次提醒巩固', 'info');
+      }
+      return nextInterval;
+    },
+    [pushToast, triggerGameAction]
   );
 
   const openLibraryAt = useCallback(
@@ -1013,10 +1405,13 @@ export default function App() {
   const handleMemoryReview = useCallback(
     (cardId, rating) => {
       setMemoryState((prev) => applyMemoryReview(prev, cardId, rating));
+      const actionType =
+        rating === 3 ? 'recall_good' : rating === 2 ? 'recall_fuzzy' : 'recall_forgot';
+      triggerGameAction(actionType, cardId);
       if (rating === 3) pushToast('已安排更长间隔复习', 'ok');
       else if (rating === 1) pushToast('已重排明天重现，本轮稍后再测一次', 'info');
     },
-    [pushToast]
+    [pushToast, triggerGameAction]
   );
 
   const handleAddMemoryBatch = useCallback((n = 5) => {
@@ -1034,9 +1429,12 @@ export default function App() {
   const handleCustomMemoryRate = useCallback(
     (cardId, rating) => {
       setMemoryState((prev) => applyCustomMemoryRating(prev, cardId, rating));
+      const actionType =
+        rating === 3 ? 'recall_good' : rating === 2 ? 'recall_fuzzy' : 'recall_forgot';
+      triggerGameAction(actionType, cardId);
       if (rating === 1) pushToast('已记入「没记住」，本轮队尾再测一次（不影响今日 FSRS 队列）', 'info');
     },
-    [pushToast]
+    [pushToast, triggerGameAction]
   );
 
   const handleToggleToc = (secId) => {
@@ -1072,7 +1470,7 @@ export default function App() {
     });
   }, []);
 
-  // 概念卡「练这道」→ 跳对应课后习题并保留返回卡片入口
+  // 概念卡「练这道」→ 进入本节习题独立页并滚到对应习题，保留返回原卡片入口
   const handlePracticeConcept = ({ chapterId, sectionId, conceptId, exerciseId, conceptTerm }) => {
     const chSum = courseSummary.find((c) => c.id === chapterId);
     const exMeta = chSum?.exercises.find((e) => e.id === exerciseId);
@@ -1084,19 +1482,13 @@ export default function App() {
       exerciseId,
       conceptTerm: stripChemToPlain(conceptTerm),
     });
-    setExpandedByChapter((prev) => ({ ...prev, [chapterId]: targetSecId }));
-    setSectionTab('exercises');
-    if (view !== 'chapter' || state.chapterId !== chapterId) {
-      navigateTo('chapter', {
-        chapterId,
-        expandKey: targetSecId,
-        secTab: 'exercises',
-        scrollTargetId: `ex-card-${exerciseId}`,
-        keepPracticeReturn: true,
-      });
-    } else {
-      scrollToElementEventually(`ex-card-${exerciseId}`);
-    }
+    navigateTo('chapter', {
+      chapterId,
+      subView: 'exercises',
+      secId: targetSecId,
+      scrollTargetId: `ex-card-${exerciseId}`,
+      keepPracticeReturn: true,
+    });
     pushToast(`已定位到对应习题（第 ${exerciseId} 题），做完可一键回卡片标记已掌握`, 'info');
   };
 
@@ -1116,11 +1508,13 @@ export default function App() {
       setMemoryState((prev) => markConceptCardPracticed(prev, conceptId));
       pushToast('练习完成！已回到概念卡并自动标记「已掌握」', 'ok');
     }
-    setExpandedByChapter((prev) => ({ ...prev, [chapterId]: sectionId }));
-    setSectionTab('notes');
-    setHighlightedConceptId(conceptId);
-    setTimeout(() => setHighlightedConceptId(null), 2200);
-    scrollToElementEventually(`concept-card-${conceptId}`);
+    navigateTo('chapter', {
+      chapterId,
+      conceptId,
+      subView: 'concept',
+      secId: sectionId,
+      replaceHistory: true,
+    });
   };
 
   const handleSetMastery = (exId, st) => {
@@ -1352,9 +1746,7 @@ export default function App() {
     if (item.kind === 'section') {
       navigateTo('chapter', {
         chapterId: item.chId,
-        expandKey: item.secId,
-        secTab: 'notes',
-        scrollTargetId: `acc-${item.secId}`,
+        scrollTargetId: `sec-group-${item.secId}`,
       });
       setHighlightedSecId(item.secId);
       setTimeout(() => setHighlightedSecId(null), 1600);
@@ -1365,14 +1757,13 @@ export default function App() {
       }));
       navigateTo('chapter', {
         chapterId: item.chId,
-        expandKey: '__examples__',
-        scrollTargetId: 'acc-__examples__',
+        subView: 'examples',
       });
     } else if (item.kind === 'exercise') {
       navigateTo('chapter', {
         chapterId: item.chId,
-        expandKey: item.secId,
-        secTab: 'exercises',
+        subView: 'exercises',
+        secId: item.secId,
         scrollTargetId: `ex-card-${item.exId}`,
       });
     }
@@ -1443,6 +1834,7 @@ export default function App() {
 
   const mustDoStats = useMemo(() => getMustDoStats(mustDoDone), [mustDoDone]);
   const levelInfo = useMemo(() => getLevelInfo(gameState.xp || 0), [gameState.xp]);
+  const activeRealmTitle = useMemo(() => getActiveRealmTitle(gameState), [gameState]);
   const unlockedAchCount = useMemo(
     () => ACHIEVEMENTS.filter((a) => Boolean(gameState.unlockedAchievements?.[a.id])).length,
     [gameState.unlockedAchievements]
@@ -1460,6 +1852,9 @@ export default function App() {
       <GameFeedbackOverlay
         event={gameEvent}
         combo={view === 'mock-exam' ? 0 : gameState.combo || 0}
+        levelInfo={levelInfo}
+        showCornerChip={view !== 'home'}
+        onOpenAchievements={() => setAchievementsOpen(true)}
         onClear={() => setGameEvent(null)}
       />
       <BackToTop />
@@ -1478,9 +1873,77 @@ export default function App() {
         />
 
         <main className="layered-main">
-          {/* ========== VIEW 1: 手机优先四块总览（继续学习 / 今日复习 / 章节列表 / 工具） ========== */}
+          {/* ========== VIEW 1: 手机优先四块总览（境界条 / 继续学习 / 今日复习 / 章节列表 / 工具） ========== */}
           {view === 'home' && (
             <div className="home-view home-four-blocks rb-page-enter" key="view-home">
+              {/* 顶部常驻：《斗破苍穹》境界 + 星级 + 经验进度条（点击直达成就页） */}
+              <button
+                type="button"
+                id="entryAchievementsWall"
+                className="u-card u-card-interactive home-realm-bar"
+                style={{ '--realm-color': levelInfo.color, '--realm-accent': levelInfo.accent }}
+                onClick={() => setAchievementsOpen(true)}
+              >
+                <div className="home-realm-top">
+                  <div className="home-realm-identity">
+                    <span className="home-realm-badge" id="homeRealmName">
+                      <Crown size={14} strokeWidth={2.3} />
+                      <span>{levelInfo.realmName}</span>
+                    </span>
+                    <strong className="home-realm-star-text" id="homeRealmStar">
+                      {levelInfo.starLabel}
+                    </strong>
+                    {activeRealmTitle && (
+                      <span className="home-realm-title-chip" id="homeEquippedTitle">
+                        {activeRealmTitle.label}
+                      </span>
+                    )}
+                  </div>
+                  <div className="home-realm-metrics">
+                    <span className="u-pill-badge num-tab" id="homeTotalXpBadge">
+                      <Sparkles size={13} strokeWidth={2.2} />
+                      <span>{levelInfo.xp} 经验</span>
+                    </span>
+                    <span className="u-pill-badge num-tab">
+                      <Flame size={13} strokeWidth={2.2} />
+                      <span>今日 {gameState.dailyXp || 0}/{gameState.dailyGoalXp || 150}</span>
+                    </span>
+                    <span className="u-pill-badge is-accent num-tab">
+                      <Trophy size={13} strokeWidth={2.2} />
+                      <span>成就 {unlockedAchCount}/{ACHIEVEMENTS.length}</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div className="home-realm-stars-row">
+                  <div className="home-realm-dots" aria-hidden="true">
+                    {Array.from({ length: 9 }).map((_, idx) => (
+                      <span
+                        key={idx}
+                        className={`home-realm-dot ${idx < levelInfo.star ? 'is-lit' : ''}`}
+                      />
+                    ))}
+                  </div>
+                  <div className="home-realm-sub num-tab">
+                    <span>
+                      {levelInfo.isPeak
+                        ? '已达斗帝九星巅峰'
+                        : `距下一星（${levelInfo.nextStarLabel}）差 ${levelInfo.xpToNextStar} 经验`}
+                    </span>
+                    {levelInfo.nextRealmName && (
+                      <span>距「{levelInfo.nextRealmName}」差 {levelInfo.xpToNextRealm} 经验</span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="home-realm-track" aria-hidden="true">
+                  <div
+                    className="home-realm-fill"
+                    style={{ transform: `scaleX(${Math.max(0.03, levelInfo.starProgress)})` }}
+                  />
+                </div>
+              </button>
+
               {/* 块 1：继续学习 */}
               <section id="homeBlockContinue" className="home-block u-card home-continue-card">
                 <div className="home-continue-top">
@@ -1582,38 +2045,6 @@ export default function App() {
                     </p>
                   </button>
                 </div>
-
-                {/* 迷你游戏化等级、今日目标与成就徽章墙入口 */}
-                <button
-                  type="button"
-                  id="entryAchievementsWall"
-                  className="u-card u-card-interactive home-game-strip"
-                  onClick={() => setAchievementsOpen(true)}
-                >
-                  <div className="home-game-row">
-                    <div className="home-game-level-badge">
-                      <span className="home-level-chip num-tab">{levelInfo.badge}</span>
-                      <span>{levelInfo.title}</span>
-                      <span className="t-caption num-tab">({gameState.xp || 0} XP)</span>
-                    </div>
-                    <div className="home-game-metrics">
-                      <span className="u-pill-badge num-tab">
-                        <Flame size={13} strokeWidth={2.2} />
-                        <span>今日 {gameState.dailyXp || 0}/{gameState.dailyGoalXp || 150} XP</span>
-                      </span>
-                      <span className="u-pill-badge is-accent num-tab">
-                        <Trophy size={13} strokeWidth={2.2} />
-                        <span>成就 {unlockedAchCount}/{ACHIEVEMENTS.length}</span>
-                      </span>
-                    </div>
-                  </div>
-                  <div className="home-xp-track" aria-hidden="true">
-                    <div
-                      className="home-xp-fill"
-                      style={{ transform: `scaleX(${Math.max(0.03, levelInfo.progress)})` }}
-                    />
-                  </div>
-                </button>
               </section>
 
               {/* 块 1.5：老师重点 · 命题分值版图条形图入口（轻量元数据，30 页详卡按需懒加载） */}
@@ -1911,6 +2342,16 @@ export default function App() {
                 <ExamGuideView
                   initialTab={examGuideInit.tab}
                   initialDemoId={examGuideInit.demoId}
+                  detailType={detailRoute.examDetailType}
+                  detailId={detailRoute.examDetailId}
+                  onOpenExamDetail={(type, id) =>
+                    navigateTo('exam-guide', {
+                      examTab: type === 'demo' ? 'demos' : 'shorts',
+                      examDetailType: type,
+                      examDetailId: id,
+                    })
+                  }
+                  onBackFromDetail={handleBackFromDetail}
                   mustDoDone={mustDoDone}
                   onToggleMustDo={handleToggleMustDo}
                   onOpenMockExam={() => navigateTo('mock-exam')}
@@ -1919,12 +2360,25 @@ export default function App() {
                     if (target.view === 'library') {
                       openLibraryAt(target.tab || 'bank', target.chapterId || null);
                     } else if (target.view === 'chapter') {
-                      navigateTo('chapter', {
-                        chapterId: target.chapterId,
-                        expandKey: target.expandKey,
-                        secTab: target.secTab || 'notes',
-                        scrollTargetId: target.scrollTargetId,
-                      });
+                      if (target.secTab === 'exercises' && target.expandKey) {
+                        navigateTo('chapter', {
+                          chapterId: target.chapterId,
+                          subView: 'exercises',
+                          secId: target.expandKey,
+                          scrollTargetId: target.scrollTargetId,
+                        });
+                      } else if (target.expandKey === 'examples') {
+                        navigateTo('chapter', {
+                          chapterId: target.chapterId,
+                          subView: 'examples',
+                          scrollTargetId: target.scrollTargetId,
+                        });
+                      } else {
+                        navigateTo('chapter', {
+                          chapterId: target.chapterId,
+                          scrollTargetId: target.scrollTargetId,
+                        });
+                      }
                     }
                   }}
                   onPushStudyToMemory={(card) => {
@@ -1979,12 +2433,20 @@ export default function App() {
               <Suspense fallback={<ViewFallback text="正在按需加载老师 30 页重点精讲…" />}>
                 <TeacherFocusView
                   teacherState={state.teacherState}
+                  activeCardId={detailRoute.teacherCardId}
+                  onOpenCardDetail={(cardId) =>
+                    navigateTo('teacher', { teacherCardId: cardId })
+                  }
+                  onSwitchCardDetail={(cardId) =>
+                    replaceDetailRoute({ teacherCardId: cardId })
+                  }
+                  onBackFromDetail={handleBackFromDetail}
                   onUpdateTeacher={handleUpdateTeacherState}
                   onJumpExercise={(cid, secId, exId) =>
                     navigateTo('chapter', {
                       chapterId: cid,
-                      expandKey: secId,
-                      secTab: 'exercises',
+                      subView: 'exercises',
+                      secId,
                       scrollTargetId: `ex-card-${exId}`,
                     })
                   }
@@ -2038,18 +2500,40 @@ export default function App() {
                 chapterSummary={chapterSummary}
                 chapter={chapter}
                 state={state}
-                expandedKey={expandedKey}
-                sectionTab={sectionTab}
+                memoryState={memoryState}
+                activeConceptId={detailRoute.conceptId}
+                subView={detailRoute.subView}
+                activeSecId={detailRoute.secId}
                 memoryDueCount={memorySummary.todayQueueCount}
                 highlightedSecId={highlightedSecId}
-                highlightedConceptId={highlightedConceptId}
                 practiceReturn={practiceReturn}
                 onSelectChapter={(cid) => {
-                  setState((prev) => ({ ...prev, chapterId: cid }));
-                  window.scrollTo({ top: 0, behavior: 'auto' });
+                  navigateTo('chapter', { chapterId: cid, replaceHistory: true });
                 }}
-                onSetExpandedByChapter={setExpandedByChapter}
-                onSetSectionTab={setSectionTab}
+                onOpenConceptDetail={(cid, conceptId) =>
+                  navigateTo('chapter', {
+                    chapterId: cid,
+                    conceptId,
+                    subView: 'concept',
+                  })
+                }
+                onSwitchConceptDetail={(conceptId) =>
+                  replaceDetailRoute({ conceptId, subView: 'concept' })
+                }
+                onOpenSectionExercises={(cid, secId) =>
+                  navigateTo('chapter', {
+                    chapterId: cid,
+                    subView: 'exercises',
+                    secId,
+                  })
+                }
+                onOpenChapterExamples={(cid) =>
+                  navigateTo('chapter', {
+                    chapterId: cid,
+                    subView: 'examples',
+                  })
+                }
+                onBackFromDetail={handleBackFromDetail}
                 onNavigateMemory={() => navigateTo('memory')}
                 onStartChapterQuiz={(cid) =>
                   navigateTo('quiz', {
@@ -2059,9 +2543,18 @@ export default function App() {
                 }
                 onToggleToc={handleToggleToc}
                 onToggleConceptMastered={handleToggleConceptMastered}
-                onChangeConceptIndex={handleChangeConceptIndex}
+                onRateConceptMemory={handleRateConceptMemory}
                 onPracticeConcept={handlePracticeConcept}
                 onCompletePracticeReturn={handleCompletePracticeReturn}
+                onJumpExercise={(cid, exId, secId) =>
+                  navigateTo('chapter', {
+                    chapterId: cid,
+                    subView: 'exercises',
+                    secId,
+                    scrollTargetId: `ex-card-${exId}`,
+                  })
+                }
+                onNotify={pushToast}
                 onSetFilterStatus={(filterStatus) =>
                   setState((prev) => ({ ...prev, filterStatus }))
                 }
@@ -2246,6 +2739,28 @@ export default function App() {
                 <LibraryHubView
                   libState={libState}
                   onUpdateLibState={updateLibState}
+                  activeNoteId={detailRoute.libNoteId}
+                  onOpenNoteDetail={(cid, noteId) =>
+                    navigateTo('library', {
+                      libTab: 'notes',
+                      libNoteChapter: cid,
+                      libNoteId: noteId,
+                    })
+                  }
+                  onSwitchNoteDetail={(cid, noteId) =>
+                    replaceDetailRoute({ libNoteChapter: cid, libNoteId: noteId })
+                  }
+                  activeTeacherCardId={detailRoute.teacherCardId}
+                  onOpenTeacherCardDetail={(cardId) =>
+                    navigateTo('library', {
+                      libTab: 'teacher',
+                      teacherCardId: cardId,
+                    })
+                  }
+                  onSwitchTeacherCardDetail={(cardId) =>
+                    replaceDetailRoute({ teacherCardId: cardId })
+                  }
+                  onBackFromDetail={handleBackFromDetail}
                   teacherState={state.teacherState}
                   onUpdateTeacher={handleUpdateTeacherState}
                   favoriteSymbols={toolsState.favoriteSymbols || []}
@@ -2265,8 +2780,8 @@ export default function App() {
                   onJumpExercise={(cid, secId, exId) =>
                     navigateTo('chapter', {
                       chapterId: cid,
-                      expandKey: secId,
-                      secTab: 'exercises',
+                      subView: 'exercises',
+                      secId,
                       scrollTargetId: `ex-card-${exId}`,
                     })
                   }
@@ -2380,6 +2895,16 @@ export default function App() {
           setFocusSymbolId(symId);
           openLibraryAt('symbols');
         }}
+        onJumpConcept={handleJumpToConceptCard}
+        onJumpExercise={(cid, secId, exId) =>
+          navigateTo('chapter', {
+            chapterId: cid,
+            subView: 'exercises',
+            secId,
+            scrollTargetId: `ex-card-${exId}`,
+          })
+        }
+        onViewSymbol={(symId) => triggerGameAction('symbol_view', symId, '查阅符号详情')}
         onNotify={pushToast}
       />
 
@@ -2403,12 +2928,13 @@ export default function App() {
         </Suspense>
       )}
 
-      {/* 化学成就徽章墙弹窗（按需懒加载） */}
+      {/* 斗破苍穹修炼境界与成就徽章墙弹窗（按需懒加载） */}
       {achievementsOpen && (
         <Suspense fallback={null}>
           <AchievementsModal
             open={achievementsOpen}
             gameState={gameState}
+            onEquipTitle={handleEquipRealmTitle}
             onClose={() => setAchievementsOpen(false)}
           />
         </Suspense>

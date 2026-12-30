@@ -32,7 +32,6 @@ export function loadSavedFontScale() {
 
 export function applyFontScale(id) {
   const next = normalizeFontScale(id);
-  const scale = SCALE_MAP[next] || 1.0;
   try {
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem(FONT_SCALE_STORAGE_KEY, next);
@@ -41,8 +40,8 @@ export function applyFontScale(id) {
     // ignore storage errors
   }
   if (typeof document !== 'undefined') {
+    document.documentElement.style.removeProperty('--font-scale');
     document.documentElement.dataset.fontScale = next;
-    document.documentElement.style.setProperty('--font-scale', String(scale));
   }
   return next;
 }

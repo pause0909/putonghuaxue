@@ -35,7 +35,8 @@
           ],
           "answer": "C",
           "explain": "只有标准状态下最稳定（指定参考态）单质的标准摩尔生成焓才为零，如 $\\ce{O3(g)}$、金刚石的 $\\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus} \\neq 0$。",
-          "source": "无机化学试题库(24页) P3"
+          "source": "无机化学试题库(24页) P3",
+          "difficulty": "basic"
         },
         {
           "id": "paper4_c_2",
@@ -51,7 +52,8 @@
           ],
           "answer": "D",
           "explain": "由热力学第一定律 $\\Delta U = Q + W$，得 $W = \\Delta U - Q = 1.32 - 1.55 = -0.23\\ \\mathrm{kJ}$。",
-          "source": "无机化学试题库(24页) P3"
+          "source": "无机化学试题库(24页) P3",
+          "difficulty": "basic"
         },
         {
           "id": "paper4_c_3",
@@ -67,7 +69,8 @@
           ],
           "answer": "B",
           "explain": "$\\Delta_{\\mathrm{vap}}H_{\\mathrm{m}}^{\\ominus} = \\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus}(\\mathrm{g}) - \\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus}(\\mathrm{l}) = -200.66 - (-238.66) = 38.00\\ \\mathrm{kJ\\cdot mol^{-1}}$。",
-          "source": "无机化学试题库(24页) P4"
+          "source": "无机化学试题库(24页) P4",
+          "difficulty": "basic"
         },
         {
           "id": "paper4_c_4",
@@ -76,14 +79,15 @@
           "chapterId": "ch2",
           "stem": "下列叙述中正确的是（  ）",
           "options": [
-            "A. 在复合反应中，反应级数与反应分子数必定相等",
-            "B. 通常，反应活化能越小，反应速率系数越大，反应越快",
+            "A. 通常，反应活化能越小，反应速率系数越大，反应越快",
+            "B. 在复合反应中，反应级数与反应分子数必定相等",
             "C. 加入催化剂，使 $E_{\\mathrm{a(正)}}$ 和 $E_{\\mathrm{a(逆)}}$ 减小相同倍数",
             "D. 反应温度升高，活化分子分数降低，反应加快"
           ],
-          "answer": "B",
+          "answer": "A",
           "explain": "复合反应中级数与计量数一般不等；催化剂使正、逆活化能降低相同数值（非相同倍数）；升温使活化分子分数增大；仅 B 正确。",
-          "source": "无机化学试题库(24页) P5"
+          "source": "无机化学试题库(24页) P5",
+          "difficulty": "basic"
         },
         {
           "id": "paper4_c_5",
@@ -99,7 +103,8 @@
           ],
           "answer": "D",
           "explain": "恒温下增大浓度不改变活化分子百分数，但使单位体积内分子总数及活化分子总数成比例增加，有效碰撞频率增大。",
-          "source": "无机化学试题库(24页) P5"
+          "source": "无机化学试题库(24页) P5",
+          "difficulty": "basic"
         },
         {
           "id": "paper4_c_6",
@@ -115,7 +120,8 @@
           ],
           "answer": "A",
           "explain": "平衡时 $n(\\ce{NO2}) = 0.8\\ \\mathrm{mol}$，$n(\\ce{N2O4}) = 0.6\\ \\mathrm{mol}$，$n_{\\text{总}} = 1.4\\ \\mathrm{mol}$；总压等于 $p^{\\ominus}$，故 $K^{\\ominus} = (0.8/1.4)^2 / (0.6/1.4) = 0.64/(0.6\\times 1.4) = 0.76$。",
-          "source": "无机化学试题库(24页) P7"
+          "source": "无机化学试题库(24页) P7",
+          "difficulty": "basic"
         },
         {
           "id": "paper4_c_7",
@@ -131,23 +137,25 @@
           ],
           "answer": "B",
           "explain": "$\\ce{CH3COOH}$ 在水溶液中部分解离，属于弱电解质；$\\ce{NaOH}$、$\\ce{KOH}$、$\\ce{CaCl2}$ 均为强电解质。",
-          "source": "期末试题题库(130道) P9"
+          "source": "期末试题题库(130道) P9",
+          "difficulty": "basic"
         },
         {
           "id": "paper4_c_8",
           "type": "choice",
           "score": 2,
           "chapterId": "ch3",
-          "stem": "$298\\ \\mathrm{K}$ 时，$0.01\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{HCl}$ 溶液中 $c(\\ce{OH-})$ 是多少（  ）",
+          "difficulty": "basic",
+          "stem": "常温下将一定浓度的稀醋酸溶液加水稀释 $10$ 倍后，下列说法正确的是（  ）",
           "options": [
-            "A. $1.0\\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$",
-            "B. $1.0\\times 10^{-12}\\ \\mathrm{mol\\cdot L^{-1}}$",
-            "C. $1.0\\times 10^{-10}\\ \\mathrm{mol\\cdot L^{-1}}$",
-            "D. $1.0\\times 10^{-1}\\ \\mathrm{mol\\cdot L^{-1}}$"
+            "A. 解离度 $\\alpha$ 减小，$c(\\ce{H+})$ 减小，$\\mathrm{pH}$ 增大",
+            "B. 解离度 $\\alpha$ 增大，$c(\\ce{H+})$ 增大，$\\mathrm{pH}$ 减小",
+            "C. 解离度 $\\alpha$ 增大，$c(\\ce{H+})$ 减小，$\\mathrm{pH}$ 增大",
+            "D. 解离度 $\\alpha$ 不变，$K_a$ 增大，$\\mathrm{pH}$ 增大"
           ],
-          "answer": "B",
-          "explain": "$c(\\ce{H+}) = 1.0\\times 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$，由 $K_{\\mathrm{w}}^{\\ominus} = 1.0\\times 10^{-14}$ 得 $c(\\ce{OH-}) = 1.0\\times 10^{-12}\\ \\mathrm{mol\\cdot L^{-1}}$。",
-          "source": "期末试题题库(130道) P9"
+          "answer": "C",
+          "explain": "按稀释定律 $\\alpha \\approx \\sqrt{K_a/c}$，稀释使 $c$ 减小故 $\\alpha$ 增大；但 $c(\\ce{H+}) \\approx \\sqrt{K_a c}$ 减小，因此 $\\mathrm{pH}$ 增大，而 $K_a$ 仅与温度有关保持不变。",
+          "source": "重整资料第3章 · 稀释定律易错辨析"
         },
         {
           "id": "paper4_c_9",
@@ -163,7 +171,8 @@
           ],
           "answer": "D",
           "explain": "$\\mathrm{pH} = 1$ 时 $c(\\ce{H+}) = 10^{-1}\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pH} = 5$ 时为 $10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$，二者比值为 $10^{-1}/10^{-5} = 10^{4}$。",
-          "source": "期末试题题库(130道) P10"
+          "source": "期末试题题库(130道) P10",
+          "difficulty": "basic"
         },
         {
           "id": "paper4_c_10",
@@ -172,14 +181,15 @@
           "chapterId": "ch4",
           "stem": "$\\ce{H2O2}$ 既可作氧化剂又可作还原剂，下列叙述中错误的是（  ）",
           "options": [
-            "A. $\\ce{H2O2}$ 可被氧化生成 $\\ce{O2}$",
+            "A. $\\mathrm{pH}$ 变小，$\\ce{H2O2}$ 的还原性也增强",
             "B. $\\ce{H2O2}$ 可被还原生成 $\\ce{H2O}$",
             "C. $\\mathrm{pH}$ 变小，$\\ce{H2O2}$ 的氧化性增强",
-            "D. $\\mathrm{pH}$ 变小，$\\ce{H2O2}$ 的还原性也增强"
+            "D. $\\ce{H2O2}$ 可被氧化生成 $\\ce{O2}$"
           ],
-          "answer": "D",
+          "answer": "A",
           "explain": "由半反应 $\\ce{O2 + 2H+ + 2e- = H2O2}$ 知，$\\mathrm{pH}$ 变小（$c(\\ce{H+})$ 增大）使 $\\varphi(\\ce{O2}/\\ce{H2O2})$ 升高，$\\ce{H2O2}$ 的还原性反而减弱，故 D 错误。",
-          "source": "无机化学试题库(24页) P16"
+          "source": "无机化学试题库(24页) P16",
+          "difficulty": "medium"
         },
         {
           "id": "paper4_c_11",
@@ -195,7 +205,8 @@
           ],
           "answer": "B",
           "explain": "浓差电池正、负极电对相同，故标准电动势 $E_{\\mathrm{MF}}^{\\ominus} = 0$；因两半电池离子浓度不同，由能斯特方程知实际电动势 $E_{\\mathrm{MF}} \\neq 0$。",
-          "source": "无机化学试题库(24页) P17"
+          "source": "无机化学试题库(24页) P17",
+          "difficulty": "medium"
         },
         {
           "id": "paper4_c_12",
@@ -211,7 +222,8 @@
           ],
           "answer": "C",
           "explain": "电极电势最高电对的氧化型（$\\ce{Cr2O7^{2-}}$）氧化性最强；电极电势最低电对的还原型（$\\ce{Fe}$）还原性最强。",
-          "source": "无机化学试题库(24页) P17"
+          "source": "无机化学试题库(24页) P17",
+          "difficulty": "medium"
         },
         {
           "id": "paper4_c_13",
@@ -227,23 +239,25 @@
           ],
           "answer": "B",
           "explain": "同周期从左到右原子半径递减（$\\ce{F} < \\ce{N}$），同主族从上到下原子半径递增（$\\ce{F} < \\ce{Cl}$），且第三周期 $\\ce{Mg}$ 半径更大，故 $\\ce{F}$ 最小。",
-          "source": "期末试题题库(130道) P7"
+          "source": "期末试题题库(130道) P7",
+          "difficulty": "medium"
         },
         {
           "id": "paper4_c_14",
           "type": "choice",
           "score": 2,
           "chapterId": "ch5",
-          "stem": "有一种微粒，其核外电子排布为 $2, 8, 8$，这种微粒不是（  ）",
+          "difficulty": "medium",
+          "stem": "关于 $\\ce{BBr3}$ 与 $\\ce{NCl3}$ 的中心原子杂化类型和分子空间构型，下列说法正确的是（  ）",
           "options": [
-            "A. 氩原子",
-            "B. 硫离子",
-            "C. 钙离子",
-            "D. 氯原子"
+            "A. 均为 $sp^2$ 杂化，平面三角形",
+            "B. 均为 $sp^3$ 杂化，三角锥形",
+            "C. $\\ce{BBr3}$ 为 $sp^3$ 三角锥形，$\\ce{NCl3}$ 为 $sp^2$ 平面三角形",
+            "D. $\\ce{BBr3}$ 为 $sp^2$ 平面三角形，$\\ce{NCl3}$ 为不等性 $sp^3$ 三角锥形"
           ],
           "answer": "D",
-          "explain": "$\\ce{Ar}$、$\\ce{S^{2-}}$、$\\ce{Ca^{2+}}$ 核外均有 $18$ 个电子（$2, 8, 8$）；$\\ce{Cl}$ 原子核外为 $17$ 个电子（$2, 8, 7$）。",
-          "source": "期末试题题库(130道) P8"
+          "explain": "教材 P210 第 12 题必考点：$\\ce{BBr3}$ 中 $\\mathrm{B}$ 无孤对电子（$\\sigma=3, \\text{孤对}=0$），等性 $sp^2$ 杂化呈平面三角形；$\\ce{NCl3}$ 中 $\\mathrm{N}$ 有 $1$ 对孤对电子（$\\sigma=3, \\text{孤对}=1$），不等性 $sp^3$ 杂化呈三角锥形。",
+          "source": "教材 P210 第12题 · 必做清单"
         },
         {
           "id": "paper4_c_15",
@@ -259,7 +273,8 @@
           ],
           "answer": "C",
           "explain": "同位素具有相同的质子数与核外电子排布，故化学性质几乎相同，而中子数与质量数不同。",
-          "source": "期末试题题库(130道) P8"
+          "source": "期末试题题库(130道) P8",
+          "difficulty": "hard"
         }
       ]
     },
@@ -276,7 +291,8 @@
           "stem": "孤立系统与环境之间既无物质交换，也无能量交换。",
           "answer": "正确",
           "explain": "孤立系统（隔离系统）与环境完全隔绝，无物质和能量交换。",
-          "source": "重整考纲精编"
+          "source": "重整考纲精编",
+          "difficulty": "basic"
         },
         {
           "id": "ex_tf_1_2",
@@ -286,7 +302,8 @@
           "stem": "将热化学方程式的系数扩大 $2$ 倍，反应焓变 $\\Delta_r H_m^\\circ$ 扩大 $2$ 倍，但各物质自身的标准摩尔生成焓 $\\Delta_f H_m^\\circ$ 不变。",
           "answer": "正确",
           "explain": "反应焓变随方程式写法倍乘，而物质本身的标准摩尔生成焓是物质特性常数。",
-          "source": "重整考纲精编"
+          "source": "重整考纲精编",
+          "difficulty": "basic"
         },
         {
           "id": "tb_2-1_3",
@@ -296,7 +313,8 @@
           "stem": "上述 (3) 中反应达到平衡后，若升高温度，则正反应速率增加，逆反应速率减小。结果平衡向右移动。",
           "answer": "错误",
           "explain": "错。升高温度时，正、逆反应速率常数和反应速率均增大！只是吸热的正反应活化能更大，v(正) 增大的幅度大于 v(逆)，导致 v(正) > v(逆)，平衡向右移动。",
-          "source": "教材课后 第 1 题（是非题） (4)"
+          "source": "教材课后 第 1 题（是非题） (4)",
+          "difficulty": "basic"
         },
         {
           "id": "tb_2-1_4",
@@ -306,7 +324,8 @@
           "stem": "反应的级数取决于化学反应方程式中反应物的化学计量数（绝对值）。",
           "answer": "错误",
           "explain": "错。只有基元反应的级数才等于方程式中反应物的化学计量数；绝大多数总反应是复杂反应，其反应级数与总方程式计量数无必然联系，必须由实验测定。",
-          "source": "教材课后 第 1 题（是非题） (5)"
+          "source": "教材课后 第 1 题（是非题） (5)",
+          "difficulty": "basic"
         },
         {
           "id": "paper4_t_5",
@@ -316,7 +335,8 @@
           "stem": "临床实践中，对患者输液常用 $0.9\\%$ 氯化钠溶液和 $5\\%$ 葡萄糖溶液，这是由体液的渗透压决定的。",
           "answer": "正确",
           "explain": "$0.9\\%$ 生理盐水与 $5\\%$ 葡萄糖溶液均与人体血浆等渗，可避免红细胞发生溶血或皱缩。",
-          "source": "大学《无机化学》复习题含答案 P24"
+          "source": "大学《无机化学》复习题含答案 P24",
+          "difficulty": "basic"
         },
         {
           "id": "paper4_t_6",
@@ -326,17 +346,19 @@
           "stem": "水中加入酒精（乙醇），溶液沸点高于纯水。",
           "answer": "错误",
           "explain": "沸点升高规律适用于难挥发非电解质稀溶液；乙醇是易挥发溶质（纯乙醇沸点 $78.4\\ ^\\circ\\mathrm{C}$ 低于水），加入水中反而使混合液沸点低于纯水。",
-          "source": "大学《无机化学》复习题含答案 P24"
+          "source": "大学《无机化学》复习题含答案 P24",
+          "difficulty": "basic"
         },
         {
           "id": "tb_4-1_4",
           "type": "tf",
           "score": 1,
           "chapterId": "ch4",
-          "stem": "有下列原电池：(-)Cd | $\\ce{CdSO4}$($1.0\\ \\mathrm{mol\\cdot dm^{-3}}$) ‖ $\\ce{CuSO4}$($1.0\\ \\mathrm{mol\\cdot dm^{-3}}$) | Cu(+)。若往 $\\ce{CdSO4}$ 溶液中加入少量 $\\ce{Na2S}$ 溶液，或往 $\\ce{CuSO4}$ 溶液中加入少量 $\\ce{CuSO4} \\cdot \\ce{5H2O}$ 晶体，都会使原电池的电动势变小。",
+          "stem": "有下列原电池：$(-)\\ \\ce{Cd} \\mid \\ce{CdSO4}(1.0\\ \\mathrm{mol\\cdot L^{-1}}) \\parallel \\ce{CuSO4}(1.0\\ \\mathrm{mol\\cdot L^{-1}}) \\mid \\ce{Cu}\\ (+)$。若往 $\\ce{CdSO4}$ 溶液中加入少量 $\\ce{Na2S}$ 溶液，或往 $\\ce{CuSO4}$ 溶液中加入少量 $\\ce{CuSO4\\cdot 5H2O}$ 晶体，都会使原电池的电动势变小。",
           "answer": "错误",
           "explain": "错误（−）。电池电动势 E = $\\varphi(\\ce{Cu^2+/Cu}) - \\varphi(\\ce{Cd^2+/Cd})$。往负极加 $\\ce{Na2S}$ 会生成 CdS 沉淀，c($\\ce{Cd^2+}$) 减小使 φ(负) 降低，从而 E 增大；往正极加 $\\ce{CuSO4} \\cdot \\ce{5H2O}$ 晶体使 c($\\ce{Cu^2+}$) 增大，φ(正) 升高，E 同样增大！两种操作都会使电动势变大而非变小。",
-          "source": "教材课后 第 1 题（是非题） (5)"
+          "source": "教材课后 第 1 题（是非题） (5)",
+          "difficulty": "basic"
         },
         {
           "id": "ex_tf_4_1",
@@ -346,7 +368,8 @@
           "stem": "原电池外电路中，电子由正极经导线流向负极。",
           "answer": "错误",
           "explain": "原电池负极失电子，电子经外电路由负极流向正极。",
-          "source": "重整考纲精编"
+          "source": "重整考纲精编",
+          "difficulty": "medium"
         },
         {
           "id": "paper4_t_9",
@@ -356,7 +379,8 @@
           "stem": "氢原子中，$2\\mathrm{s}$ 与 $2\\mathrm{p}$ 轨道是简并轨道，其简并度为 $4$；在钪原子中，$2\\mathrm{s}$ 与 $2\\mathrm{p}$ 轨道不是简并轨道，但 $2\\mathrm{p}_x$、$2\\mathrm{p}_y$、$2\\mathrm{p}_z$ 为简并轨道，简并度为 $3$。",
           "answer": "正确",
           "explain": "氢原子单电子轨道能量仅取决于主量子数 $n$，故 $2\\mathrm{s}$ 与三个 $2\\mathrm{p}$ 轨道能量相等（简并度 $4$）；多电子钪原子存在屏蔽与钻穿效应，能级分裂使 $E_{2\\mathrm{s}} < E_{2\\mathrm{p}}$，仅三个 $2\\mathrm{p}$ 轨道保持简并（简并度 $3$）。",
-          "source": "大学《无机化学》复习题含答案 P3"
+          "source": "大学《无机化学》复习题含答案 P3",
+          "difficulty": "medium"
         },
         {
           "id": "paper4_t_10",
@@ -366,7 +390,8 @@
           "stem": "从原子轨道能级图上可知，任何原子在相同主量子数的轨道上，能量高低的顺序总是 $\\mathrm{f} > \\mathrm{d} > \\mathrm{p} > \\mathrm{s}$；在不同主量子数的轨道上，总是 $(n-1)\\mathrm{p} > (n-2)\\mathrm{f} > (n-1)\\mathrm{d} > n\\mathrm{s}$。",
           "answer": "错误",
           "explain": "一方面，氢原子等单电子体系中相同 $n$ 的各亚层能量相等；另一方面，不同原子随原子序数 $Z$ 增大，轨道能量与交错顺序也会发生变化（例如 $Z > 20$ 后 $E_{3\\mathrm{d}} < E_{4\\mathrm{s}}$），并非固定不变。",
-          "source": "大学《无机化学》复习题含答案 P3"
+          "source": "大学《无机化学》复习题含答案 P3",
+          "difficulty": "medium"
         }
       ]
     },
@@ -386,7 +411,8 @@
             "2",
             "2mol"
           ],
-          "explain": "由 $\\xi = \\Delta n_B / \\nu_B$，$\\Delta n(\\ce{NH3}) = 2\\times 1 = 2\\ \\mathrm{mol}$。"
+          "explain": "由 $\\xi = \\Delta n_B / \\nu_B$，$\\Delta n(\\ce{NH3}) = 2\\times 1 = 2\\ \\mathrm{mol}$。",
+          "difficulty": "basic"
         },
         {
           "id": "paper4_f_2",
@@ -399,7 +425,8 @@
             "298.15",
             "298.15K"
           ],
-          "explain": "$T = t + 273.15 = 25 + 273.15 = 298.15\\ \\mathrm{K}$。"
+          "explain": "$T = t + 273.15 = 25 + 273.15 = 298.15\\ \\mathrm{K}$。",
+          "difficulty": "basic"
         },
         {
           "id": "paper4_f_3",
@@ -412,7 +439,8 @@
             "活化能",
             "Ea"
           ],
-          "explain": "催化剂提供活化能更低的新反应途径，不改变热力学平衡位置。"
+          "explain": "催化剂提供活化能更低的新反应途径，不改变热力学平衡位置。",
+          "difficulty": "basic"
         },
         {
           "id": "paper4_f_4",
@@ -428,7 +456,8 @@
             "K1°×K2°",
             "K1°K2°"
           ],
-          "explain": "多重平衡规则：方程式相加，平衡常数相乘。"
+          "explain": "多重平衡规则：方程式相加，平衡常数相乘。",
+          "difficulty": "basic"
         },
         {
           "id": "paper4_f_5",
@@ -442,7 +471,8 @@
             "3.0",
             "3.00"
           ],
-          "explain": "$c(\\ce{H+}) = \\sqrt{0.10 \\times 1.0\\times 10^{-5}} = 1.0\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pH} = 3$。"
+          "explain": "$c(\\ce{H+}) = \\sqrt{0.10 \\times 1.0\\times 10^{-5}} = 1.0\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pH} = 3$。",
+          "difficulty": "basic"
         },
         {
           "id": "paper4_f_6",
@@ -455,7 +485,8 @@
             "NH3",
             "NH3·H2O"
           ],
-          "explain": "抗酸组分是弱碱 $\\ce{NH3}$：$\\ce{NH3 + H+ -> NH4+}$。"
+          "explain": "抗酸组分是弱碱 $\\ce{NH3}$：$\\ce{NH3 + H+ -> NH4+}$。",
+          "difficulty": "basic"
         },
         {
           "id": "paper4_f_7",
@@ -468,7 +499,8 @@
             ">",
             "大于"
           ],
-          "explain": "由 $\\Delta_r G_m = -nFE$，$E > 0$ 等价于 $\\Delta_r G_m < 0$，正向自发。"
+          "explain": "由 $\\Delta_r G_m = -nFE$，$E > 0$ 等价于 $\\Delta_r G_m < 0$，正向自发。",
+          "difficulty": "basic"
         },
         {
           "id": "paper4_f_8",
@@ -481,7 +513,8 @@
             "0.0947",
             "0.095"
           ],
-          "explain": "$\\Delta\\varphi = -\\dfrac{8 \\times 0.05917}{5} = -0.09467 \\approx -0.0947\\ \\mathrm{V}$。"
+          "explain": "$\\Delta\\varphi = -\\dfrac{8 \\times 0.05917}{5} = -0.09467 \\approx -0.0947\\ \\mathrm{V}$。",
+          "difficulty": "medium"
         },
         {
           "id": "paper4_f_9",
@@ -494,7 +527,8 @@
             "180",
             "180°"
           ],
-          "explain": "$sp$ 杂化呈直线形，键角 $180^\\circ$。"
+          "explain": "$sp$ 杂化呈直线形，键角 $180^\\circ$。",
+          "difficulty": "medium"
         },
         {
           "id": "paper4_f_10",
@@ -506,7 +540,8 @@
           "accept": [
             "2"
           ],
-          "explain": "$3p^4$ 排布为 $[\\uparrow\\downarrow][\\uparrow][\\uparrow]$，含 2 个未成对电子。"
+          "explain": "$3p^4$ 排布为 $[\\uparrow\\downarrow][\\uparrow][\\uparrow]$，含 2 个未成对电子。",
+          "difficulty": "hard"
         }
       ]
     },
@@ -524,18 +559,27 @@
           "answer": "热力学只判断反应能否自发进行及限度大小（看 $\\Delta G$ 与 $K^\\circ$），动力学决定反应实际快慢（看活化能 $E_a$ 与速率常数 $k$）。$\\ce{H2}$ 与 $\\ce{O2}$ 混合气 $\\Delta_r G_m^\\circ \\ll 0$，热力学高度自发（不稳定），但室温下活化能很高导致反应速率极慢，表现为动力学稳定；点火或加催化剂后反应立即剧烈进行。",
           "rubric": [
             {
-              "label": "区分热力学判据（$\\Delta G$、方向与限度）与动力学判据（$E_a$、速率快慢）",
-              "score": 2
+              "label": "热力学不稳定含义：$\\Delta_r G_m < 0$，反应有自发正向进行的趋势（1分）",
+              "score": 1
             },
             {
-              "label": "说明 $\\ce{H2/O2}$ 室温下 $\\Delta G \\ll 0$ 属热力学不稳定",
-              "score": 1.5
+              "label": "动力学稳定含义：活化能 $E_a$ 很高，室温下反应速率极慢（1分）",
+              "score": 1
             },
             {
-              "label": "指出因活化能高、速率极慢而呈动力学稳定",
-              "score": 1.5
+              "label": "指出 $\\ce{2H2 + O2 -> 2H2O}$ 的 $\\Delta_r G_m^\\circ = -474\\ \\mathrm{kJ\\cdot mol^{-1}} \\ll 0$，属热力学极不稳定（1分）",
+              "score": 1
+            },
+            {
+              "label": "解释室温下活化能高、活化分子几乎为零，故可长期共存（动力学稳定）（1分）",
+              "score": 1
+            },
+            {
+              "label": "补充：一旦点火或加铂催化剂克服能垒即剧烈爆炸（热力学趋势实现）（1分）",
+              "score": 1
             }
-          ]
+          ],
+          "difficulty": "basic"
         },
         {
           "id": "paper4_s_2",
@@ -546,22 +590,27 @@
           "answer": "先由 $n = cV$ 计算 $\\ce{NH3}$ 与 $\\ce{HCl}$ 物质的量，发生定量反应 $\\ce{NH3 + H+ -> NH4+}$：(1) 弱碱过量（$n_{\\text{酸}} < n_{\\text{碱}}$）：剩余 $\\ce{NH3}$ 与生成的 $\\ce{NH4+}$ 构成缓冲溶液，用 $\\mathrm{pOH} = \\mathrm{p}K_b + \\lg[n(\\ce{NH4+})/n(\\ce{NH3})]$；(2) 恰好反应：全部转化为共轭酸 $\\ce{NH4+}$，按一元弱酸计算（$K_a = K_w / K_b$，$c = n/V_{\\text{总}}$）；(3) 强酸过量：由剩余强酸浓度 $c(\\ce{H+}) = n_{\\text{余}}/V_{\\text{总}}$ 直接控制 $\\mathrm{pH}$。",
           "rubric": [
             {
-              "label": "先算物质的量并写主反应 $\\ce{NH3 + H+ -> NH4+}$",
+              "label": "预处理：先用 $n = cV$ 计算 $\\ce{NH3}$ 与 $\\ce{HCl}$ 物质的量并写出中和反应 $\\ce{NH3 + H+ -> NH4+}$（1分）",
               "score": 1
             },
             {
-              "label": "弱碱过量：按缓冲溶液公式计算",
-              "score": 1.5
+              "label": "情形一（弱碱过量）：剩余 $\\ce{NH3}$ 与生成 $\\ce{NH4+}$ 组成缓冲液，用 $\\mathrm{pOH} = \\mathrm{p}K_b + \\lg\\frac{n(\\ce{NH4+})}{n(\\ce{NH3})}$（1分）",
+              "score": 1
             },
             {
-              "label": "恰好反应：按共轭酸 $\\ce{NH4+}$ 弱酸平衡（$K_a = K_w/K_b$）计算",
-              "score": 1.5
+              "label": "情形二（恰好中和）：转化为纯共轭酸 $\\ce{NH4+}$ 溶液，求稀释后浓度与 $K_a = K_w/K_b$（1分）",
+              "score": 1
             },
             {
-              "label": "强酸过量：由剩余强酸与混合总体积直接算 $\\mathrm{pH}$",
+              "label": "情形二计算：按弱酸平衡 $c(\\ce{H+}) \\approx \\sqrt{K_a c(\\ce{NH4+})}$ 求 $\\mathrm{pH}$（1分）",
+              "score": 1
+            },
+            {
+              "label": "情形三（强酸过量）：由过量 $\\ce{H+}$ 除以混合后总体积 $V_{\\text{总}}$ 直接求 $\\mathrm{pH}$（1分）",
               "score": 1
             }
-          ]
+          ],
+          "difficulty": "basic"
         },
         {
           "id": "paper4_s_3",
@@ -572,18 +621,27 @@
           "answer": "标准电极电势仅对应所有组分活度为 $1$ 的标准态；当实际离子浓度、气体分压或溶液 $\\mathrm{pH}$ 偏离标准态时，须通过能斯特方程计算实际电极电势 $\\varphi$ 与实际电动势 $E = \\varphi_+ - \\varphi_-$。当两电对标准电势相差不大时，改变浓度（如降低产物浓度、生成沉淀/配合物）或改变 $\\mathrm{pH}$（如酸性/碱性调控 $\\ce{AsO4^{3-}/AsO3^{3-}}$ 与 $\\ce{I2/I-}$ 反应）可使 $\\varphi_+$ 与 $\\varphi_-$ 大小反转，从而使反应逆向自发。",
           "rubric": [
             {
-              "label": "说明 $\\varphi^\\circ$ 仅适用于标准态，非标准态须用能斯特方程算实际电势/电动势",
-              "score": 2
+              "label": "指出 $\\varphi^\\circ$ 仅对应标准态（离子浓度 $1\\ \\mathrm{mol\\cdot L^{-1}}$、气分压 $100\\ \\mathrm{kPa}$）（1分）",
+              "score": 1
             },
             {
-              "label": "指出浓度、沉淀或 $\\mathrm{pH}$ 改变能明显移动电极电势",
-              "score": 1.5
+              "label": "指出非标准态必须用能斯特方程计算实际电极电势 $\\varphi$ 与实际电动势 $E$（1分）",
+              "score": 1
             },
             {
-              "label": "给出合理实例（如 $\\mathrm{pH}$ 调控含氧电对或浓差改变极性反转）",
-              "score": 1.5
+              "label": "当两电对 $\\varphi^\\circ$ 差值不大或 $Q$ 偏离 $1$ 很大时，实际 $\\varphi$ 大小顺序可能逆转（1分）",
+              "score": 1
+            },
+            {
+              "label": "正确举出浓度/酸度逆转实例（如 $\\ce{MnO4-}/\\ce{Mn^{2+}}$ 随 $\\mathrm{pH}$ 改变对 $\\ce{Cl-}$ 氧化能力，或 $\\ce{Cu^{2+}}/\\ce{I-}$ 等）（1分）",
+              "score": 1
+            },
+            {
+              "label": "明确判据：以实际 $E > 0$（或 $\\varphi_{\\text{氧化剂}} > \\varphi_{\\text{还原剂}}$）为准判断真实方向（1分）",
+              "score": 1
             }
-          ]
+          ],
+          "difficulty": "medium"
         },
         {
           "id": "paper4_s_4",
@@ -594,18 +652,27 @@
           "answer": "三者中心原子均采用 $sp^3$ 杂化：$\\ce{CH4}$ 等性 $sp^3$ 杂化、正四面体、键角 $109.5^\\circ$、非极性分子；$\\ce{NH3}$ 不等性 $sp^3$ 杂化、三角锥形、键角约 $107^\\circ$、极性分子；$\\ce{H2O}$ 不等性 $sp^3$ 杂化、V 形、键角 $104.5^\\circ$、极性分子。三者孤电子对数依次为 $0, 1, 2$，因排斥力：孤对-孤对 $>$ 孤对-成键 $>$ 成键-成键，孤电子对越多对成键电子对压缩越强，键角依次减小。",
           "rubric": [
             {
-              "label": "准确写出三者的杂化类型（等性/不等性 $sp^3$）与空间构型",
-              "score": 2
+              "label": "均采用 $sp^3$ 杂化：$\\ce{CH4}$ 为等性 $sp^3$，$\\ce{NH3}$ 与 $\\ce{H2O}$ 为不等性 $sp^3$（1分）",
+              "score": 1
             },
             {
-              "label": "给出代表键角（$109.5^\\circ$ / 约 $107^\\circ$ / $104.5^\\circ$）与极性判断",
-              "score": 1.5
+              "label": "空间构型：$\\ce{CH4}$ 正四面体、$\\ce{NH3}$ 三角锥形、$\\ce{H2O}$ V 形（角形）（1分）",
+              "score": 1
             },
             {
-              "label": "用孤电子对数目（0/1/2）及排斥力强弱解释键角递减",
-              "score": 1.5
+              "label": "代表键角：$\\ce{CH4}\\ 109^\\circ 28'$、$\\ce{NH3}\\ 107^\\circ$、$\\ce{H2O}\\ 104.5^\\circ$（1分）",
+              "score": 1
+            },
+            {
+              "label": "分子极性：$\\ce{CH4}$ 为非极性分子，$\\ce{NH3}$ 和 $\\ce{H2O}$ 为极性分子（1分）",
+              "score": 1
+            },
+            {
+              "label": "键角递减原因：孤对电子数依次由 $0 \\to 1 \\to 2$，孤对斥力大于成键电子对，逐步压缩键角（1分）",
+              "score": 1
             }
-          ]
+          ],
+          "difficulty": "medium"
         }
       ]
     },
@@ -639,7 +706,8 @@
               "label": "用等温方程算出 $\\Delta_r G_m = -11.22\\ \\mathrm{kJ\\cdot mol^{-1}} < 0$（非标自发）",
               "score": 2.5
             }
-          ]
+          ],
+          "difficulty": "medium"
         },
         {
           "id": "paper4_k_2",
@@ -666,7 +734,8 @@
               "label": "说明转移至 $250\\ \\mathrm{mL}$ 容量瓶稀释定容摇匀",
               "score": 1.5
             }
-          ]
+          ],
+          "difficulty": "hard"
         },
         {
           "id": "paper4_k_3",
@@ -693,7 +762,8 @@
               "label": "算出临界 $\\mathrm{pH} \\approx 1.57$",
               "score": 2.5
             }
-          ]
+          ],
+          "difficulty": "hard"
         }
       ]
     }

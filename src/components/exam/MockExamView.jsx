@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   AlertTriangle,
   Award,
@@ -692,44 +693,46 @@ export default function MockExamView({
             </aside>
           </div>
 
-          {/* 90 分钟交卷规则二次确认 */}
-          {confirmEarlyOpen && (
-            <div className="me-modal-mask" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
-              <div className="me-modal-box">
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <AlertTriangle size={22} color="#f59e0b" />
-                  <h2 id="submitModalTitle" className="t-h3" style={{ margin: 0 }}>
-                    {usedMin < minSubmitMin ? '提前交卷确认（真实考试规则提醒）' : '确认提交本套模拟试卷？'}
-                  </h2>
+          {/* 90 分钟交卷规则二次确认（Portal 到 document.body 确保暗遮罩 100% 铺满全屏） */}
+          {confirmEarlyOpen &&
+            createPortal(
+              <div className="me-modal-mask" style={{ zIndex: 10380 }} role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+                <div className="me-modal-box">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <AlertTriangle size={22} color="#f59e0b" />
+                    <h2 id="submitModalTitle" className="t-h3" style={{ margin: 0 }}>
+                      {usedMin < minSubmitMin ? '提前交卷确认（真实考试规则提醒）' : '确认提交本套模拟试卷？'}
+                    </h2>
+                  </div>
+                  <p className="t-body-sm" style={{ margin: 0 }}>
+                    {usedMin < minSubmitMin
+                      ? `真实期末考试规定：考试开始 90 分钟后方可交卷（当前已用时 ${usedMin} 分钟，未满 90 分钟）。已答 ${answeredCount}/${flatQs.length} 题，确定现在提前交卷进入自动判分与主观题自评吗？`
+                      : `当前已用时 ${usedMin} 分钟（已达 90 分钟交卷线），已答 ${answeredCount}/${flatQs.length} 题。确认交卷后将自动判客观题并进入简答/计算自评。`}
+                  </p>
+                  <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, flexWrap: 'wrap' }}>
+                    <KeyPressButton
+                      variant="secondary"
+                      weight="light"
+                      size="sm"
+                      onClick={() => setConfirmEarlyOpen(false)}
+                    >
+                      继续检查作答
+                    </KeyPressButton>
+                    <KeyPressButton
+                      variant="primary"
+                      weight="light"
+                      size="sm"
+                      id="btnConfirmSubmitNow"
+                      onClick={enterSelfGrade}
+                    >
+                      <CheckCircle2 size={15} />
+                      <span>确认交卷并自评</span>
+                    </KeyPressButton>
+                  </div>
                 </div>
-                <p className="t-body-sm" style={{ margin: 0 }}>
-                  {usedMin < minSubmitMin
-                    ? `真实期末考试规定：考试开始 90 分钟后方可交卷（当前已用时 ${usedMin} 分钟，未满 90 分钟）。已答 ${answeredCount}/${flatQs.length} 题，确定现在提前交卷进入自动判分与主观题自评吗？`
-                    : `当前已用时 ${usedMin} 分钟（已达 90 分钟交卷线），已答 ${answeredCount}/${flatQs.length} 题。确认交卷后将自动判客观题并进入简答/计算自评。`}
-                </p>
-                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, flexWrap: 'wrap' }}>
-                  <KeyPressButton
-                    variant="secondary"
-                    weight="light"
-                    size="sm"
-                    onClick={() => setConfirmEarlyOpen(false)}
-                  >
-                    继续检查作答
-                  </KeyPressButton>
-                  <KeyPressButton
-                    variant="primary"
-                    weight="light"
-                    size="sm"
-                    id="btnConfirmSubmitNow"
-                    onClick={enterSelfGrade}
-                  >
-                    <CheckCircle2 size={15} />
-                    <span>确认交卷并自评</span>
-                  </KeyPressButton>
-                </div>
-              </div>
-            </div>
-          )}
+              </div>,
+              document.body
+            )}
         </>
       )}
 

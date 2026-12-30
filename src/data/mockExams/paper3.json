@@ -35,7 +35,8 @@
           ],
           "answer": "A",
           "explain": "焓 $H$ 是状态函数；$Q$ 是途径函数；$\\Delta H$、$\\Delta U$ 是状态函数的改变量。",
-          "source": "无机化学试题库(24页) P3"
+          "source": "无机化学试题库(24页) P3",
+          "difficulty": "basic"
         },
         {
           "id": "paper3_c_2",
@@ -51,7 +52,8 @@
           ],
           "answer": "B",
           "explain": "标准状态下指定最稳定单质（白磷为热力学指定参考态）的标准摩尔生成焓为零；$298\\ \\mathrm{K}$ 下 $\\ce{Na}$、$\\ce{I2}$ 参考态为固态，$\\ce{O}$ 参考态为 $\\ce{O2(g)}$。",
-          "source": "无机化学试题库(24页) P3"
+          "source": "无机化学试题库(24页) P3",
+          "difficulty": "basic"
         },
         {
           "id": "paper3_c_3",
@@ -67,7 +69,8 @@
           ],
           "answer": "D",
           "explain": "标准摩尔生成焓要求由最稳定参考单质生成 $1\\ \\mathrm{mol}$ 产物：A 反应物非单质，B 中 $\\ce{Br2}$ 参考态应为液态，C 生成 $2\\ \\mathrm{mol}$ 产物，仅 D 满足定义。",
-          "source": "无机化学试题库(24页) P3"
+          "source": "无机化学试题库(24页) P3",
+          "difficulty": "basic"
         },
         {
           "id": "paper3_c_4",
@@ -78,12 +81,13 @@
           "options": [
             "A. 浓度",
             "B. 压力",
-            "C. 温度",
-            "D. 催化剂"
+            "C. 催化剂",
+            "D. 温度"
           ],
-          "answer": "D",
+          "answer": "C",
           "explain": "催化剂同等程度改变正、逆反应速率，不改变化学平衡状态，不能使平衡移动。",
-          "source": "期末试题题库(130道) P15"
+          "source": "期末试题题库(130道) P15",
+          "difficulty": "basic"
         },
         {
           "id": "paper3_c_5",
@@ -99,7 +103,8 @@
           ],
           "answer": "D",
           "explain": "反应速率衡量反应进行的快慢，不表示限度；浓度变化应除以时间间隔与化学计量数，且高速反应未必有明显宏观现象。",
-          "source": "期末试题题库(130道) P19"
+          "source": "期末试题题库(130道) P19",
+          "difficulty": "basic"
         },
         {
           "id": "paper3_c_6",
@@ -115,7 +120,8 @@
           ],
           "answer": "C",
           "explain": "$(1/2)^x = 1/4 \\Rightarrow x = 2$；$2^y = 1.41 \\approx \\sqrt{2} \\Rightarrow y = 0.5$。",
-          "source": "无机化学试题库(24页) P5"
+          "source": "无机化学试题库(24页) P5",
+          "difficulty": "basic"
         },
         {
           "id": "paper3_c_7",
@@ -131,23 +137,25 @@
           ],
           "answer": "B",
           "explain": "$\\ce{H2O}$ 给出一个质子（$\\ce{H+}$）后生成其共轭碱 $\\ce{OH-}$。",
-          "source": "期末试题题库(130道) P5"
+          "source": "期末试题题库(130道) P5",
+          "difficulty": "basic"
         },
         {
           "id": "paper3_c_8",
           "type": "choice",
           "score": 2,
           "chapterId": "ch3",
-          "stem": "在 $298\\ \\mathrm{K}$ 时，$0.01\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{NaOH}$ 溶液中 $\\mathrm{pOH}$ 是多少（  ）",
+          "difficulty": "basic",
+          "stem": "$25\\ ^\\circ\\mathrm{C}$ 时已知 $\\ce{NH3}$ 的解离常数 $K_b = 1.8\\times 10^{-5}$，则其共轭酸 $\\ce{NH4+}$ 的解离常数 $K_a$ 为（  ）",
           "options": [
-            "A. $2$",
-            "B. $12$",
-            "C. $10$",
-            "D. $14$"
+            "A. $5.6\\times 10^{-10}$",
+            "B. $1.8\\times 10^{-9}$",
+            "C. $5.6\\times 10^{4}$",
+            "D. $1.8\\times 10^{-19}$"
           ],
           "answer": "A",
-          "explain": "$\\ce{NaOH}$ 为强碱，$c(\\ce{OH-}) = 0.01\\ \\mathrm{mol\\cdot L^{-1}} = 10^{-2}\\ \\mathrm{mol\\cdot L^{-1}}$，故 $\\mathrm{pOH} = -\\lg(10^{-2}) = 2$。",
-          "source": "期末试题题库(130道) P5"
+          "explain": "水溶液中任意共轭酸碱对满足 $K_a \\cdot K_b = K_w = 1.0\\times 10^{-14}$，故 $K_a(\\ce{NH4+}) = 1.0\\times 10^{-14} / (1.8\\times 10^{-5}) = 5.56\\times 10^{-10} \\approx 5.6\\times 10^{-10}$。",
+          "source": "重整资料第3章 · 共轭酸碱对换算"
         },
         {
           "id": "paper3_c_9",
@@ -156,14 +164,15 @@
           "chapterId": "ch3",
           "stem": "下列物质不能组成缓冲对的是（  ）",
           "options": [
-            "A. $\\ce{NaCl-HCl}$",
+            "A. $\\ce{CH3COOH-CH3COONa}$",
             "B. $\\ce{NH4Cl-NH3\\cdot H2O}$",
-            "C. $\\ce{CH3COOH-CH3COONa}$",
+            "C. $\\ce{NaCl-HCl}$",
             "D. $\\ce{Na2CO3-NaHCO3}$"
           ],
-          "answer": "A",
+          "answer": "C",
           "explain": "缓冲对需由共轭弱酸和弱碱（或其盐）组成，$\\ce{HCl}$ 为强酸，与 $\\ce{NaCl}$ 不能组成缓冲对。",
-          "source": "期末试题题库(130道) P8"
+          "source": "期末试题题库(130道) P8",
+          "difficulty": "basic"
         },
         {
           "id": "paper3_c_10",
@@ -179,7 +188,8 @@
           ],
           "answer": "B",
           "explain": "反应为 $\\ce{Fe + Cu^{2+} = Fe^{2+} + Cu}$，$\\ce{Fe}$ 失去电子、氧化值升高，作还原剂。",
-          "source": "期末试题题库(130道) P8"
+          "source": "期末试题题库(130道) P8",
+          "difficulty": "medium"
         },
         {
           "id": "paper3_c_11",
@@ -188,14 +198,15 @@
           "chapterId": "ch4",
           "stem": "在原电池中，发生还原反应的是（  ）",
           "options": [
-            "A. 正负极",
-            "B. 正极",
+            "A. 正极",
+            "B. 正负极",
             "C. 负极",
             "D. 正极或者负极"
           ],
-          "answer": "B",
+          "answer": "A",
           "explain": "原电池中负极失电子发生氧化反应，正极得电子发生还原反应。",
-          "source": "期末试题题库(130道) P8"
+          "source": "期末试题题库(130道) P8",
+          "difficulty": "medium"
         },
         {
           "id": "paper3_c_12",
@@ -211,7 +222,8 @@
           ],
           "answer": "D",
           "explain": "外电路中电子由负极经导线流向正极；盐桥中靠阴阳离子定向迁移导电，电子绝不通过溶液或盐桥流动。",
-          "source": "无机化学试题库(24页) P16"
+          "source": "无机化学试题库(24页) P16",
+          "difficulty": "medium"
         },
         {
           "id": "paper3_c_13",
@@ -227,23 +239,25 @@
           ],
           "answer": "A",
           "explain": "质子数相同而中子数（从而质量数）不同的同一元素的不同核素互为同位素。",
-          "source": "期末试题题库(130道) P7"
+          "source": "期末试题题库(130道) P7",
+          "difficulty": "medium"
         },
         {
           "id": "paper3_c_14",
           "type": "choice",
           "score": 2,
           "chapterId": "ch5",
-          "stem": "1992年，我国取得的重大科技成果之一是发现了三种元素的新的同位素，其中一种是 ${}^{208}_{80}\\ce{Hg}$，它的中子数是（  ）",
+          "difficulty": "medium",
+          "stem": "下列分子的键角按由大到小顺序排列正确的是（  ）",
           "options": [
-            "A. $80$",
-            "B. $128$",
-            "C. $208$",
-            "D. $288$"
+            "A. $\\ce{H2O} > \\ce{NH3} > \\ce{CH4}$",
+            "B. $\\ce{CH4} > \\ce{NH3} > \\ce{H2O}$",
+            "C. $\\ce{NH3} > \\ce{CH4} > \\ce{H2O}$",
+            "D. $\\ce{CH4} > \\ce{H2O} > \\ce{NH3}$"
           ],
           "answer": "B",
-          "explain": "中子数 $=$ 质量数 $-$ 质子数 $= 208 - 80 = 128$。",
-          "source": "期末试题题库(130道) P7"
+          "explain": "三者中心原子均为 $sp^3$ 杂化，孤对电子数依次为 $0, 1, 2$；孤对电子斥力大于成键电子对，故键角依次减小：$\\ce{CH4}(109^\\circ 28') > \\ce{NH3}(107^\\circ) > \\ce{H2O}(104.5^\\circ)$。",
+          "source": "重整资料第5章 · 不等性杂化与键角"
         },
         {
           "id": "paper3_c_15",
@@ -252,14 +266,15 @@
           "chapterId": "ch5",
           "stem": "元素的性质随着原子序数的递增呈现周期性变化的主要原因是（  ）",
           "options": [
-            "A. 元素原子的核外电子排布呈周期性变化",
+            "A. 元素的化合价呈周期性变化",
             "B. 元素原子的半径呈周期性变化",
-            "C. 元素的化合价呈周期性变化",
+            "C. 元素原子的核外电子排布呈周期性变化",
             "D. 元素的相对原子质量呈周期性变化"
           ],
-          "answer": "A",
+          "answer": "C",
           "explain": "核外电子排布（尤其是价层电子构型）的周期性变化是元素性质周期性递变的根本原因。",
-          "source": "期末试题题库(130道) P7"
+          "source": "期末试题题库(130道) P7",
+          "difficulty": "hard"
         }
       ]
     },
@@ -276,7 +291,8 @@
           "stem": "功和热是系统和环境之间能量传递的方式，在系统内部不讨论功和热。",
           "answer": "正确",
           "explain": "功和热均为途径函数，只存在于系统与环境发生能量交换的边界过程中，不能说系统内部“含有”多少功或热。",
-          "source": "教材课后 第 1 题（是非题） (3)"
+          "source": "教材课后 第 1 题（是非题） (3)",
+          "difficulty": "basic"
         },
         {
           "id": "tb_1-1_3",
@@ -286,7 +302,8 @@
           "stem": "反应的 $\\Delta H$ 就是反应的热效应。",
           "answer": "错误",
           "explain": "仅在等压且不作非体积功（W′ = 0）的条件下，才有 $Q_{p} = \\Delta H$；在等容条件（$Q_{V} = \\Delta U$）或有非体积功时，反应热效应不等于 $\\Delta H$。",
-          "source": "教材课后 第 1 题（是非题） (4)"
+          "source": "教材课后 第 1 题（是非题） (4)",
+          "difficulty": "basic"
         },
         {
           "id": "tb_2-1_1",
@@ -296,7 +313,8 @@
           "stem": "某一给定反应达到平衡后，若平衡条件不变，分离除去某产物，待达到新的平衡后，则各反应物和产物的分压或浓度分别保持原有定值。",
           "answer": "错误",
           "explain": "错。恒温下分离某产物后平衡正向移动，新平衡时反应物分压/浓度比原平衡减小，所移走产物的分压/浓度也低于原平衡值，保持原有定值的是标准平衡常数 $K^{\\ominus}$，而不是各物质的分压或浓度。",
-          "source": "教材课后 第 1 题（是非题） (2)"
+          "source": "教材课后 第 1 题（是非题） (2)",
+          "difficulty": "basic"
         },
         {
           "id": "tb_2-1_2",
@@ -306,7 +324,8 @@
           "stem": "对反应系统 $\\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$，$\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$($298.15\\ \\mathrm{K}$) = $131.3\\ \\mathrm{kJ\\cdot mol^{-1}}$。由于化学反应方程式两边物质的化学计量数（绝对值）的总和相等，所以增加总压力对平衡无影响。",
           "answer": "错误",
           "explain": "错。压力对平衡的影响只看气态物质的化学计量数变化 $\\Delta \\nu$(g)！$\\ce{C(s)}$ 为纯固体不计入气体分子数，该反应 $\\Delta \\nu$(g) = (1 + 1) − 1 = +1 > 0，增加总压力平衡将向气体分子数减小的逆方向移动。",
-          "source": "教材课后 第 1 题（是非题） (3)"
+          "source": "教材课后 第 1 题（是非题） (3)",
+          "difficulty": "basic"
         },
         {
           "id": "ex_tf_3_1",
@@ -316,7 +335,8 @@
           "stem": "按酸碱质子理论，$\\ce{H2CO3}$ 与 $\\ce{CO3^{2-}}$ 是一对共轭酸碱对。",
           "answer": "错误",
           "explain": "共轭酸碱对只能相差一个 $\\ce{H+}$，$\\ce{H2CO3}$ 与 $\\ce{CO3^{2-}}$ 相差两个 $\\ce{H+}$，不是共轭酸碱对。",
-          "source": "重整考纲精编"
+          "source": "重整考纲精编",
+          "difficulty": "basic"
         },
         {
           "id": "ex_tf_3_2",
@@ -326,7 +346,8 @@
           "stem": "相同质量摩尔浓度的非挥发性稀溶液中，溶质解离出的有效粒子数越多，溶液凝固点越低。",
           "answer": "正确",
           "explain": "依数性取决于有效溶质粒子总数，粒子越多 $\\Delta T_f$ 越大，凝固点越低。",
-          "source": "重整考纲精编"
+          "source": "重整考纲精编",
+          "difficulty": "basic"
         },
         {
           "id": "tb_4-1_2",
@@ -336,7 +357,8 @@
           "stem": "电动势 E（或电极电势 φ）的数值与电极反应的写法无关，而平衡常数 $K^{\\ominus}$ 的数值随电极反应方程式的写法（即化学计量数不同）而变。",
           "answer": "正确",
           "explain": "正确（+）。E 与 φ 都是强度性质（类似电压），方程式整体乘以倍数时 n 与 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}$ 同倍放大，比值 E = −$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}$/(nF) 不变；而 lg $K^{\\ominus}$ = n$E^{\\ominus}$/0.05917，n 翻倍时 $K^{\\ominus}$ 变为原值的平方。",
-          "source": "教材课后 第 1 题（是非题） (3)"
+          "source": "教材课后 第 1 题（是非题） (3)",
+          "difficulty": "basic"
         },
         {
           "id": "tb_4-1_3",
@@ -346,7 +368,8 @@
           "stem": "钢铁在大气的中性或弱酸性水膜中主要发生吸氧腐蚀，只有在酸性较强的水膜中才主要发生析氢腐蚀。",
           "answer": "正确",
           "explain": "正确（+）。中性或弱酸性水膜中 $\\varphi(\\ce{O2/H2O})$ 远高于 $\\varphi(\\ce{H^+/H2})$，氧气更容易在正极得电子，故主要发生吸氧腐蚀；仅当介质酸性较强、$\\ce{H^+}$ 浓度足够大且溶氧相对受限时才以析氢腐蚀为主。",
-          "source": "教材课后 第 1 题（是非题） (4)"
+          "source": "教材课后 第 1 题（是非题） (4)",
+          "difficulty": "medium"
         },
         {
           "id": "paper3_t_9",
@@ -356,7 +379,8 @@
           "stem": "电子在原子核外运动的能量越高，它与原子核的距离就越远。任何时候，$1\\mathrm{s}$ 电子总比 $2\\mathrm{s}$ 电子更靠近原子核，因为 $E_{2\\mathrm{s}} > E_{1\\mathrm{s}}$。",
           "answer": "错误",
           "explain": "电子运动具有统计性（电子云分布），只能讨论电子在核外某处出现的概率大小，不能断言“任何时候” $1\\mathrm{s}$ 电子都比 $2\\mathrm{s}$ 电子更靠近核；$2\\mathrm{s}$ 电子存在钻穿效应，在近核处也有一定出现概率。",
-          "source": "大学《无机化学》复习题含答案 P3"
+          "source": "大学《无机化学》复习题含答案 P3",
+          "difficulty": "medium"
         },
         {
           "id": "paper3_t_10",
@@ -366,7 +390,8 @@
           "stem": "原子中某电子的各种波函数，代表了该电子可能存在的各种运动状态，每一种空间运动状态可视为一个原子轨道。",
           "answer": "正确",
           "explain": "在量子力学中，单电子轨道波函数 $\\psi_{n,l,m}$ 描述电子的一种空间运动状态，习惯上称之为原子轨道。",
-          "source": "大学《无机化学》复习题含答案 P3"
+          "source": "大学《无机化学》复习题含答案 P3",
+          "difficulty": "medium"
         }
       ]
     },
@@ -386,7 +411,8 @@
             "0",
             "零"
           ],
-          "explain": "按热力学规定，参考态单质及水溶液中 $\\ce{H+}$ 的 $\\Delta_f H_m^\\circ = 0$。"
+          "explain": "按热力学规定，参考态单质及水溶液中 $\\ce{H+}$ 的 $\\Delta_f H_m^\\circ = 0$。",
+          "difficulty": "basic"
         },
         {
           "id": "paper3_f_2",
@@ -399,7 +425,8 @@
             "100",
             "100kPa"
           ],
-          "explain": "教材标准压力为 $100\\ \\mathrm{kPa}$，溶质标准浓度为 $1\\ \\mathrm{mol\\cdot L^{-1}}$。"
+          "explain": "教材标准压力为 $100\\ \\mathrm{kPa}$，溶质标准浓度为 $1\\ \\mathrm{mol\\cdot L^{-1}}$。",
+          "difficulty": "basic"
         },
         {
           "id": "paper3_f_3",
@@ -413,7 +440,8 @@
             "逆向",
             "向左"
           ],
-          "explain": "增压使平衡向气体物质的量减少的一侧（左侧 1 mol 气体 < 右侧 2 mol）移动。"
+          "explain": "增压使平衡向气体物质的量减少的一侧（左侧 1 mol 气体 < 右侧 2 mol）移动。",
+          "difficulty": "basic"
         },
         {
           "id": "paper3_f_4",
@@ -427,7 +455,8 @@
             "1110K",
             "1110.4"
           ],
-          "explain": "$T = 178.32 / 0.16059 \\approx 1110\\ \\mathrm{K}$。"
+          "explain": "$T = 178.32 / 0.16059 \\approx 1110\\ \\mathrm{K}$。",
+          "difficulty": "basic"
         },
         {
           "id": "paper3_f_5",
@@ -439,7 +468,8 @@
           "accept": [
             "CaCl2"
           ],
-          "explain": "$\\ce{CaCl2}$ 完全解离产生约 3 倍有效粒子，凝固点降低最多。"
+          "explain": "$\\ce{CaCl2}$ 完全解离产生约 3 倍有效粒子，凝固点降低最多。",
+          "difficulty": "basic"
         },
         {
           "id": "paper3_f_6",
@@ -453,7 +483,8 @@
             "CO32-",
             "CO₃²⁻"
           ],
-          "explain": "$\\ce{HCO3-}$ 失去一个质子得到 $\\ce{CO3^{2-}}$。"
+          "explain": "$\\ce{HCO3-}$ 失去一个质子得到 $\\ce{CO3^{2-}}$。",
+          "difficulty": "basic"
         },
         {
           "id": "paper3_f_7",
@@ -466,7 +497,8 @@
             "氧化",
             "氧化性"
           ],
-          "explain": "电势高，氧化态得电子趋势大，氧化性强。"
+          "explain": "电势高，氧化态得电子趋势大，氧化性强。",
+          "difficulty": "basic"
         },
         {
           "id": "paper3_f_8",
@@ -480,7 +512,8 @@
             "0.0592",
             "0.05916"
           ],
-          "explain": "$\\dfrac{RT\\ln 10}{F} = 0.05917\\ \\mathrm{V}$（$298.15\\ \\mathrm{K}$）。"
+          "explain": "$\\dfrac{RT\\ln 10}{F} = 0.05917\\ \\mathrm{V}$（$298.15\\ \\mathrm{K}$）。",
+          "difficulty": "medium"
         },
         {
           "id": "paper3_f_9",
@@ -494,7 +527,8 @@
             "sp²",
             "sp^2"
           ],
-          "explain": "中心 $\\mathrm{B}$ 形成 3 个 $\\sigma$ 键、无孤电子对，采用 $sp^2$ 杂化。"
+          "explain": "中心 $\\mathrm{B}$ 形成 3 个 $\\sigma$ 键、无孤电子对，采用 $sp^2$ 杂化。",
+          "difficulty": "medium"
         },
         {
           "id": "paper3_f_10",
@@ -507,7 +541,8 @@
             "正四面体",
             "正四面体形"
           ],
-          "explain": "中心 $\\mathrm{Si}$ 等性 $sp^3$ 杂化，4 个 $\\sigma$ 键、无孤电子对，呈正四面体。"
+          "explain": "中心 $\\mathrm{Si}$ 等性 $sp^3$ 杂化，4 个 $\\sigma$ 键、无孤电子对，呈正四面体。",
+          "difficulty": "hard"
         }
       ]
     },
@@ -525,18 +560,27 @@
           "answer": "由 $\\Delta_r G_m^\\circ = \\Delta_r H_m^\\circ - T\\Delta_r S_m^\\circ$：(1) $\\Delta H<0, \\Delta S>0$ 任意温度自发；(2) $\\Delta H>0, \\Delta S<0$ 任意温度均不自发；(3) $\\Delta H>0, \\Delta S>0$ 高温自发；(4) $\\Delta H<0, \\Delta S<0$ 低温自发。后两种情形转变温度近似为 $T = \\Delta_r H_m^\\circ / \\Delta_r S_m^\\circ$（须统一 $\\mathrm{J}$ 与 $\\mathrm{kJ}$）。",
           "rubric": [
             {
-              "label": "写出 $\\Delta_r G_m^\\circ = \\Delta_r H_m^\\circ - T\\Delta_r S_m^\\circ$ 及 $\\Delta G < 0$ 自发判据",
-              "score": 1.5
+              "label": "写出判据公式 $\\Delta_r G_m^\\circ = \\Delta_r H_m^\\circ - T\\Delta_r S_m^\\circ$（等温等压无非体积功）（1分）",
+              "score": 1
             },
             {
-              "label": "准确答出四种正负号组合对应的自发温度区间",
-              "score": 2.5
+              "label": "$\\Delta H < 0, \\Delta S > 0$：任何温度下 $\\Delta G < 0$，均自发（1分）",
+              "score": 1
             },
             {
-              "label": "写出转变温度 $T = \\Delta_r H_m^\\circ / \\Delta_r S_m^\\circ$ 并强调单位统一",
+              "label": "$\\Delta H > 0, \\Delta S < 0$：任何温度下 $\\Delta G > 0$，均不自发（1分）",
+              "score": 1
+            },
+            {
+              "label": "$\\Delta H > 0, \\Delta S > 0$ 高温自发；$\\Delta H < 0, \\Delta S < 0$ 低温自发（1分）",
+              "score": 1
+            },
+            {
+              "label": "近似转变温度公式 $T = \\Delta_r H_m^\\circ / \\Delta_r S_m^\\circ$（提醒统一 $\\mathrm{J/kJ}$ 单位）（1分）",
               "score": 1
             }
-          ]
+          ],
+          "difficulty": "basic"
         },
         {
           "id": "paper3_s_2",
@@ -547,18 +591,27 @@
           "answer": "理想完全解离时有效粒子倍数：葡萄糖 $1$ 倍、$\\ce{NaCl}$ 约 $2$ 倍、$\\ce{CaCl2}$ 约 $3$ 倍。粒子越多凝固点降低越多，故凝固点由高到低为：葡萄糖 $>$ $\\ce{NaCl}$ $>$ $\\ce{CaCl2}$。使用质量摩尔浓度 $m$（溶质物质的量除以溶剂质量）是因为质量不随温度改变，在测沸点升高、凝固点降低这种变温过程中浓度保持恒定，而体积浓度 $c$ 受热胀冷缩影响。",
           "rubric": [
             {
-              "label": "正确排序：葡萄糖 > NaCl > CaCl₂",
-              "score": 2
+              "label": "指出凝固点降低 $\\Delta T_f = K_f m_{\\text{总}}$，有效总粒子浓度越大凝固点越低（1分）",
+              "score": 1
             },
             {
-              "label": "用有效溶质粒子数（1 倍 / 2 倍 / 3 倍）解释排序依据",
-              "score": 1.5
+              "label": "分析各溶质有效粒子数：葡萄糖 $i=1$，$\\ce{NaCl}$ $i\\approx 2$，$\\ce{CaCl2}$ $i\\approx 3$（1分）",
+              "score": 1
             },
             {
-              "label": "说明质量摩尔浓度 $m$ 不随温度变化而 $c$ 受体积热胀冷缩影响",
-              "score": 1.5
+              "label": "正确排序凝固点：葡萄糖 $>$ $\\ce{NaCl}$ $>$ $\\ce{CaCl2}$（1分）",
+              "score": 1
+            },
+            {
+              "label": "正确排序沸点：$\\ce{CaCl2}$ $>$ $\\ce{NaCl}$ $>$ 葡萄糖（1分）",
+              "score": 1
+            },
+            {
+              "label": "说明稀溶液依数性应使用质量摩尔浓度 $m$ 而非体积浓度 $c$（1分）",
+              "score": 1
             }
-          ]
+          ],
+          "difficulty": "basic"
         },
         {
           "id": "paper3_s_3",
@@ -569,14 +622,27 @@
           "answer": "电池图式规则：(1) 负极在左、正极在右；(2) 溶液离子在中间、电极在最外侧；(3) 不同相界面用单竖线 `|`；(4) 同相不同物质用逗号 `,` 分隔；(5) 盐桥用双竖线 `||`，无固体导体时外加 $\\ce{Pt}$ 等惰性电极。电极电势是反映单位电荷做功能力的强度量，与反应进度/系数无关；而 $\\Delta_r G_m^\\circ = -nFE^\\circ$ 是广延量，转移电子数 $n$ 翻倍则 $\\Delta_r G_m^\\circ$ 翻倍。",
           "rubric": [
             {
-              "label": "准确答出负极左/正极右、单竖线分相、双竖线盐桥、逗号同相、惰性电极 Pt",
-              "score": 3
+              "label": "左右方向：负极写左（氧化），正极写右（还原），电极在外、离子在内（1分）",
+              "score": 1
             },
             {
-              "label": "阐明电极电势为强度量不随系数倍乘，$\\Delta_r G_m^\\circ$ 为广延量随 $n$ 缩放",
-              "score": 2
+              "label": "相界符号：单竖线 $\\mid$ 表示相界面，双竖线 $\\parallel$ 表示盐桥，同相物种逗号隔开（1分）",
+              "score": 1
+            },
+            {
+              "label": "标注规范：写明溶液浓度和气体分压（1分）",
+              "score": 1
+            },
+            {
+              "label": "惰性电极：无金属导体参与电极反应时须加惰性电极如 $\\ce{Pt}$ 或石墨（1分）",
+              "score": 1
+            },
+            {
+              "label": "性质解释：$\\varphi^\\circ$ 是强度性质不随系数变，而 $\\Delta_r G_m^\\circ = -nFE^\\circ$ 是广度性质随 $n$ 翻倍而翻倍（1分）",
+              "score": 1
             }
-          ]
+          ],
+          "difficulty": "medium"
         },
         {
           "id": "paper3_s_4",
@@ -587,18 +653,27 @@
           "answer": "三原则：能量最低原理、泡利不相容原理、洪特规则。由于等价轨道在全充满、半充满或全空状态时能量更低更稳定，故 $\\mathrm{Cr}$ 为 $[\\mathrm{Ar}]3d^5 4s^1$、$\\mathrm{Cu}$ 为 $[\\mathrm{Ar}]3d^{10}4s^1$、$\\mathrm{Mo}$ 为 $[\\mathrm{Kr}]4d^5 5s^1$。电子填充顺序与电离顺序不同：形成过渡金属阳离子时通常先失去最外层 $ns$ 电子，再失去次外层 $(n-1)d$ 电子。",
           "rubric": [
             {
-              "label": "准确答出能量最低、泡利不相容、洪特规则三原则",
-              "score": 1.5
+              "label": "保里不相容原理：同一原子中不存在四个量子数完全相同的两个电子（1分）",
+              "score": 1
             },
             {
-              "label": "写出 Cr/Cu/Mo 特殊构型及半满/全满更稳定依据",
-              "score": 2
+              "label": "能量最低原理：电子优先占据能量最低的轨道（按 $n+0.7l$ 近似次序）（1分）",
+              "score": 1
             },
             {
-              "label": "强调过渡金属阳离子先失最外层 $ns$ 电子",
-              "score": 1.5
+              "label": "洪特规则：等价轨道上电子尽可能分占不同轨道且自旋平行（1分）",
+              "score": 1
+            },
+            {
+              "label": "洪特特例：等价轨道全空、半充满（$d^5$）或全充满（$d^{10}$）体系能量更低（1分）",
+              "score": 1
+            },
+            {
+              "label": "写出特例构型：$\\mathrm{Cr}: 3d^5 4s^1$，$\\mathrm{Cu}: 3d^{10} 4s^1$，$\\mathrm{Mo}: 4d^5 5s^1$（1分）",
+              "score": 1
             }
-          ]
+          ],
+          "difficulty": "medium"
         }
       ]
     },
@@ -632,7 +707,8 @@
               "label": "算出 $1100\\ \\mathrm{K}$ 时 $\\Delta_r G_m^\\circ = -21.00\\ \\mathrm{kJ\\cdot mol^{-1}}$ 与 $K^\\circ \\approx 9.93$",
               "score": 2.5
             }
-          ]
+          ],
+          "difficulty": "medium"
         },
         {
           "id": "paper3_k_2",
@@ -655,7 +731,8 @@
               "label": "第 (3) 问用剩余强酸与总体积 $125\\ \\mathrm{mL}$ 算出 $c(\\ce{H+}) = 0.040\\ \\mathrm{mol\\cdot L^{-1}}$、$\\mathrm{pH} = 1.40$",
               "score": 3
             }
-          ]
+          ],
+          "difficulty": "hard"
         },
         {
           "id": "paper3_k_3",
@@ -682,7 +759,8 @@
               "label": "算出 $\\Delta_r G_m^\\circ = -45.35\\ \\mathrm{kJ\\cdot mol^{-1}}$ 与 $K^\\circ \\approx 8.8\\times 10^7$",
               "score": 3
             }
-          ]
+          ],
+          "difficulty": "hard"
         }
       ]
     }

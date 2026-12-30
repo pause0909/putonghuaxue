@@ -195,6 +195,17 @@ function schedulePattern(ctx, kind, options = {}) {
     [523.25, 659.25, 783.99, 1046.5, 1174.66, 1567.98].forEach((f, i) =>
       playTone(ctx, f, i * 0.07, 0.32, 'triangle', 0.24)
     );
+  } else if (kind === 'starUp') {
+    // 升星清脆上行三连音
+    [659.25, 880.0, 1174.66, 1318.5].forEach((f, i) =>
+      playTone(ctx, f, i * 0.055, 0.22, 'triangle', 0.22)
+    );
+  } else if (kind === 'realmUp') {
+    // 跨大境界突破：低音铺底 + 宏大五声音阶琶音 + 高音余韵
+    playTone(ctx, 261.63, 0, 0.55, 'sine', 0.18);
+    [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093.0].forEach((f, i) =>
+      playTone(ctx, f, 0.04 + i * 0.065, 0.36, i % 2 === 0 ? 'triangle' : 'sine', 0.23)
+    );
   }
 
   const entry = {
