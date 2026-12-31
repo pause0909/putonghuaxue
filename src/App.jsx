@@ -148,7 +148,6 @@ const OrbitalLabView = lazy(() => import('./components/orbital/OrbitalLabView'))
 const HybridPredictorView = lazy(() => import('./components/hybrid/HybridPredictorView'));
 const SymbolGuideView = lazy(() => import('./components/symbols/SymbolGuideView'));
 const LibraryHubView = lazy(() => import('./components/library/LibraryHubView'));
-const ReviewZoneView = lazy(() => import('./components/library/ReviewZoneView'));
 const ChapterView = lazy(() => import('./components/ChapterView'));
 const Mol3DLab = lazy(() => import('./components/mol3d/Mol3DLab'));
 const QuizMode = lazy(() => import('./components/QuizMode'));
@@ -1830,7 +1829,6 @@ export default function App() {
     if (view === 'tools') return { title: '学习工具箱', subtitle: '' };
     if (view === 'symbols') return { title: '符号大全', subtitle: '122 符号完整档案' };
     if (view === 'library') return { title: '无机化学资料库', subtitle: '前五章五合一专区' };
-    if (view === 'review-zone') return { title: '复习资料专区', subtitle: 'NEW · 新增18题+5方法卡' };
     if (view === 'appendix') return { title: '附录数据速查', subtitle: '' };
     if (view === 'mol3d') return { title: '3D 分子实验室', subtitle: '' };
     if (view === 'quiz') return { title: '一题一屏刷题', subtitle: '' };
@@ -2031,37 +2029,6 @@ export default function App() {
                     <span>{lastStudyInfo ? '继续学习' : '开始第 1 章'}</span>
                   </LucianButton>
                 </div>
-              </section>
-
-              {/* 块 1.1：复习资料专区（2027-01-01 新增板块，NEW 标记） */}
-              <section id="homeBlockReviewZone" className="home-block">
-                <button
-                  type="button"
-                  id="entryReviewZone"
-                  className="u-card u-card-interactive home-tool-card home-review-zone-card"
-                  style={{ width: '100%', textAlign: 'left', position: 'relative' }}
-                  onClick={() => navigateTo('review-zone')}
-                >
-                  <span
-                    style={{
-                      position: 'absolute', top: 12, right: 12, padding: '3px 9px',
-                      borderRadius: 999, background: '#dc2626', color: '#fff',
-                      fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.04em',
-                    }}
-                  >
-                    NEW
-                  </span>
-                  <div className="tool-hub-top">
-                    <span className="tool-icon-badge is-emerald" aria-hidden="true">
-                      <Library size={18} strokeWidth={1.75} />
-                    </span>
-                    <span className="u-pill-badge is-accent num-tab">新增 18 题 · 方法卡 5</span>
-                  </div>
-                  <h3 className="t-h3">复习资料专区</h3>
-                  <p className="t-body-sm">
-                    刚整合的复习资料全在这里：第三、四章新增 18 题集中刷 + 5 张解题方法卡 + 资料来源清单
-                  </p>
-                </button>
               </section>
 
               {/* 块 1.2：考试导航与模拟考入口 */}
@@ -2847,15 +2814,6 @@ export default function App() {
                   onClearFocusSymbol={() => setFocusSymbolId(null)}
                   onNotify={pushToast}
                 />
-              </Suspense>
-            </div>
-          )}
-
-          {/* ========== VIEW 7.55: 复习资料专区（2027-01-01 新增，懒加载） ========== */}
-          {view === 'review-zone' && (
-            <div className="layered-page rb-page-enter" key="view-review-zone">
-              <Suspense fallback={<ViewFallback text="正在加载复习资料专区…" />}>
-                <ReviewZoneView />
               </Suspense>
             </div>
           )}
