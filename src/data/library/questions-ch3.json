@@ -2824,5 +2824,348 @@
       "缓冲溶液与沉淀耦合",
       "溶度积计算"
     ]
+  },
+  {
+    "id": "qb_ch3_477",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "第三章选择题2026（雨课堂）",
+    "stem": "下列溶液的性质属于依数性的是（  ）",
+    "options": [
+      "A. 颜色",
+      "B. 比重",
+      "C. 渗透压",
+      "D. 导电性"
+    ],
+    "answer": "C",
+    "explain": "稀溶液依数性包括蒸气压下降、沸点升高、凝固点降低和渗透压，只取决于溶质粒子数。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "依数性"
+    ]
+  },
+  {
+    "id": "qb_ch3_478",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "第三章选择题2026（雨课堂）",
+    "stem": "下列溶液中蒸气压最高的是（  ）（均为 $0.01\\ \\mathrm{mol\\cdot kg^{-1}}$）",
+    "options": [
+      "A. 醋酸溶液",
+      "B. $\\ce{H2SO4}$ 溶液",
+      "C. 蔗糖溶液",
+      "D. $\\ce{NaCl}$ 溶液"
+    ],
+    "answer": "C",
+    "explain": "蒸气压下降与溶质粒子数成正比；蔗糖不解离，粒子数最少，蒸气压下降最小、蒸气压最高。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "依数性",
+      "蒸气压下降"
+    ]
+  },
+  {
+    "id": "qb_ch3_479",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "第三章选择题2026（雨课堂）",
+    "stem": "下列哪一物质水溶液的凝固点最高（  ）（均为 $0.1\\ \\mathrm{mol\\cdot L^{-1}}$）",
+    "options": [
+      "A. $\\ce{KCl}$",
+      "B. 蔗糖",
+      "C. $\\ce{HCl}$",
+      "D. $\\ce{K2SO4}$"
+    ],
+    "answer": "B",
+    "explain": "凝固点降低与粒子数成正比；蔗糖不解离，粒子数最少，凝固点降低最少、凝固点最高。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "依数性",
+      "凝固点降低"
+    ]
+  },
+  {
+    "id": "qb_ch3_480",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "第三章选择题2026（雨课堂）",
+    "stem": "下列物质中，既可以作为酸又可以作为碱的是（  ）",
+    "options": [
+      "A. $\\ce{PO4^{3-}}$",
+      "B. $\\ce{NH4+}$",
+      "C. $\\ce{H3O+}$",
+      "D. $\\ce{HCO3-}$"
+    ],
+    "answer": "D",
+    "explain": "$\\ce{HCO3-}$ 既能给出质子生成 $\\ce{CO3^{2-}}$（作酸），又能接受质子生成 $\\ce{H2CO3}$（作碱），是两性物质。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "酸碱质子理论",
+      "两性物质"
+    ]
+  },
+  {
+    "id": "qb_ch3_481",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "第三章选择题2026（雨课堂）",
+    "stem": "下列叙述中不正确的是（  ）",
+    "options": [
+      "A. 对于弱酸溶液，浓度越小，解离度越大，氢离子浓度越大",
+      "B. 在多元弱酸的稀溶液中，其酸根的浓度近似等于其最后一级的解离平衡常数",
+      "C. 对于弱碱溶液，当加水稀释时，pH 值减小",
+      "D. 对于弱电解质溶液，同离子效应使其解离度减小"
+    ],
+    "answer": "A",
+    "explain": "稀释使弱酸解离度增大，但 $c(\\ce{H+})=\\sqrt{K_{\\mathrm{a}}^{\\ominus}c}$ 随浓度减小而减小，A 不正确。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "弱酸解离",
+      "稀释定律"
+    ]
+  },
+  {
+    "id": "qb_ch3_482",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "第三章选择题2026（雨课堂）",
+    "stem": "往 $1\\ \\mathrm{L}$ $0.10\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\ce{NH3}$ 水溶液中加入一些 $\\ce{NH4Cl}$ 晶体，会使（  ）",
+    "options": [
+      "A. 氨水的解离常数 $K_{\\mathrm{b}}^{\\ominus}$ 增大",
+      "B. 氨水的解离常数 $K_{\\mathrm{b}}^{\\ominus}$ 减小",
+      "C. 溶液的 pH 增大",
+      "D. 溶液的 pH 减小"
+    ],
+    "answer": "D",
+    "explain": "同离子效应抑制氨水解离，$c(\\ce{OH-})$ 减小、pH 减小；$K_{\\mathrm{b}}^{\\ominus}$ 只与温度有关，不变。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "同离子效应",
+      "缓冲溶液"
+    ]
+  },
+  {
+    "id": "qb_ch3_483",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "single",
+    "difficulty": "basic",
+    "source": "第三章选择题2026（雨课堂）",
+    "stem": "向 $\\ce{HAc}$ 溶液中加一些 $\\ce{NaAc}$，会使（  ）",
+    "options": [
+      "A. $\\ce{HAc}$ 的解离常数值减少",
+      "B. $\\ce{HAc}$ 的解离度减少",
+      "C. $\\ce{HAc}$ 的 $\\ce{H+}$ 离子浓度增加",
+      "D. 溶液的 pH 值减少"
+    ],
+    "answer": "B",
+    "explain": "同离子 $\\ce{Ac-}$ 抑制 $\\ce{HAc}$ 解离，解离度减小、$c(\\ce{H+})$ 减小、pH 增大；解离常数不变。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "同离子效应"
+    ]
+  },
+  {
+    "id": "qb_ch3_484",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "single",
+    "difficulty": "medium",
+    "source": "第三章选择题2026（雨课堂）",
+    "stem": "下列溶液无缓冲能力的是（  ）",
+    "options": [
+      "A. $1\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HCl}$ 和 $0.5\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{NaOH}$ 等体积混合溶液",
+      "B. $1\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HAc}$ 和 $0.5\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{NaOH}$ 等体积混合溶液",
+      "C. $1\\ \\mathrm{mol\\cdot L^{-1}}$ 氨水和 $0.5\\ \\mathrm{mol\\cdot L^{-1}}$ 盐酸等体积混合溶液",
+      "D. $1\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{KH2PO4}$ 和 $0.5\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{NaOH}$ 等体积混合溶液"
+    ],
+    "answer": "A",
+    "explain": "A 中强酸过量，混合后只剩强酸溶液，无共轭酸碱对，无缓冲能力；B、C、D 均生成共轭酸碱对组成的缓冲溶液。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "缓冲溶液"
+    ]
+  },
+  {
+    "id": "qb_ch3_485",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "第三章选择题2026（雨课堂）",
+    "stem": "弱酸与其共轭碱组成的溶液既可抵抗少量外来碱的影响，也可抵抗少量外来酸的影响。",
+    "options": [
+      "A. 正确",
+      "B. 不正确"
+    ],
+    "answer": "A",
+    "explain": "缓冲溶液中弱酸抗碱、共轭碱抗酸，可抵抗少量外来酸碱的影响。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "缓冲溶液"
+    ]
+  },
+  {
+    "id": "qb_ch3_486",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "tf",
+    "difficulty": "basic",
+    "source": "第三章选择题2026（雨课堂）",
+    "stem": "酸越强，其共轭碱越弱；碱越强，其共轭酸越弱。",
+    "options": [
+      "A. 正确",
+      "B. 不正确"
+    ],
+    "answer": "A",
+    "explain": "共轭酸碱对满足 $K_{\\mathrm{a}}^{\\ominus}\\cdot K_{\\mathrm{b}}^{\\ominus}=K_{\\mathrm{w}}^{\\ominus}$，酸越强则其共轭碱越弱，反之亦然。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "共轭酸碱对"
+    ]
+  },
+  {
+    "id": "qb_ch3_487",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "第三章选择题2026（雨课堂）",
+    "stem": "溶液的依数性适用于 ____、____、____ 溶液，包含的主要内容是：____、____、____、____。",
+    "options": [],
+    "answer": "难挥发；非电解质；稀；蒸气压下降；沸点升高；凝固点降低；渗透压",
+    "explain": "依数性适用于难挥发非电解质稀溶液，四项内容为蒸气压下降、沸点升高、凝固点降低、渗透压。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "依数性"
+    ]
+  },
+  {
+    "id": "qb_ch3_488",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "fill",
+    "difficulty": "basic",
+    "source": "第三章选择题2026（雨课堂）",
+    "stem": "在 $100\\ \\mathrm{mL}\\ 0.10\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HAc}$ 和 $50\\ \\mathrm{mL}\\ 0.10\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{NaOH}$ 配制成的缓冲溶液中，抗酸成分是 ____，抗碱成分是 ____，为使该缓冲溶液的缓冲能力最强，这两种组分平衡浓度的比值最好趋近于 ____。",
+    "options": [],
+    "answer": "$\\ce{Ac-}$（$\\ce{NaAc}$）；$\\ce{HAc}$；$1$",
+    "explain": "中和后剩余 HAc 与生成的 NaAc 物质的量相等；抗酸成分是共轭碱 Ac-，抗碱成分是 HAc，缓冲能力最强时两者浓度比趋近于 1。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "缓冲溶液"
+    ]
+  },
+  {
+    "id": "qb_ch3_489",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "calc",
+    "difficulty": "medium",
+    "source": "第三章练习题-计算题2026（雨课堂，含答案手稿）",
+    "stem": "$298.15\\ \\mathrm{K}$ 时，由实验测得 $0.500\\ \\mathrm{mol\\cdot L^{-1}}$ 的某弱一元酸溶液中有 $0.00368\\%$ 的酸分子发生解离。计算此溶液中的 $c(\\ce{H+})$、pH 和该酸的解离常数 $K_{\\mathrm{a}}^{\\ominus}$。",
+    "options": [],
+    "answer": "$c(\\ce{H+})=1.84\\times10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pH}=4.74$，$K_{\\mathrm{a}}^{\\ominus}=6.77\\times10^{-10}$",
+    "explain": "解离度 $\\alpha=3.68\\times10^{-5}$，$c(\\ce{H+})=c\\alpha=0.500\\times3.68\\times10^{-5}=1.84\\times10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pH}=-\\lg c(\\ce{H+})=4.74$；$K_{\\mathrm{a}}^{\\ominus}=c\\alpha^{2}/(1-\\alpha)\\approx0.500\\times(3.68\\times10^{-5})^{2}=6.77\\times10^{-10}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "弱酸解离",
+      "解离度"
+    ]
+  },
+  {
+    "id": "qb_ch3_490",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "calc",
+    "difficulty": "medium",
+    "source": "第三章练习题-计算题2026（雨课堂，含答案手稿）",
+    "stem": "欲配制 $\\mathrm{pH}=5.00$ 的缓冲溶液 $500\\ \\mathrm{mL}$，且要求其中醋酸的浓度 $c(\\ce{HAc})=0.20\\ \\mathrm{mol\\cdot L^{-1}}$。问应取 $c(\\ce{HAc})=1.0\\ \\mathrm{mol\\cdot L^{-1}}$ 的醋酸溶液和固体 $\\ce{NaAc.3H2O}$ 各多少？已知 $K_{\\mathrm{a}}^{\\ominus}(\\ce{HAc})=1.76\\times10^{-5}$。",
+    "options": [],
+    "answer": "取 $1.0\\ \\mathrm{mol\\cdot L^{-1}}$ 醋酸溶液 $100\\ \\mathrm{mL}$，固体 $\\ce{NaAc.3H2O}$ 约 $24.2\\ \\mathrm{g}$",
+    "explain": "$\\mathrm{p}K_{\\mathrm{a}}^{\\ominus}=4.75$，由缓冲公式 $\\mathrm{pH}=\\mathrm{p}K_{\\mathrm{a}}^{\\ominus}+\\lg\\frac{c(\\ce{Ac-})}{c(\\ce{HAc})}$ 得 $c(\\ce{Ac-})/c(\\ce{HAc})=10^{0.25}=1.78$，$c(\\ce{Ac-})=0.356\\ \\mathrm{mol\\cdot L^{-1}}$。醋酸原液体积 $=0.20\\times500/1.0=100\\ \\mathrm{mL}$；$\\ce{NaAc.3H2O}$ 物质的量 $=0.356\\times0.500=0.178\\ \\mathrm{mol}$，质量 $=0.178\\times136.08\\approx24.2\\ \\mathrm{g}$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "缓冲溶液配制"
+    ]
+  },
+  {
+    "id": "qb_ch3_491",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "calc",
+    "difficulty": "medium",
+    "source": "第三章练习题-计算题2026（雨课堂，含答案手稿）",
+    "stem": "配制 $\\mathrm{pH}=8.25$ 的缓冲溶液，问在 $200\\ \\mathrm{mL}\\ 0.20\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{NH3.H2O}$ 中加入 $0.50\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HCl}$ 多少毫升？（已知 $\\ce{NH3.H2O}$ 的 $\\mathrm{p}K_{\\mathrm{b}}^{\\ominus}=4.75$）",
+    "options": [],
+    "answer": "约 $72.7\\ \\mathrm{mL}$",
+    "explain": "加入 HCl 生成 NH4Cl，构成 NH3·H2O/NH4Cl 缓冲溶液。$\\mathrm{pOH}=14-8.25=5.75$，由 $\\mathrm{pOH}=\\mathrm{p}K_{\\mathrm{b}}^{\\ominus}-\\lg\\frac{c(\\text{共轭碱})}{c(\\text{共轭酸})}$ 得 $c(\\ce{NH3.H2O})/c(\\ce{NH4Cl})=0.1$。设加入 HCl $x\\ \\mathrm{mL}$，$(200\\times0.20-0.50x)/(0.50x)=0.1$，解得 $x=72.7\\ \\mathrm{mL}$（与答案手稿一致）。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "缓冲溶液配制",
+      "氨水"
+    ]
+  },
+  {
+    "id": "qb_ch3_492",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "type": "calc",
+    "difficulty": "hard",
+    "source": "第三章练习题-计算题2026（雨课堂，含答案手稿）",
+    "stem": "已知 $298\\ \\mathrm{K}$ 时某一元弱酸的 $0.10\\ \\mathrm{mol\\cdot L^{-1}}$ 水溶液的 pH 值为 $3.0$，求：(1) $K_{\\mathrm{a}}^{\\ominus}$；(2) $\\alpha$；(3) 稀释一倍后的 $K_{\\mathrm{a}}^{\\ominus}$、$\\alpha$、pH 值；(4) 与 $0.05\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{NaOH}$ 溶液等体积混合后所得混合溶液的 pH 值；(5) 与 $0.10\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{NaOH}$ 溶液等体积混合后所得混合溶液的 pH 值；(6) 与 $0.20\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{NaOH}$ 溶液等体积混合后所得混合溶液的 pH 值。",
+    "options": [],
+    "answer": "(1) $K_{\\mathrm{a}}^{\\ominus}=1.0\\times10^{-5}$；(2) $\\alpha=1\\%$；(3) $K_{\\mathrm{a}}^{\\ominus}$ 不变，$\\alpha=1.4\\%$，$\\mathrm{pH}=3.15$；(4) $\\mathrm{pH}=5.00$；(5) $\\mathrm{pH}=8.85$；(6) $\\mathrm{pH}=12.70$",
+    "explain": "(1) $c(\\ce{H+})=10^{-3}=\\sqrt{K_{\\mathrm{a}}^{\\ominus}\\times0.10}$，得 $K_{\\mathrm{a}}^{\\ominus}=1.0\\times10^{-5}$。(2) $\\alpha=\\sqrt{K_{\\mathrm{a}}^{\\ominus}/c}=1\\%$。(3) 温度不变 $K_{\\mathrm{a}}^{\\ominus}$ 不变；稀释后 $c=0.05$，$\\alpha=1.4\\%$，$c(\\ce{H+})=7.07\\times10^{-4}$，$\\mathrm{pH}=3.15$。(4) 等体积混合后为 HA/NaA 缓冲溶液且两者浓度相等，$\\mathrm{pH}=\\mathrm{p}K_{\\mathrm{a}}^{\\ominus}=5.00$。(5) 恰好完全中和生成 $0.05\\ \\mathrm{mol\\cdot L^{-1}}$ NaA，$K_{\\mathrm{b}}^{\\ominus}=K_{\\mathrm{w}}^{\\ominus}/K_{\\mathrm{a}}^{\\ominus}=10^{-9}$，$c(\\ce{OH-})=7.07\\times10^{-6}$，$\\mathrm{pH}=8.85$。(6) NaOH 过量，剩余 $c(\\ce{OH-})=0.05\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pOH}=1.30$，$\\mathrm{pH}=12.70$。（与答案手稿一致）",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "弱酸解离",
+      "缓冲溶液",
+      "盐水解"
+    ]
   }
 ]

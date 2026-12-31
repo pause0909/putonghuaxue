@@ -1,1 +1,314 @@
-[{"id":"lib_note_ch5_01","chapterId":"ch5","sectionId":"5.1","conceptId":"5.1_c0","isSupplement":true,"title":"玻尔定态跃迁、德布罗意波与海森堡不确定原理","source":"《无机化学》知识点总结(29页) P11；重点笔记(15页) P9","conclusion":"从玻尔量子化定态解释氢原子线状光谱，到德布罗意物质波与海森堡不确定原理确立统计概率波，奠定了量子力学原子轨道基础。","points":["玻尔理论双核心：（1）定态假设——电子在分立固定能级轨道运动时不辐射能量；（2）跃迁规则——电子在两能级间跃迁吸收或放出光子，满足 $h\\nu = E_2 - E_1$，成功解释氢原子线状光谱频率公式。","德布罗意关系：一切运动实物粒子均具波粒二象性，波长 $\\lambda = \\frac{h}{mv} = \\frac{h}{p}$；宏观物体质量过大故波动性可忽略，电子质量极小（$9.11\\times 10^{-31}\\,\\mathrm{kg}$）故波动性显著。","不确定原理：$\\Delta x\\cdot\\Delta p \\ge \\frac{h}{4\\pi}$，无法同时精准测定电子位置与动量，彻底否定了电子绕核沿经典固定圆轨运行的假设。","概率波本质：微观粒子的波动性是统计意义上的概率波，空间某点波强度 $|\\psi|^2$ 正比于粒子在该处出现的概率密度。"],"formulas":["$h\\nu = E_2 - E_1,\\quad \\lambda = \\frac{h}{mv},\\quad \\Delta x\\cdot\\Delta p \\ge \\frac{h}{4\\pi}$"],"pitfall":"玻尔理论仅能精确解释单电子体系（$\\mathrm{H}, \\mathrm{He}^+, \\mathrm{Li}^{2+}$）光谱，无法解释多电子原子光谱及谱线精细分裂，必须过渡到薛定谔方程。","mnemonic":"玻尔定态解氢谱，德氏物质波，海氏测不准，引出概率云。"},{"id":"lib_note_ch5_02","chapterId":"ch5","sectionId":"5.1","conceptId":"5.1_c1","isSupplement":false,"title":"氢原子径向分布峰数规律与电子云界面图（90%）","source":"《无机化学》知识点总结(29页) P12-13","conclusion":"径向分布函数峰数恒等于 $n - l$，直观揭示钻穿效应来源；电子云界面图并非电子活动绝对边界，而是包络 $90\\%$ 出现概率的等密度面。","points":["径向分布峰数公式：峰数 $= n - l$（径向节面数 $= n - l - 1$）。例如 $1s, 2p, 3d$ 均为 $1$ 峰；$2s, 3p$ 为 $2$ 峰；$3s$ 为 $3$ 峰。","钻穿效应图形解释：同主量子数下，$3s$ 有 3 个峰且最内小峰极靠近核，$3p$ 有 2 个峰，$3d$ 仅 1 个峰，故钻穿能力 $3s > 3p > 3d$，导致同层能级分裂 $E_{3s} < E_{3p} < E_{3d}$。","界面图与角度分布图区别：电子云界面图包含 $90\\%$ 概率（界外仍有 $<10\\%$ 概率）；原子轨道角度分布图 $Y(\\theta,\\varphi)$ 标有正负号（用于判断成键同号重叠），而电子云角度分布图 $|Y|^2$ 恒正且更瘦长。"],"formulas":["$\\text{径向分布峰数} = n - l,\\quad \\text{总节面数} = n - 1$"],"pitfall":"切勿把轨道角度分布图上的“$+$、$-$”号误理解为电荷正负！它仅代表波函数的相位符号，决定成键时是同号相长还是异号相消。","mnemonic":"径向峰数 $n$ 减 $l$，多出内峰能钻穿；轨道正负表相位，界面包络九成云。"},{"id":"lib_note_ch5_03","chapterId":"ch5","sectionId":"5.2","conceptId":"5.2_c0","isSupplement":false,"title":"科顿（Cotton）轨道能级图与鲍林近似能级图对比","source":"《无机化学》知识点总结(29页) P14-15","conclusion":"鲍林近似能级图便于记忆电子填充顺序，而科顿轨道能级图揭示了轨道能量随原子序数 $Z$ 动态演化与反转的真实物理图像。","points":["氢原子简并性：科顿图在 $Z=1$ 处清晰显示同主量子数 $n$ 的各亚层能量完全简并（$E_{2s}=E_{2p}$、$E_{3s}=E_{3p}=E_{3d}$）。","随 $Z$ 普遍下降：随原子序数增大，核电荷增强使所有原子轨道能量总体呈下降趋势。","斜率差异导致反转：不同轨道因钻穿与屏蔽不同，下降速率迥异；在 $Z=19, 20$（$\\mathrm{K, Ca}$）处 $4s$ 低于 $3d$，但进入过渡金属（$Z \\ge 21$）后 $3d$ 急剧下降反而低于 $4s$。","解释失电子顺序：正因过渡金属中 $E_{3d} < E_{4s}$，故过渡金属原子形成阳离子时总是先失去能量更高的外层 $4s$ 电子而非 $3d$ 电子。"],"formulas":["$Z=19\\text{–}20:\\;E_{4s} < E_{3d};\\quad Z \\ge 21:\\;E_{3d} < E_{4s}$"],"pitfall":"按鲍林图填电子是先填 $4s$ 后填 $3d$，但过渡元素失电子绝不是倒序先失 $3d$，而是先失最外层 $4s$（如 $\\mathrm{Fe}^{2+}$ 为 $[\\mathrm{Ar}]3d^6$ 而非 $[\\mathrm{Ar}]3d^4 4s^2$）。","mnemonic":"鲍林管填电子，科顿揭真相：$Z$ 过 20 后 $3d$ 下沉，失电子必先失 $4s$。"},{"id":"lib_note_ch5_04","chapterId":"ch5","sectionId":"5.2","conceptId":"5.2_c0","isSupplement":true,"title":"p 区元素次级周期性与第六周期惰性电子对效应","source":"《无机化学》经典知识点 P3-4","conclusion":"受第二周期无 $d$ 轨道、第四周期插 $3d^{10}$ 与第六周期插 $4f^{14}$ 的屏蔽减弱影响，p 区同族性质呈锯齿形“次级周期性”，第六周期显著呈现 $6s^2$ 惰性电子对效应。","points":["第二周期特殊性：内层仅 $1s^2$、半径特别小、价层无 $d$ 轨道，导致最高配位数限于 $4$（如 $\\mathrm{CF}_4$ 存在而 $\\mathrm{CF}_6^{2-}$ 不存在）、易成重键、$\\mathrm{N/O/F}$ 易成氢键，且电子亲和能反常小于第三周期同族。","第四周期不规则性：$\\mathrm{Ga\\text{–}Br}$ 前插入 10 个屏蔽较弱的 $3d$ 电子，使有效核电荷 $Z^*$ 显著增大、$4s$ 能级降低，导致最高氧化态化合物极不稳定且氧化性反常强（如 $\\mathrm{HBrO}_4$、$\\mathrm{H}_2\\mathrm{SeO}_4$、$\\mathrm{H}_3\\mathrm{AsO}_4$ 氧化性远强于同族三、五周期）。","第六周期惰性电子对效应：$\\mathrm{Tl, Pb, Bi, Po}$ 前首次插入屏蔽极差的 14 个 $4f$ 电子，$Z^*$ 剧增使 $6s^2$ 电子紧缩稳定难以参与成键，故低两价氧化态（$\\mathrm{Tl(I)}, \\mathrm{Pb(II)}, \\mathrm{Bi(III)}, \\mathrm{Po(IV)}$）最稳定，高氧化态呈强氧化性（如 $\\mathrm{PbO}_2, \\mathrm{NaBiO}_3$）。"],"formulas":["$\\text{屏蔽能力：}s > p > d > f \\Rightarrow \\text{插 }3d^{10}/4f^{14}\\text{ 后 }Z^*\\text{ 剧增}$"],"pitfall":"解释高溴酸强氧化性或 $\\mathrm{Pb}^{2+}$ 比 $\\mathrm{Pb}^{4+}$ 稳定时，核心机制都落在 $d/f$ 电子屏蔽弱导致 $Z^*$ 升高与最外层 $ns^2$ 稳定化上。","mnemonic":"二无 $d$ 轨限四配，四插 $3d$ 现氧化峰，六插 $4f$ 造 $6s^2$ 惰性对。"},{"id":"lib_note_ch5_05","chapterId":"ch5","sectionId":"5.2","conceptId":"5.2_c2","isSupplement":false,"title":"周期表五大分区、失电子顺序与离子五类构型","source":"《无机化学》知识点总结(29页) P16-17；重点笔记(15页) P10-11","conclusion":"按最后填入电子轨道将周期表划为 $s, p, d, ds, f$ 五区；阳离子电子构型直接决定其极化力与化学键结合力强弱。","points":["五大分区价电子特征：$s$ 区 $ns^{1\\text{–}2}$；$p$ 区 $ns^2 np^{1\\text{–}6}$；$d$ 区 $(n-1)d^{1\\text{–}9} ns^{1\\text{–}2}$（钯为 $4d^{10}$）；$ds$ 区 $(n-1)d^{10} ns^{1\\text{–}2}$（I B, II B）；$f$ 区 $(n-2)f^{0\\text{–}14}(n-1)d^{0\\text{–}2} ns^2$。","原子失电子顺序：$np \\to ns \\to (n-1)d \\to (n-2)f$（如 $\\mathrm{As}^{3+}$ 为 $[\\mathrm{Ar}]3d^{10}4s^2$，$\\mathrm{Cu}^{2+}$ 为 $[\\mathrm{Ar}]3d^9$）。","五类常见阳离子构型：$2\\mathrm{e}^-$（$\\mathrm{Li}^+, \\mathrm{Be}^{2+}$）、$8\\mathrm{e}^-$（$\\mathrm{Na}^+, \\mathrm{Ca}^{2+}$）、$18\\mathrm{e}^-$（$\\mathrm{Zn}^{2+}, \\mathrm{Ag}^+$）、$(18+2)\\mathrm{e}^-$（$\\mathrm{Pb}^{2+}, \\mathrm{Sn}^{2+}$）、$(9\\text{–}17)\\mathrm{e}^-$ 不饱和型（$\\mathrm{Fe}^{2+}, \\mathrm{Mn}^{2+}$）。","极化与结合力排序：同价同半径时，$8\\mathrm{e}^- < (9\\text{–}17)\\mathrm{e}^- < 18\\mathrm{e}^- \\text{或 } (18+2)\\mathrm{e}^-$，故 $\\mathrm{KCl}$（$8\\mathrm{e}^-$）易溶而 $\\mathrm{AgCl}$（$18\\mathrm{e}^-$）难溶。"],"formulas":["$\\text{失电子顺序：}np \\to ns \\to (n-1)d \\to (n-2)f$"],"pitfall":"区分电子排布式与电子层结构式：填电子顺序为 $4s^2 3d^6$，规范的电子层结构式按主量子数由小到大写作 $[\\mathrm{Ar}]3d^6 4s^2$。","mnemonic":"失电子先最外 $p$ 后 $s$ 再次外 $d$；极化力 $8\\mathrm{e}$ 最弱、$18\\mathrm{e}$ 与 $18+2\\mathrm{e}$ 最强。"},{"id":"lib_note_ch5_06","chapterId":"ch5","sectionId":"5.2","conceptId":"5.2_c3","isSupplement":true,"title":"原子/离子半径递变规律、镧系收缩与对角线规则","source":"《无机化学》知识点总结(29页) P17-18；重点笔记(15页) P11","conclusion":"半径由电子层数与有效核电荷共同博弈；同周期 $d$ 区收缩平缓、$ds$ 区微增，镧系收缩与对角线规则造就跨周期/跨族相似性。","points":["原子半径递变：同周期从左到右总体减小，但长周期中部 $d$ 区因填 $(n-1)d$ 屏蔽较大收缩缓慢，至 $ds$ 区因 $d^{10}$ 全满屏蔽增强半径反而略有回升。","镧系收缩效应：$\\mathrm{La\\text{–}Lu}$ 填入 $4f$ 轨道屏蔽极弱，半径累缩，致使第六周期镧后过渡元素与第五周期同族半径几乎相等（$\\mathrm{Zr/Hf}$、$\\mathrm{Nb/Ta}$、$\\mathrm{Mo/W}$ 性质酷似、分离极难）。","离子半径四大规律：（1）同主族同价自上而下增大；（2）同元素 $r(\\text{阳离子}) < r(\\text{原子}) < r(\\text{阴离子})$，且高价阳离子更小；（3）等电子离子随核电荷升高（负电荷减、正电荷增）半径单调减小（如 $\\mathrm{O}^{2-} > \\mathrm{F}^- > \\mathrm{Na}^+ > \\mathrm{Mg}^{2+} > \\mathrm{Al}^{3+}$）。","对角线规则：周期表第二、三周期左上与右下相邻元素（$\\mathrm{Li/Mg}$、$\\mathrm{Be/Al}$、$\\mathrm{B/Si}$）因电荷与半径同步增大，离子势 $z/r^+$ 近似相等，性质十分相似。"],"formulas":["$\\text{等电子离子：}\\mathrm{N}^{3-} > \\mathrm{O}^{2-} > \\mathrm{F}^- > \\mathrm{Na}^+ > \\mathrm{Mg}^{2+} > \\mathrm{Al}^{3+}$"],"pitfall":"比较微粒半径切勿漏看“电子层数”，顺序口诀：先比层数（层多半径大），同层比核电荷（核大半径小），同核比电子数（电子多半径大）。","mnemonic":"一层二核三电子，等电子看核电荷；镧缩拉平五六周，对角离子势相近。"},{"id":"lib_note_ch5_07","chapterId":"ch5","sectionId":"5.2","conceptId":"5.2_c3","isSupplement":false,"title":"电子亲和能反常峰谷与鲍林电负性标度判键型","source":"《无机化学》知识点总结(29页) P19-20；重点笔记(15页) P11","conclusion":"电子亲和能反映原子得电子难易，受原子半径过小斥力与半满稳定影响存在 $\\mathrm{Cl > F}$ 与 $\\mathrm{N}$ 为正值两处著名反常；鲍林电负性差 $\\Delta\\chi \\approx 1.7$ 是键型过渡的经验分界。","points":["电子亲和能符号（焓变视角）：非金属第一电子亲和能通常为负值（放热），越负越易得电子；碱土金属（$ns^2$ 全满）和稀有气体（$ns^2np^6$）为正值（吸热）。","两大高频反常：（1）最负值出现在 $\\mathrm{Cl}$ 而非 $\\mathrm{F}$，因 $\\mathrm{F}$ 原子半径极小、价电子云过密，新入电子受强排斥消耗能量；（2）$\\mathrm{N}$ 是 p 区除稀有气体外唯一第一电子亲和能为正的元素，因 $2p^3$ 半满稳定且半径小。","鲍林电负性标度：金属一般 $< 2.0$，非金属一般 $> 2.0$，最大为 $\\mathrm{F}(3.98)$；两原子 $\\Delta\\chi > 1.7$ 离子性超 $50\\%$ 偏向离子键，$< 1.7$ 偏向共价键（经验规则不绝对，如 $\\mathrm{HF}$ 的 $\\Delta\\chi=1.78$ 仍属极性共价分子）。"],"formulas":["$\\Delta\\chi > 1.7 \\Rightarrow \\text{偏向离子键（经验判据，非绝对）}$"],"pitfall":"不同教材对电子亲和能正负号定义有“放热为正（$E_{\\mathrm{A}}$）”与“焓变放热为负（$\\Delta_{\\text{ea}}H$）”两套习惯，答题务必看清题目表头符号或表述为“放出能量最多的是 $\\mathrm{Cl}$”。","mnemonic":"得电子氯胜氟，氮因半满反吸热；电负差 1.7 划离子共价，氟化氢是例外。"},{"id":"lib_note_ch5_08","chapterId":"ch5","sectionId":"5.3","conceptId":"5.3_c0","isSupplement":true,"title":"等电子体原理与键能、键解离能、原子化能辨析","source":"《无机化学》名词解释(10页) P2；知识点总结(29页) P28-29","conclusion":"等电子体具有相同成键骨架与空间构型，可用于未知分子构型秒推；多原子分子中“键能”是各步“键解离能”的平均值。","points":["高频等电子体组：（1）$2$ 原子 $10\\mathrm{e}^-$（叁键直线）：$\\mathrm{N}_2, \\mathrm{CO}, \\mathrm{CN}^-, \\mathrm{NO}^+, \\mathrm{C}_2^{2-}$；（2）$3$ 原子 $16\\mathrm{e}^-$（直线）：$\\mathrm{CO}_2, \\mathrm{CS}_2, \\mathrm{N}_2\\mathrm{O}, \\mathrm{N}_3^-, \\mathrm{OCN}^-$；（3）$3$ 原子 $18\\mathrm{e}^-$（V 形）：$\\mathrm{O}_3, \\mathrm{SO}_2, \\mathrm{NO}_2^-$；（4）$4$ 原子 $24\\mathrm{e}^-$（平面三角）：$\\mathrm{CO}_3^{2-}, \\mathrm{NO}_3^-, \\mathrm{SO}_3, \\mathrm{BF}_3$；（5）$5$ 原子 $32\\mathrm{e}^-$（正四面体）：$\\mathrm{SO}_4^{2-}, \\mathrm{PO}_4^{3-}, \\mathrm{ClO}_4^-, \\mathrm{SiO}_4^{4-}$。","键解离能（$D$）：气态下断开分子中某一特定化学键生成两个碎片所需能量（如 $\\mathrm{H}_2\\mathrm{O}$ 第一、二步断 $\\mathrm{O{-}H}$ 键解离能不同）。","键能（$E$）与原子化能：键能是多原子分子同类键各步解离能的平均值；双原子分子键能等于键解离能；气态分子总原子化能等于全部键能之和。","断键吸热、成键放热，常用键焓 $\\Delta H^{\\ominus}$ 近似替代键能估算反应热（$\\Delta_{\\mathrm{r}}H \\approx \\sum E_{\\text{断键}} - \\sum E_{\\text{成键}}$）。"],"formulas":["$E_{\\text{原子化}} = \\sum E_{\\text{键}},\\quad \\Delta_{\\mathrm{r}}H \\approx \\sum E_{\\text{反应物键}} - \\sum E_{\\text{产物键}}$"],"pitfall":"用键能估算反应热的方向是“反应物键能之和减产物键能之和”（断键吸热为正、成键放热为负），切勿与生成焓“产减反”混淆！","mnemonic":"原子同、价电同即等电子；键能估算断减成，多原子键能取平均。"},{"id":"lib_note_ch5_09","chapterId":"ch5","sectionId":"5.4","conceptId":"5.4_c1","isSupplement":true,"title":"分子轨道理论（LCAO-MO）、能级反转与键级/磁性预测","source":"《无机化学》知识点总结(29页) P25-28","conclusion":"第二周期同核双原子分子存在两套分子轨道能级顺序（以 $\\mathrm{N}_2$ 与 $\\mathrm{O}_2$ 为界），结合键级与未成对电子可精准解释 $\\mathrm{O}_2$ 顺磁性及键长变化。","points":["能级顺序一（$\\mathrm{O}_2, \\mathrm{F}_2$，$2s\\text{-}2p$ 能差大无显著混杂）：$\\sigma_{1s} < \\sigma_{1s}^* < \\sigma_{2s} < \\sigma_{2s}^* < \\sigma_{2p_x} < (\\pi_{2p_y}=\\pi_{2p_z}) < (\\pi_{2p_y}^*=\\pi_{2p_z}^*) < \\sigma_{2p_x}^*$。","能级顺序二（$\\mathrm{Li}_2\\text{–}\\mathrm{N}_2$，$2s\\text{-}2p$ 混杂抬高 $\\sigma_{2p_x}$）：$\\sigma_{2s}^* < (\\pi_{2p_y}=\\pi_{2p_z}) < \\sigma_{2p_x} < (\\pi_{2p_y}^*=\\pi_{2p_z}^*) < \\sigma_{2p_x}^*$。","键级与磁性：$\\text{键级} = \\frac{1}{2}(N_{\\text{成}} - N_{\\text{反}})$；例如 $\\mathrm{O}_2$ 两个电子分占简并 $\\pi_{2p}^*$（键级 $2$，含 2 个单电子呈顺磁性），失电子成 $\\mathrm{O}_2^+$ 键级升至 $2.5$ 键变短，得电子成 $\\mathrm{O}_2^-$ 键级降至 $1.5$ 键变长。","轨道对称性：$s, d$ 原子轨道及 $\\sigma$ 成键、$\\pi^*$ 反键为 $g$（中心对称）；$p$ 轨道及 $\\sigma^*$ 反键、$\\pi$ 成键为 $u$（中心反对称）。"],"formulas":["$\\text{键级} = \\frac{1}{2}(N_{\\text{成键}} - N_{\\text{反键}})$","$\\mathrm{O}_2:\\;KK(\\sigma_{2s})^2(\\sigma_{2s}^*)^2(\\sigma_{2p_x})^2(\\pi_{2p_y})^2(\\pi_{2p_z})^2(\\pi_{2p_y}^*)^1(\\pi_{2p_z}^*)^1$"],"pitfall":"若误将 $\\mathrm{B}_2$ 按 $\\mathrm{O}_2$ 顺序填充，会错误得出 $\\mathrm{B}_2$ 抗磁性（实为 $\\pi_{2p}^1\\pi_{2p}^1$ 顺磁性）；务必牢记“氮及氮以前 $\\pi$ 在 $\\sigma$ 下，氧氟 $\\sigma$ 在 $\\pi$ 下”。","mnemonic":"氮前 $\\pi$ 低 $\\sigma$ 高，氧氟 $\\sigma$ 低 $\\pi$ 高；成减反除二算键级，单电子即顺磁。"},{"id":"lib_note_ch5_10","chapterId":"ch5","sectionId":"5.4","conceptId":"5.4_c2","isSupplement":true,"title":"价层电子对互斥理论（VSEPR）速算公式与构型全景","source":"《无机化学》知识点总结(29页) P22-25","conclusion":"两步法秒判主族分子三维构型：先用速算公式求价层电子对数 $\\mathrm{VP}$ 定电子对空间排布，再扣除孤对电子得分子几何构型。","points":["价层电子对数公式：$\\mathrm{VP} = \\frac{1}{2}(V + X \\pm q)$，其中 $V$ 为中心原子族数（价电子数），配位原子 $\\mathrm{H}$ 和卤素贡献 $1$、$\\mathrm{O}$ 和 $\\mathrm{S}$ 作端基贡献 $0$，离子电荷“负加正减”。","重键等效规则：双键、叁键在计算电子对排布时视作一对成键电子（即 $1$ 个键方向），但斥力大小 $\\text{叁键} > \\text{双键} > \\text{单键}$。","斥力排序：$\\text{孤对–孤对} > \\text{孤对–成键} > \\text{成键–成键}$；且电子对间夹角越小斥力越大（$90^\\circ$ 斥力远大于 $120^\\circ$，故三角双锥中孤对电子必占赤道面）。","高频构型速查：$\\mathrm{VP}=4$（$\\mathrm{CH}_4$ 正四面体、$\\mathrm{NH}_3$ 三角锥、$\\mathrm{H}_2\\mathrm{O}$ V 形）；$\\mathrm{VP}=5$（$\\mathrm{PCl}_5$ 三角双锥、$\\mathrm{SF}_4$ 跷跷板形、$\\mathrm{ClF}_3$ T 形、$\\mathrm{I}_3^-/\\mathrm{XeF}_2$ 直线形）；$\\mathrm{VP}=6$（$\\mathrm{SF}_6$ 八面体、$\\mathrm{IF}_5$ 四方锥、$\\mathrm{XeF}_4$ 平面正方形）。"],"formulas":["$\\mathrm{VP} = \\frac{1}{2}(V + X \\pm q),\\quad n_{\\text{孤对}} = \\mathrm{VP} - m_{\\text{端基}}$"],"pitfall":"区分“价层电子对构型”与“分子几何构型”：只要孤对电子数 $n \\neq 0$，二者就不同（如 $\\mathrm{SF}_4$ 电子对构型为三角双锥，分子几何构型为变形四面体/跷跷板形）。","mnemonic":"氧硫端基记作零，氢卤记一负加正减；三角双锥孤对站赤道，八面体双孤占对顶。"},{"id":"lib_note_ch5_11","chapterId":"ch5","sectionId":"5.4","conceptId":"5.4_c2","isSupplement":false,"title":"杂化轨道夹角定量公式与 $spd$ 扩展杂化构型","source":"《无机化学》知识点总结(29页) P21-22, P25","conclusion":"$sp^n$ 杂化轨道间夹角由 $s$ 轨道成分 $f_s$ 唯一决定；第三周期及以后中心原子可动用空 $d$ 轨道形成 $sp^3d$ 与 $sp^3d^2$ 杂化。","points":["$sp^n$ 成分与夹角公式：$\\cos\\theta = \\frac{f_s}{f_s - 1}$。$sp$（$f_s=1/2$）直线 $180^\\circ$；$sp^2$（$f_s=1/3$）平面三角形 $120^\\circ$；$sp^3$（$f_s=1/4$）正四面体 $109.5^\\circ$。","扩展 $spd$ 杂化：$sp^3d$ 组合 5 个轨道呈三角双锥（键角 $90^\\circ, 120^\\circ$，如 $\\mathrm{PCl}_5$）；$sp^3d^2$ 组合 6 个轨道呈正八面体（键角 $90^\\circ, 180^\\circ$，如 $\\mathrm{SF}_6, \\mathrm{SiF}_6^{2-}$）。","杂化轨道数速算：$a = \\text{端基原子数 } c + \\text{参与杂化的孤对电子数 } b$（注意形成 $\\pi$ 键的电子不占用杂化轨道）。"],"formulas":["$\\cos\\theta = \\frac{f_s}{f_s - 1},\\quad a = b + c$"],"pitfall":"杂化轨道只用于形成 $\\sigma$ 键和容纳孤对电子，绝不用于形成 $\\pi$ 键；故 $\\mathrm{CO}_2$ 碳原子仅 2 个端基无孤对，采用 $sp$ 杂化而非 $sp^3$。","mnemonic":"杂化只管 $\\sigma$ 键与孤对，不管 $\\pi$ 键；$s$ 成分越高键角越大。"},{"id":"lib_note_ch5_12","chapterId":"ch5","sectionId":"5.6","conceptId":"5.6_c0","isSupplement":true,"title":"范德华力三组分分布与熔沸点/变形性规律","source":"《无机化学》重点笔记(15页) P12","conclusion":"范德华力无方向性和饱和性、作用程短，由取向力、诱导力与色散力组成；绝大多数分子体系中色散力占主导，决定同系物熔沸点走势。","points":["三力存在矩阵：非极性—非极性分子间仅存在色散力；极性—非极性分子间存在色散力 + 诱导力；极性—极性分子间三力共存。","同类型无氢键化合物（如稀有气体、卤素单质、$\\mathrm{HCl\\text{–}HBr\\text{–}HI}$）：随相对分子质量增大、电子数增多、分子变形性增强，色散力剧增，熔沸点依次升高。","摩尔质量相近比极性：相对分子质量相近而极性不同时，极性分子因额外叠加强取向力与诱导力，熔沸点高于非极性分子（如 $\\mathrm{CO}$ 沸点高于 $\\mathrm{N}_2$）。"],"formulas":["$E_{\\text{范德华}} = E_{\\text{取向}} + E_{\\text{诱导}} + E_{\\text{色散}}$"],"pitfall":"切忌误认为“极性分子之间一定是取向力最大”——对多数中等极性或大分子（如 $\\mathrm{HBr, HI}$），色散力仍占总范德华力的主要比例，仅 $\\mathrm{H}_2\\mathrm{O, NH}_3, \\mathrm{HF}$ 等强极性小分子除外。","mnemonic":"非非独色散，极非加诱导，极极三力全；同系比质量，等重比极性。"},{"id":"lib_note_ch5_13","chapterId":"ch5","sectionId":"5.6","conceptId":"5.6_c1","isSupplement":true,"title":"分子间氢键与分子内氢键对熔沸点、溶解度、酸性及黏度的差异影响","source":"《无机化学》重点笔记(15页) P12-13","conclusion":"氢键具有方向性与饱和性；分子间氢键增强分子缔合使熔沸点与黏度显著升高，而分子内氢键自我成环反而压低熔沸点并常增强酸性。","points":["形成双条件：存在与高电负性小原子（$\\mathrm{F, O, N}$）共价键合的 $\\mathrm{H}$；另有一高电负性且具孤对电子的原子靠近，且 $\\mathrm{X{-}H\\cdots Y}$ 尽量共线（方向性），氢配位数一般为 $2$（饱和性）。","熔沸点相反效应：分子间氢键使 $\\mathrm{HF, H}_2\\mathrm{O, NH}_3$ 沸点反常远高于同族氢化物；而分子内氢键减少分子间缔合，反而使熔沸点显著低于无分子内氢键的同分异构体。","溶解度相反效应：溶质与水分子间形成氢键使水溶性大增（如 $\\mathrm{NH}_3$）；溶质自身形成分子内氢键则降低在极性溶剂（水）中的溶解度，增大在非极性溶剂中的溶解度。","酸性与黏度效应：分子内氢键可稳定阴离子或削弱 $\\mathrm{O{-}H}$ 键从而常使酸性增强；多羟基无机酸（如浓 $\\mathrm{H}_2\\mathrm{SO}_4$、浓 $\\mathrm{H}_3\\mathrm{PO}_4$）因分子间形成密集氢键网络而呈高黏度黏稠液体。"],"formulas":["$\\text{沸点反常：}\\mathrm{H}_2\\mathrm{O} > \\mathrm{HF} > \\mathrm{NH}_3 \\gg \\mathrm{CH}_4$"],"pitfall":"高能常考点：为何单个氢键键能 $\\mathrm{F{-}H\\cdots F} > \\mathrm{O{-}H\\cdots O}$，而沸点却是 $\\mathrm{H}_2\\mathrm{O}(100\\,^\\circ\\mathrm{C}) > \\mathrm{HF}(19.5\\,^\\circ\\mathrm{C})$？因平均每个水分子可形成 2 个氢键构成三维网状缔合，且气化时几乎全断，而 $\\mathrm{HF}$ 仅形成链状氢键且气态仍残留缔合体。","mnemonic":"分子间氢键抬沸点、增黏度、助水溶；分子内氢键压沸点、降极性溶、常增酸。"},{"id":"lib_note_ch5_14","chapterId":"ch5","sectionId":"5.6","conceptId":"5.6_c2","isSupplement":true,"title":"离子极化、反极化作用与含氧酸盐热稳定性规律","source":"《无机化学》经典知识点 P2-3；名词解释(10页) P4","conclusion":"金属阳离子对复杂含氧酸根的“反极化作用”越强，越易拉断酸根内部 $\\mathrm{R{-}O}$ 键使其分解，据此可统领全部含氧酸盐热稳定性排序。","points":["规律一（同酸根盐与酸）：$\\mathrm{H}^+$ 半径极小反极化最强，故热稳定性：正盐 $>$ 酸式盐 $>$ 含氧酸（如 $\\mathrm{Na}_2\\mathrm{CO}_3 > \\mathrm{NaHCO}_3 > \\mathrm{H}_2\\mathrm{CO}_3$）。","规律二（同酸根不同类金属）：阳离子极化力弱者更稳，故：碱金属盐 $>$ 碱土金属盐 $>$ 过渡金属盐 $>$ 铵盐（如 $\\mathrm{K}_2\\mathrm{CO}_3 > \\mathrm{CaCO}_3 > \\mathrm{ZnCO}_3 > (\\mathrm{NH}_4)_2\\mathrm{CO}_3$）。","规律三（同族金属同酸根）：自上而下阳离子半径增大、反极化减弱，热稳定性依次递增：$\\mathrm{BeCO}_3 < \\mathrm{MgCO}_3 < \\mathrm{CaCO}_3 < \\mathrm{SrCO}_3 < \\mathrm{BaCO}_3$。","规律四（同金属变价与同成酸元素变价）：同一金属低价盐强于高价盐（如 $\\mathrm{Hg}_2(\\mathrm{NO}_3)_2 > \\mathrm{Hg(NO}_3)_2$）；同一成酸元素高氧化态盐更稳（如 $\\mathrm{KClO}_4 > \\mathrm{KClO}_3 > \\mathrm{KClO}_2 > \\mathrm{KClO}$）；酸根中心电荷高者难分解（分解温度 $\\mathrm{Na}_3\\mathrm{PO}_4 > \\mathrm{Na}_2\\mathrm{SO}_4 > \\mathrm{Na}_2\\mathrm{CO}_3 > \\mathrm{NaNO}_3$）。"],"formulas":["$\\mathrm{BeCO}_3 < \\mathrm{MgCO}_3 < \\mathrm{CaCO}_3 < \\mathrm{SrCO}_3 < \\mathrm{BaCO}_3$","$\\text{正盐} > \\text{酸式盐} > \\text{含氧酸}$"],"pitfall":"特别注意纠正部分 OCR 资料将碳酸盐顺序误印为“$>$”的错误：碱土金属碳酸盐热稳定性是从 $\\mathrm{Be}$ 到 $\\mathrm{Ba}$ 依次**递增**（$\\mathrm{BeCO}_3$ 极易分解，须在 $\\mathrm{CO}_2$ 气氛下保存，$\\mathrm{BaCO}_3$ 需逾 $1300\\,^\\circ\\mathrm{C}$ 方分解）。","mnemonic":"阳离子反极化越强越易分：正盐胜酸式胜酸，碱金胜碱土胜过渡，同族自上而下稳。"}]
+[
+  {
+    "id": "lib_note_ch5_01",
+    "chapterId": "ch5",
+    "sectionId": "5.1",
+    "conceptId": "5.1_c0",
+    "isSupplement": true,
+    "title": "玻尔定态跃迁、德布罗意波与海森堡不确定原理",
+    "source": "《无机化学》知识点总结(29页) P11；重点笔记(15页) P9",
+    "conclusion": "从玻尔量子化定态解释氢原子线状光谱，到德布罗意物质波与海森堡不确定原理确立统计概率波，奠定了量子力学原子轨道基础。",
+    "points": [
+      "玻尔理论双核心：（1）定态假设——电子在分立固定能级轨道运动时不辐射能量；（2）跃迁规则——电子在两能级间跃迁吸收或放出光子，满足 $h\\nu = E_2 - E_1$，成功解释氢原子线状光谱频率公式。",
+      "德布罗意关系：一切运动实物粒子均具波粒二象性，波长 $\\lambda = \\frac{h}{mv} = \\frac{h}{p}$；宏观物体质量过大故波动性可忽略，电子质量极小（$9.11\\times 10^{-31}\\,\\mathrm{kg}$）故波动性显著。",
+      "不确定原理：$\\Delta x\\cdot\\Delta p \\ge \\frac{h}{4\\pi}$，无法同时精准测定电子位置与动量，彻底否定了电子绕核沿经典固定圆轨运行的假设。",
+      "概率波本质：微观粒子的波动性是统计意义上的概率波，空间某点波强度 $|\\psi|^2$ 正比于粒子在该处出现的概率密度。"
+    ],
+    "formulas": [
+      "$h\\nu = E_2 - E_1,\\quad \\lambda = \\frac{h}{mv},\\quad \\Delta x\\cdot\\Delta p \\ge \\frac{h}{4\\pi}$"
+    ],
+    "pitfall": "玻尔理论仅能精确解释单电子体系（$\\mathrm{H}, \\mathrm{He}^+, \\mathrm{Li}^{2+}$）光谱，无法解释多电子原子光谱及谱线精细分裂，必须过渡到薛定谔方程。",
+    "mnemonic": "玻尔定态解氢谱，德氏物质波，海氏测不准，引出概率云。"
+  },
+  {
+    "id": "lib_note_ch5_02",
+    "chapterId": "ch5",
+    "sectionId": "5.1",
+    "conceptId": "5.1_c1",
+    "isSupplement": false,
+    "title": "氢原子径向分布峰数规律与电子云界面图（90%）",
+    "source": "《无机化学》知识点总结(29页) P12-13",
+    "conclusion": "径向分布函数峰数恒等于 $n - l$，直观揭示钻穿效应来源；电子云界面图并非电子活动绝对边界，而是包络 $90\\%$ 出现概率的等密度面。",
+    "points": [
+      "径向分布峰数公式：峰数 $= n - l$（径向节面数 $= n - l - 1$）。例如 $1s, 2p, 3d$ 均为 $1$ 峰；$2s, 3p$ 为 $2$ 峰；$3s$ 为 $3$ 峰。",
+      "钻穿效应图形解释：同主量子数下，$3s$ 有 3 个峰且最内小峰极靠近核，$3p$ 有 2 个峰，$3d$ 仅 1 个峰，故钻穿能力 $3s > 3p > 3d$，导致同层能级分裂 $E_{3s} < E_{3p} < E_{3d}$。",
+      "界面图与角度分布图区别：电子云界面图包含 $90\\%$ 概率（界外仍有 $<10\\%$ 概率）；原子轨道角度分布图 $Y(\\theta,\\varphi)$ 标有正负号（用于判断成键同号重叠），而电子云角度分布图 $|Y|^2$ 恒正且更瘦长。"
+    ],
+    "formulas": [
+      "$\\text{径向分布峰数} = n - l,\\quad \\text{总节面数} = n - 1$"
+    ],
+    "pitfall": "切勿把轨道角度分布图上的“$+$、$-$”号误理解为电荷正负！它仅代表波函数的相位符号，决定成键时是同号相长还是异号相消。",
+    "mnemonic": "径向峰数 $n$ 减 $l$，多出内峰能钻穿；轨道正负表相位，界面包络九成云。"
+  },
+  {
+    "id": "lib_note_ch5_03",
+    "chapterId": "ch5",
+    "sectionId": "5.2",
+    "conceptId": "5.2_c0",
+    "isSupplement": false,
+    "title": "科顿（Cotton）轨道能级图与鲍林近似能级图对比",
+    "source": "《无机化学》知识点总结(29页) P14-15",
+    "conclusion": "鲍林近似能级图便于记忆电子填充顺序，而科顿轨道能级图揭示了轨道能量随原子序数 $Z$ 动态演化与反转的真实物理图像。",
+    "points": [
+      "氢原子简并性：科顿图在 $Z=1$ 处清晰显示同主量子数 $n$ 的各亚层能量完全简并（$E_{2s}=E_{2p}$、$E_{3s}=E_{3p}=E_{3d}$）。",
+      "随 $Z$ 普遍下降：随原子序数增大，核电荷增强使所有原子轨道能量总体呈下降趋势。",
+      "斜率差异导致反转：不同轨道因钻穿与屏蔽不同，下降速率迥异；在 $Z=19, 20$（$\\mathrm{K, Ca}$）处 $4s$ 低于 $3d$，但进入过渡金属（$Z \\ge 21$）后 $3d$ 急剧下降反而低于 $4s$。",
+      "解释失电子顺序：正因过渡金属中 $E_{3d} < E_{4s}$，故过渡金属原子形成阳离子时总是先失去能量更高的外层 $4s$ 电子而非 $3d$ 电子。"
+    ],
+    "formulas": [
+      "$Z=19\\text{–}20:\\;E_{4s} < E_{3d};\\quad Z \\ge 21:\\;E_{3d} < E_{4s}$"
+    ],
+    "pitfall": "按鲍林图填电子是先填 $4s$ 后填 $3d$，但过渡元素失电子绝不是倒序先失 $3d$，而是先失最外层 $4s$（如 $\\mathrm{Fe}^{2+}$ 为 $[\\mathrm{Ar}]3d^6$ 而非 $[\\mathrm{Ar}]3d^4 4s^2$）。",
+    "mnemonic": "鲍林管填电子，科顿揭真相：$Z$ 过 20 后 $3d$ 下沉，失电子必先失 $4s$。"
+  },
+  {
+    "id": "lib_note_ch5_04",
+    "chapterId": "ch5",
+    "sectionId": "5.2",
+    "conceptId": "5.2_c0",
+    "isSupplement": true,
+    "title": "p 区元素次级周期性与第六周期惰性电子对效应",
+    "source": "《无机化学》经典知识点 P3-4",
+    "conclusion": "受第二周期无 $d$ 轨道、第四周期插 $3d^{10}$ 与第六周期插 $4f^{14}$ 的屏蔽减弱影响，p 区同族性质呈锯齿形“次级周期性”，第六周期显著呈现 $6s^2$ 惰性电子对效应。",
+    "points": [
+      "第二周期特殊性：内层仅 $1s^2$、半径特别小、价层无 $d$ 轨道，导致最高配位数限于 $4$（如 $\\mathrm{CF}_4$ 存在而 $\\mathrm{CF}_6^{2-}$ 不存在）、易成重键、$\\mathrm{N/O/F}$ 易成氢键，且电子亲和能反常小于第三周期同族。",
+      "第四周期不规则性：$\\mathrm{Ga\\text{–}Br}$ 前插入 10 个屏蔽较弱的 $3d$ 电子，使有效核电荷 $Z^*$ 显著增大、$4s$ 能级降低，导致最高氧化态化合物极不稳定且氧化性反常强（如 $\\mathrm{HBrO}_4$、$\\mathrm{H}_2\\mathrm{SeO}_4$、$\\mathrm{H}_3\\mathrm{AsO}_4$ 氧化性远强于同族三、五周期）。",
+      "第六周期惰性电子对效应：$\\mathrm{Tl, Pb, Bi, Po}$ 前首次插入屏蔽极差的 14 个 $4f$ 电子，$Z^*$ 剧增使 $6s^2$ 电子紧缩稳定难以参与成键，故低两价氧化态（$\\mathrm{Tl(I)}, \\mathrm{Pb(II)}, \\mathrm{Bi(III)}, \\mathrm{Po(IV)}$）最稳定，高氧化态呈强氧化性（如 $\\mathrm{PbO}_2, \\mathrm{NaBiO}_3$）。"
+    ],
+    "formulas": [
+      "$\\text{屏蔽能力：}s > p > d > f \\Rightarrow \\text{插 }3d^{10}/4f^{14}\\text{ 后 }Z^*\\text{ 剧增}$"
+    ],
+    "pitfall": "解释高溴酸强氧化性或 $\\mathrm{Pb}^{2+}$ 比 $\\mathrm{Pb}^{4+}$ 稳定时，核心机制都落在 $d/f$ 电子屏蔽弱导致 $Z^*$ 升高与最外层 $ns^2$ 稳定化上。",
+    "mnemonic": "二无 $d$ 轨限四配，四插 $3d$ 现氧化峰，六插 $4f$ 造 $6s^2$ 惰性对。"
+  },
+  {
+    "id": "lib_note_ch5_05",
+    "chapterId": "ch5",
+    "sectionId": "5.2",
+    "conceptId": "5.2_c2",
+    "isSupplement": false,
+    "title": "周期表五大分区、失电子顺序与离子五类构型",
+    "source": "《无机化学》知识点总结(29页) P16-17；重点笔记(15页) P10-11",
+    "conclusion": "按最后填入电子轨道将周期表划为 $s, p, d, ds, f$ 五区；阳离子电子构型直接决定其极化力与化学键结合力强弱。",
+    "points": [
+      "五大分区价电子特征：$s$ 区 $ns^{1\\text{–}2}$；$p$ 区 $ns^2 np^{1\\text{–}6}$；$d$ 区 $(n-1)d^{1\\text{–}9} ns^{1\\text{–}2}$（钯为 $4d^{10}$）；$ds$ 区 $(n-1)d^{10} ns^{1\\text{–}2}$（I B, II B）；$f$ 区 $(n-2)f^{0\\text{–}14}(n-1)d^{0\\text{–}2} ns^2$。",
+      "原子失电子顺序：$np \\to ns \\to (n-1)d \\to (n-2)f$（如 $\\mathrm{As}^{3+}$ 为 $[\\mathrm{Ar}]3d^{10}4s^2$，$\\mathrm{Cu}^{2+}$ 为 $[\\mathrm{Ar}]3d^9$）。",
+      "五类常见阳离子构型：$2\\mathrm{e}^-$（$\\mathrm{Li}^+, \\mathrm{Be}^{2+}$）、$8\\mathrm{e}^-$（$\\mathrm{Na}^+, \\mathrm{Ca}^{2+}$）、$18\\mathrm{e}^-$（$\\mathrm{Zn}^{2+}, \\mathrm{Ag}^+$）、$(18+2)\\mathrm{e}^-$（$\\mathrm{Pb}^{2+}, \\mathrm{Sn}^{2+}$）、$(9\\text{–}17)\\mathrm{e}^-$ 不饱和型（$\\mathrm{Fe}^{2+}, \\mathrm{Mn}^{2+}$）。",
+      "极化与结合力排序：同价同半径时，$8\\mathrm{e}^- < (9\\text{–}17)\\mathrm{e}^- < 18\\mathrm{e}^- \\text{或 } (18+2)\\mathrm{e}^-$，故 $\\mathrm{KCl}$（$8\\mathrm{e}^-$）易溶而 $\\mathrm{AgCl}$（$18\\mathrm{e}^-$）难溶。"
+    ],
+    "formulas": [
+      "$\\text{失电子顺序：}np \\to ns \\to (n-1)d \\to (n-2)f$"
+    ],
+    "pitfall": "区分电子排布式与电子层结构式：填电子顺序为 $4s^2 3d^6$，规范的电子层结构式按主量子数由小到大写作 $[\\mathrm{Ar}]3d^6 4s^2$。",
+    "mnemonic": "失电子先最外 $p$ 后 $s$ 再次外 $d$；极化力 $8\\mathrm{e}$ 最弱、$18\\mathrm{e}$ 与 $18+2\\mathrm{e}$ 最强。"
+  },
+  {
+    "id": "lib_note_ch5_06",
+    "chapterId": "ch5",
+    "sectionId": "5.2",
+    "conceptId": "5.2_c3",
+    "isSupplement": true,
+    "title": "原子/离子半径递变规律、镧系收缩与对角线规则",
+    "source": "《无机化学》知识点总结(29页) P17-18；重点笔记(15页) P11",
+    "conclusion": "半径由电子层数与有效核电荷共同博弈；同周期 $d$ 区收缩平缓、$ds$ 区微增，镧系收缩与对角线规则造就跨周期/跨族相似性。",
+    "points": [
+      "原子半径递变：同周期从左到右总体减小，但长周期中部 $d$ 区因填 $(n-1)d$ 屏蔽较大收缩缓慢，至 $ds$ 区因 $d^{10}$ 全满屏蔽增强半径反而略有回升。",
+      "镧系收缩效应：$\\mathrm{La\\text{–}Lu}$ 填入 $4f$ 轨道屏蔽极弱，半径累缩，致使第六周期镧后过渡元素与第五周期同族半径几乎相等（$\\mathrm{Zr/Hf}$、$\\mathrm{Nb/Ta}$、$\\mathrm{Mo/W}$ 性质酷似、分离极难）。",
+      "离子半径四大规律：（1）同主族同价自上而下增大；（2）同元素 $r(\\text{阳离子}) < r(\\text{原子}) < r(\\text{阴离子})$，且高价阳离子更小；（3）等电子离子随核电荷升高（负电荷减、正电荷增）半径单调减小（如 $\\mathrm{O}^{2-} > \\mathrm{F}^- > \\mathrm{Na}^+ > \\mathrm{Mg}^{2+} > \\mathrm{Al}^{3+}$）。",
+      "对角线规则：周期表第二、三周期左上与右下相邻元素（$\\mathrm{Li/Mg}$、$\\mathrm{Be/Al}$、$\\mathrm{B/Si}$）因电荷与半径同步增大，离子势 $z/r^+$ 近似相等，性质十分相似。"
+    ],
+    "formulas": [
+      "$\\text{等电子离子：}\\mathrm{N}^{3-} > \\mathrm{O}^{2-} > \\mathrm{F}^- > \\mathrm{Na}^+ > \\mathrm{Mg}^{2+} > \\mathrm{Al}^{3+}$"
+    ],
+    "pitfall": "比较微粒半径切勿漏看“电子层数”，顺序口诀：先比层数（层多半径大），同层比核电荷（核大半径小），同核比电子数（电子多半径大）。",
+    "mnemonic": "一层二核三电子，等电子看核电荷；镧缩拉平五六周，对角离子势相近。"
+  },
+  {
+    "id": "lib_note_ch5_07",
+    "chapterId": "ch5",
+    "sectionId": "5.2",
+    "conceptId": "5.2_c3",
+    "isSupplement": false,
+    "title": "电子亲和能反常峰谷与鲍林电负性标度判键型",
+    "source": "《无机化学》知识点总结(29页) P19-20；重点笔记(15页) P11",
+    "conclusion": "电子亲和能反映原子得电子难易，受原子半径过小斥力与半满稳定影响存在 $\\mathrm{Cl > F}$ 与 $\\mathrm{N}$ 为正值两处著名反常；鲍林电负性差 $\\Delta\\chi \\approx 1.7$ 是键型过渡的经验分界。",
+    "points": [
+      "电子亲和能符号（焓变视角）：非金属第一电子亲和能通常为负值（放热），越负越易得电子；碱土金属（$ns^2$ 全满）和稀有气体（$ns^2np^6$）为正值（吸热）。",
+      "两大高频反常：（1）最负值出现在 $\\mathrm{Cl}$ 而非 $\\mathrm{F}$，因 $\\mathrm{F}$ 原子半径极小、价电子云过密，新入电子受强排斥消耗能量；（2）$\\mathrm{N}$ 是 p 区除稀有气体外唯一第一电子亲和能为正的元素，因 $2p^3$ 半满稳定且半径小。",
+      "鲍林电负性标度：金属一般 $< 2.0$，非金属一般 $> 2.0$，最大为 $\\mathrm{F}(3.98)$；两原子 $\\Delta\\chi > 1.7$ 离子性超 $50\\%$ 偏向离子键，$< 1.7$ 偏向共价键（经验规则不绝对，如 $\\mathrm{HF}$ 的 $\\Delta\\chi=1.78$ 仍属极性共价分子）。"
+    ],
+    "formulas": [
+      "$\\Delta\\chi > 1.7 \\Rightarrow \\text{偏向离子键（经验判据，非绝对）}$"
+    ],
+    "pitfall": "不同教材对电子亲和能正负号定义有“放热为正（$E_{\\mathrm{A}}$）”与“焓变放热为负（$\\Delta_{\\text{ea}}H$）”两套习惯，答题务必看清题目表头符号或表述为“放出能量最多的是 $\\mathrm{Cl}$”。",
+    "mnemonic": "得电子氯胜氟，氮因半满反吸热；电负差 1.7 划离子共价，氟化氢是例外。"
+  },
+  {
+    "id": "lib_note_ch5_08",
+    "chapterId": "ch5",
+    "sectionId": "5.3",
+    "conceptId": "5.3_c0",
+    "isSupplement": true,
+    "title": "等电子体原理与键能、键解离能、原子化能辨析",
+    "source": "《无机化学》名词解释(10页) P2；知识点总结(29页) P28-29",
+    "conclusion": "等电子体具有相同成键骨架与空间构型，可用于未知分子构型秒推；多原子分子中“键能”是各步“键解离能”的平均值。",
+    "points": [
+      "高频等电子体组：（1）$2$ 原子 $10\\mathrm{e}^-$（叁键直线）：$\\mathrm{N}_2, \\mathrm{CO}, \\mathrm{CN}^-, \\mathrm{NO}^+, \\mathrm{C}_2^{2-}$；（2）$3$ 原子 $16\\mathrm{e}^-$（直线）：$\\mathrm{CO}_2, \\mathrm{CS}_2, \\mathrm{N}_2\\mathrm{O}, \\mathrm{N}_3^-, \\mathrm{OCN}^-$；（3）$3$ 原子 $18\\mathrm{e}^-$（V 形）：$\\mathrm{O}_3, \\mathrm{SO}_2, \\mathrm{NO}_2^-$；（4）$4$ 原子 $24\\mathrm{e}^-$（平面三角）：$\\mathrm{CO}_3^{2-}, \\mathrm{NO}_3^-, \\mathrm{SO}_3, \\mathrm{BF}_3$；（5）$5$ 原子 $32\\mathrm{e}^-$（正四面体）：$\\mathrm{SO}_4^{2-}, \\mathrm{PO}_4^{3-}, \\mathrm{ClO}_4^-, \\mathrm{SiO}_4^{4-}$。",
+      "键解离能（$D$）：气态下断开分子中某一特定化学键生成两个碎片所需能量（如 $\\mathrm{H}_2\\mathrm{O}$ 第一、二步断 $\\mathrm{O{-}H}$ 键解离能不同）。",
+      "键能（$E$）与原子化能：键能是多原子分子同类键各步解离能的平均值；双原子分子键能等于键解离能；气态分子总原子化能等于全部键能之和。",
+      "断键吸热、成键放热，常用键焓 $\\Delta H^{\\ominus}$ 近似替代键能估算反应热（$\\Delta_{\\mathrm{r}}H \\approx \\sum E_{\\text{断键}} - \\sum E_{\\text{成键}}$）。"
+    ],
+    "formulas": [
+      "$E_{\\text{原子化}} = \\sum E_{\\text{键}},\\quad \\Delta_{\\mathrm{r}}H \\approx \\sum E_{\\text{反应物键}} - \\sum E_{\\text{产物键}}$"
+    ],
+    "pitfall": "用键能估算反应热的方向是“反应物键能之和减产物键能之和”（断键吸热为正、成键放热为负），切勿与生成焓“产减反”混淆！",
+    "mnemonic": "原子同、价电同即等电子；键能估算断减成，多原子键能取平均。"
+  },
+  {
+    "id": "lib_note_ch5_09",
+    "chapterId": "ch5",
+    "sectionId": "5.4",
+    "conceptId": "5.4_c1",
+    "isSupplement": true,
+    "title": "分子轨道理论（LCAO-MO）、能级反转与键级/磁性预测",
+    "source": "《无机化学》知识点总结(29页) P25-28",
+    "conclusion": "第二周期同核双原子分子存在两套分子轨道能级顺序（以 $\\mathrm{N}_2$ 与 $\\mathrm{O}_2$ 为界），结合键级与未成对电子可精准解释 $\\mathrm{O}_2$ 顺磁性及键长变化。",
+    "points": [
+      "能级顺序一（$\\mathrm{O}_2, \\mathrm{F}_2$，$2s\\text{-}2p$ 能差大无显著混杂）：$\\sigma_{1s} < \\sigma_{1s}^* < \\sigma_{2s} < \\sigma_{2s}^* < \\sigma_{2p_x} < (\\pi_{2p_y}=\\pi_{2p_z}) < (\\pi_{2p_y}^*=\\pi_{2p_z}^*) < \\sigma_{2p_x}^*$。",
+      "能级顺序二（$\\mathrm{Li}_2\\text{–}\\mathrm{N}_2$，$2s\\text{-}2p$ 混杂抬高 $\\sigma_{2p_x}$）：$\\sigma_{2s}^* < (\\pi_{2p_y}=\\pi_{2p_z}) < \\sigma_{2p_x} < (\\pi_{2p_y}^*=\\pi_{2p_z}^*) < \\sigma_{2p_x}^*$。",
+      "键级与磁性：$\\text{键级} = \\frac{1}{2}(N_{\\text{成}} - N_{\\text{反}})$；例如 $\\mathrm{O}_2$ 两个电子分占简并 $\\pi_{2p}^*$（键级 $2$，含 2 个单电子呈顺磁性），失电子成 $\\mathrm{O}_2^+$ 键级升至 $2.5$ 键变短，得电子成 $\\mathrm{O}_2^-$ 键级降至 $1.5$ 键变长。",
+      "轨道对称性：$s, d$ 原子轨道及 $\\sigma$ 成键、$\\pi^*$ 反键为 $g$（中心对称）；$p$ 轨道及 $\\sigma^*$ 反键、$\\pi$ 成键为 $u$（中心反对称）。"
+    ],
+    "formulas": [
+      "$\\text{键级} = \\frac{1}{2}(N_{\\text{成键}} - N_{\\text{反键}})$",
+      "$\\mathrm{O}_2:\\;KK(\\sigma_{2s})^2(\\sigma_{2s}^*)^2(\\sigma_{2p_x})^2(\\pi_{2p_y})^2(\\pi_{2p_z})^2(\\pi_{2p_y}^*)^1(\\pi_{2p_z}^*)^1$"
+    ],
+    "pitfall": "若误将 $\\mathrm{B}_2$ 按 $\\mathrm{O}_2$ 顺序填充，会错误得出 $\\mathrm{B}_2$ 抗磁性（实为 $\\pi_{2p}^1\\pi_{2p}^1$ 顺磁性）；务必牢记“氮及氮以前 $\\pi$ 在 $\\sigma$ 下，氧氟 $\\sigma$ 在 $\\pi$ 下”。",
+    "mnemonic": "氮前 $\\pi$ 低 $\\sigma$ 高，氧氟 $\\sigma$ 低 $\\pi$ 高；成减反除二算键级，单电子即顺磁。"
+  },
+  {
+    "id": "lib_note_ch5_10",
+    "chapterId": "ch5",
+    "sectionId": "5.4",
+    "conceptId": "5.4_c2",
+    "isSupplement": true,
+    "title": "价层电子对互斥理论（VSEPR）速算公式与构型全景",
+    "source": "《无机化学》知识点总结(29页) P22-25",
+    "conclusion": "两步法秒判主族分子三维构型：先用速算公式求价层电子对数 $\\mathrm{VP}$ 定电子对空间排布，再扣除孤对电子得分子几何构型。",
+    "points": [
+      "价层电子对数公式：$\\mathrm{VP} = \\frac{1}{2}(V + X \\pm q)$，其中 $V$ 为中心原子族数（价电子数），配位原子 $\\mathrm{H}$ 和卤素贡献 $1$、$\\mathrm{O}$ 和 $\\mathrm{S}$ 作端基贡献 $0$，离子电荷“负加正减”。",
+      "重键等效规则：双键、叁键在计算电子对排布时视作一对成键电子（即 $1$ 个键方向），但斥力大小 $\\text{叁键} > \\text{双键} > \\text{单键}$。",
+      "斥力排序：$\\text{孤对–孤对} > \\text{孤对–成键} > \\text{成键–成键}$；且电子对间夹角越小斥力越大（$90^\\circ$ 斥力远大于 $120^\\circ$，故三角双锥中孤对电子必占赤道面）。",
+      "高频构型速查：$\\mathrm{VP}=4$（$\\mathrm{CH}_4$ 正四面体、$\\mathrm{NH}_3$ 三角锥、$\\mathrm{H}_2\\mathrm{O}$ V 形）；$\\mathrm{VP}=5$（$\\mathrm{PCl}_5$ 三角双锥、$\\mathrm{SF}_4$ 跷跷板形、$\\mathrm{ClF}_3$ T 形、$\\mathrm{I}_3^-/\\mathrm{XeF}_2$ 直线形）；$\\mathrm{VP}=6$（$\\mathrm{SF}_6$ 八面体、$\\mathrm{IF}_5$ 四方锥、$\\mathrm{XeF}_4$ 平面正方形）。"
+    ],
+    "formulas": [
+      "$\\mathrm{VP} = \\frac{1}{2}(V + X \\pm q),\\quad n_{\\text{孤对}} = \\mathrm{VP} - m_{\\text{端基}}$"
+    ],
+    "pitfall": "区分“价层电子对构型”与“分子几何构型”：只要孤对电子数 $n \\neq 0$，二者就不同（如 $\\mathrm{SF}_4$ 电子对构型为三角双锥，分子几何构型为变形四面体/跷跷板形）。",
+    "mnemonic": "氧硫端基记作零，氢卤记一负加正减；三角双锥孤对站赤道，八面体双孤占对顶。"
+  },
+  {
+    "id": "lib_note_ch5_11",
+    "chapterId": "ch5",
+    "sectionId": "5.4",
+    "conceptId": "5.4_c2",
+    "isSupplement": false,
+    "title": "杂化轨道夹角定量公式与 $spd$ 扩展杂化构型",
+    "source": "《无机化学》知识点总结(29页) P21-22, P25",
+    "conclusion": "$sp^n$ 杂化轨道间夹角由 $s$ 轨道成分 $f_s$ 唯一决定；第三周期及以后中心原子可动用空 $d$ 轨道形成 $sp^3d$ 与 $sp^3d^2$ 杂化。",
+    "points": [
+      "$sp^n$ 成分与夹角公式：$\\cos\\theta = \\frac{f_s}{f_s - 1}$。$sp$（$f_s=1/2$）直线 $180^\\circ$；$sp^2$（$f_s=1/3$）平面三角形 $120^\\circ$；$sp^3$（$f_s=1/4$）正四面体 $109.5^\\circ$。",
+      "扩展 $spd$ 杂化：$sp^3d$ 组合 5 个轨道呈三角双锥（键角 $90^\\circ, 120^\\circ$，如 $\\mathrm{PCl}_5$）；$sp^3d^2$ 组合 6 个轨道呈正八面体（键角 $90^\\circ, 180^\\circ$，如 $\\mathrm{SF}_6, \\mathrm{SiF}_6^{2-}$）。",
+      "杂化轨道数速算：$a = \\text{端基原子数 } c + \\text{参与杂化的孤对电子数 } b$（注意形成 $\\pi$ 键的电子不占用杂化轨道）。"
+    ],
+    "formulas": [
+      "$\\cos\\theta = \\frac{f_s}{f_s - 1},\\quad a = b + c$"
+    ],
+    "pitfall": "杂化轨道只用于形成 $\\sigma$ 键和容纳孤对电子，绝不用于形成 $\\pi$ 键；故 $\\mathrm{CO}_2$ 碳原子仅 2 个端基无孤对，采用 $sp$ 杂化而非 $sp^3$。",
+    "mnemonic": "杂化只管 $\\sigma$ 键与孤对，不管 $\\pi$ 键；$s$ 成分越高键角越大。"
+  },
+  {
+    "id": "lib_note_ch5_12",
+    "chapterId": "ch5",
+    "sectionId": "5.6",
+    "conceptId": "5.6_c0",
+    "isSupplement": true,
+    "title": "范德华力三组分分布与熔沸点/变形性规律",
+    "source": "《无机化学》重点笔记(15页) P12",
+    "conclusion": "范德华力无方向性和饱和性、作用程短，由取向力、诱导力与色散力组成；绝大多数分子体系中色散力占主导，决定同系物熔沸点走势。",
+    "points": [
+      "三力存在矩阵：非极性—非极性分子间仅存在色散力；极性—非极性分子间存在色散力 + 诱导力；极性—极性分子间三力共存。",
+      "同类型无氢键化合物（如稀有气体、卤素单质、$\\mathrm{HCl\\text{–}HBr\\text{–}HI}$）：随相对分子质量增大、电子数增多、分子变形性增强，色散力剧增，熔沸点依次升高。",
+      "摩尔质量相近比极性：相对分子质量相近而极性不同时，极性分子因额外叠加强取向力与诱导力，熔沸点高于非极性分子（如 $\\mathrm{CO}$ 沸点高于 $\\mathrm{N}_2$）。"
+    ],
+    "formulas": [
+      "$E_{\\text{范德华}} = E_{\\text{取向}} + E_{\\text{诱导}} + E_{\\text{色散}}$"
+    ],
+    "pitfall": "切忌误认为“极性分子之间一定是取向力最大”——对多数中等极性或大分子（如 $\\mathrm{HBr, HI}$），色散力仍占总范德华力的主要比例，仅 $\\mathrm{H}_2\\mathrm{O, NH}_3, \\mathrm{HF}$ 等强极性小分子除外。",
+    "mnemonic": "非非独色散，极非加诱导，极极三力全；同系比质量，等重比极性。"
+  },
+  {
+    "id": "lib_note_ch5_13",
+    "chapterId": "ch5",
+    "sectionId": "5.6",
+    "conceptId": "5.6_c1",
+    "isSupplement": true,
+    "title": "分子间氢键与分子内氢键对熔沸点、溶解度、酸性及黏度的差异影响",
+    "source": "《无机化学》重点笔记(15页) P12-13",
+    "conclusion": "氢键具有方向性与饱和性；分子间氢键增强分子缔合使熔沸点与黏度显著升高，而分子内氢键自我成环反而压低熔沸点并常增强酸性。",
+    "points": [
+      "形成双条件：存在与高电负性小原子（$\\mathrm{F, O, N}$）共价键合的 $\\mathrm{H}$；另有一高电负性且具孤对电子的原子靠近，且 $\\mathrm{X{-}H\\cdots Y}$ 尽量共线（方向性），氢配位数一般为 $2$（饱和性）。",
+      "熔沸点相反效应：分子间氢键使 $\\mathrm{HF, H}_2\\mathrm{O, NH}_3$ 沸点反常远高于同族氢化物；而分子内氢键减少分子间缔合，反而使熔沸点显著低于无分子内氢键的同分异构体。",
+      "溶解度相反效应：溶质与水分子间形成氢键使水溶性大增（如 $\\mathrm{NH}_3$）；溶质自身形成分子内氢键则降低在极性溶剂（水）中的溶解度，增大在非极性溶剂中的溶解度。",
+      "酸性与黏度效应：分子内氢键可稳定阴离子或削弱 $\\mathrm{O{-}H}$ 键从而常使酸性增强；多羟基无机酸（如浓 $\\mathrm{H}_2\\mathrm{SO}_4$、浓 $\\mathrm{H}_3\\mathrm{PO}_4$）因分子间形成密集氢键网络而呈高黏度黏稠液体。"
+    ],
+    "formulas": [
+      "$\\text{沸点反常：}\\mathrm{H}_2\\mathrm{O} > \\mathrm{HF} > \\mathrm{NH}_3 \\gg \\mathrm{CH}_4$"
+    ],
+    "pitfall": "高能常考点：为何单个氢键键能 $\\mathrm{F{-}H\\cdots F} > \\mathrm{O{-}H\\cdots O}$，而沸点却是 $\\mathrm{H}_2\\mathrm{O}(100\\,^\\circ\\mathrm{C}) > \\mathrm{HF}(19.5\\,^\\circ\\mathrm{C})$？因平均每个水分子可形成 2 个氢键构成三维网状缔合，且气化时几乎全断，而 $\\mathrm{HF}$ 仅形成链状氢键且气态仍残留缔合体。",
+    "mnemonic": "分子间氢键抬沸点、增黏度、助水溶；分子内氢键压沸点、降极性溶、常增酸。"
+  },
+  {
+    "id": "lib_note_ch5_14",
+    "chapterId": "ch5",
+    "sectionId": "5.6",
+    "conceptId": "5.6_c2",
+    "isSupplement": true,
+    "title": "离子极化、反极化作用与含氧酸盐热稳定性规律",
+    "source": "《无机化学》经典知识点 P2-3；名词解释(10页) P4",
+    "conclusion": "金属阳离子对复杂含氧酸根的“反极化作用”越强，越易拉断酸根内部 $\\mathrm{R{-}O}$ 键使其分解，据此可统领全部含氧酸盐热稳定性排序。",
+    "points": [
+      "规律一（同酸根盐与酸）：$\\mathrm{H}^+$ 半径极小反极化最强，故热稳定性：正盐 $>$ 酸式盐 $>$ 含氧酸（如 $\\mathrm{Na}_2\\mathrm{CO}_3 > \\mathrm{NaHCO}_3 > \\mathrm{H}_2\\mathrm{CO}_3$）。",
+      "规律二（同酸根不同类金属）：阳离子极化力弱者更稳，故：碱金属盐 $>$ 碱土金属盐 $>$ 过渡金属盐 $>$ 铵盐（如 $\\mathrm{K}_2\\mathrm{CO}_3 > \\mathrm{CaCO}_3 > \\mathrm{ZnCO}_3 > (\\mathrm{NH}_4)_2\\mathrm{CO}_3$）。",
+      "规律三（同族金属同酸根）：自上而下阳离子半径增大、反极化减弱，热稳定性依次递增：$\\mathrm{BeCO}_3 < \\mathrm{MgCO}_3 < \\mathrm{CaCO}_3 < \\mathrm{SrCO}_3 < \\mathrm{BaCO}_3$。",
+      "规律四（同金属变价与同成酸元素变价）：同一金属低价盐强于高价盐（如 $\\mathrm{Hg}_2(\\mathrm{NO}_3)_2 > \\mathrm{Hg(NO}_3)_2$）；同一成酸元素高氧化态盐更稳（如 $\\mathrm{KClO}_4 > \\mathrm{KClO}_3 > \\mathrm{KClO}_2 > \\mathrm{KClO}$）；酸根中心电荷高者难分解（分解温度 $\\mathrm{Na}_3\\mathrm{PO}_4 > \\mathrm{Na}_2\\mathrm{SO}_4 > \\mathrm{Na}_2\\mathrm{CO}_3 > \\mathrm{NaNO}_3$）。"
+    ],
+    "formulas": [
+      "$\\mathrm{BeCO}_3 < \\mathrm{MgCO}_3 < \\mathrm{CaCO}_3 < \\mathrm{SrCO}_3 < \\mathrm{BaCO}_3$",
+      "$\\text{正盐} > \\text{酸式盐} > \\text{含氧酸}$"
+    ],
+    "pitfall": "特别注意纠正部分 OCR 资料将碳酸盐顺序误印为“$>$”的错误：碱土金属碳酸盐热稳定性是从 $\\mathrm{Be}$ 到 $\\mathrm{Ba}$ 依次**递增**（$\\mathrm{BeCO}_3$ 极易分解，须在 $\\mathrm{CO}_2$ 气氛下保存，$\\mathrm{BaCO}_3$ 需逾 $1300\\,^\\circ\\mathrm{C}$ 方分解）。",
+    "mnemonic": "阳离子反极化越强越易分：正盐胜酸式胜酸，碱金胜碱土胜过渡，同族自上而下稳。"
+  },
+  {
+    "id": "lib_note_ch5_15",
+    "chapterId": "ch5",
+    "sectionId": "5.1",
+    "conceptId": "5.1_c0",
+    "isSupplement": true,
+    "title": "解题方法 · 物质结构推断法",
+    "source": "《普通化学解题指南》第5章 物质结构基础（解题指导）",
+    "conclusion": "结构题按电子排布→周期位置→成键类型→空间构型/性质的顺序推断。",
+    "points": [
+      "先写核外电子排布式，注意洪特规则与半满/全满特例（如 Cr、Cu）。",
+      "由价电子数与电子层数定族与周期，再判金属性/电负性递变。",
+      "分子构型用价层电子对互斥模型：先数 σ 键对与孤对，再定几何构型。",
+      "杂化类型与构型对应：sp 直线、sp² 平面三角、sp³ 四面体。"
+    ],
+    "formulas": [
+      "$\\text{价层电子对数}=\\sigma\\text{键对数}+\\text{孤对电子对数}$"
+    ],
+    "pitfall": "把孤对电子漏数会把 NH3、H2O 的构型判错（三角锥、V 形而非平面/直线）。",
+    "mnemonic": "排布定位置，电子对定构型。"
+  }
+]
