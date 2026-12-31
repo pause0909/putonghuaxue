@@ -13,7 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { APPENDIX_CATEGORIES, APPENDIX_ITEMS } from './appendixData';
-import { KeyPressButton, TiltCard } from '../dawnui';
+import { LucianButton, LucianCard } from '../lucian';
 import VirtualList from '../VirtualList';
 import { ChemText } from '../../utils/katex';
 import './tools.css';
@@ -293,21 +293,21 @@ export default function AppendixSearchView({
         </div>
       )}
 
-      <TiltCard className="appendix-hero" tiltStrength={2.2}>
+      <LucianCard className="appendix-hero" tiltStrength={2.2}>
         <div style={{ minWidth: 0, flex: '1 1 280px' }}>
           <div className="home-eyebrow" style={{ marginBottom: 6 }}>
             <BookOpen size={14} strokeWidth={1.75} />
             <span>Fuse.js 模糊检索 · KaTeX 课本印刷版 · 一键联动悬浮计算器</span>
           </div>
-          <h1 className="dawn-grad-title" style={{ fontSize: 26, marginBottom: 6 }}>
+          <h1 className="ux-title-accent" style={{ fontSize: 26, marginBottom: 6 }}>
             化学附录数据速查
           </h1>
-          <p style={{ fontSize: 13.5, color: 'var(--dawn-dim)', lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13.5, color: 'var(--ux-ink-2)', lineHeight: 1.6 }}>
             收录标准电极电势、酸碱与配位平衡常数、溶度积与标准热力学数据共 {APPENDIX_ITEMS.length} 组。支持中文名、化学式、符号模糊匹配，点结果可一键填入计算器。
           </p>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <KeyPressButton
+          <LucianButton
             variant="primary"
             weight="light"
             size="sm"
@@ -317,8 +317,8 @@ export default function AppendixSearchView({
           >
             <Sparkles size={14} strokeWidth={1.75} />
             <span>{demoActive ? '退出演示' : '演示怎么查并算'}</span>
-          </KeyPressButton>
-          <KeyPressButton
+          </LucianButton>
+          <LucianButton
             variant="secondary"
             weight="light"
             size="sm"
@@ -327,9 +327,9 @@ export default function AppendixSearchView({
           >
             <Calculator size={14} strokeWidth={1.75} />
             <span>呼唤计算器</span>
-          </KeyPressButton>
+          </LucianButton>
         </div>
-      </TiltCard>
+      </LucianCard>
 
       {/* 演示控制条与实时解说字幕 */}
       {demoActive && (
@@ -380,7 +380,7 @@ export default function AppendixSearchView({
         className={`appendix-search-bar ${demoHighlight === 'search' ? 'is-demo-target' : ''}`}
         data-appendix-demo="search"
       >
-        <Search size={18} strokeWidth={1.75} style={{ color: 'var(--dawn-accent)', flexShrink: 0 }} />
+        <Search size={18} strokeWidth={1.75} style={{ color: 'var(--ux-accent)', flexShrink: 0 }} />
         <input
           ref={searchInputRef}
           id="appendixSearchInput"
@@ -423,8 +423,8 @@ export default function AppendixSearchView({
             </button>
           ))}
         </div>
-        <span style={{ fontSize: 12.5, color: 'var(--dawn-mu)' }}>
-          匹配到 <strong style={{ color: 'var(--dawn-hi)' }}>{filteredItems.length}</strong> 条数据
+        <span style={{ fontSize: 12.5, color: 'var(--ux-ink-3)' }}>
+          匹配到 <strong style={{ color: 'var(--ux-ink)' }}>{filteredItems.length}</strong> 条数据
           {searchMs !== null ? ` · ${searchMs} ms` : ''}
         </span>
       </div>
@@ -533,7 +533,7 @@ export default function AppendixSearchView({
       {/* 虚拟滚动结果列表（仅渲染可见项，保证手机端毫秒级流畅） */}
       {filteredItems.length === 0 ? (
         <div className="empty-state glass-card">
-          <p style={{ fontWeight: 700, color: 'var(--dawn-hi)', marginBottom: 4 }}>
+          <p style={{ fontWeight: 700, color: 'var(--ux-ink)', marginBottom: 4 }}>
             没有找到与「{query}」匹配的附录条目
           </p>
           <p style={{ fontSize: 13 }}>
@@ -581,9 +581,9 @@ export default function AppendixSearchView({
                     size={18}
                     style={{
                       flexShrink: 0,
-                      color: 'var(--dawn-mu)',
+                      color: 'var(--ux-ink-3)',
                       transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                      transition: 'transform 200ms var(--dawn-spring)',
+                      transition: 'transform 200ms var(--ux-spring)',
                     }} strokeWidth={1.75} />
                 </button>
               </div>

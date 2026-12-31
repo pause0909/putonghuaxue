@@ -18,6 +18,20 @@
   max-width: min(320px, calc(100vw - 32px));
 }
 
+/* 符号详情弹窗展开时，将经验 Toast 自动避让到顶部居中并隐藏底层段位胶囊，确保关闭按钮零遮挡 */
+body:has(#symbolDetailPopover) .gf-hud-root {
+  left: 50%;
+  right: auto;
+  top: 12px;
+  transform: translateX(-50%);
+  align-items: center;
+}
+
+body:has(#symbolDetailPopover) .gf-corner-xp {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* 角落当前经验小字（非总览学习界面常驻） */
 .gf-corner-xp {
   position: fixed;
@@ -120,93 +134,47 @@ html[data-theme="light"] .gf-corner-val {
   }
 }
 
-/* 将系统 Toast 稳稳抬高至底部导航栏上方，且子项从底向上生长，彻底零遮挡底栏与顶部境界条 */
-.dawn-toast-stack {
+/* Lucian #435 Toast 栈位于底部导航栏上方，零遮挡顶栏与底栏 */
+.u435-stack {
   top: auto !important;
   bottom: 84px !important;
   left: 50% !important;
   right: auto !important;
   transform: translateX(-50%);
   align-items: center !important;
-  max-width: min(340px, calc(100vw - 28px));
+  max-width: min(360px, calc(100vw - 28px));
 }
 
-.dawn-toast-item {
-  top: auto !important;
-  bottom: 0 !important;
-  transform-origin: 50% 100% !important;
-}
-
-.gf-xp-float {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
+.gf-xp-float,
+.gf-diminished-pill,
+.gf-starup-banner,
+.gf-milestone-banner,
+.gf-encourage-toast {
+  padding: 8px 13px 10px;
   font-size: var(--fs-sm);
   font-weight: 700;
-  color: #ecfdf5;
-  background: #059669;
+  color: var(--ux-ink);
+  background: var(--ux-surface);
+  border: 1px solid var(--ux-line-2);
   will-change: transform, opacity;
-  animation: gfHudEnter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  transition: opacity 220ms ease, transform 220ms ease;
-}
-
-.gf-xp-float.is-revenge {
-  background: #d97706;
-  color: #fffbeb;
-}
-
-.gf-diminished-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  color: #e2e8f0;
-  background: rgba(30, 41, 59, 0.92);
-  border: 1px solid rgba(148, 163, 184, 0.35);
-  will-change: transform, opacity;
-  animation: gfHudEnter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  transition: opacity 220ms ease, transform 220ms ease;
-}
-
-html[data-theme="light"] .gf-diminished-pill {
-  background: #f5f0e8;
-  color: #57534e;
-  border-color: #d6ccc0;
+  transition: opacity 220ms var(--ux-ease), transform 220ms var(--ux-ease);
 }
 
 .gf-starup-banner,
 .gf-milestone-banner {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  border-radius: 12px;
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  color: #ffffff;
-  background: var(--grad-primary);
-  will-change: transform, opacity;
-  animation: gfHudEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  transition: opacity 220ms ease, transform 220ms ease;
+  border-color: var(--ux-accent);
+}
+
+.gf-starup-banner .u435-ic,
+.gf-milestone-banner .u435-ic {
+  background: var(--ux-accent-solid);
+  color: var(--ux-accent-ink);
 }
 
 .gf-encourage-toast {
-  padding: 7px 12px;
-  border-radius: 12px;
   font-size: var(--fs-xs);
   font-weight: 600;
-  color: var(--ink-1);
-  background: rgba(15, 23, 48, 0.94);
-  border: 1px solid var(--border-indigo);
-  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.34);
-  will-change: transform, opacity;
-  animation: gfHudEnter 200ms ease both;
-  transition: opacity 220ms ease, transform 220ms ease;
+  border-color: var(--ux-accent);
 }
 
 .gf-xp-float.is-exiting,
@@ -216,13 +184,6 @@ html[data-theme="light"] .gf-diminished-pill {
 .gf-encourage-toast.is-exiting {
   opacity: 0;
   transform: translate3d(12px, -4px, 0) scale(0.96);
-}
-
-html[data-theme="light"] .gf-encourage-toast {
-  background: #ffffff;
-  border-color: #d97757;
-  color: #1f1e1d;
-  box-shadow: 0 8px 20px rgba(31, 30, 29, 0.14);
 }
 
 /* ===== 跨大境界突破全屏庆祝动画 ===== */

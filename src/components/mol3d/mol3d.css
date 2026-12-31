@@ -234,9 +234,9 @@ body.lab-fullscreen-open {
 body.lab-fullscreen-open .rb-page-enter,
 body.lab-fullscreen-open .layered-page,
 body.lab-fullscreen-open .mol3d-wrap,
-body.lab-fullscreen-open .dawn-acc-item,
-body.lab-fullscreen-open .dawn-acc-body,
-body.lab-fullscreen-open .dawn-acc-panel {
+body.lab-fullscreen-open .u044-it,
+body.lab-fullscreen-open .u044-body,
+body.lab-fullscreen-open .u044-body {
   transform: none !important;
   filter: none !important;
   animation: none !important;

@@ -9,7 +9,8 @@ import {
   TrendingUp,
   XCircle,
 } from 'lucide-react';
-import { KeyPressButton } from '../dawnui';
+import { LucianButton } from '../lucian';
+import { LucianChapterRadar } from '../lucian/LucianCharts';
 import { chemHtml as html, useKatexReady } from '../../utils/katex';
 
 const CH_LABELS = [
@@ -35,90 +36,7 @@ const CONFETTI_SEEDS = [
  * 轻量纯矢量五章能力雷达图（按需随成绩单加载，零重型图表依赖）
  */
 function ChapterRadarSvg({ chapterScores }) {
-  const cx = 150;
-  const cy = 142;
-  const radius = 92;
-  const n = CH_LABELS.length;
-
-  const pointAt = (idx, ratio) => {
-    const angle = -Math.PI / 2 + (idx * 2 * Math.PI) / n;
-    return [cx + Math.cos(angle) * radius * ratio, cy + Math.sin(angle) * radius * ratio];
-  };
-
-  const dataPts = CH_LABELS.map((ch, idx) => {
-    const got = chapterScores?.[ch.id] || 0;
-    const ratio = Math.max(0.06, Math.min(1, got / ch.max));
-    return pointAt(idx, ratio);
-  });
-
-  const rings = [0.25, 0.5, 0.75, 1];
-
-  return (
-    <svg
-      viewBox="0 0 300 284"
-      width="100%"
-      style={{ maxWidth: 320, height: 'auto', display: 'block' }}
-      role="img"
-      aria-label="五章得分率雷达图"
-    >
-      {rings.map((r) => {
-        const poly = CH_LABELS.map((_, i) => pointAt(i, r).join(',')).join(' ');
-        return (
-          <polygon
-            key={r}
-            points={poly}
-            fill="none"
-            stroke="var(--border-med)"
-            strokeWidth="1"
-            strokeDasharray={r < 1 ? '3 3' : undefined}
-          />
-        );
-      })}
-
-      {CH_LABELS.map((ch, i) => {
-        const [x2, y2] = pointAt(i, 1);
-        const [lx, ly] = pointAt(i, 1.24);
-        const got = Math.round((chapterScores?.[ch.id] || 0) * 10) / 10;
-        const pct = Math.round((got / ch.max) * 100);
-        return (
-          <g key={ch.id}>
-            <line x1={cx} y1={cy} x2={x2} y2={y2} stroke="var(--border-subtle)" strokeWidth="1" />
-            <text
-              x={lx}
-              y={ly - 4}
-              textAnchor="middle"
-              fill="var(--ink-1)"
-              fontSize="11.5"
-              fontWeight="700"
-            >
-              {ch.name.replace(/^第\d章\s*/, '')}
-            </text>
-            <text
-              x={lx}
-              y={ly + 11}
-              textAnchor="middle"
-              fill="var(--accent-text)"
-              fontSize="10.5"
-              fontWeight="600"
-              style={{ fontVariantNumeric: 'tabular-nums' }}
-            >
-              {pct}% ({got}/{ch.max})
-            </text>
-          </g>
-        );
-      })}
-
-      <polygon
-        points={dataPts.map((p) => p.join(',')).join(' ')}
-        fill="color-mix(in srgb, var(--accent-indigo) 22%, transparent)"
-        stroke="var(--accent-indigo)"
-        strokeWidth="2"
-      />
-      {dataPts.map(([x, y], idx) => (
-        <circle key={idx} cx={x} cy={y} r="3.5" fill="var(--accent-indigo)" stroke="var(--surface-card)" strokeWidth="1.5" />
-      ))}
-    </svg>
-  );
+  return <LucianChapterRadar chapters={CH_LABELS} chapterScores={chapterScores} />;
 }
 
 export default function ExamScoreReport({
@@ -241,15 +159,15 @@ export default function ExamScoreReport({
         <p style={{ margin: 0, fontWeight: 700, color: 'var(--ink-1)' }}>{tierInfo.title}</p>
 
         <div className="eg-card-actions">
-          <KeyPressButton variant="primary" weight="light" size="sm" onClick={onBackHub}>
+          <LucianButton variant="primary" weight="light" size="sm" onClick={onBackHub}>
             <span>返回 5 套模拟卷</span>
-          </KeyPressButton>
-          <KeyPressButton variant="secondary" weight="light" size="sm" onClick={onRetry}>
+          </LucianButton>
+          <LucianButton variant="secondary" weight="light" size="sm" onClick={onRetry}>
             <RotateCcw size={16} strokeWidth={1.75} />
             <span>重考本套</span>
-          </KeyPressButton>
+          </LucianButton>
           {wrongItems.length > 0 && (
-            <KeyPressButton
+            <LucianButton
               variant="secondary"
               weight="light"
               size="sm"
@@ -261,7 +179,7 @@ export default function ExamScoreReport({
             >
               <BookmarkPlus size={16} strokeWidth={1.75} />
               <span>{synced ? '已全部同步至错题本与 FSRS' : `将 ${wrongItems.length} 道错题入记忆队列`}</span>
-            </KeyPressButton>
+            </LucianButton>
           )}
         </div>
       </section>

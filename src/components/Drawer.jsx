@@ -1,5 +1,6 @@
-import { AlertTriangle, Check, Moon, RotateCcw, Sun, Type, Volume2, VolumeX } from 'lucide-react';
-import { BottomSheet, KeyPressButton } from './dawnui';
+/* Lucian UX/UI Prompt #336 · #447 · #013 · #003 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/ */
+import { AlertTriangle, Check, Moon, RotateCcw, Sun, Type } from 'lucide-react';
+import { LucianButton, LucianSheet, LucianSwitch, LucianThemeSwitch } from './lucian';
 import { chemHtml as html, ChemText, useKatexReady } from '../utils/katex';
 import { FONT_SCALE_OPTIONS } from '../utils/fontScale';
 
@@ -34,13 +35,19 @@ export default function Drawer({
   };
 
   return (
-    <BottomSheet open={isOpen} title={title} onClose={onClose}>
+    <LucianSheet open={isOpen} title={title} onClose={onClose}>
       {mode === 'settings' && (
         <div className="settings-sheet-body">
           <div className="settings-group">
             <div className="settings-group-head">
               <strong>界面主题</strong>
-              <span>自动保存，刷新不丢</span>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+                <span>自动保存，刷新不丢</span>
+                <LucianThemeSwitch
+                  theme={theme}
+                  onToggle={(next) => onChangeTheme?.(next)}
+                />
+              </div>
             </div>
 
             <div className="theme-choice-grid" role="radiogroup" aria-label="选择界面主题">
@@ -62,7 +69,7 @@ export default function Drawer({
                 <div className="theme-choice-meta">
                   <div className="theme-choice-title">
                     <Moon size={14} strokeWidth={1.75} />
-                    <span>深色 · 原版渐变</span>
+                    <span>深色 · 原版深夜</span>
                     {theme === 'dark' && (
                       <span className="theme-active-check">
                         <Check size={14} strokeWidth={1.75} />
@@ -70,7 +77,7 @@ export default function Drawer({
                       </span>
                     )}
                   </div>
-                  <p>深蓝黑玻璃拟态 · 靛紫渐变（默认）</p>
+                  <p>深蓝黑画布 · 靛蓝主色（默认）</p>
                 </div>
               </button>
 
@@ -100,7 +107,7 @@ export default function Drawer({
                       </span>
                     )}
                   </div>
-                  <p>暖纸底 #FAF8F3 + 陶土橙 + 思源宋体标题</p>
+                  <p>暖纸底 #FAF8F3 + 陶土橘 + 思源宋体标题</p>
                 </div>
               </button>
             </div>
@@ -151,16 +158,12 @@ export default function Drawer({
               <strong>答题正反馈音效</strong>
               <p>答对清脆音效、连击升级与成就提示音（默认开启）</p>
             </div>
-            <button
-              type="button"
+            <LucianSwitch
               id="btnToggleSoundMuted"
-              className={`sound-toggle-btn ${soundMuted ? 'is-muted' : ''}`}
-              aria-pressed={!soundMuted}
-              onClick={() => onToggleSoundMuted?.()}
-            >
-              {soundMuted ? <VolumeX size={16} strokeWidth={1.75} /> : <Volume2 size={16} strokeWidth={1.75} />}
-              <span>{soundMuted ? '已静音' : '音效开启'}</span>
-            </button>
+              checked={!soundMuted}
+              label={soundMuted ? '已静音' : '音效开启'}
+              onChange={() => onToggleSoundMuted?.()}
+            />
           </div>
 
           <div className="settings-divider" />
@@ -170,25 +173,19 @@ export default function Drawer({
               <strong>重置学习进度</strong>
               <p>清空做题记录、必做清单、错题本、游戏化经验与 FSRS 记忆队列（需二次确认）</p>
             </div>
-            <KeyPressButton
-              variant="secondary"
-              weight="light"
-              size="sm"
-              style={{ marginBottom: 0 }}
-              onClick={() => onOpenReset?.()}
-            >
+            <LucianButton variant="secondary" size="sm" onClick={() => onOpenReset?.()}>
               <RotateCcw size={14} strokeWidth={1.75} />
               <span>去重置</span>
-            </KeyPressButton>
+            </LucianButton>
           </div>
         </div>
       )}
 
       {mode === 'appendix' && (
         <>
-          <p style={{ fontSize: 14, color: 'var(--ink-2)', marginBottom: 12 }}>
+          <p style={{ fontSize: 14, color: 'var(--ux-ink-2)', marginBottom: 12 }}>
             以下数据核对自《普通化学（第七版）》书末附录 3 至 8（P360 至 P368），专供{' '}
-            <strong style={{ color: 'var(--ink-1)' }}>{chapter.title}</strong> 做题查表使用。
+            <strong style={{ color: 'var(--ux-ink)' }}>{chapter.title}</strong> 做题查表使用。
           </p>
           {(chapter.appendixRefs || []).length > 0 ? (
             <table className="appendix-table">
@@ -202,7 +199,7 @@ export default function Drawer({
                 {chapter.appendixRefs.map((r, i) => (
                   <tr key={i}>
                     <td>
-                      <strong style={{ color: 'var(--ink-1)' }} dangerouslySetInnerHTML={html(r.name)} />
+                      <strong style={{ color: 'var(--ux-ink)' }} dangerouslySetInnerHTML={html(r.name)} />
                     </td>
                     <td
                       style={{ fontFamily: 'var(--font-mono)' }}
@@ -213,7 +210,7 @@ export default function Drawer({
               </tbody>
             </table>
           ) : (
-            <p style={{ fontSize: 14, color: 'var(--ink-3)' }}>
+            <p style={{ fontSize: 14, color: 'var(--ux-ink-3)' }}>
               <ChemText text="本章主要考察结构规律与定性推理，基本常数 $R = 8.3145\ \mathrm{J\cdot mol^{-1}\cdot K^{-1}}$，$F = 96485\ \mathrm{C\cdot mol^{-1}}$。" />
             </p>
           )}
@@ -222,13 +219,13 @@ export default function Drawer({
               marginTop: 16,
               padding: 14,
               borderRadius: 14,
-              background: 'var(--glass-formula)',
-              border: '1px solid var(--border-indigo)',
+              background: 'var(--ux-accent-soft)',
+              border: '1px solid var(--ux-line-2)',
               fontSize: 13,
-              color: 'var(--ink-2)',
+              color: 'var(--ux-ink-2)',
             }}
           >
-            <strong style={{ color: 'var(--ink-1)' }}>常用基本常数（附录 2）：</strong>
+            <strong style={{ color: 'var(--ux-ink)' }}>常用基本常数（附录 2）：</strong>
             <br />
             <ChemText text="$R = 8.3145\ \mathrm{J\cdot mol^{-1}\cdot K^{-1}}$" />
             <br />
@@ -250,9 +247,9 @@ export default function Drawer({
               alignItems: 'flex-start',
               padding: 14,
               borderRadius: 14,
-              background: 'rgba(244, 63, 94, 0.10)',
-              border: '1px solid rgba(244, 63, 94, 0.28)',
-              color: 'var(--ink-1)',
+              background: 'var(--ux-danger-soft)',
+              border: '1px solid var(--ux-danger)',
+              color: 'var(--ux-ink)',
               fontSize: 14,
               lineHeight: 1.65,
             }}
@@ -260,44 +257,33 @@ export default function Drawer({
             <AlertTriangle
               size={20}
               strokeWidth={1.75}
-              style={{ color: 'var(--dawn-err)', flexShrink: 0, marginTop: 2 }}
+              style={{ color: 'var(--ux-danger)', flexShrink: 0, marginTop: 2 }}
             />
             <div>
               <strong style={{ display: 'block', marginBottom: 4 }}>
                 此操作会清空本浏览器内全部自动保存的学习记录
               </strong>
-              <span style={{ color: 'var(--ink-2)', fontSize: 13 }}>
+              <span style={{ color: 'var(--ux-ink-2)', fontSize: 13 }}>
                 包括所有题目的绿/红作答标记、错题本、章节掌握进度条、刷题得分以及上次学习位置，清空后无法撤销。
               </span>
             </div>
           </div>
 
           <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-            <KeyPressButton
-              variant="secondary"
-              weight="light"
-              style={{ marginBottom: 0 }}
-              onClick={onClose}
-            >
+            <LucianButton variant="secondary" onClick={onClose}>
               取消
-            </KeyPressButton>
-            <KeyPressButton
-              variant="primary"
-              weight="light"
+            </LucianButton>
+            <LucianButton
+              variant="danger"
               id="btnConfirmResetProgress"
-              style={{
-                marginBottom: 0,
-                background: 'linear-gradient(135deg, #e11d48 0%, #f43f5e 100%)',
-                borderColor: 'rgba(244, 63, 94, 0.5)',
-              }}
               onClick={handleResetConfirmed}
             >
               <RotateCcw size={16} strokeWidth={1.75} />
               <span>确认重置全部进度</span>
-            </KeyPressButton>
+            </LucianButton>
           </div>
         </div>
       )}
-    </BottomSheet>
+    </LucianSheet>
   );
 }

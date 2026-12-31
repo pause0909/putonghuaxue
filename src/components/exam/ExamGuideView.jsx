@@ -36,7 +36,7 @@ import {
   SHORT_ANSWER_TEMPLATES,
   WORKED_DEMOS,
 } from '../../data/examGuideData';
-import { KeyPressButton } from '../dawnui';
+import { LucianButton } from '../lucian';
 import { chemHtml as html, stripChemToPlain, useKatexReady } from '../../utils/katex';
 import './examGuide.css';
 
@@ -176,7 +176,7 @@ export default function ExamGuideView({
 
             {demo.calcTemplateId && (
               <div className="eg-card-actions">
-                <KeyPressButton
+                <LucianButton
                   variant="secondary"
                   weight="light"
                   size="sm"
@@ -189,7 +189,7 @@ export default function ExamGuideView({
                 >
                   <Calculator size={16} strokeWidth={1.75} />
                   <span>打开对应计算器模板验算</span>
-                </KeyPressButton>
+                </LucianButton>
               </div>
             )}
           </article>
@@ -232,7 +232,7 @@ export default function ExamGuideView({
               dangerouslySetInnerHTML={html(sa.question)}
             />
             <div className="eg-card-actions">
-              <KeyPressButton
+              <LucianButton
                 variant="secondary"
                 weight="light"
                 size="sm"
@@ -240,8 +240,8 @@ export default function ExamGuideView({
               >
                 {shown ? <EyeOff size={16} strokeWidth={1.75} /> : <Eye size={16} strokeWidth={1.75} />}
                 <span>{shown ? '隐藏答案继续背' : '揭晓参考答案与得分点'}</span>
-              </KeyPressButton>
-              <KeyPressButton
+              </LucianButton>
+              <LucianButton
                 variant="secondary"
                 weight="light"
                 size="sm"
@@ -259,7 +259,7 @@ export default function ExamGuideView({
               >
                 <BookmarkPlus size={16} strokeWidth={1.75} />
                 <span>加入 FSRS 记忆</span>
-              </KeyPressButton>
+              </LucianButton>
             </div>
 
             {shown && (
@@ -307,7 +307,7 @@ export default function ExamGuideView({
           <div style={{ minWidth: 0, flex: '1 1 280px' }}>
             <span className="u-kicker">老师课堂录音 · 考纲重整权威版（最高优先级）</span>
             <h1 className="t-h1" style={{ marginTop: 4 }}>
-              普通化学期末 <span className="dawn-grad-title">考试导航</span>
+              普通化学期末 <span className="ux-title-accent">考试导航</span>
             </h1>
             <p className="t-sub">
               浙江大学《普通化学（第七版）》第 1–5 章 · 必做清单已完成{' '}
@@ -318,7 +318,7 @@ export default function ExamGuideView({
           </div>
           <div className="eg-hero-actions">
             {onOpenCheatSheet && (
-              <KeyPressButton
+              <LucianButton
                 variant="secondary"
                 weight="light"
                 id="btnGuideToCheatSheet"
@@ -326,9 +326,9 @@ export default function ExamGuideView({
               >
                 <FileText size={16} strokeWidth={1.75} />
                 <span>考前速记一页纸</span>
-              </KeyPressButton>
+              </LucianButton>
             )}
-            <KeyPressButton
+            <LucianButton
               variant="primary"
               weight="light"
               id="btnGuideToMockExam"
@@ -336,7 +336,7 @@ export default function ExamGuideView({
             >
               <GraduationCap size={18} strokeWidth={1.75} />
               <span>进入 5 套全真模拟考</span>
-            </KeyPressButton>
+            </LucianButton>
           </div>
         </div>
 
@@ -476,7 +476,7 @@ export default function ExamGuideView({
                   </div>
                   <p className="t-body-sm" dangerouslySetInnerHTML={html(dir.tips)} />
                   <div className="eg-card-actions">
-                    <KeyPressButton
+                    <LucianButton
                       variant="secondary"
                       weight="light"
                       size="sm"
@@ -491,8 +491,8 @@ export default function ExamGuideView({
                     >
                       <span>看完整计算示范</span>
                       <ArrowRight size={14} strokeWidth={1.75} />
-                    </KeyPressButton>
-                    <KeyPressButton
+                    </LucianButton>
+                    <LucianButton
                       variant="secondary"
                       weight="light"
                       size="sm"
@@ -505,7 +505,7 @@ export default function ExamGuideView({
                     >
                       <Calculator size={14} strokeWidth={1.75} />
                       <span>计算器练手</span>
-                    </KeyPressButton>
+                    </LucianButton>
                   </div>
                 </article>
               ))}
@@ -613,7 +613,7 @@ export default function ExamGuideView({
                         </div>
                         <p className="eg-check-title" dangerouslySetInnerHTML={html(item.title)} />
                       </div>
-                      <KeyPressButton
+                      <LucianButton
                         variant="secondary"
                         weight="light"
                         size="sm"
@@ -622,7 +622,7 @@ export default function ExamGuideView({
                       >
                         <span>直达</span>
                         <ArrowRight size={14} strokeWidth={1.75} />
-                      </KeyPressButton>
+                      </LucianButton>
                     </div>
                   );
                 })}

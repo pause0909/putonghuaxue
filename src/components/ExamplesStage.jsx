@@ -11,15 +11,15 @@ import {
   X,
 } from 'lucide-react';
 import {
-  ElasticSwitch,
-  ElasticTabs,
-  KeyPressButton,
-  Odometer,
-  QuizOption,
-  StepProgress,
-  TiltCard,
-  UnderlineTabs,
-} from './dawnui';
+  LucianButton,
+  LucianCard,
+  LucianOdometer,
+  LucianPillTabs,
+  LucianQuizOption,
+  LucianStepProgress,
+  LucianSwitch,
+  LucianUnderlineTabs,
+} from './lucian';
 import { getMastery, isExampleDone, isExampleVariantDone } from '../utils/storage';
 import { chemHtml as html, useKatexReady } from '../utils/katex';
 
@@ -64,7 +64,7 @@ export default function ExamplesStage({
         id: String(i),
         label: <span dangerouslySetInnerHTML={html(item.title)} />,
         badge: isExampleDone(state, item) ? (
-          <Check size={14} strokeWidth={1.75} style={{ color: 'var(--dawn-ok-text)' }} />
+          <Check size={14} strokeWidth={1.75} style={{ color: 'var(--ok-text)' }} />
         ) : null,
       })),
     [chapter.workedExamples, state]
@@ -76,7 +76,7 @@ export default function ExamplesStage({
         id: String(i),
         label: v.label,
         badge: isExampleVariantDone(state, ex.id, i, v.steps.length) ? (
-          <Check size={14} strokeWidth={1.75} style={{ color: 'var(--dawn-ok)' }} />
+          <Check size={14} strokeWidth={1.75} style={{ color: 'var(--ux-mint)' }} />
         ) : null,
       })),
     [ex, state]
@@ -91,7 +91,7 @@ export default function ExamplesStage({
 
   return (
     <div className="rb-page-enter" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <ElasticTabs
+      <LucianPillTabs
         tabs={exampleTabs}
         activeId={String(exIdx)}
         onChange={(id) => {
@@ -107,34 +107,34 @@ export default function ExamplesStage({
           <div className="quiz-metric">
             <span>步骤进度</span>
             <strong>
-              <Odometer value={answeredCount} /> / {totalSteps}
+              <LucianOdometer value={answeredCount} /> / {totalSteps}
             </strong>
           </div>
           <div className="quiz-metric is-ok">
             <span>答对</span>
             <strong>
-              <Odometer value={correctCount} />
+              <LucianOdometer value={correctCount} />
             </strong>
           </div>
           <div className="quiz-metric is-err">
             <span>答错</span>
             <strong>
-              <Odometer value={wrongIndices.length} />
+              <LucianOdometer value={wrongIndices.length} />
             </strong>
           </div>
           <div className="quiz-metric">
             <span>得分</span>
             <strong>
-              <Odometer value={scorePct} suffix="%" />
+              <LucianOdometer value={scorePct} suffix="%" />
             </strong>
           </div>
         </div>
         <div className="quiz-track-wrap" style={{ minWidth: 200 }}>
-          <StepProgress statuses={stepStatuses} />
+          <LucianStepProgress statuses={stepStatuses} />
         </div>
       </div>
 
-      <TiltCard
+      <LucianCard
         as="section"
         className="example-workspace"
         tiltStrength={2}
@@ -152,7 +152,7 @@ export default function ExamplesStage({
         </div>
 
         <div className="variant-toolbar">
-          <UnderlineTabs
+          <LucianUnderlineTabs
             tabs={variantTabs}
             activeId={String(vIdx)}
             onChange={(id) => {
@@ -163,13 +163,13 @@ export default function ExamplesStage({
           />
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
             {wrongIndices.length > 0 && (
-              <ElasticSwitch
+              <LucianSwitch
                 checked={onlyWrongSteps}
                 onChange={setOnlyWrongSteps}
                 label={`仅看错步 (${wrongIndices.length})`}
               />
             )}
-            <KeyPressButton
+            <LucianButton
               variant="secondary"
               weight="light"
               size="sm"
@@ -181,8 +181,8 @@ export default function ExamplesStage({
             >
               <Eye size={14} strokeWidth={1.75} />
               <span>直接展开全步讲解</span>
-            </KeyPressButton>
-            <KeyPressButton
+            </LucianButton>
+            <LucianButton
               variant="ghost"
               weight="light"
               size="sm"
@@ -194,7 +194,7 @@ export default function ExamplesStage({
             >
               <RotateCcw size={14} strokeWidth={1.75} />
               <span>清空重练</span>
-            </KeyPressButton>
+            </LucianButton>
           </div>
         </div>
 
@@ -225,13 +225,13 @@ export default function ExamplesStage({
                   <span className="step-status-tag">
                     {isRight ? (
                       <>
-                        <CheckCircle2 size={14} strokeWidth={1.75} style={{ color: 'var(--dawn-ok)' }} />
-                        <span style={{ color: 'var(--dawn-ok-text)' }}>回答正确</span>
+                        <CheckCircle2 size={14} strokeWidth={1.75} style={{ color: 'var(--ux-mint)' }} />
+                        <span style={{ color: 'var(--ok-text)' }}>回答正确</span>
                       </>
                     ) : isAnswered ? (
                       <>
-                        <X size={14} strokeWidth={1.75} style={{ color: 'var(--dawn-err)' }} />
-                        <span style={{ color: 'var(--dawn-err-text)' }}>已作答（待复盘）</span>
+                        <X size={14} strokeWidth={1.75} style={{ color: 'var(--ux-danger)' }} />
+                        <span style={{ color: 'var(--err-text)' }}>已作答（待复盘）</span>
                       </>
                     ) : unlocked ? (
                       <span>请先作答（选中即锁定）</span>
@@ -256,7 +256,7 @@ export default function ExamplesStage({
                           else optState = 'dim';
                         }
                         return (
-                          <QuizOption
+                          <LucianQuizOption
                             key={oIdx}
                             letter={String.fromCharCode(65 + oIdx)}
                             state={optState}
@@ -265,7 +265,7 @@ export default function ExamplesStage({
                             onClick={() => onPickOption(recKey, variant, sIdx, oIdx)}
                           >
                             <span dangerouslySetInnerHTML={html(opt)} />
-                          </QuizOption>
+                          </LucianQuizOption>
                         );
                       })}
                     </div>
@@ -308,7 +308,7 @@ export default function ExamplesStage({
             </div>
             <div className="quiz-summary-actions">
               {nextVariantExists && (
-                <KeyPressButton
+                <LucianButton
                   variant="primary"
                   weight="light"
                   onClick={() => {
@@ -318,9 +318,9 @@ export default function ExamplesStage({
                 >
                   <span>换数变式再练一遍</span>
                   <ArrowRight size={16} strokeWidth={1.75} />
-                </KeyPressButton>
+                </LucianButton>
               )}
-              <KeyPressButton
+              <LucianButton
                 variant="secondary"
                 weight="light"
                 onClick={() => {
@@ -330,8 +330,8 @@ export default function ExamplesStage({
               >
                 <RotateCcw size={14} strokeWidth={1.75} />
                 <span>重练一遍</span>
-              </KeyPressButton>
-              <KeyPressButton
+              </LucianButton>
+              <LucianButton
                 variant="ghost"
                 weight="light"
                 onClick={() => {
@@ -341,7 +341,7 @@ export default function ExamplesStage({
               >
                 <span>去实战课后习题</span>
                 <ArrowRight size={14} strokeWidth={1.75} />
-              </KeyPressButton>
+              </LucianButton>
             </div>
           </div>
         )}
@@ -362,7 +362,7 @@ export default function ExamplesStage({
             );
           })}
         </div>
-      </TiltCard>
+      </LucianCard>
     </div>
   );
 }

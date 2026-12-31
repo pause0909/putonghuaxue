@@ -1,5 +1,5 @@
 import { AlertCircle, ArrowRight, CheckCircle2, Play } from 'lucide-react';
-import { FollowButton, KeyPressButton, TiltCard } from './dawnui';
+import { LucianButton, LucianCard, LucianTogglePill } from './lucian';
 import { getMastery, normalizeChoice } from '../utils/storage';
 import { chemHtml as html, useKatexReady } from '../utils/katex';
 
@@ -39,25 +39,25 @@ export default function WrongBookView({
 
   return (
     <div className="layered-page rb-page-enter">
-      <TiltCard className="chapter-hero-compact" tiltStrength={3}>
+      <LucianCard className="chapter-hero-compact" tiltStrength={3}>
         <div>
-          <h1 className="dawn-grad-title">错题本与卡壳题复盘</h1>
+          <h1 className="ux-title-accent">错题本与卡壳题复盘</h1>
           <p>
             汇总你在刷题模式或章节习题中答错的小题，以及手动标记为「卡壳」的习题，共{' '}
             <strong>{wrongCards.length}</strong> 道题待攻克。
           </p>
         </div>
         {wrongCards.length > 0 && (
-          <KeyPressButton variant="primary" weight="light" onClick={onStartWrongQuiz}>
+          <LucianButton variant="primary" weight="light" onClick={onStartWrongQuiz}>
             <Play size={16} strokeWidth={1.75} />
             <span>错题一题一屏复测</span>
-          </KeyPressButton>
+          </LucianButton>
         )}
-      </TiltCard>
+      </LucianCard>
 
       {wrongCards.length === 0 ? (
         <div className="empty-state">
-          <CheckCircle2 size={32} strokeWidth={1.75} style={{ color: 'var(--dawn-ok)', marginBottom: 10 }} />
+          <CheckCircle2 size={32} strokeWidth={1.75} style={{ color: 'var(--ux-mint)', marginBottom: 10 }} />
           <p style={{ fontSize: 15, color: 'var(--ink-1)', fontWeight: 700, marginBottom: 6 }}>
             目前没有错题或卡壳题
           </p>
@@ -66,7 +66,7 @@ export default function WrongBookView({
       ) : (
         <div className="exercise-list">
           {wrongCards.map(({ chapter, ex, isStuck, wrongSubs }) => (
-            <TiltCard
+            <LucianCard
               key={ex.id}
               as="article"
               className="ex-card st-stuck"
@@ -88,7 +88,7 @@ export default function WrongBookView({
                   )}
                 </div>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-                  <KeyPressButton
+                  <LucianButton
                     variant="secondary"
                     weight="light"
                     size="sm"
@@ -97,8 +97,8 @@ export default function WrongBookView({
                   >
                     <span>定位到原章节</span>
                     <ArrowRight size={14} strokeWidth={1.75} />
-                  </KeyPressButton>
-                  <FollowButton
+                  </LucianButton>
+                  <LucianTogglePill
                     active={false}
                     offLabel="标为已吃透"
                     onLabel="已吃透"
@@ -130,7 +130,7 @@ export default function WrongBookView({
                   ))}
                 </div>
               )}
-            </TiltCard>
+            </LucianCard>
           ))}
         </div>
       )}

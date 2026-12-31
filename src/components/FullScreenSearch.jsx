@@ -1,4 +1,6 @@
+/* Lucian UX/UI Prompt #027 · #039 · #092 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#027 */
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { LucianPillTabs } from './lucian';
 import {
   BookOpen,
   FileText,
@@ -227,19 +229,13 @@ export default function FullScreenSearch({
         </div>
 
         {/* 分类筛选标签 */}
-        <div className="fs-search-filters" role="tablist" aria-label="按内容类型筛选">
-          {FILTER_TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={filterKind === tab.id}
-              className={`fs-filter-chip ${filterKind === tab.id ? 'is-active' : ''}`}
-              onClick={() => setFilterKind(tab.id)}
-            >
-              {tab.label}
-            </button>
-          ))}
+        <div className="fs-search-filters">
+          <LucianPillTabs
+            ariaLabel="按内容类型筛选"
+            tabs={FILTER_TABS}
+            activeId={filterKind}
+            onChange={setFilterKind}
+          />
         </div>
 
         {/* 状态与热搜词 */}

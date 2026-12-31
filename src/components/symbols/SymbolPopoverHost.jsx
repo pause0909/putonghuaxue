@@ -4,7 +4,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 const SymbolDetailPopover = lazy(() => import('./SymbolDetailPopover'));
 
 const SKIP_SELECTOR =
-  '.calc-key, .no-sym-pop, .sym-tool-card-copy, .dawn-qopt, .quiz-single-options button, .step-options button, .subitem-controls button, .qb-opt, .mock-opt, .quiz-opt, .opt-btn, .mcq-opt';
+  '.calc-key, .no-sym-pop, .sym-tool-card-copy, .u015-opt, .quiz-single-options button, .step-options button, .subitem-controls button, .qb-opt, .mock-opt, .quiz-opt, .opt-btn, .mcq-opt';
 
 /**
  * 顶层极轻量符号点选监听器：

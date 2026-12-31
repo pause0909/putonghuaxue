@@ -15,7 +15,7 @@ import { getConceptExtra } from '../data/conceptExtras';
 import { getConceptVideo } from '../data/biliVideos';
 import { getConceptPriority, getSectionPriority, renderStarsText } from '../data/examMeta';
 import { getMastery, isExampleDone } from '../utils/storage';
-import { KeyPressButton, TiltCard } from './dawnui';
+import { LucianButton, LucianCard } from './lucian';
 import { ChemText, stripChemToPlain } from '../utils/katex';
 import '../styles/concept-card.css';
 
@@ -252,7 +252,7 @@ export default function ChapterView({
         ))}
       </div>
 
-      <TiltCard
+      <LucianCard
         as="section"
         className="chapter-hero-compact"
         tiltStrength={0}
@@ -271,7 +271,7 @@ export default function ChapterView({
         </div>
         <div className="chapter-hero-actions">
           {chapter?.workedExamples?.length > 0 && (
-            <KeyPressButton
+            <LucianButton
               variant="secondary"
               weight="light"
               id="btnOpenChapterExamples"
@@ -281,22 +281,22 @@ export default function ChapterView({
               <span className="num-tab">
                 母题精讲 ({workedDoneCount}/{chapter.workedExamples.length})
               </span>
-            </KeyPressButton>
+            </LucianButton>
           )}
-          <KeyPressButton variant="secondary" weight="light" onClick={onNavigateMemory}>
+          <LucianButton variant="secondary" weight="light" onClick={onNavigateMemory}>
             <Flame size={16} strokeWidth={1.75} />
             <span className="num-tab">今日记忆 ({memoryDueCount})</span>
-          </KeyPressButton>
-          <KeyPressButton
+          </LucianButton>
+          <LucianButton
             variant="primary"
             weight="light"
             onClick={() => onStartChapterQuiz(chapterSummary.id)}
           >
             <Play size={16} strokeWidth={1.75} />
             <span>本章刷题</span>
-          </KeyPressButton>
+          </LucianButton>
         </div>
-      </TiltCard>
+      </LucianCard>
 
       {/* 轻量列表筛选栏 */}
       <div className="chapter-filter-bar" role="tablist" aria-label="概念卡筛选">

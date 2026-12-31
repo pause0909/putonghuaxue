@@ -93,8 +93,8 @@
   --demo-bar-bg: #131826;
   --demo-step-ink: #fbbf24;
   --demo-text-ink: #f8fafc;
-  --dawn-ring-track: rgba(255, 255, 255, 0.12);
-  --dawn-orbit-stroke: rgba(255, 255, 255, 0.14);
+  --ux-line-2: rgba(255, 255, 255, 0.12);
+  --ux-line-2: rgba(255, 255, 255, 0.14);
 
   /* Single primary accent & zero neon glow shadows */
   --accent-indigo: #818cf8;

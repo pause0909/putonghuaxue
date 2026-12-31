@@ -125,12 +125,12 @@ import {
 } from './utils/hashRouter';
 // AuroraBackground removed for clean neutral canvas & lower GPU/bundle overhead
 import {
-  BackToTop,
-  ChapterBar,
-  KeyPressButton,
-  Odometer,
-  ToastStack,
-} from './components/dawnui';
+  LucianBackToTop,
+  LucianButton,
+  LucianChapterBar,
+  LucianOdometer,
+  LucianToastStack,
+} from './components/lucian';
 import TopNav from './components/TopNav';
 import BottomNav from './components/BottomNav';
 import CalculatorLauncher from './components/tools/CalculatorLauncher';
@@ -1878,13 +1878,13 @@ export default function App() {
   );
 
   return (
-    <div data-dawn-theme="indigo" data-active-view={view}>
+    <div className="ux" data-ui-lib="lucian" data-active-view={view}>
       {splashNeeded && (
         <Suspense fallback={null}>
           <SplashIntro />
         </Suspense>
       )}
-      <ToastStack toasts={toasts} />
+      <LucianToastStack toasts={toasts} />
       <GameFeedbackOverlay
         event={gameEvent}
         combo={view === 'mock-exam' ? 0 : gameState.combo || 0}
@@ -1894,7 +1894,7 @@ export default function App() {
         onOpenAchievements={openAchievementsModal}
         onClear={clearGameEvent}
       />
-      <BackToTop />
+      <LucianBackToTop />
 
       <div className="pt-shell">
         <TopNav
@@ -1994,7 +1994,7 @@ export default function App() {
                 </div>
 
                 <div className="home-continue-bar">
-                  <ChapterBar
+                  <LucianChapterBar
                     segments={chapterSegments}
                     onSelectSegment={(seg) => navigateTo('chapter', { chapterId: seg.id })}
                   />
@@ -2012,7 +2012,7 @@ export default function App() {
                         : '进度与答题记录自动保存，下次直接继续'}
                     </small>
                   </div>
-                  <KeyPressButton
+                  <LucianButton
                     variant="primary"
                     weight="light"
                     size="sm"
@@ -2027,7 +2027,7 @@ export default function App() {
                   >
                     <Play size={14} strokeWidth={1.75} />
                     <span>{lastStudyInfo ? '继续学习' : '开始第 1 章'}</span>
-                  </KeyPressButton>
+                  </LucianButton>
                 </div>
               </section>
 
@@ -2221,7 +2221,7 @@ export default function App() {
                   </div>
                   <div className="home-review-right">
                     <span className="u-pill-badge is-accent num-tab" id="homeMemoryBadge">
-                      <Odometer value={memorySummary.todayQueueCount} /> 张待复习
+                      <LucianOdometer value={memorySummary.todayQueueCount} /> 张待复习
                     </span>
                     <ArrowRight size={16} className="tool-arrow" strokeWidth={1.75} />
                   </div>
@@ -2927,15 +2927,15 @@ export default function App() {
           <div className="pt-footer-credit" style={{ marginTop: 28 }}>
             <span>普通化学（第七版）前五章分层复习工作台 · 本地学习与 FSRS 记忆自动保存</span>
             <span className="rb-credit">
-              微交互组件采用{' '}
+              界面组件采用{' '}
               <a
-                href="https://dawnui.csuyincs.dpdns.org/"
+                href="https://lucianlabs.dev/uxui-prompt/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                DawnUI
+                Lucian UX/UI Prompt
               </a>{' '}
-              (PolyForm Noncommercial 1.0.0, Copyright 2026 清晨方白晓)
+              (MIT License, Copyright 2026 Seokwoooo)
             </span>
           </div>
         </main>

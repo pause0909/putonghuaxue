@@ -206,9 +206,9 @@ p {
 }
 
 /* 按钮、芯片与触控目标最小 44px */
-.dawn-btn,
+.u002-btn,
 .quiz-option-btn,
-.dawn-qopt,
+.u015-opt,
 .lib-opt-btn,
 .tf-check-btn,
 .exam-opt-btn,
@@ -217,11 +217,11 @@ p {
   line-height: 1.55;
 }
 
-.dawn-btn-sm {
+.u002-btn.is-sm {
   font-size: var(--fs-sm);
 }
 
-.dawn-chip,
+.u019-chip,
 .lib-chip,
 .tf-sector-chip {
   font-size: var(--fs-sm);
@@ -229,9 +229,9 @@ p {
 }
 
 @media (max-width: 768px) {
-  button.dawn-btn,
+  button.u002-btn,
   .quiz-option-btn,
-  .dawn-qopt,
+  .u015-opt,
   .lib-opt-btn,
   .tf-check-btn,
   .exam-opt-btn,
@@ -291,7 +291,7 @@ p {
 }
 
 .quiz-option-text,
-.dawn-qopt-text,
+.u015-txt,
 .lib-opt-text {
   font-size: var(--fs-body) !important;
   line-height: 1.6 !important;
@@ -534,14 +534,14 @@ html[data-theme="light"] .sound-toggle-btn.is-muted {
     opacity: 0.9;
   }
 
-  .dawn-btt {
+  .u450-top {
     width: 40px !important;
     height: 40px !important;
     left: 10px !important;
     bottom: calc(var(--bottom-nav-h, 62px) + 12px) !important;
   }
 
-  .dawn-btt.is-visible {
+  .u450-top.is-visible {
     opacity: 0.88;
   }
 }

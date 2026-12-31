@@ -11,7 +11,7 @@ import {
   Star,
   Trophy,
 } from 'lucide-react';
-import { BottomSheet } from '../components/dawnui';
+import { LucianPillTabs, LucianSheet } from '../components/lucian';
 import {
   ACHIEVEMENTS,
   ANTI_FARM_RULES,
@@ -34,7 +34,7 @@ export default function AchievementsModal({ open, gameState, onEquipTitle, onClo
   const activeTitle = getActiveRealmTitle(gameState);
 
   return (
-    <BottomSheet
+    <LucianSheet
       open={open}
       title={`斗气修炼与成就墙（${unlockedCount}/${ACHIEVEMENTS.length}）`}
       onClose={onClose}
@@ -138,39 +138,18 @@ export default function AchievementsModal({ open, gameState, onEquipTitle, onClo
         </div>
       </div>
 
-      {/* 3. 分页切换：成就徽章墙 / 境界称号 / 经验与防刷规则 */}
-      <div className="ach-tabs" role="tablist">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'wall'}
-          className={`ach-tab-btn ${activeTab === 'wall' ? 'is-active' : ''}`}
-          onClick={() => setActiveTab('wall')}
-        >
-          <Trophy size={14} strokeWidth={1.75} />
-          <span>成就徽章墙</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'titles'}
-          className={`ach-tab-btn ${activeTab === 'titles' ? 'is-active' : ''}`}
-          onClick={() => setActiveTab('titles')}
-        >
-          <Crown size={14} strokeWidth={1.75} />
-          <span>境界称号（{unlockedTitles.length}）</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'rules'}
-          className={`ach-tab-btn ${activeTab === 'rules' ? 'is-active' : ''}`}
-          onClick={() => setActiveTab('rules')}
-        >
-          <Info size={14} strokeWidth={1.75} />
-          <span>经验与防刷规则</span>
-        </button>
-      </div>
+      {/* 3. 分页切换：Lucian #039 滑动药丸选项卡 */}
+      <LucianPillTabs
+        className="ach-tabs"
+        ariaLabel="修炼与成就分组"
+        activeId={activeTab}
+        onChange={setActiveTab}
+        tabs={[
+          { id: 'wall', label: '成就徽章墙', icon: <Trophy size={14} strokeWidth={1.75} /> },
+          { id: 'titles', label: `境界称号（${unlockedTitles.length}）`, icon: <Crown size={14} strokeWidth={1.75} /> },
+          { id: 'rules', label: '经验与防刷规则', icon: <Info size={14} strokeWidth={1.75} /> },
+        ]}
+      />
 
       {/* Tab 1: 成就徽章墙 */}
       {activeTab === 'wall' && (
@@ -302,6 +281,6 @@ export default function AchievementsModal({ open, gameState, onEquipTitle, onClo
         <Flame size={14} strokeWidth={1.75} />
         <span>所有经验、斗破境界、称号与历史成就均自动本地保存，旧存档经验无损继承。</span>
       </p>
-    </BottomSheet>
+    </LucianSheet>
   );
 }

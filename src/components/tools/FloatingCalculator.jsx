@@ -889,8 +889,8 @@ export default function FloatingCalculator({
           {/* 可拖动标题栏 */}
           <div className="calc-header" onPointerDown={handleHeaderPointerDown}>
             <div className="calc-header-left">
-              <GripHorizontal size={16} style={{ color: 'var(--dawn-mu)' }} strokeWidth={1.75} />
-              <Calculator size={16} style={{ color: 'var(--dawn-accent)' }} strokeWidth={1.75} />
+              <GripHorizontal size={16} style={{ color: 'var(--ux-ink-3)' }} strokeWidth={1.75} />
+              <Calculator size={16} style={{ color: 'var(--ux-accent)' }} strokeWidth={1.75} />
               <span className="calc-header-title">化学科学计算器</span>
               <span className="calc-header-hint">快捷键 C / Ctrl+K</span>
             </div>
@@ -1147,7 +1147,7 @@ export default function FloatingCalculator({
                     <div style={{ fontSize: 13, lineHeight: 1.6 }}>
                       <ChemText text={activeLesson.practice.promptLatex} />
                     </div>
-                    <div style={{ fontSize: 12, color: 'var(--dawn-dim)' }}>
+                    <div style={{ fontSize: 12, color: 'var(--ux-ink-2)' }}>
                       <ChemText text={activeLesson.practice.hintLatex} />
                     </div>
                     <div className="demo-try-row">

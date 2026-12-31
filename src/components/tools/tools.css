@@ -1,15 +1,15 @@
 /**
  * 化学工具套件样式（附录数据搜索 + 悬浮科学计算器 + Three.js 3D 曲面 + 实时虚拟光标演示）
- * 遵循 DawnUI 弹性曲线与当前页面的深色玻璃主题（Indigo / Teal 自动适配）
+ * 遵循 Lucian UX/UI --ux-* 双主题色板与微动效曲线
  */
 
 /* 避开右下角固定悬浮计算器球：把回到顶部按钮上移到其正上方 */
-.dawn-btt {
+.u450-top {
   bottom: 86px !important;
 }
 
 @media (max-width: 640px) {
-  .dawn-btt {
+  .u450-top {
     bottom: 80px !important;
   }
 }
@@ -31,7 +31,7 @@
   height: 54px;
   border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  background: var(--dawn-accent-grad);
+  background: var(--ux-grad);
   color: var(--ink-on-accent);
   display: inline-flex;
   align-items: center;
@@ -39,9 +39,9 @@
   cursor: pointer;
   box-shadow:
     0 12px 30px -6px rgba(2, 6, 23, 0.72),
-    0 0 24px -4px var(--dawn-accent-border),
+    0 0 24px -4px var(--ux-accent),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  transition: transform 240ms var(--dawn-spring), box-shadow 220ms var(--dawn-out);
+  transition: transform 240ms var(--ux-spring), box-shadow 220ms var(--ux-ease);
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
@@ -50,7 +50,7 @@
 .calc-fab:hover {
   box-shadow:
     0 16px 36px -6px rgba(2, 6, 23, 0.85),
-    0 0 32px -2px var(--dawn-accent-border),
+    0 0 32px -2px var(--ux-accent),
     inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
@@ -59,9 +59,9 @@
 }
 
 .calc-fab.is-open {
-  background: var(--dawn-s2);
-  border-color: var(--dawn-accent-border);
-  color: var(--dawn-hi);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.85);
 }
 
 .calc-fab-kbd {
@@ -74,8 +74,8 @@
   padding: 3px 5px;
   border-radius: 6px;
   background: var(--surface-dropdown);
-  border: 1px solid var(--dawn-accent-border);
-  color: var(--dawn-hi);
+  border: 1px solid var(--ux-accent);
+  color: var(--ux-ink);
   pointer-events: none;
   letter-spacing: 0.02em;
 }
@@ -84,7 +84,7 @@
   position: absolute;
   inset: -4px;
   border-radius: 21px;
-  border: 2px solid var(--dawn-accent);
+  border: 2px solid var(--ux-accent);
   opacity: 0;
   pointer-events: none;
   transition: opacity 180ms ease;
@@ -92,7 +92,7 @@
 
 .calc-fab.is-pressing .calc-fab-ring {
   opacity: 1;
-  animation: calcFabPulse 520ms var(--dawn-out) infinite;
+  animation: calcFabPulse 520ms var(--ux-ease) infinite;
 }
 
 @keyframes calcFabPulse {
@@ -112,19 +112,17 @@
   flex-direction: column;
   border-radius: 20px;
   background: var(--calc-panel-bg);
-  border: 1px solid var(--dawn-ln2);
+  border: 1px solid var(--ux-line-2);
   box-shadow:
     0 28px 68px -12px rgba(2, 6, 23, 0.88),
     0 0 0 1px rgba(255, 255, 255, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
   overflow: hidden;
   transform-origin: bottom right;
-  animation: calcSpringPop 320ms var(--dawn-spring) both;
+  animation: calcSpringPop 320ms var(--ux-spring) both;
 }
 
-[data-dawn-theme="teal"] .calc-float-panel {
-  background: rgba(7, 21, 32, 0.95);
-}
+
 
 .calc-float-panel.is-wide {
   width: min(760px, calc(100vw - 24px));
@@ -152,7 +150,7 @@
   inset: 0;
   z-index: 25;
   border-radius: 14px;
-  border: 1px solid var(--dawn-ln2);
+  border: 1px solid var(--ux-line-2);
   background: #0d1428;
   padding: 10px 11px;
   display: flex;
@@ -162,9 +160,7 @@
   animation: calcHistFade 160ms ease both;
 }
 
-[data-dawn-theme="teal"] .calc-history-overlay {
-  background: #081824;
-}
+
 
 @keyframes calcHistFade {
   from { opacity: 0; transform: translateY(6px); }
@@ -214,7 +210,7 @@
   gap: 8px;
   padding: 11px 14px;
   background: rgba(255, 255, 255, 0.04);
-  border-bottom: 1px solid var(--dawn-ln);
+  border-bottom: 1px solid var(--ux-line);
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
@@ -235,13 +231,13 @@
 .calc-header-title {
   font-size: 13.5px;
   font-weight: 700;
-  color: var(--dawn-hi);
+  color: var(--ux-ink);
   white-space: nowrap;
 }
 
 .calc-header-hint {
   font-size: 11px;
-  color: var(--dawn-mu);
+  color: var(--ux-ink-3);
   white-space: nowrap;
 }
 
@@ -255,19 +251,19 @@
   width: 30px;
   height: 30px;
   border-radius: 9px;
-  border: 1px solid var(--dawn-ln);
+  border: 1px solid var(--ux-line);
   background: rgba(255, 255, 255, 0.05);
-  color: var(--dawn-tx);
+  color: var(--ux-ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 160ms var(--dawn-spring), background 160ms ease, border-color 160ms ease;
+  transition: transform 160ms var(--ux-spring), background 160ms ease, border-color 160ms ease;
 }
 
 .calc-icon-btn:hover {
   background: rgba(255, 255, 255, 0.12);
-  border-color: var(--dawn-ln2);
+  border-color: var(--ux-line-2);
 }
 
 .calc-icon-btn:active {
@@ -280,7 +276,7 @@
   align-items: center;
   gap: 5px;
   padding: 8px 10px;
-  border-bottom: 1px solid var(--dawn-ln);
+  border-bottom: 1px solid var(--ux-line);
   background: rgba(255, 255, 255, 0.02);
 }
 
@@ -292,26 +288,26 @@
   gap: 4px;
   padding: 6px 6px;
   border-radius: 10px;
-  border: 1px solid var(--dawn-ln);
+  border: 1px solid var(--ux-line);
   background: rgba(255, 255, 255, 0.04);
-  color: var(--dawn-dim);
+  color: var(--ux-ink-2);
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: all 180ms var(--dawn-spring);
+  transition: all 180ms var(--ux-spring);
 }
 
 .calc-mode-pill:hover {
-  color: var(--dawn-hi);
-  border-color: var(--dawn-ln2);
+  color: var(--ux-ink);
+  border-color: var(--ux-line-2);
 }
 
 .calc-mode-pill.is-active {
-  background: var(--dawn-accent-bg);
-  border-color: var(--dawn-accent-border);
-  color: var(--dawn-hi);
-  box-shadow: 0 0 14px -4px var(--dawn-accent-border);
+  background: var(--ux-accent-soft);
+  border-color: var(--ux-accent);
+  color: var(--ux-ink);
+  box-shadow: 0 0 14px -4px var(--ux-accent);
 }
 
 .calc-body {
@@ -330,9 +326,9 @@
   gap: 4px;
   padding: 2px 8px;
   border-radius: 7px;
-  border: 1px solid var(--dawn-ln);
+  border: 1px solid var(--ux-line);
   background: rgba(255, 255, 255, 0.05);
-  color: var(--dawn-tx);
+  color: var(--ux-ink);
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
@@ -341,9 +337,9 @@
 
 .calc-hist-toggle:hover,
 .calc-hist-toggle.is-active {
-  background: var(--dawn-accent-bg);
-  border-color: var(--dawn-accent-border);
-  color: var(--dawn-hi);
+  background: var(--ux-accent-soft);
+  border-color: var(--ux-accent);
+  color: var(--ux-ink);
 }
 
 /* ======================== 3. MathLive 所见即所得显示屏与大按键 ======================== */
@@ -352,7 +348,7 @@
   border-radius: 15px;
   padding: 10px 12px;
   background: var(--calc-screen-bg);
-  border: 1px solid var(--dawn-ln2);
+  border: 1px solid var(--ux-line-2);
   display: flex;
   flex-direction: column;
   gap: 7px;
@@ -364,7 +360,7 @@
   justify-content: space-between;
   gap: 8px;
   font-size: 11px;
-  color: var(--dawn-mu);
+  color: var(--ux-ink-3);
 }
 
 .calc-screen-badges {
@@ -375,15 +371,15 @@
 
 .calc-ans-badge {
   font-size: 11.5px;
-  color: var(--dawn-dim);
+  color: var(--ux-ink-2);
 }
 
 .calc-angle-toggle {
   padding: 2px 8px;
   border-radius: 7px;
-  border: 1px solid var(--dawn-ln);
+  border: 1px solid var(--ux-line);
   background: rgba(255, 255, 255, 0.05);
-  color: var(--dawn-tx);
+  color: var(--ux-ink);
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
@@ -402,7 +398,7 @@
   min-width: 0;
   min-height: 50px;
   border-radius: 12px;
-  border: 1px solid var(--dawn-ln2);
+  border: 1px solid var(--ux-line-2);
   background: var(--calc-input-bg);
   padding: 4px 10px;
   display: flex;
@@ -411,8 +407,8 @@
 }
 
 .calc-mf-shell:focus-within {
-  border-color: var(--dawn-accent);
-  box-shadow: 0 0 0 2px var(--dawn-accent-bg);
+  border-color: var(--ux-accent);
+  box-shadow: 0 0 0 2px var(--ux-accent-soft);
 }
 
 .calc-mf-host {
@@ -429,15 +425,15 @@
   background: transparent;
   border: none;
   outline: none;
-  color: var(--dawn-hi);
+  color: var(--ux-ink);
   font-size: 20px;
   line-height: 1.35;
   padding: 2px 0;
-  --caret-color: var(--dawn-accent);
+  --caret-color: var(--ux-accent);
   --selection-background-color: rgba(99, 102, 241, 0.32);
-  --selection-color: var(--dawn-hi);
+  --selection-color: var(--ux-ink);
   --contains-highlight-background-color: rgba(99, 102, 241, 0.14);
-  --placeholder-color: var(--dawn-accent);
+  --placeholder-color: var(--ux-accent);
   --smart-fence-opacity: 0.55;
   --keyboard-zindex: -1;
 }
@@ -477,19 +473,19 @@
   width: 30px;
   min-height: 22px;
   border-radius: 8px;
-  border: 1px solid var(--dawn-ln);
+  border: 1px solid var(--ux-line);
   background: rgba(255, 255, 255, 0.06);
-  color: var(--dawn-tx);
+  color: var(--ux-ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 130ms var(--dawn-spring), background 140ms ease, border-color 140ms ease;
+  transition: transform 130ms var(--ux-spring), background 140ms ease, border-color 140ms ease;
 }
 
 .calc-cursor-btn:hover {
   background: rgba(255, 255, 255, 0.12);
-  border-color: var(--dawn-ln2);
+  border-color: var(--ux-line-2);
 }
 
 .calc-cursor-btn:active,
@@ -514,7 +510,7 @@
 
 .calc-result-label {
   font-size: 11.5px;
-  color: var(--dawn-mu);
+  color: var(--ux-ink-3);
   flex-shrink: 0;
 }
 
@@ -552,9 +548,9 @@
   min-height: 30px;
   padding: 2px 4px;
   border-radius: 9px;
-  border: 1px solid var(--dawn-ln);
+  border: 1px solid var(--ux-line);
   background: rgba(255, 255, 255, 0.045);
-  color: var(--dawn-dim);
+  color: var(--ux-ink-2);
   font-size: 12.5px;
   font-weight: 700;
   display: inline-flex;
@@ -563,12 +559,12 @@
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
-  transition: transform 130ms var(--dawn-spring), background 140ms ease, color 140ms ease;
+  transition: transform 130ms var(--ux-spring), background 140ms ease, color 140ms ease;
 }
 
 .calc-aux-key:hover {
   background: rgba(255, 255, 255, 0.1);
-  color: var(--dawn-hi);
+  color: var(--ux-ink);
 }
 
 .calc-aux-key:active,
@@ -595,9 +591,9 @@
   min-height: 44px;
   padding: 4px 4px;
   border-radius: 13px;
-  border: 1px solid var(--dawn-ln);
+  border: 1px solid var(--ux-line);
   background: rgba(255, 255, 255, 0.065);
-  color: var(--dawn-hi);
+  color: var(--ux-ink);
   font-size: 15.5px;
   font-weight: 700;
   display: inline-flex;
@@ -607,12 +603,12 @@
   user-select: none;
   touch-action: manipulation;
   box-shadow: 0 3px 0 rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  transition: transform 140ms var(--dawn-spring), box-shadow 140ms var(--dawn-out), background 140ms ease, border-color 140ms ease;
+  transition: transform 140ms var(--ux-spring), box-shadow 140ms var(--ux-ease), background 140ms ease, border-color 140ms ease;
 }
 
 .calc-key:hover {
   background: rgba(255, 255, 255, 0.12);
-  border-color: var(--dawn-ln2);
+  border-color: var(--ux-line-2);
 }
 
 .calc-key:active,
@@ -624,7 +620,7 @@
 .calc-key.is-struct {
   background: rgba(56, 189, 248, 0.14);
   border-color: rgba(56, 189, 248, 0.34);
-  color: var(--dawn-hi);
+  color: var(--ux-ink);
   font-size: 14px;
 }
 
@@ -692,11 +688,7 @@
   border-radius: 1px;
 }
 
-[data-dawn-theme="teal"] .calc-key.is-fn {
-  background: rgba(45, 212, 191, 0.11);
-  border-color: rgba(45, 212, 191, 0.26);
-  color: var(--accent-text-teal);
-}
+
 
 .calc-key.is-op {
   background: var(--calc-key-op-bg);
@@ -704,11 +696,7 @@
   color: var(--calc-key-op-ink);
 }
 
-[data-dawn-theme="teal"] .calc-key.is-op {
-  background: rgba(56, 189, 248, 0.14);
-  border-color: rgba(56, 189, 248, 0.3);
-  color: var(--accent-text-cyan);
-}
+
 
 .calc-key.is-danger {
   background: var(--calc-key-danger-bg);
@@ -717,10 +705,10 @@
 }
 
 .calc-key.is-eq {
-  background: var(--dawn-accent-grad);
+  background: var(--ux-grad);
   border-color: rgba(255, 255, 255, 0.28);
   color: var(--ink-on-accent);
-  box-shadow: 0 3px 0 var(--dawn-accent-wall-deep), 0 6px 18px -4px var(--dawn-accent-border);
+  box-shadow: 0 3px 0 var(--ux-accent-solid), 0 6px 18px -4px var(--ux-accent);
 }
 
 /* 演示模式按键高亮光圈 */
@@ -728,14 +716,14 @@
   border-color: var(--accent-indigo) !important;
   background: var(--grad-primary) !important;
   color: var(--ink-on-accent) !important;
-  box-shadow: 0 0 0 3px var(--dawn-accent-border), 0 0 22px var(--dawn-accent-border) !important;
+  box-shadow: 0 0 0 3px var(--ux-accent), 0 0 22px var(--ux-accent) !important;
   z-index: 3;
 }
 
 .calc-history-box {
   flex-shrink: 0;
   border-radius: 12px;
-  border: 1px solid var(--dawn-ln);
+  border: 1px solid var(--ux-line);
   background: rgba(255, 255, 255, 0.03);
   padding: 8px 10px;
 }
@@ -745,7 +733,7 @@
   align-items: center;
   justify-content: space-between;
   font-size: 11.5px;
-  color: var(--dawn-mu);
+  color: var(--ux-ink-3);
   margin-bottom: 6px;
 }
 
@@ -759,7 +747,7 @@
 
 .calc-history-empty {
   font-size: 12px;
-  color: var(--dawn-mu);
+  color: var(--ux-ink-3);
   padding: 2px 0;
 }
 
@@ -772,7 +760,7 @@
   border-radius: 9px;
   border: 1px solid transparent;
   background: rgba(255, 255, 255, 0.035);
-  color: var(--dawn-tx);
+  color: var(--ux-ink);
   font-size: 13px;
   cursor: pointer;
   text-align: left;
@@ -781,7 +769,7 @@
 
 .calc-history-item:hover {
   background: rgba(255, 255, 255, 0.08);
-  border-color: var(--dawn-ln2);
+  border-color: var(--ux-line-2);
 }
 
 .calc-history-expr {
@@ -813,9 +801,9 @@
   gap: 1px;
   padding: 5px 4px;
   border-radius: 9px;
-  border: 1px solid var(--dawn-ln);
+  border: 1px solid var(--ux-line);
   background: rgba(255, 255, 255, 0.04);
-  color: var(--dawn-dim);
+  color: var(--ux-ink-2);
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -834,14 +822,14 @@
 }
 
 .chem-ch-pill:hover {
-  color: var(--dawn-hi);
-  border-color: var(--dawn-ln2);
+  color: var(--ux-ink);
+  border-color: var(--ux-line-2);
 }
 
 .chem-ch-pill.is-active {
-  background: var(--dawn-accent-bg);
-  border-color: var(--dawn-accent-border);
-  color: var(--dawn-hi);
+  background: var(--ux-accent-soft);
+  border-color: var(--ux-accent);
+  color: var(--ux-ink);
 }
 
 .chem-tpl-list {
@@ -853,9 +841,9 @@
 .chem-tpl-chip {
   padding: 5px 7px;
   border-radius: 9px;
-  border: 1px solid var(--dawn-ln);
+  border: 1px solid var(--ux-line);
   background: rgba(255, 255, 255, 0.035);
-  color: var(--dawn-tx);
+  color: var(--ux-ink);
   font-size: 11.5px;
   font-weight: 600;
   text-align: center;
@@ -873,20 +861,20 @@
 
 .chem-tpl-chip:hover {
   background: rgba(255, 255, 255, 0.08);
-  border-color: var(--dawn-ln2);
+  border-color: var(--ux-line-2);
 }
 
 .chem-tpl-chip.is-active {
-  background: var(--dawn-accent-bg);
-  border-color: var(--dawn-accent-border);
-  color: var(--dawn-hi);
-  box-shadow: inset 0 0 0 1px var(--dawn-accent-border);
+  background: var(--ux-accent-soft);
+  border-color: var(--ux-accent);
+  color: var(--ux-ink);
+  box-shadow: inset 0 0 0 1px var(--ux-accent);
 }
 
 .chem-tpl-formula-title {
   font-size: 11.5px;
   font-weight: 700;
-  color: var(--dawn-dim);
+  color: var(--ux-ink-2);
   margin-bottom: 3px;
 }
 
@@ -902,7 +890,7 @@
   display: inline-block;
   font-size: 11px;
   font-weight: 700;
-  color: var(--dawn-accent);
+  color: var(--ux-accent);
   margin-bottom: 3px;
   letter-spacing: 0.02em;
 }
@@ -940,22 +928,22 @@
 .chem-preset-chip {
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid var(--dawn-ln2);
+  border: 1px solid var(--ux-line-2);
   background: rgba(255, 255, 255, 0.045);
-  color: var(--dawn-tx);
+  color: var(--ux-ink);
   font-size: 12px;
   cursor: pointer;
   transition: border-color 150ms ease, background 150ms ease;
 }
 
 .chem-preset-chip:hover {
-  border-color: var(--dawn-accent-border);
-  background: var(--dawn-accent-bg);
+  border-color: var(--ux-accent);
+  background: var(--ux-accent-soft);
 }
 
 .chem-tpl-card {
   border-radius: 14px;
-  border: 1px solid var(--dawn-ln2);
+  border: 1px solid var(--ux-line-2);
   background: rgba(255, 255, 255, 0.03);
   padding: 9px 10px;
   display: flex;
@@ -967,7 +955,7 @@
   padding: 7px 10px;
   border-radius: 11px;
   background: var(--calc-screen-bg);
-  border: 1px solid var(--dawn-ln);
+  border: 1px solid var(--ux-line);
   text-align: center;
   overflow-x: auto;
   font-size: 14.5px;
@@ -999,7 +987,7 @@
 
 .chem-tpl-field label {
   font-size: 12px;
-  color: var(--dawn-tx);
+  color: var(--ux-ink);
   font-weight: 600;
   line-height: 1.3;
 }
@@ -1008,9 +996,9 @@
   width: 100%;
   padding: 6px 9px;
   border-radius: 9px;
-  border: 1px solid var(--dawn-ln2);
+  border: 1px solid var(--ux-line-2);
   background: var(--calc-input-bg);
-  color: var(--dawn-hi);
+  color: var(--ux-ink);
   font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', sans-serif);
   font-variant-numeric: tabular-nums;
   font-size: 14px;
@@ -1019,8 +1007,8 @@
 }
 
 .chem-tpl-field input:focus {
-  border-color: var(--dawn-accent);
-  box-shadow: 0 0 0 2px var(--dawn-accent-bg);
+  border-color: var(--ux-accent);
+  box-shadow: 0 0 0 2px var(--ux-accent-soft);
 }
 
 .chem-tpl-result {
@@ -1042,14 +1030,14 @@
 
 .chem-tpl-result-sub {
   font-size: 13px;
-  color: var(--dawn-tx);
+  color: var(--ux-ink);
   line-height: 1.55;
   overflow-x: auto;
 }
 
 .chem-tpl-result-step {
   font-size: 13.5px;
-  color: var(--dawn-hi);
+  color: var(--ux-ink);
   padding: 6px 8px;
   border-radius: 9px;
   background: rgba(15, 23, 42, 0.25);
@@ -1076,13 +1064,11 @@
   height: 290px;
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid var(--dawn-ln2);
+  border: 1px solid var(--ux-line-2);
   background: radial-gradient(circle at 30% 20%, rgba(99, 102, 241, 0.16), rgba(4, 8, 22, 0.92));
 }
 
-[data-dawn-theme="teal"] .surface3d-stage {
-  background: radial-gradient(circle at 30% 20%, rgba(45, 212, 191, 0.16), rgba(4, 14, 24, 0.94));
-}
+
 
 .surface3d-stage canvas {
   display: block;
@@ -1109,8 +1095,8 @@
   padding: 4px 9px;
   border-radius: 8px;
   background: var(--surface-dropdown);
-  border: 1px solid var(--dawn-ln2);
-  color: var(--dawn-tx);
+  border: 1px solid var(--ux-line-2);
+  color: var(--ux-ink);
 }
 
 .surface3d-expr-row {
@@ -1123,9 +1109,9 @@
   flex: 1;
   padding: 7px 10px;
   border-radius: 10px;
-  border: 1px solid var(--dawn-ln2);
+  border: 1px solid var(--ux-line-2);
   background: var(--calc-input-bg);
-  color: var(--dawn-hi);
+  color: var(--ux-ink);
   font-family: ui-monospace, Consolas, monospace;
   font-size: 12.5px;
   outline: none;
@@ -1154,13 +1140,13 @@
 .demo-lesson-btn {
   padding: 4px 8px;
   border-radius: 8px;
-  border: 1px solid var(--dawn-ln2);
+  border: 1px solid var(--ux-line-2);
   background: rgba(255, 255, 255, 0.05);
-  color: var(--dawn-tx);
+  color: var(--ux-ink);
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 160ms var(--dawn-spring);
+  transition: all 160ms var(--ux-spring);
 }
 
 .demo-lesson-btn.is-active {
@@ -1234,7 +1220,7 @@
 }
 
 .demo-virtual-cursor.is-pressing .demo-cursor-ripple {
-  animation: demoRippleOut 420ms var(--dawn-out) forwards;
+  animation: demoRippleOut 420ms var(--ux-ease) forwards;
 }
 
 @keyframes demoRippleOut {
@@ -1247,7 +1233,7 @@
   flex-shrink: 0;
   border-radius: 14px;
   padding: 12px 13px;
-  border: 1px solid var(--dawn-accent-border);
+  border: 1px solid var(--ux-accent);
   background: var(--demo-bar-bg);
   display: flex;
   flex-direction: column;
@@ -1264,9 +1250,9 @@
   flex: 1;
   padding: 7px 10px;
   border-radius: 10px;
-  border: 1px solid var(--dawn-ln2);
+  border: 1px solid var(--ux-line-2);
   background: var(--calc-input-bg);
-  color: var(--dawn-hi);
+  color: var(--ux-ink);
   font-size: 13px;
   outline: none;
 }
@@ -1293,15 +1279,15 @@
   gap: 10px;
   padding: 11px 14px;
   border-radius: 14px;
-  border: 1px solid var(--dawn-ln2);
+  border: 1px solid var(--ux-line-2);
   background: var(--calc-input-bg);
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .appendix-search-bar:focus-within,
 .appendix-search-bar.is-demo-target {
-  border-color: var(--dawn-accent);
-  box-shadow: 0 0 0 3px var(--dawn-accent-bg);
+  border-color: var(--ux-accent);
+  box-shadow: 0 0 0 3px var(--ux-accent-soft);
 }
 
 .appendix-search-bar input {
@@ -1309,12 +1295,12 @@
   background: transparent;
   border: none;
   outline: none;
-  color: var(--dawn-hi);
+  color: var(--ux-ink);
   font-size: 15px;
 }
 
 .appendix-search-bar input::placeholder {
-  color: var(--dawn-mu);
+  color: var(--ux-ink-3);
 }
 
 .appendix-filter-row {
@@ -1331,23 +1317,23 @@
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: var(--dawn-mu);
+  color: var(--ux-ink-3);
 }
 
 .appendix-recent-chip {
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid var(--dawn-ln);
+  border: 1px solid var(--ux-line);
   background: rgba(255, 255, 255, 0.05);
-  color: var(--dawn-tx);
+  color: var(--ux-ink);
   font-size: 12px;
   cursor: pointer;
   transition: all 150ms ease;
 }
 
 .appendix-recent-chip:hover {
-  border-color: var(--dawn-accent-border);
-  background: var(--dawn-accent-bg);
+  border-color: var(--ux-accent);
+  background: var(--ux-accent-soft);
 }
 
 .appendix-list {
@@ -1358,16 +1344,16 @@
 
 .appendix-row-card {
   border-radius: 16px;
-  border: 1px solid var(--dawn-ln2);
-  background: var(--dawn-s1);
+  border: 1px solid var(--ux-line-2);
+  background: var(--ux-surface);
   overflow: hidden;
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .appendix-row-card.is-open,
 .appendix-row-card.is-demo-target {
-  border-color: var(--dawn-accent-border);
-  box-shadow: 0 10px 28px -10px rgba(2, 6, 23, 0.72), 0 0 0 2px var(--dawn-accent-bg);
+  border-color: var(--ux-accent);
+  box-shadow: 0 10px 28px -10px rgba(2, 6, 23, 0.72), 0 0 0 2px var(--ux-accent-soft);
 }
 
 .appendix-row-head {
@@ -1399,7 +1385,7 @@
   gap: 8px;
   font-size: 15px;
   font-weight: 700;
-  color: var(--dawn-hi);
+  color: var(--ux-ink);
 }
 
 .appendix-cat-pill {
@@ -1407,20 +1393,20 @@
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
-  border: 1px solid var(--dawn-accent-border);
-  background: var(--dawn-accent-bg);
-  color: var(--dawn-hi);
+  border: 1px solid var(--ux-accent);
+  background: var(--ux-accent-soft);
+  color: var(--ux-ink);
 }
 
 .appendix-row-summary {
   font-size: 13.5px;
-  color: var(--dawn-dim);
+  color: var(--ux-ink-2);
   overflow-x: auto;
 }
 
 .appendix-row-detail {
   padding: 0 16px 15px;
-  border-top: 1px solid var(--dawn-ln);
+  border-top: 1px solid var(--ux-line);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1432,7 +1418,7 @@
   padding: 8px 12px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--dawn-ln);
+  border: 1px solid var(--ux-line);
   font-size: 14px;
   overflow-x: auto;
 }
@@ -1451,7 +1437,7 @@
   gap: 10px;
   padding: 8px 11px;
   border-radius: 10px;
-  border: 1px solid var(--dawn-ln);
+  border: 1px solid var(--ux-line);
   background: rgba(255, 255, 255, 0.03);
 }
 
@@ -1463,7 +1449,7 @@
 
 .appendix-val-info small {
   font-size: 11.5px;
-  color: var(--dawn-mu);
+  color: var(--ux-ink-3);
 }
 
 .appendix-fill-btn {
@@ -1472,17 +1458,17 @@
   gap: 5px;
   padding: 6px 11px;
   border-radius: 9px;
-  border: 1px solid var(--dawn-accent-border);
-  background: var(--dawn-accent-bg);
-  color: var(--dawn-hi);
+  border: 1px solid var(--ux-accent);
+  background: var(--ux-accent-soft);
+  color: var(--ux-ink);
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 150ms var(--dawn-spring), background 150ms ease;
+  transition: transform 150ms var(--ux-spring), background 150ms ease;
 }
 
 .appendix-fill-btn:hover {
-  background: var(--dawn-accent-grad);
+  background: var(--ux-grad);
   border-color: rgba(255, 255, 255, 0.3);
 }
 
@@ -1495,7 +1481,7 @@
 
 .appendix-note {
   font-size: 12.5px;
-  color: var(--dawn-dim);
+  color: var(--ux-ink-2);
   line-height: 1.55;
 }
 

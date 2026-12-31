@@ -1,3 +1,4 @@
+/* Lucian UX/UI Prompt #435 · #070 · #372 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#435 */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Award, Crown, Flame, Sparkles, Star, Swords } from 'lucide-react';
 import './gamification.css';
@@ -282,11 +283,12 @@ export default function GameFeedbackOverlay({
         </button>
       )}
 
-      {/* 右上角非阻塞飘字与横幅 HUD（最多 2 条，1.85–2.15s 后自动淡出移除，永不残留） */}
+      {/* 右上角 Lucian #435 非阻塞经验/成就 Toast 栈（最多 2 条，1.85–2.15s 自动淡出移除，同类合并，永不残留） */}
       {items.length > 0 && (
-        <div className="gf-hud-root" id="gameFeedbackHud" aria-live="polite" aria-atomic="false">
+        <div className="ux gf-hud-root" id="gameFeedbackHud" aria-live="polite" aria-atomic="false">
           {items.map((item) => {
             const exitCls = item.exiting ? ' is-exiting' : '';
+            const barStyle = { animationDuration: `${item.holdMs || XP_HOLD_MS}ms` };
 
             if (item.kind === 'xp') {
               return (
@@ -294,13 +296,15 @@ export default function GameFeedbackOverlay({
                   key={item.key}
                   id="gameXpFloat"
                   data-gf-item="xp"
-                  className={`gf-xp-float${item.isRevenge ? ' is-revenge' : ''}${exitCls}`}
+                  className={`u435-item gf-xp-float${item.isRevenge ? ' is-revenge' : ' is-ok'}${exitCls}`}
                 >
-                  {item.isRevenge ? (
-                    <Swords size={15} strokeWidth={1.75} />
-                  ) : (
-                    <Sparkles size={15} strokeWidth={1.75} />
-                  )}
+                  <span className="u435-ic" aria-hidden="true">
+                    {item.isRevenge ? (
+                      <Swords size={13} strokeWidth={2.1} />
+                    ) : (
+                      <Sparkles size={13} strokeWidth={2.1} />
+                    )}
+                  </span>
                   <span className="num-tab">
                     +{item.xp} 经验
                     {item.combo >= 2 ? ` · 连击 x${item.combo}` : ''}
@@ -310,6 +314,9 @@ export default function GameFeedbackOverlay({
                         ? ` · ${item.actionLabel}`
                         : ''}
                     {item.diminished ? '（递减）' : ''}
+                  </span>
+                  <span className="u435-pb" aria-hidden="true">
+                    <i style={barStyle} />
                   </span>
                 </div>
               );
@@ -321,9 +328,12 @@ export default function GameFeedbackOverlay({
                   key={item.key}
                   id="gameXpDiminished"
                   data-gf-item="diminished"
-                  className={`gf-diminished-pill${exitCls}`}
+                  className={`u435-item gf-diminished-pill${exitCls}`}
                 >
                   <span>{item.text}</span>
+                  <span className="u435-pb" aria-hidden="true">
+                    <i style={barStyle} />
+                  </span>
                 </div>
               );
             }
@@ -334,11 +344,16 @@ export default function GameFeedbackOverlay({
                   key={item.key}
                   id="gameStarUpBanner"
                   data-gf-item="starup"
-                  className={`gf-starup-banner${exitCls}`}
+                  className={`u435-item gf-starup-banner${exitCls}`}
                   style={{ '--realm-color': item.color, '--realm-accent': item.accent }}
                 >
-                  <Star size={15} strokeWidth={1.75} />
+                  <span className="u435-ic" aria-hidden="true">
+                    <Star size={13} strokeWidth={2.1} />
+                  </span>
                   <span>{item.text}</span>
+                  <span className="u435-pb" aria-hidden="true">
+                    <i style={barStyle} />
+                  </span>
                 </div>
               );
             }
@@ -349,14 +364,19 @@ export default function GameFeedbackOverlay({
                   key={item.key}
                   id={item.kind === 'milestone' ? 'gameMilestoneBanner' : undefined}
                   data-gf-item={item.kind}
-                  className={`gf-milestone-banner${exitCls}`}
+                  className={`u435-item gf-milestone-banner${exitCls}`}
                 >
-                  {item.kind === 'milestone' ? (
-                    <Flame size={15} strokeWidth={1.75} />
-                  ) : (
-                    <Award size={15} strokeWidth={1.75} />
-                  )}
+                  <span className="u435-ic" aria-hidden="true">
+                    {item.kind === 'milestone' ? (
+                      <Flame size={13} strokeWidth={2.1} />
+                    ) : (
+                      <Award size={13} strokeWidth={2.1} />
+                    )}
+                  </span>
                   <span>{item.text}</span>
+                  <span className="u435-pb" aria-hidden="true">
+                    <i style={barStyle} />
+                  </span>
                 </div>
               );
             }
@@ -365,9 +385,12 @@ export default function GameFeedbackOverlay({
               <div
                 key={item.key}
                 data-gf-item="encourage"
-                className={`gf-encourage-toast${exitCls}`}
+                className={`u435-item gf-encourage-toast${exitCls}`}
               >
-                {item.text}
+                <span>{item.text}</span>
+                <span className="u435-pb" aria-hidden="true">
+                  <i style={barStyle} />
+                </span>
               </div>
             );
           })}

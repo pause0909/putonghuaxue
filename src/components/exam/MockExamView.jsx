@@ -16,7 +16,7 @@ import {
   Send,
 } from 'lucide-react';
 import { loadMockPaper, MOCK_EXAM_PAPERS } from '../../data/mockExams/mockExamLoader';
-import { KeyPressButton } from '../dawnui';
+import { LucianButton } from '../lucian';
 import { chemHtml as html, useKatexReady } from '../../utils/katex';
 import './mockExam.css';
 
@@ -356,7 +356,7 @@ export default function MockExamView({
               <div style={{ minWidth: 0, flex: '1 1 280px' }}>
                 <span className="u-kicker">真实考场结构 · 120 分钟全真限时</span>
                 <h1 className="t-h1" style={{ marginTop: 4 }}>
-                  普通化学 <span className="dawn-grad-title">模拟考试专区</span>
+                  普通化学 <span className="ux-title-accent">模拟考试专区</span>
                 </h1>
                 <p className="t-sub">
                   5 套完整模拟卷（42 题 / 100 分）· 选择 15（30 分）+ 判断 10（10 分）+ 填空 10（10 分）+ 简答 4（20 分）+ 计算 3（30 分）
@@ -383,7 +383,7 @@ export default function MockExamView({
                     {Math.floor((savedDraftInfo.elapsedSec || 0) / 60)} 分钟
                   </p>
                 </div>
-                <KeyPressButton
+                <LucianButton
                   variant="primary"
                   weight="light"
                   size="sm"
@@ -391,7 +391,7 @@ export default function MockExamView({
                 >
                   <Play size={16} strokeWidth={1.75} />
                   <span>继续上次作答</span>
-                </KeyPressButton>
+                </LucianButton>
               </div>
             )}
           </section>
@@ -422,7 +422,7 @@ export default function MockExamView({
                     <span className="me-weight-pill">五章 15%</span>
                   </div>
                   <div className="eg-card-actions" style={{ marginTop: 'auto', paddingTop: 4 }}>
-                    <KeyPressButton
+                    <LucianButton
                       variant="primary"
                       weight="light"
                       size="sm"
@@ -432,7 +432,7 @@ export default function MockExamView({
                     >
                       <GraduationCap size={16} strokeWidth={1.75} />
                       <span>{isBusy ? '正在按需加载试卷…' : best !== undefined ? '重新模考' : '开始 120 分钟模考'}</span>
-                    </KeyPressButton>
+                    </LucianButton>
                   </div>
                 </article>
               );
@@ -492,7 +492,7 @@ export default function MockExamView({
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <KeyPressButton
+                <LucianButton
                   variant="secondary"
                   weight="light"
                   size="sm"
@@ -500,8 +500,8 @@ export default function MockExamView({
                 >
                   <Calculator size={16} strokeWidth={1.75} />
                   <span>计算器</span>
-                </KeyPressButton>
-                <KeyPressButton
+                </LucianButton>
+                <LucianButton
                   variant="primary"
                   weight="light"
                   size="sm"
@@ -510,7 +510,7 @@ export default function MockExamView({
                 >
                   <Send size={16} strokeWidth={1.75} />
                   <span>交卷</span>
-                </KeyPressButton>
+                </LucianButton>
               </div>
             </div>
 
@@ -626,7 +626,7 @@ export default function MockExamView({
                   marginTop: 8,
                 }}
               >
-                <KeyPressButton
+                <LucianButton
                   variant="secondary"
                   weight="light"
                   size="sm"
@@ -635,10 +635,10 @@ export default function MockExamView({
                 >
                   <ChevronLeft size={16} strokeWidth={1.75} />
                   <span>上一题</span>
-                </KeyPressButton>
+                </LucianButton>
 
                 {curIdx + 1 < flatQs.length ? (
-                  <KeyPressButton
+                  <LucianButton
                     variant="primary"
                     weight="light"
                     size="sm"
@@ -646,12 +646,12 @@ export default function MockExamView({
                   >
                     <span>下一题</span>
                     <ChevronRight size={16} strokeWidth={1.75} />
-                  </KeyPressButton>
+                  </LucianButton>
                 ) : (
-                  <KeyPressButton variant="primary" weight="light" size="sm" onClick={handleRequestSubmit}>
+                  <LucianButton variant="primary" weight="light" size="sm" onClick={handleRequestSubmit}>
                     <Send size={16} strokeWidth={1.75} />
                     <span>全部完成 · 交卷</span>
-                  </KeyPressButton>
+                  </LucianButton>
                 )}
               </div>
             </article>
@@ -714,15 +714,15 @@ export default function MockExamView({
                       : `当前已用时 ${usedMin} 分钟（已达 90 分钟交卷线），已答 ${answeredCount}/${flatQs.length} 题。确认交卷后将自动判客观题并进入简答/计算自评。`}
                   </p>
                   <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, flexWrap: 'wrap' }}>
-                    <KeyPressButton
+                    <LucianButton
                       variant="secondary"
                       weight="light"
                       size="sm"
                       onClick={() => setConfirmEarlyOpen(false)}
                     >
                       继续检查作答
-                    </KeyPressButton>
-                    <KeyPressButton
+                    </LucianButton>
+                    <LucianButton
                       variant="primary"
                       weight="light"
                       size="sm"
@@ -731,7 +731,7 @@ export default function MockExamView({
                     >
                       <CheckCircle2 size={16} strokeWidth={1.75} />
                       <span>确认交卷并自评</span>
-                    </KeyPressButton>
+                    </LucianButton>
                   </div>
                 </div>
               </div>,
@@ -760,7 +760,7 @@ export default function MockExamView({
                   </strong>
                 </p>
               </div>
-              <KeyPressButton
+              <LucianButton
                 variant="primary"
                 weight="light"
                 id="btnGenerateScoreReport"
@@ -768,7 +768,7 @@ export default function MockExamView({
               >
                 <FileCheck2 size={18} strokeWidth={1.75} />
                 <span>完成自评 · 生成成绩单</span>
-              </KeyPressButton>
+              </LucianButton>
             </div>
           </section>
 
@@ -863,10 +863,10 @@ export default function MockExamView({
           })}
 
           <div style={{ display: 'flex', justifyContent: 'center', padding: '6px 0' }}>
-            <KeyPressButton variant="primary" weight="light" onClick={finalizeReport}>
+            <LucianButton variant="primary" weight="light" onClick={finalizeReport}>
               <FileCheck2 size={18} strokeWidth={1.75} />
               <span>确认自评结果 · 生成正式成绩单</span>
-            </KeyPressButton>
+            </LucianButton>
           </div>
         </div>
       )}

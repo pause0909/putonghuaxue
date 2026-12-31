@@ -1,8 +1,10 @@
-import { ArrowLeft, FlaskConical, Search, Settings, Volume2, VolumeX } from 'lucide-react';
+/* Lucian UX/UI Prompt #471 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#471 */
+import { ArrowLeft, FlaskConical, Settings, Volume2, VolumeX } from 'lucide-react';
+import { LucianCmdKButton } from './lucian';
 
 /**
- * 极简移动优先顶栏：
- * 左侧标题（子页带返回按钮）+ 右侧静音开关、设置与搜索图标按钮。
+ * Lucian UX/UI 风格顶栏：
+ * 左侧品牌/返回按钮 + 右侧静音、设置与 #471 Command-K 快捷键搜索按钮。
  */
 export default function TopNav({
   title = '普通化学',
@@ -16,7 +18,7 @@ export default function TopNav({
   onOpenSettings,
 }) {
   return (
-    <header className="topbar minimal-topbar">
+    <header className="ux topbar minimal-topbar">
       <div className="topbar-inner minimal-topbar-inner">
         <div className="minimal-topbar-left">
           {canGoBack ? (
@@ -77,17 +79,13 @@ export default function TopNav({
             <Settings size={18} strokeWidth={1.75} />
           </button>
 
-          <button
-            type="button"
+          <LucianCmdKButton
             id="btnOpenFullSearch"
+            label="搜索"
+            shortcut="/"
             className="minimal-search-trigger"
-            aria-label="打开全站搜索（快捷键 /）"
-            title="搜索物质、知识点与习题（/）"
             onClick={onOpenSearch}
-          >
-            <Search size={18} strokeWidth={1.75} />
-            <span className="minimal-search-label">搜索</span>
-          </button>
+          />
         </div>
       </div>
     </header>
