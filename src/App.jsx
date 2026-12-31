@@ -7,6 +7,7 @@ import {
   Compass,
   Crown,
   Database,
+  FileText,
   Flame,
   GraduationCap,
   Layers,
@@ -16,16 +17,45 @@ import {
   Sigma,
   Sparkles,
   Trophy,
+  Tv,
 } from 'lucide-react';
 import { courseSummary, getCachedChapter, loadAllChapters, loadChapter } from './data/courseLoader';
 import { TEACHER_SECTORS, TEACHER_TOTAL_PAGES } from './components/teacher/teacherSectors';
-import {
-  clearMustDoDone,
-  EXAM_SUMMARY_META,
-  getMustDoStats,
-  loadMustDoDone,
-  saveMustDoDone,
-} from './data/examMeta';
+const MUST_DO_STORAGE_KEY = 'pt_must_do_checklist_v1';
+const MUST_DO_TOTAL = 27;
+
+function loadMustDoDone() {
+  try {
+    const raw = localStorage.getItem(MUST_DO_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveMustDoDone(map) {
+  try {
+    localStorage.setItem(MUST_DO_STORAGE_KEY, JSON.stringify(map || {}));
+  } catch {
+    // ignore
+  }
+}
+
+function clearMustDoDone() {
+  try {
+    localStorage.removeItem(MUST_DO_STORAGE_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+function calcMustDoSummary(doneMap = {}) {
+  const done = Object.values(doneMap || {}).filter(Boolean).length;
+  const clamped = Math.min(done, MUST_DO_TOTAL);
+  return { total: MUST_DO_TOTAL, done: clamped, percent: Math.round((clamped / MUST_DO_TOTAL) * 100) };
+}
 import {
   ACHIEVEMENTS,
   applyDailyCheckIn,
@@ -110,6 +140,7 @@ import { stripChemToPlain } from './utils/plainChem';
 // 所有非首屏页面、搜索、抽屉、工具与启动动画全部按需懒加载，保证手机微信首屏秒开
 const SplashIntro = lazy(() => import('./components/SplashIntro'));
 const ExamGuideView = lazy(() => import('./components/exam/ExamGuideView'));
+const CheatSheetView = lazy(() => import('./components/exam/CheatSheetView'));
 const MockExamView = lazy(() => import('./components/exam/MockExamView'));
 const AchievementsModal = lazy(() => import('./gamification/AchievementsModal'));
 const TeacherFocusView = lazy(() => import('./components/teacher/TeacherFocusView'));
@@ -226,6 +257,9 @@ function describeLastStudy(state, summaryList) {
   if (ls.view === 'exam-guide') {
     return { title: '期末考试导航与必做清单', detail: '继续查看考纲分值、必背常数与 27 项必做打卡' };
   }
+  if (ls.view === 'cheat-sheet') {
+    return { title: '考前速记一页纸', detail: '继续查看 A4 两栏公式口诀、必背常数与三大计算套路' };
+  }
   if (ls.view === 'mock-exam') {
     return { title: '全真模拟考试专区', detail: '继续 5 套 100 分全真模拟卷与成绩单复盘' };
   }
@@ -302,6 +336,8 @@ export default function App() {
   const [mustDoDone, setMustDoDone] = useState(() => loadMustDoDone());
   const [gameState, setGameState] = useState(() => loadGameState());
   const [gameEvent, setGameEvent] = useState(null);
+  const clearGameEvent = useCallback(() => setGameEvent(null), []);
+  const openAchievementsModal = useCallback(() => setAchievementsOpen(true), []);
   const [achievementsOpen, setAchievementsOpen] = useState(false);
   const [examGuideInit, setExamGuideInit] = useState({ tab: 'overview', demoId: null });
 
@@ -597,7 +633,7 @@ export default function App() {
         const nextChecked = !prev[itemId];
         const nextMap = { ...prev, [itemId]: nextChecked };
         saveMustDoDone(nextMap);
-        const stats = getMustDoStats(nextMap);
+        const stats = calcMustDoSummary(nextMap);
         if (nextChecked) {
           const res = applyMustDoProgress(gameStateRef.current, {
             itemId,
@@ -1777,7 +1813,8 @@ export default function App() {
 
   const topBarMeta = useMemo(() => {
     if (view === 'home') return { title: '普通化学', subtitle: '前五章精讲' };
-    if (view === 'exam-guide') return { title: '期末考试导航', subtitle: '考纲 · 必背常数 · 必做清单' };
+    if (view === 'exam-guide') return { title: '期末考试导航', subtitle: '考纲 · 必背常数 · 3小时速成' };
+    if (view === 'cheat-sheet') return { title: '考前速记一页纸', subtitle: 'A4 两栏 · 支持打印/PDF' };
     if (view === 'mock-exam') return { title: '模拟考试专区', subtitle: '5 套 100 分全真限时' };
     if (view === 'teacher') return { title: '老师复习重点', subtitle: '30 页分值版图' };
     if (view === 'orbital3d') return { title: '电子云交互实验室', subtitle: 'Three.js 3D' };
@@ -1832,7 +1869,7 @@ export default function App() {
     [state.teacherState]
   );
 
-  const mustDoStats = useMemo(() => getMustDoStats(mustDoDone), [mustDoDone]);
+  const mustDoStats = useMemo(() => calcMustDoSummary(mustDoDone), [mustDoDone]);
   const levelInfo = useMemo(() => getLevelInfo(gameState.xp || 0), [gameState.xp]);
   const activeRealmTitle = useMemo(() => getActiveRealmTitle(gameState), [gameState]);
   const unlockedAchCount = useMemo(
@@ -1853,8 +1890,9 @@ export default function App() {
         combo={view === 'mock-exam' ? 0 : gameState.combo || 0}
         levelInfo={levelInfo}
         showCornerChip={view !== 'home' && view !== 'mock-exam'}
-        onOpenAchievements={() => setAchievementsOpen(true)}
-        onClear={() => setGameEvent(null)}
+        routeKey={`${view}:${state.chapterId || ''}:${detailRoute.conceptId || ''}:${detailRoute.subView || ''}:${detailRoute.teacherCardId || ''}:${detailRoute.examDetailId || ''}`}
+        onOpenAchievements={openAchievementsModal}
+        onClear={clearGameEvent}
       />
       <BackToTop />
 
@@ -2039,6 +2077,45 @@ export default function App() {
                     <h3 className="t-h3">全真模拟考试</h3>
                     <p className="t-body-sm">
                       15选 10判 10填 4简答 3计算 · 120 分钟计时自评
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    id="entryCheatSheet"
+                    className="u-card u-card-interactive home-tool-card"
+                    onClick={() => navigateTo('cheat-sheet')}
+                  >
+                    <div className="tool-hub-top">
+                      <span className="tool-icon-badge is-amber" aria-hidden="true">
+                        <FileText size={18} strokeWidth={1.75} />
+                      </span>
+                      <span className="u-pill-badge is-accent">A4 两栏 · 可打印</span>
+                    </div>
+                    <h3 className="t-h3">考前速记一页纸</h3>
+                    <p className="t-body-sm">
+                      七大块公式口诀 · 必背 R、F · 三大计算 · 量子数杂化表
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    id="entryCrashCourse"
+                    className="u-card u-card-interactive home-tool-card"
+                    onClick={() => {
+                      setExamGuideInit({ tab: 'crash', demoId: null });
+                      navigateTo('exam-guide', { examTab: 'crash' });
+                    }}
+                  >
+                    <div className="tool-hub-top">
+                      <span className="tool-icon-badge is-emerald" aria-hidden="true">
+                        <Tv size={18} strokeWidth={1.75} />
+                      </span>
+                      <span className="u-pill-badge is-accent num-tab">14P · 约 3.3h</span>
+                    </div>
+                    <h3 className="t-h3">3小时期末速成</h3>
+                    <p className="t-body-sm">
+                      BV1tCK1zGE6j 分P目录点播 · 热力学/平衡/酸碱/电化学
                     </p>
                   </button>
                 </div>
@@ -2344,6 +2421,7 @@ export default function App() {
                   mustDoDone={mustDoDone}
                   onToggleMustDo={handleToggleMustDo}
                   onOpenMockExam={() => navigateTo('mock-exam')}
+                  onOpenCheatSheet={() => navigateTo('cheat-sheet')}
                   onOpenCalcTemplate={(cmd) => setCalcCommand(cmd)}
                   onNavigateTarget={(target) => {
                     if (target.view === 'library') {
@@ -2378,6 +2456,25 @@ export default function App() {
                     });
                   }}
                   onPracticeFeedback={handlePracticeFeedback}
+                  onNotify={pushToast}
+                />
+              </Suspense>
+            </div>
+          )}
+
+          {/* ========== VIEW 1.25: ONE-PAGE CHEAT SHEET (LAZY, PRINTABLE A4) ========== */}
+          {view === 'cheat-sheet' && (
+            <div className="layered-page" key="view-cheat-sheet">
+              <Suspense fallback={<ViewFallback text="正在按需加载考前速记一页纸…" />}>
+                <CheatSheetView
+                  onBack={handleBackFromDetail}
+                  onJumpConcept={(chapterId, conceptId) =>
+                    navigateTo('chapter', {
+                      chapterId,
+                      conceptId,
+                      subView: 'concept',
+                    })
+                  }
                   onNotify={pushToast}
                 />
               </Suspense>

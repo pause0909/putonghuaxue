@@ -1,30 +1,21 @@
 /**
- * B 站概念讲解观看进度与倍速偏好自动留存（localStorage）
- * 记录：最后观看的视频、每张概念卡看到第几秒、以及用户选择的倍速（0.5–2x），下次打开自动恢复
+ * B 站讲解观看进度自动留存（localStorage）
+ * 记录：最后观看的视频、每张概念卡看到第几秒、以及 3 小时速成看到第几讲，下次打开自动恢复
  */
 
 const STORAGE_KEY = 'pt_bili_video_progress_v1';
 
-export const BILI_PLAYBACK_RATES = [0.5, 0.75, 1, 1.25, 1.5, 2];
-
-function normalizeRate(rate) {
-  const n = Number(rate);
-  if (BILI_PLAYBACK_RATES.includes(n)) return n;
-  return 1;
-}
-
 function readStore() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { lastWatched: null, byConcept: {}, playbackRate: 1 };
+    if (!raw) return { lastWatched: null, byConcept: {} };
     const parsed = JSON.parse(raw);
     return {
       lastWatched: parsed.lastWatched || null,
       byConcept: parsed.byConcept && typeof parsed.byConcept === 'object' ? parsed.byConcept : {},
-      playbackRate: normalizeRate(parsed.playbackRate),
     };
   } catch {
-    return { lastWatched: null, byConcept: {}, playbackRate: 1 };
+    return { lastWatched: null, byConcept: {} };
   }
 }
 
@@ -41,23 +32,6 @@ export function formatSec(sec) {
   const m = Math.floor(safe / 60);
   const s = safe % 60;
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-}
-
-export function getPlaybackRate() {
-  return readStore().playbackRate;
-}
-
-export function savePlaybackRate(rate) {
-  const valid = normalizeRate(rate);
-  const store = readStore();
-  store.playbackRate = valid;
-  writeStore(store);
-  try {
-    window.dispatchEvent(new CustomEvent('bili:rate-change', { detail: valid }));
-  } catch {
-    // ignore SSR / old browsers
-  }
-  return valid;
 }
 
 export function getVideoProgress(conceptId) {

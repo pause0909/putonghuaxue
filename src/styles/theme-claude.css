@@ -1287,36 +1287,10 @@ html[data-theme="light"] .bili-player-bar {
   background: var(--claude-paper-2);
 }
 
-html[data-theme="light"] .bili-rate-bar {
+html[data-theme="light"] .bili-speed-tip {
   background: #F4EFE6;
-  border-top-color: #E2D8CA;
-}
-
-html[data-theme="light"] .bili-rate-label {
+  border-color: #E2D8CA;
   color: var(--ink-2);
-}
-
-html[data-theme="light"] .bili-rate-btn {
-  background: var(--claude-card);
-  border-color: #DDD2C3;
-  color: var(--ink-1);
-}
-
-html[data-theme="light"] .bili-rate-btn.is-active {
-  background: var(--bili-fs-btn-hover-bg);
-  border-color: var(--bili-fs-btn-border);
-  color: var(--bili-fs-btn-hover-ink);
-}
-
-html[data-theme="light"] .bili-rate-notice {
-  background: #FFF7ED;
-  border-color: rgba(178, 71, 39, 0.34);
-  color: var(--ink-1);
-}
-
-html[data-theme="light"] .bili-rate-dismiss-btn {
-  color: var(--ink-2);
-  border-color: #DDD2C3;
 }
 
 html[data-theme="light"] .bili-progress-chip {

@@ -147,6 +147,7 @@ export function parseHashPath(rawHash) {
   }
 
   const allowedSimple = new Set([
+    'cheat-sheet',
     'mock-exam',
     'memory',
     'quiz',

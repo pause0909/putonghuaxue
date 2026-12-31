@@ -99,6 +99,7 @@ export default defineConfig({
           'library-n-',
           'library-glossary',
           'exam-guide-data',
+          'CheatSheetView',
           'mock-paper-',
           'splash-intro',
         ];

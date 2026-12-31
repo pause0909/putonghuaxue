@@ -1,0 +1,903 @@
+/* ========== 考前速记一页纸（A4 两栏 + 手机单列 + 黑白清晰打印/PDF） ========== */
+
+.cs-page {
+  width: 100%;
+  max-width: min(1240px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 顶部交互栏 */
+.cs-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cs-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.cs-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-med);
+  background: var(--surface-card);
+  color: var(--ink-1);
+  font-size: calc(14px * var(--pt-font-scale, 1));
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cs-back-btn:hover {
+  border-color: var(--border-indigo);
+  background: var(--surface-subtle);
+}
+
+.cs-toolbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cs-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-chip);
+  color: var(--accent-text);
+  font-size: calc(12px * var(--pt-font-scale, 1));
+  font-weight: 600;
+}
+
+.cs-hint {
+  color: var(--ink-3);
+  font-size: calc(12.5px * var(--pt-font-scale, 1));
+}
+
+.cs-print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--accent-badge-bg, #4f46e5);
+  background: var(--accent-badge-bg, #4f46e5);
+  color: #ffffff;
+  font-size: calc(14px * var(--pt-font-scale, 1));
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cs-print-btn:hover {
+  opacity: 0.92;
+}
+
+/* 锚点定位条 */
+.cs-anchor-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cs-anchor-pill {
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-med);
+  background: var(--surface-card);
+  color: var(--ink-2);
+  font-size: calc(13px * var(--pt-font-scale, 1));
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cs-anchor-pill:hover {
+  color: var(--accent-text);
+  border-color: var(--border-indigo);
+}
+
+/* 一页纸主画布 */
+.cs-sheet {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cs-sheet-header {
+  border-bottom: 1.5px solid var(--border-med);
+  padding-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cs-sheet-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-1);
+}
+
+.cs-sheet-title {
+  margin: 0;
+  font-size: calc(clamp(1.25rem, 1.8vw, 1.55rem) * var(--pt-font-scale, 1));
+  line-height: 1.3;
+  color: var(--ink-1);
+}
+
+.cs-sheet-sub {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: calc(13.5px * var(--pt-font-scale, 1));
+  line-height: 1.5;
+}
+
+/* 分区头 */
+.cs-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-margin-top: 72px;
+}
+
+.cs-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--accent-text);
+}
+
+.cs-sec-title {
+  margin: 0;
+  font-size: calc(16px * var(--pt-font-scale, 1));
+  font-weight: 700;
+  color: var(--ink-1);
+  line-height: 1.35;
+}
+
+.cs-sec-tag {
+  margin-left: auto;
+  font-size: calc(12px * var(--pt-font-scale, 1));
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+/* 1. 必背常数区 */
+.cs-must-const-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cs-must-const-card {
+  border: 1.5px solid var(--border-indigo);
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: var(--surface-chip);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cs-must-const-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cs-must-flag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--accent-badge-bg, #4f46e5);
+  color: #ffffff;
+  font-size: calc(11.5px * var(--pt-font-scale, 1));
+  font-weight: 700;
+}
+
+.cs-must-name {
+  font-size: calc(14px * var(--pt-font-scale, 1));
+  font-weight: 700;
+  color: var(--ink-1);
+}
+
+.cs-must-formula {
+  font-size: calc(17px * var(--pt-font-scale, 1));
+  color: var(--ink-1);
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 2px 0;
+}
+
+.cs-must-note {
+  margin: 0;
+  font-size: calc(13px * var(--pt-font-scale, 1));
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.cs-common-const-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cs-common-const-item {
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cs-common-const-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cs-common-const-name {
+  font-size: calc(13px * var(--pt-font-scale, 1));
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* 桌面 A4 两栏网格 */
+.cs-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.cs-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* 通用精简卡片 */
+.cs-sector-list,
+.cs-calc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cs-block-card,
+.cs-subtable-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cs-block-head,
+.cs-subtable-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cs-block-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.cs-idx-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--surface-chip);
+  color: var(--accent-text);
+  font-size: calc(12px * var(--pt-font-scale, 1));
+  font-weight: 700;
+}
+
+.cs-block-title {
+  margin: 0;
+  font-size: calc(14.5px * var(--pt-font-scale, 1));
+  font-weight: 700;
+  color: var(--ink-1);
+  line-height: 1.35;
+}
+
+.cs-tier-chip {
+  font-size: calc(11.5px * var(--pt-font-scale, 1));
+  color: var(--ink-3);
+}
+
+.cs-link-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cs-concept-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  color: var(--accent-text);
+  font-size: calc(12px * var(--pt-font-scale, 1));
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cs-concept-link:hover {
+  border-color: var(--border-indigo);
+  background: var(--surface-chip);
+}
+
+/* 公式块 */
+.cs-formula-box {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cs-formula-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cs-formula-label {
+  font-size: calc(11.5px * var(--pt-font-scale, 1));
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+.cs-formula-expr,
+.cs-formula-line {
+  font-size: calc(14px * var(--pt-font-scale, 1));
+  color: var(--ink-1);
+  line-height: 1.65;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* 口诀与易错判断 */
+.cs-mnemonic {
+  margin: 0;
+  font-size: calc(13.5px * var(--pt-font-scale, 1));
+  color: var(--ink-1);
+  line-height: 1.55;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.cs-inline-tag {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--surface-chip);
+  color: var(--accent-text);
+  font-size: calc(11.5px * var(--pt-font-scale, 1));
+  font-weight: 700;
+}
+
+.cs-pitfall {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-subtle);
+  font-size: calc(13px * var(--pt-font-scale, 1));
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.cs-pitfall-body {
+  min-width: 0;
+  color: var(--ink-1);
+}
+
+.cs-pitfall-exp {
+  color: var(--ink-2);
+}
+
+.cs-chain {
+  margin: 0;
+  font-size: calc(13.5px * var(--pt-font-scale, 1));
+  font-weight: 600;
+  color: var(--accent-text);
+  line-height: 1.55;
+}
+
+.cs-mini-note {
+  margin: 0;
+  font-size: calc(12.5px * var(--pt-font-scale, 1));
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+/* 高频判断题 */
+.cs-tf-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cs-tf-item {
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: var(--surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cs-tf-top {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cs-tf-num {
+  font-size: calc(12.5px * var(--pt-font-scale, 1));
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.cs-tf-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: calc(11.5px * var(--pt-font-scale, 1));
+  font-weight: 700;
+}
+
+.cs-tf-pill.is-true {
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--ok-text, #059669);
+}
+
+.cs-tf-pill.is-false {
+  background: rgba(239, 68, 68, 0.14);
+  color: var(--err-text, #dc2626);
+}
+
+.cs-tf-stmt {
+  flex: 1 1 180px;
+  font-size: calc(13.5px * var(--pt-font-scale, 1));
+  font-weight: 600;
+  color: var(--ink-1);
+  line-height: 1.5;
+}
+
+.cs-tf-exp {
+  margin: 0;
+  padding-left: 20px;
+  font-size: calc(12.5px * var(--pt-font-scale, 1));
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+/* 第五章小表 */
+.cs-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.cs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: calc(12.5px * var(--pt-font-scale, 1));
+  line-height: 1.45;
+}
+
+.cs-table th,
+.cs-table td {
+  padding: 6px 8px;
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: top;
+  color: var(--ink-1);
+}
+
+.cs-table th {
+  background: var(--surface-card);
+  color: var(--ink-2);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cs-td-sym {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cs-td-nowrap {
+  white-space: nowrap;
+}
+
+/* 浅色主题显式对比度兜底 */
+html[data-theme='light'] .cs-sheet {
+  background: #ffffff;
+  border-color: #e8e0d5;
+}
+
+html[data-theme='light'] .cs-must-const-card {
+  background: #fdf3ee;
+  border-color: #d97757;
+}
+
+html[data-theme='light'] .cs-must-flag,
+html[data-theme='light'] .cs-print-btn {
+  background: #b24727;
+  border-color: #b24727;
+  color: #ffffff;
+}
+
+html[data-theme='light'] .cs-common-const-item,
+html[data-theme='light'] .cs-block-card,
+html[data-theme='light'] .cs-subtable-card,
+html[data-theme='light'] .cs-tf-item {
+  background: #faf8f3;
+  border-color: #e8e0d5;
+}
+
+html[data-theme='light'] .cs-formula-box,
+html[data-theme='light'] .cs-concept-link,
+html[data-theme='light'] .cs-back-btn,
+html[data-theme='light'] .cs-anchor-pill,
+html[data-theme='light'] .cs-table th {
+  background: #ffffff;
+  border-color: #e0d6c8;
+}
+
+html[data-theme='light'] .cs-tf-pill.is-true {
+  background: #e6f6ef;
+  color: #0f6d46;
+}
+
+html[data-theme='light'] .cs-tf-pill.is-false {
+  background: #fdecec;
+  color: #b42318;
+}
+
+/* 手机与平板单列流式排版 */
+@media (max-width: 1023px) {
+  .cs-two-col,
+  .cs-must-const-grid,
+  .cs-common-const-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs-sheet {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .cs-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .cs-sheet {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .cs-block-card,
+  .cs-subtable-card {
+    padding: 10px 12px;
+  }
+
+  .cs-tf-exp {
+    padding-left: 0;
+  }
+
+  .cs-table th,
+  .cs-table td {
+    padding: 5px 6px;
+  }
+}
+
+/* ========== A4 打印 / 导出 PDF 专用样式（黑白清晰、两栏、公式不截断） ========== */
+@page {
+  size: A4 portrait;
+  margin: 9mm 10mm;
+}
+
+@media print {
+  /* 隐藏全站导航、底栏、悬浮球、经验胶囊、返回顶、弹窗与工具栏 */
+  .topbar,
+  .bottom-nav,
+  .mobile-bottom-nav,
+  .calc-fab-wrap,
+  .calc-panel,
+  .gf-corner-xp,
+  .gf-hud-root,
+  .dawn-back-top,
+  .dawn-toast-stack,
+  .site-footer,
+  .pt-footer-credit,
+  .cs-no-print {
+    display: none !important;
+  }
+
+  html,
+  body,
+  #root,
+  .app-shell,
+  .layered-main,
+  .layered-page {
+    background: #ffffff !important;
+    color: #111111 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+
+  .cs-page {
+    max-width: none !important;
+    gap: 0 !important;
+  }
+
+  .cs-sheet {
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    gap: 8pt !important;
+    color: #111111 !important;
+    font-size: 8.5pt !important;
+    line-height: 1.38 !important;
+  }
+
+  .cs-sheet * {
+    color: #111111 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .cs-sheet-header {
+    border-bottom: 1.2pt solid #111111 !important;
+    padding-bottom: 5pt !important;
+    gap: 2pt !important;
+  }
+
+  .cs-sheet-title {
+    font-size: 13pt !important;
+  }
+
+  .cs-sheet-sub {
+    font-size: 8pt !important;
+    color: #333333 !important;
+  }
+
+  .cs-sec-head {
+    border-bottom: 0.8pt solid #333333 !important;
+    padding-bottom: 2.5pt !important;
+    gap: 4pt !important;
+  }
+
+  .cs-sec-title {
+    font-size: 9.5pt !important;
+  }
+
+  .cs-sec-tag {
+    font-size: 7.5pt !important;
+    padding-right: 3pt !important;
+  }
+
+  /* 打印保持 A4 两栏 */
+  .cs-two-col {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9pt !important;
+  }
+
+  .cs-col {
+    gap: 8pt !important;
+  }
+
+  .cs-section {
+    gap: 5pt !important;
+  }
+
+  .cs-must-const-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6pt !important;
+  }
+
+  .cs-common-const-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5pt !important;
+  }
+
+  .cs-must-const-card {
+    background: #ffffff !important;
+    border: 1.2pt solid #111111 !important;
+    border-radius: 4pt !important;
+    padding: 5pt 7pt !important;
+    gap: 2pt !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .cs-must-flag {
+    background: #111111 !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-size: 7pt !important;
+    padding: 1pt 4pt !important;
+  }
+
+  .cs-must-formula {
+    font-size: 9.5pt !important;
+    overflow: visible !important;
+  }
+
+  .cs-common-const-item,
+  .cs-block-card,
+  .cs-subtable-card,
+  .cs-tf-item {
+    background: #ffffff !important;
+    border: 0.6pt solid #777777 !important;
+    border-radius: 4pt !important;
+    padding: 5pt 7pt !important;
+    gap: 3pt !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .cs-formula-box {
+    background: #ffffff !important;
+    border: 0.5pt solid #999999 !important;
+    border-radius: 3pt !important;
+    padding: 4pt 6pt !important;
+    gap: 2.5pt !important;
+  }
+
+  .cs-formula-expr,
+  .cs-formula-line,
+  .cs-table-wrap {
+    overflow: visible !important;
+    white-space: normal !important;
+    font-size: 8.2pt !important;
+  }
+
+  .cs-sheet .katex {
+    font-size: 0.94em !important;
+  }
+
+  .cs-sheet .katex-display {
+    margin: 2pt 0 !important;
+    overflow: visible !important;
+  }
+
+  .cs-idx-num,
+  .cs-inline-tag,
+  .cs-tf-pill {
+    background: #ffffff !important;
+    border: 0.6pt solid #333333 !important;
+    color: #111111 !important;
+    font-size: 7.2pt !important;
+    padding: 0.5pt 3.5pt !important;
+  }
+
+  .cs-block-title,
+  .cs-must-name,
+  .cs-tf-stmt,
+  .cs-chain,
+  .cs-mnemonic {
+    font-size: 8.2pt !important;
+  }
+
+  .cs-formula-label,
+  .cs-must-note,
+  .cs-mini-note,
+  .cs-pitfall,
+  .cs-tf-exp,
+  .cs-common-const-name,
+  .cs-tier-chip {
+    font-size: 7.6pt !important;
+    color: #333333 !important;
+  }
+
+  .cs-table {
+    font-size: 7.5pt !important;
+  }
+
+  .cs-table th,
+  .cs-table td {
+    padding: 2.5pt 4pt !important;
+    border: 0.5pt solid #666666 !important;
+    background: #ffffff !important;
+  }
+
+  .cs-sector-list,
+  .cs-calc-list,
+  .cs-tf-list {
+    gap: 5pt !important;
+  }
+
+  /* 打印时去掉符号下划线与焦点框装饰，保持纸面纯净 */
+  .chem-sym-hit,
+  .chem-sym-hit:focus,
+  .chem-sym-hit:focus-visible {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    background: transparent !important;
+  }
+}

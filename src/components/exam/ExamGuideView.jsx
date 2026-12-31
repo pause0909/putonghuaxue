@@ -18,8 +18,10 @@ import {
   Info,
   ListChecks,
   Sparkles,
+  Tv,
   XCircle,
 } from 'lucide-react';
+import CrashCourseSection from './CrashCourseSection';
 import {
   EXAM_SUMMARY_META,
   getMustDoStats,
@@ -48,6 +50,7 @@ const CHAPTER_NAMES = {
 
 const TABS = [
   { id: 'overview', label: '考试导航', Icon: Compass },
+  { id: 'crash', label: '3小时速成', Icon: Tv },
   { id: 'checklist', label: '必做清单', Icon: ListChecks },
   { id: 'demos', label: '计算示范', Icon: Calculator },
   { id: 'shorts', label: '简答 & 判断', Icon: FileText },
@@ -64,6 +67,7 @@ export default function ExamGuideView({
   mustDoDone = {},
   onToggleMustDo,
   onOpenMockExam,
+  onOpenCheatSheet,
   onOpenCalcTemplate,
   onNavigateTarget,
   onPushStudyToMemory,
@@ -312,15 +316,28 @@ export default function ExamGuideView({
               </strong>
             </p>
           </div>
-          <KeyPressButton
-            variant="primary"
-            weight="light"
-            id="btnGuideToMockExam"
-            onClick={() => onOpenMockExam?.()}
-          >
-            <GraduationCap size={18} strokeWidth={1.75} />
-            <span>进入 5 套全真模拟考</span>
-          </KeyPressButton>
+          <div className="eg-hero-actions">
+            {onOpenCheatSheet && (
+              <KeyPressButton
+                variant="secondary"
+                weight="light"
+                id="btnGuideToCheatSheet"
+                onClick={() => onOpenCheatSheet()}
+              >
+                <FileText size={16} strokeWidth={1.75} />
+                <span>考前速记一页纸</span>
+              </KeyPressButton>
+            )}
+            <KeyPressButton
+              variant="primary"
+              weight="light"
+              id="btnGuideToMockExam"
+              onClick={() => onOpenMockExam?.()}
+            >
+              <GraduationCap size={18} strokeWidth={1.75} />
+              <span>进入 5 套全真模拟考</span>
+            </KeyPressButton>
+          </div>
         </div>
 
         <div className="eg-tabs" role="tablist" aria-label="考试导航分区">
@@ -757,6 +774,9 @@ export default function ExamGuideView({
           })}
         </section>
       )}
+
+      {/* ========== TAB 1.5: 3小时期末速成串讲（BV1tCK1zGE6j） ========== */}
+      {tab === 'crash' && <CrashCourseSection />}
 
       {/* ========== TAB 5: 降低优先级（了解即可/非重点） ========== */}
       {tab === 'low' && (

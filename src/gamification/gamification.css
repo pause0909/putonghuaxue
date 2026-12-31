@@ -7,15 +7,15 @@
 
 .gf-hud-root {
   position: fixed;
-  top: calc(var(--topbar-h, 60px) + 54px);
+  top: calc(var(--topbar-h, 60px) + 48px);
   right: 16px;
   z-index: 10390;
   pointer-events: none;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 10px;
-  max-width: min(360px, calc(100vw - 32px));
+  gap: 8px;
+  max-width: min(320px, calc(100vw - 32px));
 }
 
 /* 角落当前经验小字（非总览学习界面常驻） */
@@ -148,7 +148,8 @@ html[data-theme="light"] .gf-corner-val {
   color: #ecfdf5;
   background: #059669;
   will-change: transform, opacity;
-  animation: gfXpRise 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: gfHudEnter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: opacity 220ms ease, transform 220ms ease;
 }
 
 .gf-xp-float.is-revenge {
@@ -168,7 +169,8 @@ html[data-theme="light"] .gf-corner-val {
   background: rgba(30, 41, 59, 0.92);
   border: 1px solid rgba(148, 163, 184, 0.35);
   will-change: transform, opacity;
-  animation: gfXpRise 1.8s ease forwards;
+  animation: gfHudEnter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: opacity 220ms ease, transform 220ms ease;
 }
 
 html[data-theme="light"] .gf-diminished-pill {
@@ -177,59 +179,43 @@ html[data-theme="light"] .gf-diminished-pill {
   border-color: #d6ccc0;
 }
 
-.gf-combo-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  color: #ffffff;
-  background: var(--grad-primary);
-  will-change: transform, opacity;
-  animation: gfPopIn 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.gf-starup-banner {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 12px;
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  color: #ffffff;
-  background: var(--grad-primary);
-  will-change: transform, opacity;
-  animation: gfBannerSlide 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
+.gf-starup-banner,
 .gf-milestone-banner {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px;
+  padding: 7px 14px;
   border-radius: 12px;
   font-size: var(--fs-sm);
   font-weight: 700;
   color: #ffffff;
   background: var(--grad-primary);
   will-change: transform, opacity;
-  animation: gfBannerSlide 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: gfHudEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: opacity 220ms ease, transform 220ms ease;
 }
 
 .gf-encourage-toast {
-  padding: 8px 13px;
+  padding: 7px 12px;
   border-radius: 12px;
   font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--ink-1);
   background: rgba(15, 23, 48, 0.94);
   border: 1px solid var(--border-indigo);
-  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.4);
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.34);
   will-change: transform, opacity;
-  animation: gfBannerSlide 2.5s ease forwards;
+  animation: gfHudEnter 200ms ease both;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.gf-xp-float.is-exiting,
+.gf-diminished-pill.is-exiting,
+.gf-starup-banner.is-exiting,
+.gf-milestone-banner.is-exiting,
+.gf-encourage-toast.is-exiting {
+  opacity: 0;
+  transform: translate3d(12px, -4px, 0) scale(0.96);
 }
 
 html[data-theme="light"] .gf-encourage-toast {
@@ -337,29 +323,15 @@ html[data-theme="light"] .gf-encourage-toast {
   margin-top: 6px;
 }
 
-@keyframes gfXpRise {
-  0% { opacity: 0; transform: translate3d(18px, 0, 0) scale(0.94); }
-  16% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.02); }
-  82% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-  100% { opacity: 0; transform: translate3d(12px, 0, 0) scale(0.96); }
-}
-
-@keyframes gfPopIn {
-  0% { opacity: 0; transform: scale(0.8); }
-  100% { opacity: 1; transform: scale(1); }
+@keyframes gfHudEnter {
+  0% { opacity: 0; transform: translate3d(14px, 0, 0) scale(0.96); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
 @keyframes gfCornerPulse {
   0% { transform: scale(1); }
   45% { transform: scale(1.07); }
   100% { transform: scale(1); }
-}
-
-@keyframes gfBannerSlide {
-  0% { opacity: 0; transform: translate3d(18px, 0, 0); }
-  12% { opacity: 1; transform: translate3d(0, 0, 0); }
-  85% { opacity: 1; transform: translate3d(0, 0, 0); }
-  100% { opacity: 0; transform: translate3d(12px, -6px, 0); }
 }
 
 @keyframes gfRealmFadeIn {
@@ -531,44 +503,4 @@ html[data-theme="light"] .home-realm-track {
   transform-origin: left center;
   background: var(--grad-progress);
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* 保留旧类兼容 */
-.home-game-strip {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 14px 16px;
-}
-
-.home-game-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.home-game-level-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-weight: 800;
-  color: var(--ink-1);
-}
-
-.home-level-chip {
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: var(--fs-xs);
-  font-weight: 800;
-  background: var(--grad-primary);
-  color: #ffffff;
-}
-
-.home-game-metrics {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
 }
