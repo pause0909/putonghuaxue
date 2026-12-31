@@ -157,7 +157,6 @@ export function parseHashPath(rawHash) {
     'mol-lab',
     'hybrid',
     'wrongbook',
-    'review-zone',
   ]);
   if (allowedSimple.has(head)) {
     return { view: head };
