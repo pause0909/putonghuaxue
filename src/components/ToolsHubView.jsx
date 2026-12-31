@@ -13,6 +13,7 @@ import {
   Palette,
   RotateCcw,
   Sigma,
+  Smartphone,
   Sparkles,
   Sun,
   Target,
@@ -276,6 +277,32 @@ export default function ToolsHubView({
               常驻悬浮工具，内置 pH / 能斯特 / 阿伦尼乌斯一键模板、手把手演示与 3D 滴定曲面。
             </p>
           </button>
+
+          <a
+            id="toolsHubAndroidCalc"
+            className="u-card u-card-interactive tool-hub-card"
+            href="https://github.com/Tim-Zhan/fx991cnx-cw-phone/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ textDecoration: 'none', color: 'inherit' }}
+          >
+            <div className="tool-hub-top">
+              <span className="tool-icon-badge is-emerald">
+                <Smartphone size={18} strokeWidth={1.75} />
+              </span>
+              <span className="u-pill-badge is-accent">APK 7.6MB</span>
+            </div>
+            <h2 className="t-h3">安卓真机版计算器（fx-991CN X / CW）</h2>
+            <p className="t-body-sm">
+              运行卡西欧原版固件，按键菜单同真机，离线可用、不申请任何权限，Android 5.0+。
+              点此去原仓库 Releases 下载 APK（电脑请用上方网页版计算器）。
+            </p>
+            <p className="t-body-sm" style={{ wordBreak: 'break-all', opacity: 0.75 }}>
+              SHA-256：723751ee66880e3cff631eb6b3880214fae13995169b0cbf8c6e96c7c4e6694e
+              <br />
+              ROM 版权归卡西欧所有，仅供学习使用。
+            </p>
+          </a>
 
           <button
             type="button"
