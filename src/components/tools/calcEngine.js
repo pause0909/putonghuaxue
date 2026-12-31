@@ -1,7 +1,7 @@
 /**
- * 化学计算模板与 3D 曲面求值引擎（与 casioEngine 共享同一 math.js 实例）
+ * 化学计算模板与 3D 曲面求值引擎（与 casio991Engine 共享同一 math.js 实例）
  */
-import { casioMath as math } from './casioEngine';
+import { casioMath as math } from './casio991Engine';
 import { CHEM_TEMPLATE_BY_ID } from './chemTemplates';
 
 export function formatNumber(val) {

@@ -29,6 +29,13 @@ body:has(#floatingCalcPanel) .gf-hud-root {
   max-width: calc(100vw - 16px);
 }
 
+@media (max-width: 640px) {
+  body:has(#floatingCalcPanel) .gf-hud-root {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
 body:has(#floatingCalcPanel) .gf-hud-root .u435-toast,
 body:has(#floatingCalcPanel) .gf-hud-root .gf-toast-xp,
 body:has(#floatingCalcPanel) .gf-hud-root > * {

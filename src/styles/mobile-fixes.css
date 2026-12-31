@@ -1148,18 +1148,6 @@ html[data-search-active="1"] [data-anim-type] * {
   .calc-header-hint {
     display: none;
   }
-  .calc-key {
-    font-size: 14.5px !important;
-    min-height: 43px !important;
-    height: auto !important;
-  }
-  .calc-key.is-fn,
-  .calc-key.is-struct {
-    font-size: 13px !important;
-  }
-  .calc-mathlive-field {
-    font-size: 18px !important;
-  }
   .calc-mode-pill {
     padding: 5px 2px !important;
     font-size: 11px !important;

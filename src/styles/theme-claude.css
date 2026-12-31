@@ -1458,46 +1458,16 @@ html[data-theme="light"] .calc-mode-pill.is-active {
   color: var(--ink-on-accent);
 }
 
-html[data-theme="light"] .calc-screen {
-  background: var(--claude-paper);
-  border: 1px solid #E8E0D5;
-  color: var(--ink-1);
-}
-
-html[data-theme="light"] .calc-mf-shell {
-  background: var(--claude-card);
-  border-color: #DDD2C3;
-}
-
-html[data-theme="light"] .calc-mathlive-field {
-  color: var(--ink-1);
-  --caret-color: var(--accent-solid);
-  --selection-background-color: rgba(217, 119, 87, 0.24);
-  --selection-color: var(--ink-1);
-  --contains-highlight-background-color: rgba(217, 119, 87, 0.12);
-  --placeholder-color: var(--accent-text);
-}
-
-html[data-theme="light"] .calc-cursor-btn,
-html[data-theme="light"] .calc-aux-key,
 html[data-theme="light"] .chem-preset-chip {
   background: var(--claude-card);
   border-color: #E8E0D5;
   color: var(--ink-2);
 }
 
-html[data-theme="light"] .calc-cursor-btn:hover,
-html[data-theme="light"] .calc-aux-key:hover,
 html[data-theme="light"] .chem-preset-chip:hover {
   background: var(--claude-paper-2);
   border-color: rgba(217, 119, 87, 0.42);
   color: var(--ink-1);
-}
-
-html[data-theme="light"] .calc-key.is-struct {
-  background: #F6ECE5;
-  border-color: rgba(178, 71, 39, 0.30);
-  color: #843118;
 }
 
 html[data-theme="light"] .chem-tpl-result-step {

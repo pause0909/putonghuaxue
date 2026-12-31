@@ -12,8 +12,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { evaluateChemTemplateById } from './calcEngine';
-import { CASIO_DEMO_LESSONS } from './casioEngine';
-import CasioFx82Body from './CasioFx82Body';
+import { CASIO_991_DEMO_LESSONS } from './casio991Engine';
+import CasioFx991Body from './CasioFx991Body';
 import {
   CHEM_TEMPLATE_BY_ID,
   CHEM_TEMPLATE_CHAPTERS,
@@ -58,6 +58,8 @@ function mapKeyboardToCasioKey(e) {
     case 'ArrowRight': return 'RIGHT';
     case 'ArrowUp': return 'UP';
     case 'ArrowDown': return 'DOWN';
+    case 'x':
+    case 'X': return 'X_VAR';
     default: return null;
   }
 }
@@ -134,7 +136,7 @@ export default function FloatingCalculator({
   }, []);
 
   // 真机虚拟手指演示状态
-  const [demoLessonId, setDemoLessonId] = useState(CASIO_DEMO_LESSONS[0].id);
+  const [demoLessonId, setDemoLessonId] = useState(CASIO_991_DEMO_LESSONS[0].id);
   const [demoRunning, setDemoRunning] = useState(false);
   const [demoPaused, setDemoPaused] = useState(false);
   const [demoSpeed, setDemoSpeed] = useState(1);
@@ -170,7 +172,7 @@ export default function FloatingCalculator({
     demoCancelRef.current = true;
   }, []);
 
-  // 待执行的外部填入表达式（面板刚展开等待 CasioFx82Body 挂载）
+  // 待执行的外部填入表达式（面板刚展开等待 CasioFx991Body 挂载）
   const pendingImportRef = useRef(null);
 
   useEffect(() => {
@@ -356,7 +358,8 @@ export default function FloatingCalculator({
   };
 
   const startDemoLesson = async (lessonId) => {
-    const lesson = CASIO_DEMO_LESSONS.find((l) => l.id === lessonId) || CASIO_DEMO_LESSONS[0];
+    const resolvedId = lessonId === 'demo-mixed' ? 'demo-solve-acid' : lessonId === 'demo-keq' ? 'demo-ph' : lessonId;
+    const lesson = CASIO_991_DEMO_LESSONS.find((l) => l.id === resolvedId) || CASIO_991_DEMO_LESSONS[0];
     const runId = ++demoRunIdRef.current;
     demoCancelRef.current = false;
     demoRunningRef.current = true;
@@ -379,7 +382,7 @@ export default function FloatingCalculator({
       setDemoStepIdx(i);
       setDemoTargetKey(st.key);
 
-      const chassisEl = panelRef.current?.querySelector('#casioFx82Chassis');
+      const chassisEl = panelRef.current?.querySelector('#casioFx991Chassis');
       const btnEl = chassisEl?.querySelector(`[data-casio-key="${CSS.escape(st.key)}"]`);
       if (btnEl && chassisEl) {
         const cRect = chassisEl.getBoundingClientRect();
@@ -427,7 +430,7 @@ export default function FloatingCalculator({
   }, [activeTemplate, activeTplMode]);
 
   const activeLesson =
-    CASIO_DEMO_LESSONS.find((l) => l.id === demoLessonId) || CASIO_DEMO_LESSONS[0];
+    CASIO_991_DEMO_LESSONS.find((l) => l.id === demoLessonId) || CASIO_991_DEMO_LESSONS[0];
   const currentStep =
     demoStepIdx >= 0 && activeLesson.steps[demoStepIdx] ? activeLesson.steps[demoStepIdx] : null;
   const practiceRecord = demoPracticeLog[activeLesson.id] || null;
@@ -533,7 +536,7 @@ export default function FloatingCalculator({
           className={`calc-fab ${isOpen ? 'is-open' : ''} ${fabPressing ? 'is-pressing' : ''}`}
           style={{ transform: `translate3d(${fabOffset.x}px, ${fabOffset.y}px, 0)` }}
           aria-label={isOpen ? '收起科学计算器' : '打开卡西欧科学计算器（快捷键 C 或 Ctrl+K）'}
-          title="卡西欧 fx-82ES PLUS（快捷键 C / Ctrl+K）"
+          title="卡西欧 fx-991CN X 中文版（快捷键 C / Ctrl+K）"
           onClick={handleFabClick}
           onPointerMove={handleFabPointerMove}
           onPointerLeave={handleFabPointerLeave}
@@ -561,14 +564,14 @@ export default function FloatingCalculator({
           }`}
           style={panelStyle}
           role="dialog"
-          aria-label="卡西欧 fx-82ES PLUS 科学计算器"
+          aria-label="卡西欧 fx-991CN X 中文版科学计算器"
         >
           {/* 可拖动标题栏 */}
           <div className="calc-header" onPointerDown={handleHeaderPointerDown}>
             <div className="calc-header-left">
               <GripHorizontal size={16} style={{ color: 'var(--ux-ink-3)' }} strokeWidth={1.75} />
               <Calculator size={16} style={{ color: 'var(--ux-accent)' }} strokeWidth={1.75} />
-              <span className="calc-header-title">fx-82ES PLUS A-BK</span>
+              <span className="calc-header-title">fx-991CN X 中文版</span>
               <span className="calc-header-hint">C / Ctrl+K</span>
             </div>
             <div className="calc-header-actions">
@@ -656,7 +659,7 @@ export default function FloatingCalculator({
               <>
                 <div className="demo-control-bar">
                   <div className="demo-lessons-grid">
-                    {CASIO_DEMO_LESSONS.map((les) => (
+                    {CASIO_991_DEMO_LESSONS.map((les) => (
                       <button
                         key={les.id}
                         type="button"
@@ -720,9 +723,9 @@ export default function FloatingCalculator({
               </>
             )}
 
-            {/* ========== 卡西欧 fx-82ES PLUS A-BK 真机（切页保活不丢屏幕状态） ========== */}
+            {/* ========== 卡西欧 fx-991CN X 中文版真机（切页保活不丢屏幕状态） ========== */}
             <div style={{ display: activeTab === 'calc' || activeTab === 'demo' ? 'block' : 'none' }}>
-              <CasioFx82Body
+              <CasioFx991Body
                 ref={casioRef}
                 initialAngleMode={angleMode}
                 initialAns={ans}

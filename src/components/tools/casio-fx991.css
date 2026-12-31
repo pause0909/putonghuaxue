@@ -1,0 +1,992 @@
+/**
+ * Casio fx-991CN X (CLASSWIZ 中文版) 纯 CSS 1:1 硬件复刻样式
+ * 零图片素材、零毛玻璃、无重排动效，360px 手机单手可按
+ */
+
+.casio-chassis.is-991 {
+  --c-body-top: #2f343d;
+  --c-body-mid: #23272f;
+  --c-body-bot: #181b21;
+  --c-bezel: #12151a;
+  --c-lcd-bg: #c9d6bd;
+  --c-lcd-ink: #121a12;
+  --c-lcd-dim: rgba(18, 26, 18, 0.14);
+  --c-shift: #f2be22;
+  --c-alpha: #f25c69;
+  --c-base: #38bdf8;
+  --c-fn-cap: #2b3039;
+  --c-fn-cap-bot: #1b1e25;
+  --c-num-cap: #3c424d;
+  --c-num-cap-bot: #262a33;
+  --c-blue-cap: #2b6cb5;
+  --c-blue-cap-bot: #1c4a7e;
+  --c-dpad: #545b69;
+  --c-dpad-bot: #2c313b;
+
+  position: relative;
+  width: 100%;
+  border-radius: 16px 16px 20px 20px;
+  padding: 9px 10px 11px;
+  background-color: var(--c-body-mid);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(0, 0, 0, 0.18) 100%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+  border: 1px solid #484f5c;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.45),
+    0 8px 20px rgba(0, 0, 0, 0.36);
+  color: #f3f5f8;
+  user-select: none;
+  -webkit-user-select: none;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+}
+
+.casio-chassis.is-991 * {
+  box-sizing: border-box;
+}
+
+/* 顶部品牌铭牌 + CLASSWIZ 4 格太阳能板 */
+.casio-brand-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3px 6px;
+  gap: 6px;
+}
+
+.casio-brand-left {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+}
+
+.casio-logo {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.11em;
+  color: #f1f4f8;
+  font-style: italic;
+}
+
+.casio-model {
+  font-size: 11px;
+  font-weight: 700;
+  color: #d0d6e0;
+  white-space: nowrap;
+}
+
+.casio-model-edition {
+  font-size: 8.5px;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #626b7a 0%, #444b57 100%);
+  color: #f3f6fa;
+  letter-spacing: 0.06em;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.casio-brand-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.casio-solar {
+  display: inline-grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 46px;
+  height: 13px;
+  border-radius: 2.5px;
+  background: linear-gradient(180deg, #2d2324 0%, #1c1618 100%);
+  border: 1px solid #555c68;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.casio-solar i {
+  display: block;
+  border-right: 1px solid rgba(180, 150, 120, 0.24);
+}
+
+.casio-solar i:last-child {
+  border-right: none;
+}
+
+.casio-vpam {
+  font-size: 9px;
+  font-weight: 800;
+  color: #7ccce4;
+  white-space: nowrap;
+}
+
+/* 凹陷液晶屏外框 */
+.casio-lcd-bezel {
+  background: var(--c-bezel);
+  border-radius: 10px;
+  padding: 5px;
+  margin-bottom: 8px;
+  border: 1px solid #0b0d11;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.75),
+    0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.casio-lcd-screen {
+  position: relative;
+  min-height: 102px;
+  border-radius: 6px;
+  padding: 5px 8px 6px;
+  background-color: var(--c-lcd-bg);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(0, 0, 0, 0.04) 100%),
+    repeating-linear-gradient(0deg, rgba(18, 28, 18, 0.032) 0px, rgba(18, 28, 18, 0.032) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(90deg, rgba(18, 28, 18, 0.028) 0px, rgba(18, 28, 18, 0.028) 1px, transparent 1px, transparent 3px);
+  color: var(--c-lcd-ink);
+  box-shadow: inset 0 2px 4px rgba(15, 26, 15, 0.22), inset 0 -1px 2px rgba(255, 255, 255, 0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3px;
+  overflow: hidden;
+  font-family: 'Cascadia Mono', 'Consolas', 'JetBrains Mono', 'Noto Sans SC', monospace;
+}
+
+/* 状态栏 */
+.casio-lcd-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  border-bottom: 1px solid rgba(18, 26, 18, 0.18);
+  padding-bottom: 3px;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.casio-lcd-flags {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.casio-flag {
+  padding: 1px 3px;
+  border-radius: 2px;
+  color: var(--c-lcd-dim);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.casio-flag.is-on {
+  color: var(--c-lcd-ink);
+  border-color: rgba(18, 26, 18, 0.55);
+  background: rgba(18, 26, 18, 0.09);
+}
+
+.casio-flag.is-box.is-on {
+  background: var(--c-lcd-ink);
+  color: var(--c-lcd-bg);
+  border-color: var(--c-lcd-ink);
+}
+
+.casio-flag-arrows {
+  flex-shrink: 0;
+  font-size: 9px;
+  color: var(--c-lcd-ink);
+  opacity: 0.85;
+}
+
+/* 表达式行 */
+.casio-lcd-expr-row {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  padding: 2px 0;
+  color: var(--c-lcd-ink);
+}
+
+.casio-lcd-prefix {
+  font-size: 11px;
+  font-weight: 800;
+  opacity: 0.78;
+  flex-shrink: 0;
+}
+
+.casio-lcd-expr-row .katex,
+.casio-lcd-result-row .katex,
+.casio-lcd-prompt-expr .katex,
+.casio-eqn-res-row .katex {
+  color: var(--c-lcd-ink) !important;
+}
+
+.casio-lcd-expr-row .katex {
+  font-size: 1.04em !important;
+}
+
+.casio-lcd-expr-row .katex *,
+.casio-lcd-result-row .katex *,
+.casio-lcd-prompt-expr .katex *,
+.casio-eqn-res-row .katex * {
+  color: inherit !important;
+}
+
+.casio-lcd-placeholder {
+  font-size: 10.5px;
+  color: rgba(18, 26, 18, 0.5);
+}
+
+.casio-lcd-caret {
+  display: inline-block;
+  animation: casioCaretBlink 0.95s steps(1) infinite;
+}
+
+@keyframes casioCaretBlink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0.12; }
+}
+
+/* 结果行 */
+.casio-lcd-result-row {
+  min-height: 28px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  color: var(--c-lcd-ink);
+  text-align: right;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.casio-lcd-result-row .katex {
+  font-size: 1.06em !important;
+}
+
+.casio-lcd-result-tag {
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.78;
+  margin-right: auto;
+  align-self: flex-end;
+  white-space: nowrap;
+}
+
+/* 错误提示 */
+.casio-lcd-error {
+  width: 100%;
+  text-align: center;
+  padding: 8px 0 4px;
+}
+
+.casio-lcd-error-title {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.casio-lcd-error-sub {
+  font-size: 10px;
+  opacity: 0.76;
+  margin-top: 2px;
+}
+
+/* 中文 MENU 11 模式图标网格 */
+.casio-lcd-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.casio-lcd-menu-title {
+  font-size: 10px;
+  font-weight: 800;
+  opacity: 0.82;
+  border-bottom: 1px dashed rgba(18, 26, 18, 0.28);
+  padding-bottom: 2px;
+}
+
+.casio-menu-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5px;
+}
+
+.casio-menu-tile {
+  border: 1px solid rgba(18, 26, 18, 0.25);
+  border-radius: 3px;
+  background: rgba(18, 26, 18, 0.04);
+  color: var(--c-lcd-ink);
+  font-family: inherit;
+  padding: 2px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  cursor: pointer;
+  line-height: 1.1;
+}
+
+.casio-menu-tile:hover,
+.casio-menu-tile.is-selected {
+  background: var(--c-lcd-ink);
+  color: var(--c-lcd-bg);
+  border-color: var(--c-lcd-ink);
+}
+
+.casio-menu-glyph {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.casio-menu-name {
+  font-size: 8.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.casio-lcd-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 5px;
+}
+
+.casio-lcd-menu-item {
+  border: none;
+  background: transparent;
+  color: var(--c-lcd-ink);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-align: left;
+  padding: 2px 4px;
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.casio-lcd-menu-item:hover,
+.casio-lcd-menu-item.is-selected {
+  background: var(--c-lcd-ink);
+  color: var(--c-lcd-bg);
+}
+
+/* 提示框 / 矩阵网格 / 方程表单 / 基数 */
+.casio-lcd-prompt-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.casio-lcd-prompt-expr {
+  font-size: 11px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.casio-lcd-prompt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.casio-lcd-prompt-input {
+  flex: 1;
+  text-align: right;
+  overflow-x: auto;
+}
+
+.casio-lcd-prompt-hint {
+  font-size: 9.5px;
+  opacity: 0.75;
+}
+
+.casio-grid-editor {
+  display: grid;
+  gap: 3px;
+}
+
+.casio-grid-cell {
+  border: 1px solid rgba(18, 26, 18, 0.3);
+  border-radius: 3px;
+  background: rgba(18, 26, 18, 0.05);
+  color: var(--c-lcd-ink);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 4px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.casio-grid-cell small {
+  font-size: 8.5px;
+  opacity: 0.72;
+  font-weight: 700;
+}
+
+.casio-grid-cell.is-active {
+  background: var(--c-lcd-ink);
+  color: var(--c-lcd-bg);
+  border-color: var(--c-lcd-ink);
+}
+
+.casio-form-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.casio-form-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.5px 5px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.casio-form-row.is-active {
+  background: var(--c-lcd-ink);
+  color: var(--c-lcd-bg);
+}
+
+.casio-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.casio-eqn-res-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 74px;
+  overflow-y: auto;
+}
+
+.casio-eqn-res-row {
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.casio-eqn-res-row .katex {
+  font-size: 1.08em !important;
+}
+
+.casio-eqn-res-row.is-active {
+  background: var(--c-lcd-ink);
+  color: var(--c-lcd-bg);
+}
+
+.casio-eqn-res-row.is-active .katex,
+.casio-eqn-res-row.is-active .katex * {
+  color: var(--c-lcd-bg) !important;
+}
+
+.casio-base-pills {
+  display: flex;
+  gap: 4px;
+}
+
+.casio-base-pill {
+  border: 1px solid rgba(18, 26, 18, 0.35);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--c-lcd-ink);
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1px 5px;
+  cursor: pointer;
+}
+
+.casio-base-pill.is-on {
+  background: var(--c-lcd-ink);
+  color: var(--c-lcd-bg);
+}
+
+.casio-base-expr {
+  font-size: 12px;
+  font-weight: 700;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.casio-base-sub {
+  font-size: 9px;
+  opacity: 0.78;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+/* 数据表（表格 / 统计 / 联立方程） */
+.casio-lcd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10.5px;
+  line-height: 1.25;
+}
+
+.casio-lcd-table th,
+.casio-lcd-table td {
+  padding: 1.5px 4px;
+  border-bottom: 1px solid rgba(18, 26, 18, 0.16);
+  text-align: right;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.casio-lcd-table th:first-child,
+.casio-lcd-table td:first-child {
+  text-align: left;
+  width: 18px;
+  opacity: 0.7;
+}
+
+.casio-lcd-table tr.is-row-active,
+.casio-lcd-table td.is-cell-active {
+  background: var(--c-lcd-ink);
+  color: var(--c-lcd-bg);
+}
+
+.casio-lcd-table-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding-top: 2px;
+  border-top: 1px solid rgba(18, 26, 18, 0.22);
+}
+
+.casio-lcd-mini-btn {
+  border: 1px solid var(--c-lcd-ink);
+  border-radius: 3px;
+  background: var(--c-lcd-ink);
+  color: var(--c-lcd-bg);
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1px 5px;
+  cursor: pointer;
+}
+
+/* 顶部控制簇 */
+.casio-top-cluster {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.55fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 4px 5px;
+  align-items: end;
+  margin-bottom: 6px;
+}
+
+.casio-dpad-slot {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+}
+
+.casio-dpad {
+  position: relative;
+  width: 74px;
+  height: 58px;
+  border-radius: 26px / 22px;
+  background: linear-gradient(180deg, #697180 0%, var(--c-dpad) 45%, var(--c-dpad-bot) 100%);
+  border: 1px solid #16181e;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.3),
+    0 3px 0 #13151a,
+    0 4px 8px rgba(0, 0, 0, 0.44);
+  overflow: hidden;
+}
+
+.casio-dpad-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: rgba(240, 244, 250, 0.72);
+}
+
+.casio-dpad-btn {
+  position: absolute;
+  border: none;
+  background: transparent;
+  color: #f1f5f9;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  padding: 0;
+  transition: transform 70ms ease, background 80ms ease;
+  touch-action: manipulation;
+}
+
+.casio-dpad-btn:hover { background: rgba(255, 255, 255, 0.12); }
+.casio-dpad-btn:active,
+.casio-dpad-btn.is-pressed { background: rgba(0, 0, 0, 0.28); transform: scale(0.92); }
+.casio-dpad-btn.is-up { top: 0; left: 20%; width: 60%; height: 34%; align-items: flex-start; padding-top: 3px; }
+.casio-dpad-btn.is-down { bottom: 0; left: 20%; width: 60%; height: 34%; align-items: flex-end; padding-bottom: 3px; }
+.casio-dpad-btn.is-left { left: 0; top: 20%; width: 32%; height: 60%; justify-content: flex-start; padding-left: 5px; }
+.casio-dpad-btn.is-right { right: 0; top: 20%; width: 32%; height: 60%; justify-content: flex-end; padding-right: 5px; }
+
+/* 键位单元与立体键帽 */
+.casio-key-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.5px;
+  min-width: 0;
+}
+
+.casio-key-legends {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-height: 11px;
+  padding: 0 1px;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.casio-key-legends.is-center { justify-content: center; }
+.casio-leg-shift { color: var(--c-shift); }
+.casio-leg-alpha { color: var(--c-alpha); margin-left: auto; }
+.casio-leg-eq { font-size: 9.5px; font-weight: 600; line-height: 0.95; }
+.casio-leg-base { color: var(--c-base); margin-left: auto; }
+
+.casio-key {
+  position: relative;
+  width: 100%;
+  border: 1px solid #12141a;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #383e49 0%, var(--c-fn-cap) 40%, var(--c-fn-cap-bot) 100%);
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+  height: 25px;
+  padding: 0 2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 2.5px 0 #101217,
+    0 3px 5px rgba(0, 0, 0, 0.35);
+  transition: transform 65ms ease, box-shadow 65ms ease;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+
+.casio-key:hover { filter: brightness(1.08); }
+
+.casio-key:active,
+.casio-key.is-pressed {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45), 0 0.5px 0 #101217;
+}
+
+.casio-key.is-round {
+  height: 21px;
+  border-radius: 11px;
+  font-size: 8.5px;
+  letter-spacing: 0.03em;
+  background: linear-gradient(180deg, #525967 0%, #3a404c 55%, #272b34 100%);
+}
+
+.casio-key.is-shift-btn { color: var(--c-shift); }
+.casio-key.is-shift-btn.is-active {
+  background: linear-gradient(180deg, #5f4e16 0%, #3f330f 100%);
+  border-color: var(--c-shift);
+  box-shadow: 0 0 0 1px rgba(242, 190, 34, 0.55), 0 2px 0 #101217;
+}
+
+.casio-key.is-alpha-btn { color: var(--c-alpha); }
+.casio-key.is-alpha-btn.is-active {
+  background: linear-gradient(180deg, #5f222a 0%, #3f161c 100%);
+  border-color: var(--c-alpha);
+  box-shadow: 0 0 0 1px rgba(242, 92, 105, 0.55), 0 2px 0 #101217;
+}
+
+.casio-key.is-active {
+  border-color: #7ccce4;
+}
+
+.casio-sci-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 3.5px 4px;
+  margin-bottom: 7px;
+}
+
+.casio-num-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4.5px 5px;
+}
+
+.casio-key.is-num {
+  height: 32px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  background: linear-gradient(180deg, #4d5462 0%, var(--c-num-cap) 40%, var(--c-num-cap-bot) 100%);
+}
+
+.casio-key.is-op {
+  height: 32px;
+  border-radius: 6px;
+  font-size: 14.5px;
+  font-weight: 800;
+  background: linear-gradient(180deg, #474d5a 0%, #353a45 45%, #232730 100%);
+}
+
+.casio-key.is-ans {
+  height: 32px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  background: linear-gradient(180deg, #474d5a 0%, #353a45 45%, #232730 100%);
+}
+
+/* fx-991CN X 标志蓝 DEL / AC */
+.casio-key.is-blue {
+  height: 32px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  border-color: #163a64;
+  background: linear-gradient(180deg, #4589d6 0%, var(--c-blue-cap) 45%, var(--c-blue-cap-bot) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2.5px 0 #102a49, 0 3px 5px rgba(0, 0, 0, 0.35);
+}
+
+.casio-key.is-blue:active,
+.casio-key.is-blue.is-pressed {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45), 0 0.5px 0 #102a49;
+}
+
+.casio-glyph-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.78;
+  font-size: 8px;
+}
+
+.casio-glyph-frac i {
+  display: block;
+  width: 10px;
+  height: 1px;
+  background: currentColor;
+  margin: 1.5px 0;
+}
+
+.casio-glyph-sup sup { font-size: 0.68em; vertical-align: super; line-height: 0; }
+.casio-glyph-sub sub { font-size: 0.68em; vertical-align: sub; line-height: 0; }
+
+/* 纯 CSS 双横线等号字形，彻底杜绝 360px 低 DPR 字体粘连 */
+.casio-glyph-eq {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.casio-glyph-eq i {
+  display: block;
+  width: 11px;
+  height: 1.8px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+/* 演示高亮态 */
+.casio-key.is-demo-target,
+.casio-dpad-btn.is-demo-target {
+  outline: 2px solid #f59e0b;
+  outline-offset: 0;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.36), 0 2.5px 0 #101217 !important;
+  z-index: 3;
+}
+
+.casio-key.is-demo-pressed,
+.casio-dpad-btn.is-demo-pressed {
+  transform: translateY(2px) scale(0.96) !important;
+  outline: 2px solid #22c55e !important;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.42) !important;
+}
+
+.casio-chassis-foot {
+  margin-top: 6px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 9.5px;
+  color: #aeb6c4;
+}
+
+.casio-foot-vars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.casio-var-chip {
+  font-family: 'Cascadia Mono', 'Consolas', monospace;
+  font-size: 9.5px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d8dee9;
+}
+
+/* 演示虚拟手指 */
+.casio-demo-finger {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  z-index: 30;
+  transition: transform 75ms ease-out, opacity 80ms ease;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+  will-change: transform;
+}
+
+.casio-demo-finger-ripple {
+  position: absolute;
+  left: 11px;
+  top: 5px;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 999px;
+  border: 2.5px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.28);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.casio-demo-finger.is-pressing .casio-demo-finger-ripple {
+  opacity: 1;
+  transform: scale(1.35);
+}
+
+/* 演示紧凑态 */
+.casio-chassis.is-demo-compact { padding: 7px 9px 8px; }
+.casio-chassis.is-demo-compact .casio-brand-bar { padding-bottom: 4px; }
+.casio-chassis.is-demo-compact .casio-lcd-bezel { padding: 4px; margin-bottom: 5px; }
+.casio-chassis.is-demo-compact .casio-lcd-screen { min-height: 78px; padding: 4px 7px; }
+.casio-chassis.is-demo-compact .casio-dpad { width: 68px; height: 50px; }
+.casio-chassis.is-demo-compact .casio-top-cluster { gap: 3px 4px; margin-bottom: 4px; }
+.casio-chassis.is-demo-compact .casio-sci-grid { gap: 2.5px 3.5px; margin-bottom: 5px; }
+.casio-chassis.is-demo-compact .casio-num-grid { gap: 3px 4px; }
+.casio-chassis.is-demo-compact .casio-key { height: 22px; }
+.casio-chassis.is-demo-compact .casio-key.is-round { height: 19px; }
+.casio-chassis.is-demo-compact .casio-key.is-num,
+.casio-chassis.is-demo-compact .casio-key.is-op,
+.casio-chassis.is-demo-compact .casio-key.is-ans,
+.casio-chassis.is-demo-compact .casio-key.is-blue { height: 27px; font-size: 13px; }
+.casio-chassis.is-demo-compact .casio-key.is-blue,
+.casio-chassis.is-demo-compact .casio-key.is-ans { font-size: 10.5px; }
+.casio-chassis.is-demo-compact .casio-chassis-foot { margin-top: 4px; padding-top: 3px; }
+
+/* 手机 360px 单手紧凑适配 */
+@media (max-width: 640px) {
+  .casio-chassis.is-991 { padding: 7px 7px 9px; border-radius: 14px; }
+  .casio-solar { width: 34px; height: 11px; }
+  .casio-lcd-screen { min-height: 92px; padding: 4px 6px 5px; }
+  .casio-lcd-status { font-size: 8px; gap: 2px; }
+  .casio-lcd-flags { gap: 2px; }
+  .casio-flag { padding: 1px 2.5px; }
+  .casio-lcd-result-row { font-size: 15px; }
+  .casio-dpad { width: 64px; height: 52px; }
+  .casio-key-legends { font-size: 7.2px; min-height: 10px; }
+  .casio-key { height: 24px; font-size: 9.5px; }
+  .casio-key.is-round { height: 20px; font-size: 8px; }
+  .casio-key.is-num,
+  .casio-key.is-op,
+  .casio-key.is-ans,
+  .casio-key.is-blue { height: 33px; font-size: 13.5px; }
+  .casio-key.is-blue,
+  .casio-key.is-ans { font-size: 10.5px; }
+  .casio-sci-grid { gap: 2.5px 2.5px; margin-bottom: 5px; }
+  .casio-num-grid { gap: 3.5px 3.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .casio-lcd-caret { animation: none !important; }
+  .casio-key,
+  .casio-dpad-btn { transition: none !important; }
+}
