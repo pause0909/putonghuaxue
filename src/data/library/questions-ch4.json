@@ -1377,44 +1377,5 @@
       "电化学测pH与Ka",
       "能斯特方程"
     ]
-  },
-  {
-    "id": "qb_ch4_486",
-    "chapterId": "ch4",
-    "sectionId": "4.3",
-    "conceptId": "4.3_c0",
-    "type": "calc",
-    "difficulty": "medium",
-    "source": "第四章练习计算/解析（雨课堂，含答案手稿）",
-    "stem": "用计算说明 $\\mathrm{pH}=3.00$ 时是否可以把 $\\ce{I-}$ 和 $\\ce{Br-}$ 氧化成单质。已知 $\\ce{MnO4- + 8H+ + 5e- = Mn^{2+} + 4H2O}$，$\\varphi^{\\ominus}=1.507\\ \\mathrm{V}$；$\\ce{Br2 + 2e- = 2Br-}$，$\\varphi^{\\ominus}=1.066\\ \\mathrm{V}$；$\\ce{I2 + 2e- = 2I-}$，$\\varphi^{\\ominus}=0.5355\\ \\mathrm{V}$（其余物种均处于标准态）。",
-    "options": [],
-    "answer": "$\\varphi(\\ce{MnO4-}/\\ce{Mn^{2+}})=1.223\\ \\mathrm{V}$，大于 $\\varphi^{\\ominus}(\\ce{Br2}/\\ce{Br-})$ 与 $\\varphi^{\\ominus}(\\ce{I2}/\\ce{I-})$，$\\ce{I-}$ 和 $\\ce{Br-}$ 都可以被氧化成单质",
-    "explain": "由能斯特方程 $\\varphi=1.507+\\frac{0.05917}{5}\\lg(10^{-3})^{8}=1.507-0.284=1.223\\ \\mathrm{V}$，仍大于 $1.066\\ \\mathrm{V}$ 和 $0.5355\\ \\mathrm{V}$，故 $\\ce{MnO4-}$ 在 pH=3 时仍可氧化 $\\ce{Br-}$ 与 $\\ce{I-}$（与答案手稿一致）。",
-    "uncertain": false,
-    "uncertainReason": "",
-    "tags": [
-      "能斯特方程",
-      "氧化还原方向"
-    ]
-  },
-  {
-    "id": "qb_ch4_487",
-    "chapterId": "ch4",
-    "sectionId": "4.2",
-    "conceptId": "4.2_c0",
-    "type": "calc",
-    "difficulty": "hard",
-    "source": "第四章练习计算/解析（雨课堂，含答案手稿）",
-    "stem": "$298\\ \\mathrm{K}$ 时，$\\ce{Fe^{3+}}/\\ce{Fe^{2+}}$ 电极（其中 $c(\\ce{Fe^{3+}})=1\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{Fe^{2+}})=0.1\\ \\mathrm{mol\\cdot L^{-1}}$）和 $\\ce{Ag+}/\\ce{Ag}$ 电极（其中 $c(\\ce{Ag+})=1\\ \\mathrm{mol\\cdot L^{-1}}$）构成原电池（相关标准电极电势查表：$\\varphi^{\\ominus}(\\ce{Fe^{3+}}/\\ce{Fe^{2+}})=0.771\\ \\mathrm{V}$，$\\varphi^{\\ominus}(\\ce{Ag+}/\\ce{Ag})=0.799\\ \\mathrm{V}$）。(1) 写出原电池图示和电池反应；(2) 求电池电动势 $E$；(3) 求电池反应的标准平衡常数 $K^{\\ominus}$。",
-    "options": [],
-    "answer": "(1) $(-)\\ce{Ag}|\\ce{Ag+}(1\\ \\mathrm{mol\\cdot L^{-1}})\\Vert\\ce{Fe^{3+}}(1\\ \\mathrm{mol\\cdot L^{-1}}),\\ce{Fe^{2+}}(0.1\\ \\mathrm{mol\\cdot L^{-1}})|\\ce{Pt}(+)$，$\\ce{Fe^{3+} + Ag = Fe^{2+} + Ag+}$；(2) $E=0.031\\ \\mathrm{V}$；(3) $K^{\\ominus}=0.336$",
-    "explain": "$\\varphi(\\ce{Fe^{3+}}/\\ce{Fe^{2+}})=0.771+0.05917\\lg\\frac{1}{0.1}=0.830\\ \\mathrm{V}>\\varphi(\\ce{Ag+}/\\ce{Ag})=0.799\\ \\mathrm{V}$，故 Fe3+/Fe2+ 为正极、Ag+/Ag 为负极，$E=0.830-0.799=0.031\\ \\mathrm{V}$。$\\lg K^{\\ominus}=\\frac{nE^{\\ominus}}{0.05917}=\\frac{0.771-0.799}{0.05917}=-0.473$，$K^{\\ominus}=0.336$。（与答案手稿一致；注：E 用非标准电势，K 用标准电动势）",
-    "uncertain": false,
-    "uncertainReason": "",
-    "tags": [
-      "原电池",
-      "能斯特方程",
-      "平衡常数"
-    ]
   }
 ]

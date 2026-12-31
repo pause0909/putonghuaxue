@@ -11,30 +11,30 @@ export const LIBRARY_CHAPTERS = [
 ];
 
 export const LIBRARY_META = {
-  "totalQuestions": 510,
+  "totalQuestions": 492,
   "questionsByChapter": {
     "ch1": 52,
     "ch2": 95,
-    "ch3": 141,
-    "ch4": 66,
+    "ch3": 125,
+    "ch4": 64,
     "ch5": 156
   },
   "questionsByType": {
-    "single": 231,
+    "single": 223,
     "multi": 24,
-    "tf": 71,
-    "fill": 128,
-    "calc": 56
+    "tf": 69,
+    "fill": 126,
+    "calc": 50
   },
   "uncertainQuestions": 0,
   "totalPdfNotes": 58,
-  "totalNotesMerged": 113,
+  "totalNotesMerged": 108,
   "notesByChapter": {
-    "ch1": 11,
-    "ch2": 12,
-    "ch3": 14,
-    "ch4": 11,
-    "ch5": 15
+    "ch1": 10,
+    "ch2": 11,
+    "ch3": 13,
+    "ch4": 10,
+    "ch5": 14
   },
   "totalGlossary": 125,
   "glossaryByChapter": {
