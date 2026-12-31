@@ -124,6 +124,32 @@
 
 
 
+.calc-float-panel.is-casio {
+  bottom: 20px;
+  width: min(392px, calc(100vw - 20px));
+  max-height: min(94vh, 840px);
+}
+
+.calc-float-panel.is-casio .demo-control-bar {
+  padding: 5px 7px;
+  gap: 4px;
+}
+
+.calc-float-panel.is-casio .demo-lesson-btn {
+  padding: 3px 6px;
+  font-size: 11px;
+}
+
+.calc-float-panel.is-casio .demo-subtitle-bar {
+  padding: 6px 9px;
+  gap: 2px;
+}
+
+.calc-float-panel.is-casio .demo-subtitle-text {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
 .calc-float-panel.is-wide {
   width: min(760px, calc(100vw - 24px));
 }
@@ -135,6 +161,26 @@
 
 .calc-tab-short {
   display: none;
+}
+
+@media (max-width: 640px) {
+  .calc-float-panel.is-casio {
+    right: 6px;
+    left: 6px;
+    bottom: 66px;
+    width: auto;
+    max-height: calc(100dvh - 110px);
+    border-radius: 16px;
+  }
+  .calc-float-panel.is-casio .calc-body {
+    padding: 6px 6px 8px;
+  }
+  .calc-tab-full {
+    display: none !important;
+  }
+  .calc-tab-short {
+    display: inline !important;
+  }
 }
 
 .calc-pad-stage {

@@ -18,16 +18,29 @@
   max-width: min(320px, calc(100vw - 32px));
 }
 
-/* 符号详情弹窗展开时，将经验 Toast 自动避让到顶部居中并隐藏底层段位胶囊，确保关闭按钮零遮挡 */
-body:has(#symbolDetailPopover) .gf-hud-root {
+/* 符号详情弹窗或悬浮计算器展开时，将经验 Toast 自动避让到顶部居中并隐藏底层段位胶囊，确保零遮挡 */
+body:has(#symbolDetailPopover) .gf-hud-root,
+body:has(#floatingCalcPanel) .gf-hud-root {
   left: 50%;
   right: auto;
-  top: 12px;
+  top: 6px;
   transform: translateX(-50%);
   align-items: center;
+  max-width: calc(100vw - 16px);
 }
 
-body:has(#symbolDetailPopover) .gf-corner-xp {
+body:has(#floatingCalcPanel) .gf-hud-root .u435-toast,
+body:has(#floatingCalcPanel) .gf-hud-root .gf-toast-xp,
+body:has(#floatingCalcPanel) .gf-hud-root > * {
+  padding: 4px 12px !important;
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important;
+  min-height: 0 !important;
+}
+
+body:has(#symbolDetailPopover) .gf-corner-xp,
+body:has(#floatingCalcPanel) .gf-corner-xp {
   opacity: 0;
   pointer-events: none;
 }

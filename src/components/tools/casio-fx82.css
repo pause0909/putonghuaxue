@@ -1,0 +1,927 @@
+/**
+ * Casio fx-82ES PLUS A-BK 纯 CSS 1:1 硬件复刻样式（零图片素材、零毛玻璃、无重排动效）
+ * - 深灰磨砂机身 + 凹陷液晶屏（经典浅绿底 + 点阵纹 + 等宽状态指示灯）
+ * - 键帽主字白 / SHIFT 黄 / ALPHA 红 / DEL 与 AC 为 A-BK 真机标志蓝
+ * - 按下凹陷动画仅使用 transform + box-shadow 轻量过渡，360px 手机单手可按
+ */
+
+.casio-chassis {
+  --c-body-top: #32363e;
+  --c-body-mid: #262930;
+  --c-body-bot: #1c1f25;
+  --c-bezel: #16181d;
+  --c-lcd-bg: #c8d5bc;
+  --c-lcd-bg2: #bdcbb0;
+  --c-lcd-ink: #131b13;
+  --c-lcd-dim: rgba(19, 27, 19, 0.14);
+  --c-shift: #eab308;
+  --c-alpha: #f45b69;
+  --c-fn-cap: #2d3139;
+  --c-fn-cap-bot: #1c1f26;
+  --c-num-cap: #3c414b;
+  --c-num-cap-bot: #272b33;
+  --c-blue-cap: #2f70b8;
+  --c-blue-cap-bot: #1e4d82;
+  --c-dpad: #393e48;
+  --c-dpad-bot: #22252c;
+
+  position: relative;
+  width: 100%;
+  border-radius: 16px 16px 20px 20px;
+  padding: 10px 11px 13px;
+  background: linear-gradient(180deg, var(--c-body-top) 0%, var(--c-body-mid) 36%, var(--c-body-bot) 100%);
+  border: 1px solid #454a55;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.45),
+    0 8px 20px rgba(0, 0, 0, 0.34);
+  color: #f3f5f7;
+  user-select: none;
+  -webkit-user-select: none;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+}
+
+.casio-chassis * {
+  box-sizing: border-box;
+}
+
+/* 顶部型号铭牌区 */
+.casio-brand-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 4px 6px;
+  gap: 8px;
+}
+
+.casio-brand-left {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.casio-logo {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #eef1f5;
+  font-style: italic;
+}
+
+.casio-model {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #c7cdd8;
+}
+
+.casio-model-edition {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #dbe2ec;
+  letter-spacing: 0.04em;
+}
+
+.casio-vpam {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: #6bc4dc;
+  white-space: nowrap;
+}
+
+/* 凹陷液晶屏外框 */
+.casio-lcd-bezel {
+  background: var(--c-bezel);
+  border-radius: 10px;
+  padding: 6px;
+  margin-bottom: 9px;
+  border: 1px solid #0e1014;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.72),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.casio-lcd-screen {
+  position: relative;
+  min-height: 92px;
+  border-radius: 6px;
+  padding: 5px 8px 6px;
+  background-color: var(--c-lcd-bg);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(0, 0, 0, 0.04) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(18, 28, 18, 0.035) 0px,
+      rgba(18, 28, 18, 0.035) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(18, 28, 18, 0.03) 0px,
+      rgba(18, 28, 18, 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  color: var(--c-lcd-ink);
+  box-shadow:
+    inset 0 2px 4px rgba(15, 26, 15, 0.24),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3px;
+  overflow: hidden;
+  font-family: 'Cascadia Mono', 'Consolas', 'JetBrains Mono', 'Courier New', monospace;
+}
+
+/* 顶部状态指示条 */
+.casio-lcd-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  border-bottom: 1px solid rgba(19, 27, 19, 0.16);
+  padding-bottom: 3px;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.03em;
+}
+
+.casio-lcd-flags {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: nowrap;
+}
+
+.casio-flag {
+  padding: 1px 3px;
+  border-radius: 2px;
+  color: var(--c-lcd-dim);
+  border: 1px solid transparent;
+}
+
+.casio-flag.is-on {
+  color: var(--c-lcd-ink);
+  border-color: rgba(19, 27, 19, 0.55);
+  background: rgba(19, 27, 19, 0.09);
+}
+
+.casio-flag.is-box.is-on {
+  background: var(--c-lcd-ink);
+  color: var(--c-lcd-bg);
+  border-color: var(--c-lcd-ink);
+}
+
+.casio-flag-arrows {
+  flex-shrink: 0;
+  font-size: 9px;
+  color: var(--c-lcd-ink);
+  letter-spacing: 0.5px;
+  opacity: 0.85;
+  padding-left: 2px;
+}
+
+/* 表达式行（KaTeX 教科书排版） */
+.casio-lcd-expr-row {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  padding: 2px 0;
+  color: var(--c-lcd-ink);
+}
+
+.casio-lcd-expr-row .katex {
+  font-size: 1.05em !important;
+  color: var(--c-lcd-ink) !important;
+}
+
+.casio-lcd-expr-row .katex * {
+  color: inherit !important;
+}
+
+.casio-lcd-placeholder {
+  font-size: 11px;
+  color: rgba(19, 27, 19, 0.44);
+  font-style: normal;
+}
+
+.casio-lcd-caret {
+  display: inline-block;
+  animation: casioCaretBlink 0.95s steps(1) infinite;
+}
+
+@keyframes casioCaretBlink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0.12; }
+}
+
+/* 右下结果行 */
+.casio-lcd-result-row {
+  min-height: 28px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  color: var(--c-lcd-ink);
+  text-align: right;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.casio-lcd-result-row .katex {
+  font-size: 1.12em !important;
+  color: var(--c-lcd-ink) !important;
+}
+
+.casio-lcd-result-row .katex * {
+  color: inherit !important;
+}
+
+.casio-lcd-result-tag {
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.72;
+  margin-right: auto;
+  align-self: flex-end;
+  white-space: nowrap;
+}
+
+.casio-lcd-error {
+  width: 100%;
+  text-align: center;
+  padding: 6px 0 4px;
+}
+
+.casio-lcd-error-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.casio-lcd-error-sub {
+  font-size: 10px;
+  opacity: 0.75;
+  margin-top: 2px;
+}
+
+/* 液晶菜单（MODE / SETUP / CLR / HYP / STAT 子菜单） */
+.casio-lcd-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 2px 0;
+}
+
+.casio-lcd-menu-title {
+  font-size: 10px;
+  font-weight: 800;
+  opacity: 0.76;
+  border-bottom: 1px dashed rgba(19, 27, 19, 0.25);
+  padding-bottom: 2px;
+}
+
+.casio-lcd-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 6px;
+}
+
+.casio-lcd-menu-item {
+  border: none;
+  background: transparent;
+  color: var(--c-lcd-ink);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+  padding: 2px 4px;
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.casio-lcd-menu-item:hover,
+.casio-lcd-menu-item.is-selected {
+  background: var(--c-lcd-ink);
+  color: var(--c-lcd-bg);
+}
+
+/* CALC / TABLE 交互提示行 */
+.casio-lcd-prompt-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 2px 0;
+}
+
+.casio-lcd-prompt-expr {
+  font-size: 11px;
+  opacity: 0.85;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.casio-lcd-prompt-expr .katex {
+  font-size: 0.95em !important;
+  color: var(--c-lcd-ink) !important;
+}
+
+.casio-lcd-prompt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.casio-lcd-prompt-input {
+  flex: 1;
+  text-align: right;
+  overflow-x: auto;
+}
+
+.casio-lcd-prompt-input .katex {
+  font-size: 1em !important;
+  color: var(--c-lcd-ink) !important;
+}
+
+.casio-lcd-prompt-hint {
+  font-size: 9.5px;
+  opacity: 0.72;
+}
+
+/* TABLE / STAT 数据表 */
+.casio-lcd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10.5px;
+  line-height: 1.25;
+}
+
+.casio-lcd-table th,
+.casio-lcd-table td {
+  padding: 1.5px 4px;
+  border-bottom: 1px solid rgba(19, 27, 19, 0.14);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.casio-lcd-table th:first-child,
+.casio-lcd-table td:first-child {
+  text-align: left;
+  width: 22px;
+  opacity: 0.7;
+}
+
+.casio-lcd-table tr.is-row-active {
+  background: var(--c-lcd-ink);
+  color: var(--c-lcd-bg);
+}
+
+.casio-lcd-table tr.is-row-active .katex,
+.casio-lcd-table tr.is-row-active .katex * {
+  color: var(--c-lcd-bg) !important;
+}
+
+.casio-lcd-table tr {
+  cursor: pointer;
+}
+
+.casio-lcd-table-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  padding-top: 2px;
+  border-top: 1px solid rgba(19, 27, 19, 0.2);
+}
+
+/* ============================================================================
+ * 顶部功能控制区（SHIFT / ALPHA + 中央四向 REPLAY + MODE / ON + 两侧 4 键）
+ * ========================================================================== */
+
+.casio-top-cluster {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.55fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 5px 5px;
+  align-items: end;
+  margin-bottom: 6px;
+}
+
+.casio-dpad-slot {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+}
+
+.casio-dpad {
+  position: relative;
+  width: 74px;
+  height: 60px;
+  border-radius: 30px / 24px;
+  background: linear-gradient(180deg, #474d59 0%, var(--c-dpad) 45%, var(--c-dpad-bot) 100%);
+  border: 1px solid #16181e;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    0 3px 0 #14161b,
+    0 4px 8px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+}
+
+.casio-dpad-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: rgba(235, 240, 248, 0.68);
+}
+
+.casio-dpad-btn {
+  position: absolute;
+  border: none;
+  background: transparent;
+  color: #e6ebf2;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  padding: 0;
+  transition: transform 70ms ease, background 90ms ease;
+  touch-action: manipulation;
+}
+
+.casio-dpad-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.casio-dpad-btn:active,
+.casio-dpad-btn.is-pressed {
+  background: rgba(0, 0, 0, 0.28);
+  transform: scale(0.92);
+}
+
+.casio-dpad-btn.is-up { top: 0; left: 20%; width: 60%; height: 34%; align-items: flex-start; padding-top: 3px; }
+.casio-dpad-btn.is-down { bottom: 0; left: 20%; width: 60%; height: 34%; align-items: flex-end; padding-bottom: 3px; }
+.casio-dpad-btn.is-left { left: 0; top: 20%; width: 32%; height: 60%; justify-content: flex-start; padding-left: 5px; }
+.casio-dpad-btn.is-right { right: 0; top: 20%; width: 32%; height: 60%; justify-content: flex-end; padding-right: 5px; }
+
+/* ============================================================================
+ * 键位单元（上方 SHIFT 黄字 + ALPHA 红字，下方立体键帽）
+ * ========================================================================== */
+
+.casio-key-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.5px;
+  min-width: 0;
+}
+
+.casio-key-legends {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-height: 11px;
+  padding: 0 1px;
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.casio-key-legends.is-center {
+  justify-content: center;
+}
+
+.casio-leg-shift {
+  color: var(--c-shift);
+}
+
+.casio-leg-alpha {
+  color: var(--c-alpha);
+  margin-left: auto;
+}
+
+.casio-key {
+  position: relative;
+  width: 100%;
+  border: 1px solid #13151a;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #373c46 0%, var(--c-fn-cap) 40%, var(--c-fn-cap-bot) 100%);
+  color: #f6f8fa;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  height: 26px;
+  padding: 0 2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 2.5px 0 #111317,
+    0 3px 5px rgba(0, 0, 0, 0.35);
+  transition: transform 65ms ease, box-shadow 65ms ease;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+
+.casio-key:hover {
+  filter: brightness(1.08);
+}
+
+/* 真实按下凹陷动画 */
+.casio-key:active,
+.casio-key.is-pressed {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 0.5px 0 #111317,
+    0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+/* 顶部圆角胶囊键（SHIFT / ALPHA / MODE / ON） */
+.casio-key.is-round {
+  height: 22px;
+  border-radius: 11px;
+  font-size: 9px;
+  letter-spacing: 0.03em;
+  background: linear-gradient(180deg, #4b515e 0%, #373c46 55%, #272b33 100%);
+}
+
+.casio-key.is-shift-btn {
+  color: var(--c-shift);
+}
+
+.casio-key.is-shift-btn.is-active {
+  background: linear-gradient(180deg, #5d4d18 0%, #3e3310 100%);
+  border-color: var(--c-shift);
+  box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.55), 0 2px 0 #111317;
+}
+
+.casio-key.is-alpha-btn {
+  color: var(--c-alpha);
+}
+
+.casio-key.is-alpha-btn.is-active {
+  background: linear-gradient(180deg, #5c222a 0%, #3e171d 100%);
+  border-color: var(--c-alpha);
+  box-shadow: 0 0 0 1px rgba(244, 91, 105, 0.55), 0 2px 0 #111317;
+}
+
+/* 科学功能区 6 列网格 */
+.casio-sci-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px 4px;
+  margin-bottom: 8px;
+}
+
+/* 主数字与运算符区 5 列网格（大键帽） */
+.casio-num-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px 5px;
+}
+
+.casio-key.is-num {
+  height: 33px;
+  border-radius: 6px;
+  font-size: 14.5px;
+  font-weight: 800;
+  background: linear-gradient(180deg, #4b515e 0%, var(--c-num-cap) 40%, var(--c-num-cap-bot) 100%);
+}
+
+.casio-key.is-op {
+  height: 33px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 800;
+  background: linear-gradient(180deg, #454b57 0%, #343943 45%, #23272f 100%);
+}
+
+.casio-key.is-ans {
+  height: 33px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: linear-gradient(180deg, #454b57 0%, #343943 45%, #23272f 100%);
+}
+
+/* 卡西欧 fx-82ES PLUS A-BK 标志蓝 DEL / AC */
+.casio-key.is-blue {
+  height: 33px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  border-color: #163a64;
+  background: linear-gradient(180deg, #4589d4 0%, var(--c-blue-cap) 45%, var(--c-blue-cap-bot) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2.5px 0 #102a49,
+    0 3px 5px rgba(0, 0, 0, 0.35);
+}
+
+.casio-key.is-blue:active,
+.casio-key.is-blue.is-pressed {
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 0.5px 0 #102a49;
+}
+
+/* 键帽小数学排版 */
+.casio-glyph-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.78;
+  font-size: 8px;
+}
+
+.casio-glyph-frac i {
+  display: block;
+  width: 10px;
+  height: 1px;
+  background: currentColor;
+  margin: 1.5px 0;
+}
+
+.casio-glyph-sup sup {
+  font-size: 0.68em;
+  vertical-align: super;
+  line-height: 0;
+}
+
+.casio-glyph-sub sub {
+  font-size: 0.68em;
+  vertical-align: sub;
+  line-height: 0;
+}
+
+/* 演示高亮态（虚拟手指目标键 + 按下脉冲） */
+.casio-key.is-demo-target,
+.casio-dpad-btn.is-demo-target {
+  outline: 2px solid #f59e0b;
+  outline-offset: 1px;
+  box-shadow:
+    0 0 0 3px rgba(245, 158, 11, 0.38),
+    0 2.5px 0 #111317 !important;
+  z-index: 3;
+}
+
+.casio-key.is-demo-pressed,
+.casio-dpad-btn.is-demo-pressed {
+  transform: translateY(2px) scale(0.96) !important;
+  outline: 2px solid #22c55e !important;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.42) !important;
+}
+
+/* 底部快捷键与当前模式极简提示条 */
+.casio-chassis-foot {
+  margin-top: 7px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10px;
+  color: #aeb6c4;
+}
+
+.casio-foot-vars {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.casio-var-chip {
+  font-family: 'Cascadia Mono', 'Consolas', monospace;
+  font-size: 9.5px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d6dce6;
+}
+
+/* 演示虚拟手指（相对机身定位，永不被裁切、始终贴合当前高亮键） */
+.casio-demo-finger {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  z-index: 30;
+  transition: transform 75ms ease-out, opacity 80ms ease;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+  will-change: transform;
+}
+
+.casio-demo-finger-ripple {
+  position: absolute;
+  left: 11px;
+  top: 5px;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 999px;
+  border: 2.5px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.28);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.casio-demo-finger.is-pressing .casio-demo-finger-ripple {
+  opacity: 1;
+  transform: scale(1.35);
+}
+
+/* 演示模式紧凑机身：确保加上演示条和字幕后 5 行按键 100% 完整可见不截断 */
+.casio-chassis.is-demo-compact {
+  padding: 7px 10px 8px;
+}
+
+.casio-chassis.is-demo-compact .casio-brand-bar {
+  padding-bottom: 4px;
+}
+
+.casio-chassis.is-demo-compact .casio-lcd-bezel {
+  padding: 5px;
+  margin-bottom: 6px;
+}
+
+.casio-chassis.is-demo-compact .casio-lcd-screen {
+  min-height: 76px;
+  padding: 4px 7px;
+}
+
+.casio-chassis.is-demo-compact .casio-dpad {
+  width: 68px;
+  height: 52px;
+}
+
+.casio-chassis.is-demo-compact .casio-top-cluster {
+  gap: 3px 5px;
+  margin-bottom: 4px;
+}
+
+.casio-chassis.is-demo-compact .casio-sci-grid {
+  gap: 3px 4px;
+  margin-bottom: 5px;
+}
+
+.casio-chassis.is-demo-compact .casio-num-grid {
+  gap: 3.5px 5px;
+}
+
+.casio-chassis.is-demo-compact .casio-key {
+  height: 23px;
+}
+
+.casio-chassis.is-demo-compact .casio-key.is-round {
+  height: 20px;
+}
+
+.casio-chassis.is-demo-compact .casio-key.is-num,
+.casio-chassis.is-demo-compact .casio-key.is-op,
+.casio-chassis.is-demo-compact .casio-key.is-ans,
+.casio-chassis.is-demo-compact .casio-key.is-blue {
+  height: 28px;
+  font-size: 13.5px;
+}
+
+.casio-chassis.is-demo-compact .casio-key.is-blue,
+.casio-chassis.is-demo-compact .casio-key.is-ans {
+  font-size: 11px;
+}
+
+.casio-chassis.is-demo-compact .casio-chassis-foot {
+  margin-top: 5px;
+  padding-top: 4px;
+}
+
+/* 手机 360px 单手紧凑适配：保证零溢出且每键好按 */
+@media (max-width: 640px) {
+  .casio-chassis {
+    padding: 8px 8px 10px;
+    border-radius: 14px;
+  }
+
+  .casio-lcd-screen {
+    min-height: 84px;
+    padding: 4px 6px 5px;
+  }
+
+  .casio-lcd-status {
+    font-size: 8px;
+    gap: 2px;
+  }
+
+  .casio-lcd-flags {
+    gap: 2px;
+  }
+
+  .casio-flag {
+    padding: 1px 2.5px;
+  }
+
+  .casio-flag-arrows {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+
+  .casio-lcd-result-row {
+    font-size: 15.5px;
+  }
+
+  .casio-dpad {
+    width: 66px;
+    height: 54px;
+  }
+
+  .casio-key-legends {
+    font-size: 7.5px;
+    min-height: 10px;
+  }
+
+  .casio-key {
+    height: 25px;
+    font-size: 10px;
+  }
+
+  .casio-key.is-round {
+    height: 21px;
+    font-size: 8.5px;
+  }
+
+  .casio-key.is-num,
+  .casio-key.is-op,
+  .casio-key.is-ans,
+  .casio-key.is-blue {
+    height: 34px;
+    font-size: 13.5px;
+  }
+
+  .casio-key.is-blue,
+  .casio-key.is-ans {
+    font-size: 11px;
+  }
+
+  .casio-sci-grid {
+    gap: 3px 3px;
+    margin-bottom: 6px;
+  }
+
+  .casio-num-grid {
+    gap: 4px 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .casio-lcd-caret {
+    animation: none !important;
+  }
+  .casio-key,
+  .casio-dpad-btn {
+    transition: none !important;
+  }
+}

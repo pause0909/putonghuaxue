@@ -14,10 +14,11 @@ export function createDefaultToolsState() {
     calcOpen: false,
     calcExpr: '',
     calcAns: '0',
+    calcVars: null,
     calcHistory: [], // [{ id, expr, result, ts }]
     calcTab: 'calc', // 'calc' | 'templates' | '3d' | 'demo'
     calcPos: null, // { x, y } 或 null（默认停靠右下角）
-    calcAngleMode: 'deg', // 'deg' | 'rad'
+    calcAngleMode: 'deg', // 'deg' | 'rad' | 'gra'
     // 3D 曲面设置
     surfaceMode: 'titration', // 'titration' | 'arrhenius' | 'custom'
     surfaceCustomExpr: 'sin(sqrt(x^2 + y^2)) / (1 + 0.15 * (x^2 + y^2))',

@@ -81,7 +81,6 @@ export default defineConfig({
         const blocked = [
           'three-vendor',
           'math-vendor',
-          'mathlive-vendor',
           'gsap-vendor',
           'fuse-vendor',
           'bili-videos',
@@ -112,7 +111,6 @@ export default defineConfig({
           if (id.includes('SplashIntro') || id.includes('splash.css')) return 'splash-intro';
           if (id.includes('node_modules/katex')) return 'katex-vendor';
           if (id.includes('node_modules/three')) return 'three-vendor';
-          if (id.includes('node_modules/mathlive')) return 'mathlive-vendor';
           if (id.includes('node_modules/mathjs')) return 'math-vendor';
           if (id.includes('node_modules/gsap') || id.includes('node_modules/@gsap')) return 'gsap-vendor';
           if (id.includes('node_modules/fuse.js')) return 'fuse-vendor';

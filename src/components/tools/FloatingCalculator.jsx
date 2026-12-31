@@ -3,27 +3,17 @@ import {
   Box,
   Calculator,
   Check,
-  ChevronLeft,
-  ChevronRight,
-  Delete,
   FlaskConical,
   GripHorizontal,
-  History,
   Minus,
   Pause,
   Play,
   RotateCcw,
   Sparkles,
-  Trash2,
-  X,
 } from 'lucide-react';
-import {
-  CALC_DEMO_LESSONS,
-  evaluateCalcExpression,
-  evaluateChemTemplateById,
-  exprToKatex,
-  plainExprToLatex,
-} from './calcEngine';
+import { evaluateChemTemplateById } from './calcEngine';
+import { CASIO_DEMO_LESSONS } from './casioEngine';
+import CasioFx82Body from './CasioFx82Body';
 import {
   CHEM_TEMPLATE_BY_ID,
   CHEM_TEMPLATE_CHAPTERS,
@@ -31,133 +21,10 @@ import {
   getDefaultTemplateValues,
   getTemplatesByChapter,
 } from './chemTemplates';
-import MathLiveField from './MathLiveField';
 import { ChemText, ensureKatexLoaded } from '../../utils/katex';
 import './tools.css';
 
 const Calc3DSurface = lazy(() => import('./Calc3DSurface'));
-
-// 顶部轻量单行快捷条
-const AUX_KEYS = [
-  { id: 'sin', label: 'sin', snippet: '\\sin\\left(#0\\right)', aria: '正弦 sin' },
-  { id: 'cos', label: 'cos', snippet: '\\cos\\left(#0\\right)', aria: '余弦 cos' },
-  { id: 'tan', label: 'tan', snippet: '\\tan\\left(#0\\right)', aria: '正切 tan' },
-  { id: 'e', label: 'e', snippet: 'e', aria: '自然常数 e' },
-  { id: 'sci', label: '×10ⁿ', snippet: '\\times 10^{#0}', aria: '科学计数法 ×10的n次方' },
-];
-
-// 5 × 6 主大按键网格（手机单手一屏完整可见，所见即所得公式结构一键插入）
-const MAIN_KEYPAD_ROWS = [
-  [
-    { id: 'frac', label: 'a/b', kind: 'struct', snippet: '\\frac{#0}{#?}', aria: '输入分数' },
-    { id: 'sqrt', label: '√', kind: 'struct', snippet: '\\sqrt{#0}', aria: '输入根号' },
-    { id: 'x2', label: 'x²', kind: 'struct', snippet: '^{2}', aria: '输入平方' },
-    { id: '10^', label: '10ˣ', kind: 'fn', snippet: '10^{#0}', aria: '输入10的x次方' },
-    { id: 'exp', label: 'eˣ', kind: 'fn', snippet: 'e^{#0}', aria: '输入e的x次方' },
-  ],
-  [
-    { id: 'log', label: 'log', kind: 'fn', snippet: '\\log\\left(#0\\right)', aria: '输入常用对数 log' },
-    { id: 'ln', label: 'ln', kind: 'fn', snippet: '\\ln\\left(#0\\right)', aria: '输入自然对数 ln' },
-    { id: '(', label: '(', kind: 'fn', snippet: '(', aria: '左括号' },
-    { id: ')', label: ')', kind: 'fn', snippet: ')', aria: '右括号' },
-    { id: 'AC', label: 'AC', kind: 'danger', aria: '清空' },
-  ],
-  [
-    { id: '7', label: '7', snippet: '7' },
-    { id: '8', label: '8', snippet: '8' },
-    { id: '9', label: '9', snippet: '9' },
-    { id: '/', label: '÷', kind: 'op', snippet: '\\div ' },
-    { id: 'BS', label: '⌫', kind: 'danger', aria: '退格删除' },
-  ],
-  [
-    { id: '4', label: '4', snippet: '4' },
-    { id: '5', label: '5', snippet: '5' },
-    { id: '6', label: '6', snippet: '6' },
-    { id: '*', label: '×', kind: 'op', snippet: '\\times ' },
-    { id: 'xy', label: 'xʸ', kind: 'fn', snippet: '^{#0}', aria: '输入任意次幂' },
-  ],
-  [
-    { id: '1', label: '1', snippet: '1' },
-    { id: '2', label: '2', snippet: '2' },
-    { id: '3', label: '3', snippet: '3' },
-    { id: '-', label: '−', kind: 'op', snippet: '-' },
-    { id: 'pi', label: 'π', kind: 'fn', snippet: '\\pi', aria: '圆周率 π' },
-  ],
-  [
-    { id: '0', label: '0', snippet: '0' },
-    { id: '.', label: '.', snippet: '.' },
-    { id: 'ANS', label: 'ANS', kind: 'fn', snippet: '\\mathrm{ANS}', aria: '上次计算结果' },
-    { id: '+', label: '+', kind: 'op', snippet: '+' },
-    { id: '=', label: '=', kind: 'eq', aria: '计算等于' },
-  ],
-];
-
-const ALL_KEY_MAP = Object.fromEntries(
-  [...AUX_KEYS, ...MAIN_KEYPAD_ROWS.flat()].map((k) => [k.id, k])
-);
-
-function renderKeyFace(key) {
-  switch (key.id) {
-    case 'BS':
-      return <Delete size={18} strokeWidth={1.75} />;
-    case 'frac':
-      return (
-        <span className="calc-frac-glyph" aria-hidden="true">
-          <span>a</span>
-          <i />
-          <span>b</span>
-        </span>
-      );
-    case 'x2':
-      return (
-        <span className="calc-math-glyph">
-          x<sup>2</sup>
-        </span>
-      );
-    case 'xy':
-      return (
-        <span className="calc-math-glyph">
-          x<sup>y</sup>
-        </span>
-      );
-    case '10^':
-      return (
-        <span className="calc-math-glyph is-upright-base">
-          10<sup>x</sup>
-        </span>
-      );
-    case 'exp':
-      return (
-        <span className="calc-math-glyph">
-          e<sup>x</sup>
-        </span>
-      );
-    case 'sci':
-      return (
-        <span className="calc-math-glyph is-upright-base">
-          ×10<sup>n</sup>
-        </span>
-      );
-    case 'sqrt':
-      return (
-        <span className="calc-math-glyph is-upright-base">
-          √<em>x</em>
-        </span>
-      );
-    case 'log':
-    case 'ln':
-    case 'sin':
-    case 'cos':
-    case 'tan':
-    case 'ANS':
-      return <span className="calc-fn-glyph">{key.label}</span>;
-    case 'e':
-    case 'pi':
-      return <span className="calc-math-glyph">{key.label}</span>;
-    default:
-      return key.label;
-  }
-}
 
 function buildInitialTemplatesState() {
   const valuesMap = {};
@@ -169,6 +36,32 @@ function buildInitialTemplatesState() {
   return { valuesMap, modesMap };
 }
 
+// 电脑物理键盘 -> 卡西欧真机按键映射
+function mapKeyboardToCasioKey(e) {
+  const k = e.key;
+  if (/^[0-9]$/.test(k)) return k;
+  switch (k) {
+    case '.': return 'DOT';
+    case '+': return 'ADD';
+    case '-': return 'SUB';
+    case '*': return 'MUL';
+    case '/': return 'DIV';
+    case '(': return 'LPAREN';
+    case ')': return 'RPAREN';
+    case '^': return 'POW';
+    case 'Enter':
+    case '=': return 'EQ';
+    case 'Backspace': return 'DEL';
+    case 'Escape':
+    case 'Delete': return 'AC';
+    case 'ArrowLeft': return 'LEFT';
+    case 'ArrowRight': return 'RIGHT';
+    case 'ArrowUp': return 'UP';
+    case 'ArrowDown': return 'DOWN';
+    default: return null;
+  }
+}
+
 export default function FloatingCalculator({
   toolsState,
   onUpdateTools,
@@ -177,70 +70,18 @@ export default function FloatingCalculator({
   onNotify,
 }) {
   const isOpen = Boolean(toolsState.calcOpen);
-  const storedExprLatex = useMemo(
-    () => plainExprToLatex(toolsState.calcExpr || ''),
-    [toolsState.calcExpr]
-  );
   const ans = toolsState.calcAns || '0';
   const history = toolsState.calcHistory || [];
   const activeTab = toolsState.calcTab || 'calc';
   const angleMode = toolsState.calcAngleMode || 'deg';
   const savedPos = toolsState.calcPos || null;
+  const savedVars = toolsState.calcVars || null;
   const demoPracticeLog = toolsState.demoPracticeLog || {};
-
-  // 本地高频表达式状态：按键 0ms 响应，彻底避免每按一格触发 App 整树重渲染
-  const [localExpr, setLocalExpr] = useState(storedExprLatex);
-  const [historyOpen, setHistoryOpen] = useState(false);
-  const persistTimerRef = useRef(null);
-
-  useEffect(() => {
-    setLocalExpr((prev) => (prev === storedExprLatex ? prev : storedExprLatex));
-  }, [storedExprLatex]);
-
-  const schedulePersistExpr = useCallback(
-    (nextLatex, immediate = false) => {
-      if (persistTimerRef.current) {
-        window.clearTimeout(persistTimerRef.current);
-        persistTimerRef.current = null;
-      }
-      if (immediate) {
-        onUpdateTools({ calcExpr: nextLatex });
-        return;
-      }
-      persistTimerRef.current = window.setTimeout(() => {
-        persistTimerRef.current = null;
-        onUpdateTools({ calcExpr: nextLatex });
-      }, 220);
-    },
-    [onUpdateTools]
-  );
-
-  useEffect(() => {
-    return () => {
-      if (persistTimerRef.current) {
-        window.clearTimeout(persistTimerRef.current);
-      }
-    };
-  }, []);
 
   // 打开计算器立即确保 KaTeX 就绪
   useEffect(() => {
     if (isOpen) ensureKatexLoaded();
   }, [isOpen]);
-
-  // 桌面端打开计算器或切回计算页时自动聚焦公式框，支持直接敲键盘计算
-  useEffect(() => {
-    if (!isOpen || activeTab !== 'calc') return undefined;
-    const isDesktop =
-      typeof window !== 'undefined' &&
-      window.innerWidth > 640 &&
-      !window.matchMedia?.('(pointer: coarse)')?.matches;
-    if (!isDesktop) return undefined;
-    const raf = window.requestAnimationFrame(() => {
-      mathFieldRef.current?.focus();
-    });
-    return () => window.cancelAnimationFrame(raf);
-  }, [isOpen, activeTab]);
 
   // 磁吸悬浮球交互
   const [fabOffset, setFabOffset] = useState({ x: 0, y: 0 });
@@ -248,16 +89,16 @@ export default function FloatingCalculator({
   const longPressTimerRef = useRef(null);
   const longPressTriggeredRef = useRef(false);
 
-  // 拖动浮层状态
+  // 拖动浮层与真机句柄
   const panelRef = useRef(null);
-  const mathFieldRef = useRef(null);
+  const casioRef = useRef(null);
   const dragRef = useRef(null);
   const [dragPos, setDragPos] = useState(savedPos);
   useEffect(() => {
     setDragPos(savedPos);
   }, [savedPos]);
 
-  // 五章 30 个化学模板状态（默认展示第 3 章 pH 计算或记忆用户切换）
+  // 五章 30 个化学模板状态
   const initTplState = useMemo(() => buildInitialTemplatesState(), []);
   const [tplChapterId, setTplChapterId] = useState('ch3');
   const [tplId, setTplId] = useState('ch3_ph_acid');
@@ -272,9 +113,7 @@ export default function FloatingCalculator({
   const selectTemplateChapter = useCallback((chId) => {
     setTplChapterId(chId);
     const list = getTemplatesByChapter(chId);
-    if (list.length > 0) {
-      setTplId(list[0].id);
-    }
+    if (list.length > 0) setTplId(list[0].id);
   }, []);
 
   const updateTemplateField = useCallback((targetTplId, fieldKey, val) => {
@@ -294,8 +133,8 @@ export default function FloatingCalculator({
     }));
   }, []);
 
-  // 实时虚拟手指演示状态
-  const [demoLessonId, setDemoLessonId] = useState(CALC_DEMO_LESSONS[0].id);
+  // 真机虚拟手指演示状态
+  const [demoLessonId, setDemoLessonId] = useState(CASIO_DEMO_LESSONS[0].id);
   const [demoRunning, setDemoRunning] = useState(false);
   const [demoPaused, setDemoPaused] = useState(false);
   const [demoSpeed, setDemoSpeed] = useState(1);
@@ -310,24 +149,11 @@ export default function FloatingCalculator({
   const demoSpeedRef = useRef(demoSpeed);
   const demoCancelRef = useRef(false);
   const demoRunningRef = useRef(false);
-  const demoProgrammaticRef = useRef(false);
   const demoRunIdRef = useRef(0);
-  const applyCalcKeyRef = useRef(null);
-  const exprRef = useRef(localExpr);
-  const ansRef = useRef(ans);
   const historyRef = useRef(history);
-  const angleModeRef = useRef(angleMode);
   demoPausedRef.current = demoPaused;
   demoSpeedRef.current = demoSpeed;
-  exprRef.current = localExpr;
-  ansRef.current = ans;
   historyRef.current = history;
-  angleModeRef.current = angleMode;
-
-  const evalRes = useMemo(
-    () => evaluateCalcExpression(localExpr, { ans, angleMode }),
-    [localExpr, ans, angleMode]
-  );
 
   const stopDemo = useCallback(() => {
     demoRunIdRef.current += 1;
@@ -340,11 +166,21 @@ export default function FloatingCalculator({
     setCursorPos((p) => ({ ...p, visible: false, pressing: false }));
   }, []);
 
-  useEffect(() => {
-    return () => {
-      demoCancelRef.current = true;
-    };
+  useEffect(() => () => {
+    demoCancelRef.current = true;
   }, []);
+
+  // 待执行的外部填入表达式（面板刚展开等待 CasioFx82Body 挂载）
+  const pendingImportRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen || !pendingImportRef.current) return;
+    const exprToRun = pendingImportRef.current;
+    pendingImportRef.current = null;
+    window.requestAnimationFrame(() => {
+      casioRef.current?.importAndEval(exprToRun);
+    });
+  }, [isOpen, activeTab]);
 
   // 响应附录「填入计算器」或外部命令
   useEffect(() => {
@@ -354,35 +190,17 @@ export default function FloatingCalculator({
     if (externalCommand.openMode) {
       patch.calcTab = externalCommand.openMode;
     }
-    if (typeof externalCommand.expr === 'string') {
-      const latex = plainExprToLatex(externalCommand.expr);
-      patch.calcExpr = latex;
-      exprRef.current = latex;
-      setLocalExpr(latex);
-      mathFieldRef.current?.setLatex(latex);
-      const r = evaluateCalcExpression(latex, {
-        ans: ansRef.current,
-        angleMode: angleModeRef.current,
-      });
-      if (r.ok && !r.empty) {
-        patch.calcAns = r.formatted;
-        patch.calcHistory = [
-          {
-            id: Date.now(),
-            expr: latex,
-            result: r.formatted,
-            resultLatex: r.latexVal,
-            ts: Date.now(),
-          },
-          ...historyRef.current.slice(0, 29),
-        ];
+    if (typeof externalCommand.expr === 'string' && externalCommand.expr.trim()) {
+      patch.calcTab = externalCommand.openMode || 'calc';
+      if (casioRef.current && isOpen) {
+        casioRef.current.importAndEval(externalCommand.expr);
+      } else {
+        pendingImportRef.current = externalCommand.expr;
       }
     }
     if (externalCommand.templateId) {
       patch.calcTab = 'templates';
-      if (externalCommand.chapterId) {
-        setTplChapterId(externalCommand.chapterId);
-      }
+      if (externalCommand.chapterId) setTplChapterId(externalCommand.chapterId);
       setTplId(externalCommand.templateId);
     }
     if (externalCommand.templateHint) {
@@ -434,174 +252,55 @@ export default function FloatingCalculator({
       onNotify(`已填入计算器：${externalCommand.label}`, 'ok');
     }
     onClearExternalCommand?.();
-  }, [externalCommand, onClearExternalCommand, onNotify, onUpdateTools, stopDemo]);
+  }, [externalCommand, isOpen, onClearExternalCommand, onNotify, onUpdateTools, stopDemo]);
 
-  // 执行单个按键（真人点击、物理键盘代理、虚拟手指演示共用）
-  const applyCalcKey = useCallback(
-    (keyId, { fromDemo = false } = {}) => {
-      if (!fromDemo && demoRunningRef.current) {
-        stopDemo();
-      }
-      const mf = mathFieldRef.current;
-
-      const runWithDemoGuard = (fn) => {
-        if (fromDemo) demoProgrammaticRef.current = true;
-        try {
-          return fn();
-        } finally {
-          if (fromDemo) demoProgrammaticRef.current = false;
-        }
-      };
-
-      if (keyId === 'AC') {
-        exprRef.current = '';
-        setLocalExpr('');
-        if (mf) runWithDemoGuard(() => mf.clear());
-        schedulePersistExpr('', true);
-        return;
-      }
-
-      if (keyId === 'BS') {
-        if (mf) {
-          const next = runWithDemoGuard(() => mf.executeCommand('deleteBackward'));
-          exprRef.current = next;
-          setLocalExpr(next);
-          schedulePersistExpr(next);
-        } else {
-          const next = (exprRef.current || '').slice(0, -1);
-          exprRef.current = next;
-          setLocalExpr(next);
-          schedulePersistExpr(next);
-        }
-        return;
-      }
-
-      if (keyId === 'LEFT') {
-        runWithDemoGuard(() => mf?.executeCommand('moveToPreviousChar'));
-        return;
-      }
-
-      if (keyId === 'RIGHT') {
-        runWithDemoGuard(() => mf?.executeCommand('moveToNextChar'));
-        return;
-      }
-
-      if (keyId === '=') {
-        const curLatex = mf ? mf.getLatex() : exprRef.current || '';
-        const r = evaluateCalcExpression(curLatex, {
-          ans: ansRef.current,
-          angleMode: angleModeRef.current,
-        });
-        if (r.ok && !r.empty) {
-          const item = {
-            id: Date.now() + Math.random(),
-            expr: curLatex,
-            result: r.formatted,
-            resultLatex: r.latexVal,
-            ts: Date.now(),
-          };
-          const nextHist = [item, ...historyRef.current.slice(0, 34)];
-          ansRef.current = r.formatted;
-          historyRef.current = nextHist;
-          if (persistTimerRef.current) {
-            window.clearTimeout(persistTimerRef.current);
-            persistTimerRef.current = null;
-          }
-          onUpdateTools({
-            calcExpr: curLatex,
-            calcAns: r.formatted,
-            calcHistory: nextHist,
-          });
-        }
-        return;
-      }
-
-      const def = ALL_KEY_MAP[keyId];
-      const snippet = def ? def.snippet : keyId;
-      if (mf && snippet) {
-        const next = runWithDemoGuard(() => mf.insert(snippet));
-        exprRef.current = next;
-        setLocalExpr(next);
-        schedulePersistExpr(next);
-      } else if (snippet) {
-        const fallback = (exprRef.current || '') + snippet.replace(/#0|#@|#\?/g, '');
-        exprRef.current = fallback;
-        setLocalExpr(fallback);
-        schedulePersistExpr(fallback);
-      }
-    },
-    [onUpdateTools, schedulePersistExpr, stopDemo]
-  );
-
-  applyCalcKeyRef.current = applyCalcKey;
-
-  // 全局快捷键（C / Ctrl+K / Escape）+ 面板打开时直接敲物理键盘无缝输入
+  // 全局快捷键：C / Ctrl+K 开关；面板在真机模式打开时，电脑键盘直打（数字/运算符/回车=等号/Esc=AC）
   useEffect(() => {
     const onKeyDown = (e) => {
       const activeEl = document.activeElement;
       const tag = (activeEl?.tagName || '').toUpperCase();
       const isFormInput =
         tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || activeEl?.isContentEditable;
-      const isMathField = tag === 'MATH-FIELD';
 
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        if (isOpen) {
-          stopDemo();
-          schedulePersistExpr(exprRef.current, true);
-        }
+        if (isOpen) stopDemo();
         onUpdateTools({ calcOpen: !isOpen });
         return;
       }
 
-      if (e.key === 'Escape' && isOpen) {
+      if (!e.ctrlKey && !e.metaKey && !e.altKey && !isFormInput && e.key.toLowerCase() === 'c') {
+        e.preventDefault();
+        if (isOpen) stopDemo();
+        onUpdateTools({ calcOpen: !isOpen });
+        return;
+      }
+
+      if (isOpen && (activeTab === 'calc' || activeTab === 'demo') && !isFormInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const mapped = mapKeyboardToCasioKey(e);
+        if (mapped) {
+          e.preventDefault();
+          casioRef.current?.pressKey(mapped);
+          return;
+        }
+        // 支持快捷阶乘键 !
+        if (e.key === '!') {
+          e.preventDefault();
+          casioRef.current?.pressKey('SHIFT');
+          casioRef.current?.pressKey('INV');
+          return;
+        }
+      }
+
+      if (e.key === 'Escape' && isOpen && activeTab !== 'calc' && activeTab !== 'demo') {
         e.preventDefault();
         stopDemo();
-        schedulePersistExpr(exprRef.current, true);
         onUpdateTools({ calcOpen: false });
-        return;
-      }
-
-      if (!e.ctrlKey && !e.metaKey && !e.altKey && !isFormInput && !isMathField && e.key.toLowerCase() === 'c') {
-        e.preventDefault();
-        if (isOpen) {
-          stopDemo();
-          schedulePersistExpr(exprRef.current, true);
-        }
-        onUpdateTools({ calcOpen: !isOpen });
-        return;
-      }
-
-      // 计算器打开且在主计算页，即使焦点不在 math-field（例如刚点完按钮），直接敲键盘也可输入
-      if (isOpen && (activeTab === 'calc' || activeTab === 'demo') && !isFormInput && !isMathField && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        const k = e.key;
-        if (/^[0-9.]$/.test(k) || ['+', '-', '*', '/', '(', ')'].includes(k)) {
-          e.preventDefault();
-          applyCalcKey(k);
-        } else if (k === '^') {
-          e.preventDefault();
-          applyCalcKey('xy');
-        } else if (k === 'Enter' || k === '=') {
-          e.preventDefault();
-          applyCalcKey('=');
-        } else if (k === 'Backspace') {
-          e.preventDefault();
-          applyCalcKey('BS');
-        } else if (k === 'Delete') {
-          e.preventDefault();
-          applyCalcKey('AC');
-        } else if (k === 'ArrowLeft') {
-          e.preventDefault();
-          applyCalcKey('LEFT');
-        } else if (k === 'ArrowRight') {
-          e.preventDefault();
-          applyCalcKey('RIGHT');
-        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeTab, applyCalcKey, isOpen, onUpdateTools, schedulePersistExpr, stopDemo]);
+  }, [activeTab, isOpen, onUpdateTools, stopDemo]);
 
   // 拖动标题栏定位（桌面端限制在视口内）
   const handleHeaderPointerDown = (e) => {
@@ -642,7 +341,7 @@ export default function FloatingCalculator({
     window.addEventListener('pointerup', onUp);
   };
 
-  // 演示协程（单调 runId 隔离，切换例题/重播零竞态）
+  // 真机虚拟手指演示协程
   const sleepDemo = async (ms, runId) => {
     const stepMs = 30;
     let elapsed = 0;
@@ -657,7 +356,7 @@ export default function FloatingCalculator({
   };
 
   const startDemoLesson = async (lessonId) => {
-    const lesson = CALC_DEMO_LESSONS.find((l) => l.id === lessonId) || CALC_DEMO_LESSONS[0];
+    const lesson = CASIO_DEMO_LESSONS.find((l) => l.id === lessonId) || CASIO_DEMO_LESSONS[0];
     const runId = ++demoRunIdRef.current;
     demoCancelRef.current = false;
     demoRunningRef.current = true;
@@ -666,20 +365,13 @@ export default function FloatingCalculator({
     setDemoPaused(false);
     setDemoFinishedId(null);
     setDemoStepIdx(-1);
-    setHistoryOpen(false);
     setTryInput('');
     onUpdateTools({
       calcTab: 'demo',
       calcAngleMode: lesson.angleMode || 'deg',
     });
 
-    if (!(await sleepDemo(220, runId))) return;
-    // 若从 3D / 化学模板切换而来，等待 MathLiveField 完成挂载后再按键
-    let waitMf = 0;
-    while (!mathFieldRef.current && waitMf < 600) {
-      if (!(await sleepDemo(40, runId))) return;
-      waitMf += 40;
-    }
+    if (!(await sleepDemo(180, runId))) return;
 
     for (let i = 0; i < lesson.steps.length; i += 1) {
       if (demoCancelRef.current || demoRunIdRef.current !== runId) break;
@@ -687,29 +379,30 @@ export default function FloatingCalculator({
       setDemoStepIdx(i);
       setDemoTargetKey(st.key);
 
-      const btnEl = panelRef.current?.querySelector(`[data-calc-key="${CSS.escape(st.key)}"]`);
-      if (btnEl) {
-        btnEl.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+      const chassisEl = panelRef.current?.querySelector('#casioFx82Chassis');
+      const btnEl = chassisEl?.querySelector(`[data-casio-key="${CSS.escape(st.key)}"]`);
+      if (btnEl && chassisEl) {
+        const cRect = chassisEl.getBoundingClientRect();
         const rect = btnEl.getBoundingClientRect();
         setCursorPos({
-          x: rect.left + rect.width * 0.55,
-          y: rect.top + rect.height * 0.55,
+          x: rect.left - cRect.left + rect.width * 0.62,
+          y: rect.top - cRect.top + rect.height * 0.62,
           visible: true,
           pressing: false,
         });
       }
 
-      if (!(await sleepDemo(380, runId))) break;
+      if (!(await sleepDemo(360, runId))) break;
 
       setCursorPos((p) => ({ ...p, pressing: true }));
       setDemoPressedKey(st.key);
-      applyCalcKeyRef.current?.(st.key, { fromDemo: true });
+      casioRef.current?.pressKey(st.key, { fromDemo: true });
 
-      if (!(await sleepDemo(180, runId))) break;
+      if (!(await sleepDemo(170, runId))) break;
       setCursorPos((p) => ({ ...p, pressing: false }));
       setDemoPressedKey(null);
 
-      if (!(await sleepDemo(st.key === '=' ? 780 : 210, runId))) break;
+      if (!(await sleepDemo(st.key === 'EQ' ? 760 : 180, runId))) break;
     }
 
     if (!demoCancelRef.current && demoRunIdRef.current === runId) {
@@ -722,15 +415,19 @@ export default function FloatingCalculator({
     }
   };
 
-  // 当前化学模板实时自动求值（改数即算，无需点击按钮）
+  // 化学模板实时计算
   const tplComputed = useMemo(
     () => evaluateChemTemplateById(activeTemplate.id, activeTplValues, activeTplMode),
     [activeTemplate.id, activeTplValues, activeTplMode]
   );
 
-  // 演示完同类题提交
+  const visibleFields = useMemo(() => {
+    if (!activeTemplate.fields) return [];
+    return activeTemplate.fields.filter((f) => !f.modes || f.modes.includes(activeTplMode));
+  }, [activeTemplate, activeTplMode]);
+
   const activeLesson =
-    CALC_DEMO_LESSONS.find((l) => l.id === demoLessonId) || CALC_DEMO_LESSONS[0];
+    CASIO_DEMO_LESSONS.find((l) => l.id === demoLessonId) || CASIO_DEMO_LESSONS[0];
   const currentStep =
     demoStepIdx >= 0 && activeLesson.steps[demoStepIdx] ? activeLesson.steps[demoStepIdx] : null;
   const practiceRecord = demoPracticeLog[activeLesson.id] || null;
@@ -738,35 +435,38 @@ export default function FloatingCalculator({
   const handleCheckPractice = () => {
     const val = Number(tryInput.trim());
     if (!Number.isFinite(val)) return;
-    const p = activeLesson.practice;
-    const isCorrect = Math.abs(val - p.expected) <= p.tolerance;
+    const correct = Math.abs(val - activeLesson.practice.expected) <= activeLesson.practice.tolerance;
     onUpdateTools({
       demoPracticeLog: {
         ...demoPracticeLog,
-        [activeLesson.id]: {
-          answer: tryInput.trim(),
-          correct: isCorrect,
-          ts: Date.now(),
-        },
+        [activeLesson.id]: { answer: tryInput.trim(), correct, ts: Date.now() },
       },
     });
     if (onNotify) {
       onNotify(
-        isCorrect ? '回答正确，演示题已标记掌握并保存' : `差一点，参考答案约为 ${p.answerText}`,
-        isCorrect ? 'ok' : 'err'
+        correct
+          ? `回答正确！参考值约为 ${activeLesson.practice.answerText}`
+          : `再试一次，参考值约为 ${activeLesson.practice.answerText}`,
+        correct ? 'ok' : 'warn'
       );
     }
   };
 
-  // 右下角磁吸悬浮球交互
+  // 悬浮球交互
   const handleFabPointerMove = (e) => {
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.24;
-    const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.24;
-    setFabOffset({ x: Math.max(-9, Math.min(9, dx)), y: Math.max(-9, Math.min(9, dy)) });
+    const dx = Math.max(-6, Math.min(6, (e.clientX - (rect.left + rect.width / 2)) * 0.16));
+    const dy = Math.max(-6, Math.min(6, (e.clientY - (rect.top + rect.height / 2)) * 0.16));
+    setFabOffset({ x: dx, y: dy });
   };
-
+  const handleFabPointerLeave = () => {
+    setFabOffset({ x: 0, y: 0 });
+    setFabPressing(false);
+    if (longPressTimerRef.current) {
+      window.clearTimeout(longPressTimerRef.current);
+      longPressTimerRef.current = null;
+    }
+  };
   const handleFabPointerDown = () => {
     setFabPressing(true);
     longPressTriggeredRef.current = false;
@@ -777,122 +477,99 @@ export default function FloatingCalculator({
       if (navigator.vibrate) navigator.vibrate(18);
     }, 360);
   };
-
   const handleFabPointerUp = () => {
     setFabPressing(false);
     if (longPressTimerRef.current) {
-      clearTimeout(longPressTimerRef.current);
+      window.clearTimeout(longPressTimerRef.current);
       longPressTimerRef.current = null;
     }
   };
-
   const handleFabClick = () => {
     if (longPressTriggeredRef.current) {
       longPressTriggeredRef.current = false;
       return;
     }
-    if (isOpen) {
-      stopDemo();
-      schedulePersistExpr(exprRef.current, true);
-    }
+    if (isOpen) stopDemo();
     onUpdateTools({ calcOpen: !isOpen });
   };
 
-  const panelStyle =
-    dragPos && typeof window !== 'undefined'
-      ? {
-          left: Math.max(8, Math.min(window.innerWidth - 260, dragPos.x)),
-          top: Math.max(8, Math.min(window.innerHeight - 140, dragPos.y)),
-          right: 'auto',
-          bottom: 'auto',
-        }
-      : undefined;
-
-  const visibleFields = useMemo(
-    () =>
-      (activeTemplate.fields || []).filter(
-        (f) => !f.showWhen || f.showWhen(activeTplValues, activeTplMode)
-      ),
-    [activeTemplate, activeTplValues, activeTplMode]
+  const handleCommitResult = useCallback(
+    ({ exprLatex, plainResult, resultLatex }) => {
+      const item = {
+        id: Date.now() + Math.random(),
+        expr: exprLatex,
+        result: plainResult,
+        resultLatex,
+        ts: Date.now(),
+      };
+      const nextHist = [item, ...historyRef.current.slice(0, 34)];
+      historyRef.current = nextHist;
+      onUpdateTools({
+        calcExpr: exprLatex,
+        calcAns: plainResult,
+        calcHistory: nextHist,
+      });
+    },
+    [onUpdateTools]
   );
+
+  const panelStyle = useMemo(() => {
+    if (!dragPos || (typeof window !== 'undefined' && window.innerWidth <= 640)) return undefined;
+    return {
+      left: `${dragPos.x}px`,
+      top: `${dragPos.y}px`,
+      right: 'auto',
+      bottom: 'auto',
+    };
+  }, [dragPos]);
 
   return (
     <>
-      {cursorPos.visible && isOpen && (
-        <div
-          className={`demo-virtual-cursor ${cursorPos.pressing ? 'is-pressing' : ''}`}
-          style={{ left: cursorPos.x, top: cursorPos.y }}
-          aria-hidden="true"
-        >
-          <span className="demo-cursor-ripple" />
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-            <path
-              d="M5 3.5L22 12.2L14.3 14.7L11.2 22.5L5 3.5Z"
-              fill="#fb923c"
-              stroke="#0f172a"
-              strokeWidth="2"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
-      )}
-
-      {/* 右下角固定磁吸悬浮按钮 */}
+      {/* 右下角常驻悬浮计算器球 */}
       <div className="calc-fab-wrap">
         <button
           type="button"
           id="floatingCalcFab"
           className={`calc-fab ${isOpen ? 'is-open' : ''} ${fabPressing ? 'is-pressing' : ''}`}
-          style={{
-            transform: `translate3d(${fabOffset.x}px, ${fabOffset.y}px, 0)`,
-          }}
-          aria-label={isOpen ? '收起科学计算器' : '呼唤悬浮科学计算器（快捷键 C 或 Ctrl+K）'}
-          title="科学计算器（点击或长按呼唤 · 快捷键 C / Ctrl+K）"
+          style={{ transform: `translate3d(${fabOffset.x}px, ${fabOffset.y}px, 0)` }}
+          aria-label={isOpen ? '收起科学计算器' : '打开卡西欧科学计算器（快捷键 C 或 Ctrl+K）'}
+          title="卡西欧 fx-82ES PLUS（快捷键 C / Ctrl+K）"
+          onClick={handleFabClick}
           onPointerMove={handleFabPointerMove}
-          onPointerLeave={() => {
-            setFabOffset({ x: 0, y: 0 });
-            handleFabPointerUp();
-          }}
+          onPointerLeave={handleFabPointerLeave}
           onPointerDown={handleFabPointerDown}
           onPointerUp={handleFabPointerUp}
           onPointerCancel={handleFabPointerUp}
-          onClick={handleFabClick}
         >
           <span className="calc-fab-ring" aria-hidden="true" />
-          {isOpen ? <Minus size={20} strokeWidth={1.75} /> : <Calculator size={20} strokeWidth={1.75} />}
+          <Calculator size={20} strokeWidth={1.75} />
           <span className="calc-fab-kbd">C</span>
         </button>
       </div>
 
-      {/* 弹簧弹出悬浮计算器面板 */}
+      {/* 悬浮计算器面板 */}
       {isOpen && (
         <aside
           ref={panelRef}
           id="floatingCalcPanel"
-          className={`calc-float-panel ${activeTab === '3d' ? 'is-wide' : activeTab === 'templates' ? 'is-tpl-wide' : ''}`}
+          className={`calc-float-panel ${
+            activeTab === '3d'
+              ? 'is-wide'
+              : activeTab === 'templates'
+                ? 'is-tpl-wide'
+                : 'is-casio'
+          }`}
           style={panelStyle}
           role="dialog"
-          aria-label="悬浮科学计算器"
-          onPointerDownCapture={(e) => {
-            if (!demoRunningRef.current) return;
-            if (
-              e.target.closest('.demo-control-bar') ||
-              e.target.closest('.calc-header') ||
-              e.target.closest('.calc-mode-bar')
-            ) {
-              return;
-            }
-            stopDemo();
-            onUpdateTools({ calcTab: 'calc' });
-          }}
+          aria-label="卡西欧 fx-82ES PLUS 科学计算器"
         >
           {/* 可拖动标题栏 */}
           <div className="calc-header" onPointerDown={handleHeaderPointerDown}>
             <div className="calc-header-left">
               <GripHorizontal size={16} style={{ color: 'var(--ux-ink-3)' }} strokeWidth={1.75} />
               <Calculator size={16} style={{ color: 'var(--ux-accent)' }} strokeWidth={1.75} />
-              <span className="calc-header-title">化学科学计算器</span>
-              <span className="calc-header-hint">快捷键 C / Ctrl+K</span>
+              <span className="calc-header-title">fx-82ES PLUS A-BK</span>
+              <span className="calc-header-hint">C / Ctrl+K</span>
             </div>
             <div className="calc-header-actions">
               {dragPos && (
@@ -917,7 +594,6 @@ export default function FloatingCalculator({
                 aria-label="最小化收回悬浮球"
                 onClick={() => {
                   stopDemo();
-                  schedulePersistExpr(exprRef.current, true);
                   onUpdateTools({ calcOpen: false });
                 }}
               >
@@ -926,7 +602,7 @@ export default function FloatingCalculator({
             </div>
           </div>
 
-          {/* 顶部功能模式条 */}
+          {/* 顶部 4 个功能页签 */}
           <div className="calc-mode-bar" role="tablist">
             <button
               type="button"
@@ -937,7 +613,7 @@ export default function FloatingCalculator({
                 onUpdateTools({ calcTab: 'calc' });
               }}
             >
-              <Calculator size={14} strokeWidth={1.75} /> 计算器
+              <Calculator size={14} strokeWidth={1.75} /> 真机
             </button>
             <button
               type="button"
@@ -975,12 +651,12 @@ export default function FloatingCalculator({
           </div>
 
           <div className={`calc-body ${activeTab === 'calc' ? 'is-calc-tab' : ''}`}>
-            {/* ========== 演示模式顶部题库与字幕条 ========== */}
+            {/* ========== 演示控制条（仅在 demo 页签显示，驱动下方同一台真机） ========== */}
             {activeTab === 'demo' && (
               <>
                 <div className="demo-control-bar">
                   <div className="demo-lessons-grid">
-                    {CALC_DEMO_LESSONS.map((les) => (
+                    {CASIO_DEMO_LESSONS.map((les) => (
                       <button
                         key={les.id}
                         type="button"
@@ -997,6 +673,7 @@ export default function FloatingCalculator({
                     {demoRunning ? (
                       <button
                         type="button"
+                        id="btnCalcPauseDemo"
                         className="demo-lesson-btn"
                         onClick={() => setDemoPaused((p) => !p)}
                       >
@@ -1029,8 +706,8 @@ export default function FloatingCalculator({
                 <div className="demo-subtitle-bar" role="status" aria-live="polite">
                   <span className="demo-subtitle-step">
                     {demoRunning && currentStep
-                      ? `正在演示「${activeLesson.title}」第 ${demoStepIdx + 1}/${activeLesson.steps.length} 步（点任意按键立即接管）`
-                      : `演示题目 · ${activeLesson.badge}`}
+                      ? `正在真机演示「${activeLesson.title}」第 ${demoStepIdx + 1}/${activeLesson.steps.length} 步（点任意键接管）`
+                      : `真机按键演示 · ${activeLesson.badge}`}
                   </span>
                   <span className="demo-subtitle-text">
                     {demoRunning && currentStep ? (
@@ -1043,277 +720,84 @@ export default function FloatingCalculator({
               </>
             )}
 
-            {/* ========== 所见即所得科学计算器主界面（calc 与 demo 共用） ========== */}
-            {(activeTab === 'calc' || activeTab === 'demo') && (
-              <>
-                <div className="calc-screen">
-                  <div className="calc-screen-top">
-                    <button
-                      type="button"
-                      className="calc-angle-toggle"
-                      title="切换角度制 / 弧度制"
-                      onClick={() =>
-                        onUpdateTools({ calcAngleMode: angleMode === 'deg' ? 'rad' : 'deg' })
-                      }
-                    >
-                      {angleMode === 'deg' ? '角度 DEG' : '弧度 RAD'}
-                    </button>
-                    <div className="calc-screen-badges">
-                      <span className="calc-ans-badge">
-                        <ChemText text={`$\\mathrm{ANS} = ${plainExprToLatex(ans) || '0'}$`} />
-                      </span>
-                      {activeTab === 'calc' && (
-                        <button
-                          type="button"
-                          id="btnCalcHistoryToggle"
-                          className={`calc-hist-toggle ${historyOpen ? 'is-active' : ''}`}
-                          onClick={() => setHistoryOpen((v) => !v)}
-                        >
-                          <History size={14} strokeWidth={1.75} />
-                          <span>历史 {history.length > 0 ? `(${history.length})` : ''}</span>
-                        </button>
-                      )}
-                    </div>
-                  </div>
+            {/* ========== 卡西欧 fx-82ES PLUS A-BK 真机（切页保活不丢屏幕状态） ========== */}
+            <div style={{ display: activeTab === 'calc' || activeTab === 'demo' ? 'block' : 'none' }}>
+              <CasioFx82Body
+                ref={casioRef}
+                initialAngleMode={angleMode}
+                initialAns={ans}
+                initialVars={savedVars}
+                initialHistory={history}
+                onAngleModeChange={(nextMode) => onUpdateTools({ calcAngleMode: nextMode })}
+                onVarsChange={(nextVars) => onUpdateTools({ calcVars: nextVars })}
+                onCommitResult={handleCommitResult}
+                onUserInterruptDemo={() => {
+                  if (demoRunningRef.current) {
+                    stopDemo();
+                    onUpdateTools({ calcTab: 'calc' });
+                  }
+                }}
+                demoTargetKey={demoTargetKey}
+                demoPressedKey={demoPressedKey}
+                demoFinger={cursorPos}
+                compactDemo={activeTab === 'demo'}
+              />
+            </div>
 
-                  {/* 所见即所得 MathLive 输入区 + 左右光标微调键 */}
-                  <div className="calc-editor-row">
-                    <MathLiveField
-                      ref={mathFieldRef}
-                      value={localExpr}
-                      onChange={(nextLatex, isUserInput = true) => {
-                        if (isUserInput && demoRunningRef.current && !demoProgrammaticRef.current) {
-                          stopDemo();
-                          onUpdateTools({ calcTab: 'calc' });
-                        }
-                        exprRef.current = nextLatex;
-                        setLocalExpr(nextLatex);
-                        schedulePersistExpr(nextLatex);
-                      }}
-                      onEnter={() => applyCalcKey('=')}
-                      placeholder="点按键或键盘输入分数、根号、log、指数…"
-                    />
-                    <div className="calc-cursor-pad" aria-label="移动公式光标">
-                      <button
-                        type="button"
-                        data-calc-key="LEFT"
-                        className={`calc-cursor-btn ${demoTargetKey === 'LEFT' ? 'is-demo-target' : ''} ${
-                          demoPressedKey === 'LEFT' ? 'is-demo-pressed' : ''
-                        }`}
-                        title="光标左移"
-                        aria-label="光标左移"
-                        onClick={() => applyCalcKey('LEFT')}
-                      >
-                        <ChevronLeft size={16} strokeWidth={1.75} />
-                      </button>
-                      <button
-                        type="button"
-                        data-calc-key="RIGHT"
-                        className={`calc-cursor-btn ${demoTargetKey === 'RIGHT' ? 'is-demo-target' : ''} ${
-                          demoPressedKey === 'RIGHT' ? 'is-demo-pressed' : ''
-                        }`}
-                        title="光标右移 / 跳出分子分母或括号"
-                        aria-label="光标右移"
-                        onClick={() => applyCalcKey('RIGHT')}
-                      >
-                        <ChevronRight size={16} strokeWidth={1.75} />
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="calc-result-row">
-                    <span className="calc-result-label">实时结果</span>
-                    <span
-                      id="calcLiveResult"
-                      className={`calc-result-val ${!evalRes.ok && localExpr ? 'is-err' : ''}`}
-                    >
-                      {!localExpr ? (
-                        <ChemText text="$0$" />
-                      ) : evalRes.ok ? (
-                        <ChemText text={`$= ${evalRes.latexVal}$`} />
-                      ) : (
-                        evalRes.error
-                      )}
-                    </span>
-                  </div>
+            {/* 演示结束后的「你来试试」 */}
+            {activeTab === 'demo' && demoFinishedId === activeLesson.id && (
+              <div className="demo-try-card" id="demoTryCard">
+                <div className="demo-try-title">演示完成 · 你来试试（记录自动留存）</div>
+                <div style={{ fontSize: 13, lineHeight: 1.6 }}>
+                  <ChemText text={activeLesson.practice.promptLatex} />
                 </div>
-
-                {/* 演示结束后的「你来试试」同类题 */}
-                {activeTab === 'demo' && demoFinishedId === activeLesson.id && (
-                  <div className="demo-try-card" id="demoTryCard">
-                    <div className="demo-try-title">
-                      演示完成 · 你来试试（同类题自动留存记录）
-                    </div>
-                    <div style={{ fontSize: 13, lineHeight: 1.6 }}>
-                      <ChemText text={activeLesson.practice.promptLatex} />
-                    </div>
-                    <div style={{ fontSize: 12, color: 'var(--ux-ink-2)' }}>
-                      <ChemText text={activeLesson.practice.hintLatex} />
-                    </div>
-                    <div className="demo-try-row">
-                      <input
-                        id="demoTryInput"
-                        type="text"
-                        inputMode="decimal"
-                        value={tryInput}
-                        onChange={(e) => setTryInput(e.target.value)}
-                        placeholder="输入你算出的数值…"
-                      />
-                      {evalRes.ok && !evalRes.empty && (
-                        <button
-                          type="button"
-                          className="demo-lesson-btn"
-                          onClick={() => setTryInput(evalRes.formatted)}
-                        >
-                          用屏幕值
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        id="btnDemoTryCheck"
-                        className="demo-lesson-btn is-active"
-                        onClick={handleCheckPractice}
-                      >
-                        <Check size={14} strokeWidth={1.75} /> 核对
-                      </button>
-                    </div>
-                    {practiceRecord && (
-                      <div
-                        style={{
-                          fontSize: 12,
-                          fontWeight: 700,
-                          color: practiceRecord.correct ? 'var(--ok-text)' : 'var(--err-text)',
-                        }}
-                      >
-                        {practiceRecord.correct
-                          ? `✓ 已答对（你的答案：${practiceRecord.answer}，记录已自动留存）`
-                          : `× 上次提交 ${practiceRecord.answer}，参考答案约为 ${activeLesson.practice.answerText}`}
-                      </div>
-                    )}
+                <div style={{ fontSize: 12, color: 'var(--ux-ink-2)' }}>
+                  <ChemText text={activeLesson.practice.hintLatex} />
+                </div>
+                <div className="demo-try-row">
+                  <input
+                    id="demoTryInput"
+                    type="text"
+                    inputMode="decimal"
+                    value={tryInput}
+                    onChange={(e) => setTryInput(e.target.value)}
+                    placeholder="输入你算出的数值…"
+                  />
+                  <button
+                    type="button"
+                    className="demo-lesson-btn"
+                    onClick={() => setTryInput(casioRef.current?.getPlainResult?.() || ans)}
+                  >
+                    用屏幕值
+                  </button>
+                  <button
+                    type="button"
+                    id="btnDemoTryCheck"
+                    className="demo-lesson-btn is-active"
+                    onClick={handleCheckPractice}
+                  >
+                    <Check size={14} strokeWidth={1.75} /> 核对
+                  </button>
+                </div>
+                {practiceRecord && (
+                  <div
+                    style={{
+                      fontSize: 12,
+                      fontWeight: 700,
+                      color: practiceRecord.correct ? 'var(--ok-text)' : 'var(--err-text)',
+                    }}
+                  >
+                    {practiceRecord.correct
+                      ? `✓ 已答对（你的答案：${practiceRecord.answer}）`
+                      : `× 上次提交 ${practiceRecord.answer}，参考答案约为 ${activeLesson.practice.answerText}`}
                   </div>
                 )}
-
-                {/* 按键区容器：历史抽屉以浮层覆盖其上，绝不挤出底部按键 */}
-                <div className="calc-pad-stage">
-                  {/* 顶部单行快捷三角/科学计数条 */}
-                  <div className="calc-aux-strip" role="group" aria-label="三角与科学计数快捷键">
-                    {AUX_KEYS.map((k) => {
-                      const isTarget = demoTargetKey === k.id;
-                      const isPressed = demoPressedKey === k.id;
-                      return (
-                        <button
-                          key={k.id}
-                          type="button"
-                          data-calc-key={k.id}
-                          aria-label={k.aria || k.label}
-                          className={`calc-aux-key ${isTarget ? 'is-demo-target' : ''} ${
-                            isPressed ? 'is-demo-pressed' : ''
-                          }`}
-                          onClick={() => applyCalcKey(k.id)}
-                        >
-                          {renderKeyFace(k)}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* 5×6 大圆角单手按键网格（DawnUI 回弹手感） */}
-                  <div className="calc-keypad" role="group" aria-label="科学计算器大按键">
-                    {MAIN_KEYPAD_ROWS.flat().map((k) => {
-                      const isTarget = demoTargetKey === k.id;
-                      const isPressed = demoPressedKey === k.id;
-                      return (
-                        <button
-                          key={k.id}
-                          type="button"
-                          data-calc-key={k.id}
-                          aria-label={k.aria || k.label}
-                          className={`calc-key ${k.kind ? `is-${k.kind}` : ''} ${
-                            isTarget ? 'is-demo-target' : ''
-                          } ${isPressed ? 'is-demo-pressed' : ''}`}
-                          onClick={() => applyCalcKey(k.id)}
-                        >
-                          {renderKeyFace(k)}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* 历史记录浮层抽屉（原地覆盖按键区，点击任意条一键回填并自动收起） */}
-                  {activeTab === 'calc' && historyOpen && (
-                    <div className="calc-history-overlay" id="calcHistoryDrawer">
-                      <div className="calc-history-head">
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                          <History size={14} strokeWidth={1.75} /> 计算历史（点击回填 · 共 {history.length} 条）
-                        </span>
-                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                          {history.length > 0 && (
-                            <button
-                              type="button"
-                              className="calc-angle-toggle"
-                              onClick={() => onUpdateTools({ calcHistory: [] })}
-                              title="清空计算历史"
-                            >
-                              <Trash2 size={14} strokeWidth={1.75} />
-                            </button>
-                          )}
-                          <button
-                            type="button"
-                            className="calc-angle-toggle"
-                            onClick={() => setHistoryOpen(false)}
-                            title="返回按键"
-                            aria-label="关闭历史返回按键"
-                          >
-                            <X size={14} strokeWidth={1.75} />
-                          </button>
-                        </div>
-                      </div>
-                      {history.length === 0 ? (
-                        <div className="calc-history-empty">
-                          按 = 后结果自动记录在这里，点击任意记录即可回填继续编辑。
-                        </div>
-                      ) : (
-                        <div className="calc-history-list is-overlay-list">
-                          {history.slice(0, 20).map((h) => {
-                            const histLatex = exprToKatex(h.expr);
-                            const resLatex = h.resultLatex
-                              ? `$= ${h.resultLatex}$`
-                              : `$= ${plainExprToLatex(h.result)}$`;
-                            return (
-                              <button
-                                key={h.id}
-                                type="button"
-                                className="calc-history-item"
-                                onClick={() => {
-                                  const latex = plainExprToLatex(h.expr);
-                                  exprRef.current = latex;
-                                  setLocalExpr(latex);
-                                  mathFieldRef.current?.setLatex(latex);
-                                  schedulePersistExpr(latex, true);
-                                  setHistoryOpen(false);
-                                }}
-                              >
-                                <span className="calc-history-expr">
-                                  <ChemText text={histLatex} />
-                                </span>
-                                <strong className="calc-history-res">
-                                  <ChemText text={resLatex} />
-                                </strong>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </>
+              </div>
             )}
 
-            {/* ========== 前五章 30 个化学计算模板（全 KaTeX 课本印刷排版 + 实时代入过程） ========== */}
+            {/* ========== 前五章 30 个化学计算模板 ========== */}
             {activeTab === 'templates' && (
               <div className="chem-tpl-card" id="chemTemplatePanel">
-                {/* 5 章均分导航栏（一行 5 等分，绝不拉宽孤立行） */}
                 <div className="chem-tpl-chapters" role="tablist" aria-label="化学模板章节筛选">
                   {CHEM_TEMPLATE_CHAPTERS.map((ch) => (
                     <button
@@ -1329,7 +813,6 @@ export default function FloatingCalculator({
                   ))}
                 </div>
 
-                {/* 当前章 6 个模板网格 */}
                 <div className="chem-tpl-list" role="listbox" aria-label="本章化学计算模板">
                   {chapterTemplates.map((tpl) => (
                     <button
@@ -1344,7 +827,6 @@ export default function FloatingCalculator({
                   ))}
                 </div>
 
-                {/* 公式原型框 */}
                 <div className="chem-tpl-formula" data-tpl-formula={activeTemplate.id}>
                   <div className="chem-tpl-formula-title">
                     <ChemText text={activeTemplate.title} />
@@ -1360,7 +842,6 @@ export default function FloatingCalculator({
                   </div>
                 </div>
 
-                {/* 可选子模式切换 */}
                 {activeTemplate.modes && activeTemplate.modes.length > 0 && (
                   <div className="chem-tpl-tabs">
                     {activeTemplate.modes.map((m) => (
@@ -1377,7 +858,6 @@ export default function FloatingCalculator({
                   </div>
                 )}
 
-                {/* 经典例题一键填入预设 */}
                 {activeTemplate.presets && activeTemplate.presets.length > 0 && (
                   <div className="chem-tpl-presets">
                     {activeTemplate.presets.map((p, idx) => (
@@ -1402,7 +882,6 @@ export default function FloatingCalculator({
                   </div>
                 )}
 
-                {/* 参数输入网格（填数即刻自动算；6+ 参数桌面端自动 4 列紧凑排布） */}
                 <div className={`chem-tpl-grid ${visibleFields.length >= 6 ? 'is-dense-4col' : ''}`}>
                   {visibleFields.map((field) => (
                     <div key={`${activeTemplate.id}-${field.key}`} className="chem-tpl-field">
@@ -1424,7 +903,6 @@ export default function FloatingCalculator({
                   ))}
                 </div>
 
-                {/* 自动计算结果 + 课本印刷体代入过程 */}
                 {tplComputed.ok ? (
                   <div className="chem-tpl-result" id="chemTplResultCard">
                     <div className="chem-tpl-result-main" id="chemTplMainResult">
@@ -1444,34 +922,15 @@ export default function FloatingCalculator({
                     <div className="chem-tpl-actions">
                       <button
                         type="button"
+                        id="btnTplFillCasio"
                         className="appendix-fill-btn"
                         onClick={() => {
-                          const latex = tplComputed.calcLatex || '';
-                          const r = evaluateCalcExpression(latex, { ans, angleMode });
-                          const nextHist =
-                            r.ok && !r.empty
-                              ? [
-                                  {
-                                    id: Date.now(),
-                                    expr: latex,
-                                    result: r.formatted,
-                                    resultLatex: r.latexVal,
-                                    ts: Date.now(),
-                                  },
-                                  ...history.slice(0, 34),
-                                ]
-                              : history;
-                          exprRef.current = latex;
-                          setLocalExpr(latex);
-                          onUpdateTools({
-                            calcTab: 'calc',
-                            calcExpr: latex,
-                            calcAns: r.ok && !r.empty ? r.formatted : ans,
-                            calcHistory: nextHist,
-                          });
+                          const expr = tplComputed.calcLatex || '';
+                          onUpdateTools({ calcTab: 'calc' });
+                          casioRef.current?.importAndEval(expr);
                         }}
                       >
-                        <Calculator size={14} strokeWidth={1.75} /> 送入公式计算器
+                        <Calculator size={14} strokeWidth={1.75} /> 填入真机计算
                       </button>
                       {tplComputed.demoLessonId && (
                         <button
@@ -1479,7 +938,7 @@ export default function FloatingCalculator({
                           className="demo-lesson-btn"
                           onClick={() => startDemoLesson(tplComputed.demoLessonId)}
                         >
-                          <Sparkles size={14} strokeWidth={1.75} /> 演示按键过程
+                          <Sparkles size={14} strokeWidth={1.75} /> 演示真机按键
                         </button>
                       )}
                     </div>
@@ -1490,7 +949,7 @@ export default function FloatingCalculator({
               </div>
             )}
 
-            {/* ========== Three.js 3D 函数曲面 / 滴定曲线 3D 版 ========== */}
+            {/* ========== Three.js 3D 函数曲面 ========== */}
             {activeTab === '3d' && (
               <Suspense fallback={<div className="lazy-view-loader">正在按需加载 3D 曲面引擎…</div>}>
                 <Calc3DSurface
