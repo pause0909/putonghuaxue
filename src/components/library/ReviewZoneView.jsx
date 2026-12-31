@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, CheckCircle2, Eye, RotateCcw, Sparkles, XCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Eye, FileText, RotateCcw, Sparkles, XCircle } from 'lucide-react';
 import { loadLibraryNotes, loadLibraryQuestions } from '../../data/library/libraryLoader';
 import { chemHtml, useKatexReady } from '../../utils/katex';
 import './review-zone.css';
@@ -39,7 +39,7 @@ const SOURCE_FILES = [
   { name: '第四章练习计算.pptx', detail: '3 页 → 新增计算题（与解析合并去重）', done: true },
   { name: '第四章练习题解析.pptx', detail: '2 页手写解析 → 转录验算，第四章新增计算 2 题', done: true },
   { name: '普通化学解题指南11118913.pdf', detail: '202 页扫描版 → 提炼前五章 5 张解题方法卡（原创撰写，未整本搬运）', done: true },
-  { name: '无机化学知识点整理2026.pdf', detail: '11 页，中文字体缺失、提取后中文全丢，未硬编进站', done: false },
+  { name: '无机化学知识点整理2026.pdf', detail: '11 页 → 已部署原文件，可在线阅读（点上方入口打开）', done: true },
 ];
 
 function optionKey(opt, idx) {
@@ -100,7 +100,28 @@ export default function ReviewZoneView() {
           <span className="u-pill-badge is-accent">新增题目 18</span>
           <span className="u-pill-badge is-accent">解题方法卡 5</span>
           <span className="u-pill-badge">来源文件 7</span>
+          <span className="u-pill-badge is-accent">知识点 PDF 11 页</span>
         </div>
+      </section>
+
+      <section className="rz-block">
+        <div className="rz-block-head">
+          <h2 className="t-h2">知识点整理 · 在线阅读</h2>
+          <span className="rz-new-badge">NEW</span>
+        </div>
+        <a
+          className="u-card rz-pdf-card"
+          href={`${import.meta.env.BASE_URL}docs/inorganic-chemistry-notes-2026.pdf`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span className="rz-pdf-icon"><FileText size={26} /></span>
+          <span className="rz-pdf-text">
+            <strong>无机化学知识点整理2026（PDF，11页）</strong>
+            <small>原文件在线阅读，手机可缩放翻页；点开在新窗口打开</small>
+          </span>
+          <ArrowRight size={18} className="rz-pdf-arrow" />
+        </a>
       </section>
 
       <section className="rz-block">
@@ -256,8 +277,7 @@ export default function ReviewZoneView() {
             ))}
           </ul>
           <p className="t-body-sm">
-            「待补」的那份知识点 PDF 中文字体缺失，提取后中文全丢，所以没有硬编进站；
-            弄到字体正常的版本后补进概念卡。
+            知识点 PDF 已部署原文件，点上方「无机化学知识点整理2026」入口即可在线阅读。
           </p>
         </div>
       </section>
