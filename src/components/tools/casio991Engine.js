@@ -17,33 +17,15 @@ import {
   unaryPlusDependencies,
   detDependencies,
   invDependencies,
-  transposeDependencies,
-  identityDependencies,
-  dotDependencies,
-  crossDependencies,
-  normDependencies,
   sinDependencies,
   cosDependencies,
   tanDependencies,
-  asinDependencies,
-  acosDependencies,
-  atanDependencies,
-  sinhDependencies,
-  coshDependencies,
-  tanhDependencies,
+  piDependencies,
   logDependencies,
   log10Dependencies,
   expDependencies,
   sqrtDependencies,
-  cbrtDependencies,
   absDependencies,
-  conjDependencies,
-  reDependencies,
-  imDependencies,
-  argDependencies,
-  piDependencies,
-  eDependencies,
-  iDependencies,
 } from 'mathjs';
 
 export const casioMath = create(
@@ -61,33 +43,15 @@ export const casioMath = create(
     unaryPlusDependencies,
     detDependencies,
     invDependencies,
-    transposeDependencies,
-    identityDependencies,
-    dotDependencies,
-    crossDependencies,
-    normDependencies,
     sinDependencies,
     cosDependencies,
     tanDependencies,
-    asinDependencies,
-    acosDependencies,
-    atanDependencies,
-    sinhDependencies,
-    coshDependencies,
-    tanhDependencies,
+    piDependencies,
     logDependencies,
     log10Dependencies,
     expDependencies,
     sqrtDependencies,
-    cbrtDependencies,
     absDependencies,
-    conjDependencies,
-    reDependencies,
-    imDependencies,
-    argDependencies,
-    piDependencies,
-    eDependencies,
-    iDependencies,
   },
   {
     number: 'number',
@@ -566,9 +530,9 @@ function renderSlotInner(slot, curPath, cursor, showCaret) {
     else if (n.t === 'expe') out += `e^{${sub('exp')}}`;
     else if (n.t === 'logbase') out += `\\log_{${sub('base')}}\\left(${sub('arg')}\\right)`;
     else if (n.t === 'abs') out += `\\left|${sub('arg')}\\right|`;
-    else if (n.t === 'intg') out += `\\int_{${sub('lower')}}^{${sub('upper')}}\\left(${sub('expr')}\\right)\\,dx`;
-    else if (n.t === 'deriv') out += `\\left.\\frac{d}{dx}\\left(${sub('expr')}\\right)\\right|_{x=${sub('at')}}`;
-    else if (n.t === 'sum') out += `\\sum_{x=${sub('lower')}}^{${sub('upper')}}\\left(${sub('expr')}\\right)`;
+    else if (n.t === 'intg') out += `\\displaystyle\\int_{${sub('lower')}}^{${sub('upper')}}(${sub('expr')})\\,dx`;
+    else if (n.t === 'deriv') out += `\\displaystyle\\left.\\frac{d}{dx}(${sub('expr')})\\right|_{x=${sub('at')}}`;
+    else if (n.t === 'sum') out += `\\displaystyle\\sum_{x=${sub('lower')}}^{${sub('upper')}}(${sub('expr')})`;
   }
 
   if (inE10) out += '}';
@@ -1328,7 +1292,10 @@ export function buildCasioScope(opts = {}, ctx = { calcNodes: [] }) {
       return ensureNum((wv < 0 ? -1 : 1) * (Math.abs(wv) + nv / dv));
     },
     c_abs: (x) => {
-      if (Array.isArray(x) || x?.isMatrix) return ensureNum(casioMath.norm(x));
+      if (Array.isArray(x) || x?.isMatrix) {
+        const arr = (x?.isMatrix ? x.toArray() : x).flat();
+        return ensureNum(Math.hypot(...arr.map(Number)));
+      }
       if (isComplexVal(x)) return ensureNum(Math.hypot(x.re, x.im));
       return ensureNum(Math.abs(ensureNum(x)));
     },
@@ -1341,18 +1308,30 @@ export function buildCasioScope(opts = {}, ctx = { calcNodes: [] }) {
       const c = casioMath.complex(z);
       return ensureNum(snapZero(Math.atan2(c.im, c.re) / factor));
     },
-    c_conj: (z) => casioMath.conj(casioMath.complex(z)),
+    c_conj: (z) => {
+      const c = casioMath.complex(z);
+      return casioMath.complex(c.re, -c.im);
+    },
     c_re: (z) => ensureNum(casioMath.complex(z).re),
     c_im: (z) => ensureNum(casioMath.complex(z).im),
     c_det: (m) => ensureNum(casioMath.det(m)),
-    c_trn: (m) => casioMath.transpose(m),
+    c_trn: (m) => {
+      const a = m?.isMatrix ? m.toArray() : m;
+      if (!Array.isArray(a) || !Array.isArray(a[0])) throw new Error('Dimension ERROR');
+      return casioMath.matrix(a[0].map((_, j) => a.map((row) => row[j])));
+    },
     c_inv: (m) => casioMath.inv(m),
     c_ident: (n) => {
       const k = Math.round(ensureNum(n));
       if (k < 1 || k > 4) throw new Error('Dimension ERROR');
-      return casioMath.identity(k);
+      return casioMath.matrix(Array.from({ length: k }, (_, r) => Array.from({ length: k }, (__, c) => (r === c ? 1 : 0))));
     },
-    c_dot: (u, v) => ensureNum(casioMath.dot(u, v)),
+    c_dot: (u, v) => {
+      const ua = u?.isMatrix ? u.toArray() : u;
+      const va = v?.isMatrix ? v.toArray() : v;
+      if (!Array.isArray(ua) || !Array.isArray(va) || ua.length !== va.length) throw new Error('Dimension ERROR');
+      return ensureNum(ua.reduce((s, x, i) => s + Number(x) * Number(va[i]), 0));
+    },
     c_cross: (u, v) => {
       const ua = Array.isArray(u) ? u : u?.toArray?.();
       const va = Array.isArray(v) ? v : v?.toArray?.();
@@ -1361,20 +1340,29 @@ export function buildCasioScope(opts = {}, ctx = { calcNodes: [] }) {
         return casioMath.matrix([0, 0, ua[0] * va[1] - ua[1] * va[0]]);
       }
       if (ua.length !== 3 || va.length !== 3) throw new Error('Dimension ERROR');
-      return casioMath.matrix(casioMath.cross(ua, va));
+      return casioMath.matrix([
+        ua[1] * va[2] - ua[2] * va[1],
+        ua[2] * va[0] - ua[0] * va[2],
+        ua[0] * va[1] - ua[1] * va[0],
+      ]);
     },
     c_angle: (u, v) => {
-      const d = casioMath.dot(u, v);
-      const n1 = casioMath.norm(u);
-      const n2 = casioMath.norm(v);
+      const ua = u?.isMatrix ? u.toArray() : u;
+      const va = v?.isMatrix ? v.toArray() : v;
+      if (!Array.isArray(ua) || !Array.isArray(va) || ua.length !== va.length) throw new Error('Dimension ERROR');
+      const d = ua.reduce((s, x, i) => s + Number(x) * Number(va[i]), 0);
+      const n1 = Math.hypot(...ua.map(Number));
+      const n2 = Math.hypot(...va.map(Number));
       if (n1 < 1e-15 || n2 < 1e-15) throw new Error('Math ERROR');
       const cosA = Math.max(-1, Math.min(1, d / (n1 * n2)));
       return ensureNum(snapZero(Math.acos(cosA) / factor));
     },
     c_unitv: (u) => {
-      const n = casioMath.norm(u);
+      const ua = u?.isMatrix ? u.toArray() : u;
+      if (!Array.isArray(ua)) throw new Error('Dimension ERROR');
+      const n = Math.hypot(...ua.map(Number));
       if (n < 1e-15) throw new Error('Math ERROR');
-      return casioMath.divide(u, n);
+      return casioMath.matrix(ua.map((x) => Number(x) / n));
     },
     c_fact,
     c_npr,
@@ -1922,7 +1910,8 @@ export const CASIO_991_DEMO_LESSONS = [
     steps: [
       { key: 'AC', caption: '按蓝色 AC 清屏，准备在 fx-991CN X 真机上计算 pH。' },
       { key: 'NEG', caption: '按负号键 (-)，pH 定义为氢离子浓度的负常用对数。' },
-      { key: 'LOG', caption: '按 log 键输入常用对数“log(”。' },
+      { key: 'SHIFT', caption: '按 SHIFT 键，调用 (-) 键上方的黄字常用对数 log。' },
+      { key: 'NEG', caption: '按 (-) 键输入常用对数“log(”。' },
       { key: '0', caption: '输入浓度 0.01：按 0。' },
       { key: 'DOT', caption: '按小数点 . 。' },
       { key: '0', caption: '按 0。' },
@@ -1932,7 +1921,7 @@ export const CASIO_991_DEMO_LESSONS = [
     ],
     practice: {
       promptLatex: '换你来试试：求 $0.005\\ \\mathrm{mol\\cdot L^{-1}}$ 盐酸溶液的 $\\mathrm{pH}$（保留 2 位小数）',
-      hintLatex: '提示：依次按 (-)、log、0、.、0、0、5、= 即可得出结果。',
+      hintLatex: '提示：依次按 (-)、SHIFT、(-)、0、.、0、0、5、= 即可得出结果。',
       expected: 2.301,
       tolerance: 0.03,
       answerText: '2.30',
@@ -1962,7 +1951,8 @@ export const CASIO_991_DEMO_LESSONS = [
       { key: 'DOWN', caption: '按 ▼ 跳进分母输入 z = 2。' },
       { key: '2', caption: '分母输入 2。' },
       { key: 'RIGHT', caption: '按 ▶ 跳出分数。' },
-      { key: 'LOG', caption: '按 log 键输入浓度 0.01。' },
+      { key: 'SHIFT', caption: '按 SHIFT 调用常用对数 log。' },
+      { key: 'NEG', caption: '按 (-) 输入 log(，准备输入浓度 0.01。' },
       { key: '0', caption: '按 0。' },
       { key: 'DOT', caption: '按小数点。' },
       { key: '0', caption: '按 0。' },
@@ -1986,17 +1976,15 @@ export const CASIO_991_DEMO_LESSONS = [
     problemLatex: '用 `SOLVE` 精确求解 $0.1\\ \\mathrm{mol\\cdot L^{-1}}$ 醋酸平衡方程 $\\dfrac{x^2}{0.1 - x} = 1.76\\times 10^{-5}$',
     steps: [
       { key: 'AC', caption: '按 AC 清屏，准备输入醋酸电离平衡方程 x²/(0.1-x) = 1.76×10⁻⁵。' },
-      { key: 'FRAC', caption: '按分数键 □/□，建立电离平衡分数式。' },
-      { key: 'ALPHA', caption: '按 ALPHA（红字），准备输入未知数 x。' },
-      { key: 'RPAREN', caption: '按 ) 键输入红字变量 x。' },
+      { key: 'FRAC', caption: '按分数键 ■/□，建立电离平衡分数式。' },
+      { key: 'X_VAR', caption: '按独立变量键 x，直接输入未知数 x。' },
       { key: 'SQ', caption: '按 x² 键，分子完成 x²。' },
       { key: 'DOWN', caption: '按 ▼ 进入分母。' },
       { key: '0', caption: '输入初始浓度 0.1：按 0。' },
       { key: 'DOT', caption: '按小数点。' },
       { key: '1', caption: '按 1。' },
-      { key: 'SUB', caption: '按减号 -。' },
-      { key: 'ALPHA', caption: '按 ALPHA 准备输入 x。' },
-      { key: 'RPAREN', caption: '按 ) 输入 x，分母完成 0.1 - x。' },
+      { key: 'SUB', caption: '按减号 −。' },
+      { key: 'X_VAR', caption: '按 x 键输入未知数 x，分母完成 0.1 − x。' },
       { key: 'RIGHT', caption: '按 ▶ 跳出分数。' },
       { key: 'ALPHA', caption: '按 ALPHA 准备输入方程等号 =（位于 CALC 键上方）。' },
       { key: 'CALC', caption: '按 CALC 输入方程等号 =。' },

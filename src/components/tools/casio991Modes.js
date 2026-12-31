@@ -34,6 +34,37 @@ export const SCIENTIFIC_CONSTANTS_991 = [
   { id: 'g', label: '重力加速度 g', value: '9.80665', unit: 'm·s⁻²' },
 ];
 
+export const UNIT_CONVERSIONS_991 = [
+  { id: 'atm2kpa', label: 'atm ▶ kPa', factor: 101.325 },
+  { id: 'kpa2atm', label: 'kPa ▶ atm', factor: 1 / 101.325 },
+  { id: 'cal2j', label: 'cal ▶ J', factor: 4.184 },
+  { id: 'j2cal', label: 'J ▶ cal', factor: 1 / 4.184 },
+  { id: 'latm2j', label: 'L·atm ▶ J', factor: 101.325 },
+  { id: 'mmhg2kpa', label: 'mmHg ▶ kPa', factor: 0.1333223684 },
+  { id: 'bar2kpa', label: 'bar ▶ kPa', factor: 100 },
+  { id: 'ev2j', label: 'eV ▶ J', factor: 1.602176634e-19 },
+];
+
+export function factorizeInteger(val) {
+  const n = Math.round(Number(val));
+  if (!Number.isFinite(val) || Math.abs(val - n) > 1e-9 || Math.abs(n) < 2 || Math.abs(n) > 1e10) {
+    return null;
+  }
+  const neg = n < 0;
+  let rem = Math.abs(n);
+  const parts = [];
+  for (let d = 2; d * d <= rem; d += d === 2 ? 1 : 2) {
+    let cnt = 0;
+    while (rem % d === 0) {
+      rem /= d;
+      cnt += 1;
+    }
+    if (cnt > 0) parts.push(cnt === 1 ? `${d}` : `${d}^{${cnt}}`);
+  }
+  if (rem > 1) parts.push(`${rem}`);
+  return `${neg ? '-' : ''}${parts.join('\\times ')}`;
+}
+
 // ============================================================================
 // 2. 基数模式 (BASE-N: DEC / HEX / BIN / OCT, 32-bit signed)
 // ============================================================================

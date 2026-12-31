@@ -37,9 +37,11 @@ import {
   MENU_MODES_991,
   SCIENTIFIC_CONSTANTS_991,
   STAT_TYPES_991,
+  UNIT_CONVERSIONS_991,
   computeDist991,
   computeStat991,
   evalBaseNExpr,
+  factorizeInteger,
   formatBaseN,
   formatRootDisplay,
   generateTableRows991,
@@ -92,13 +94,13 @@ function vectorToLatex(vec, fmtOpts) {
 }
 
 // ============================================================================
-// 2. fx-991CN X 中文版真机键位排布（严格对照实物：白主字 / 黄 SHIFT / 红 ALPHA）
+// 2. fx-991CN X (CLASSWIZ 中文版) 真机键位排布（严格对照参考图 1:1）
 // ============================================================================
 
 const VAR_BY_KEY = {
   NEG: 'A',
   DMS: 'B',
-  LOG: 'C',
+  INV: 'C',
   SIN: 'D',
   COS: 'E',
   TAN: 'F',
@@ -110,43 +112,43 @@ const VAR_BY_KEY = {
 const HEX_BY_KEY = {
   NEG: 'A',
   DMS: 'B',
-  LOG: 'C',
+  INV: 'C',
   SIN: 'D',
   COS: 'E',
   TAN: 'F',
 };
 
 const SCI_KEYS = [
-  // Row 1
-  { id: 'FRAC', shift: '□/□', label: 'frac' },
-  { id: 'SQRT', shift: '³√', label: '√□' },
+  // Row 2（紧接 OPTN / CALC / 方向键 / ∫ / x 下方）
+  { id: 'FRAC', shift: 'mixed', alpha: '÷R', label: 'frac' },
+  { id: 'SQRT', shift: 'cbrt', label: 'sqrt' },
   { id: 'SQ', shift: 'x³', base: 'DEC', label: 'x²' },
-  { id: 'POW', shift: '□√', base: 'HEX', label: 'x□' },
-  { id: 'LOGB', shift: 'Σ', label: 'log□□' },
-  { id: 'LN', shift: 'e□', base: 'OCT', label: 'ln' },
-  // Row 2
-  { id: 'NEG', shift: '∠', alpha: 'A', label: '(-)' },
-  { id: 'DMS', shift: 'Abs', alpha: 'B', label: '°′″' },
-  { id: 'LOG', shift: '10□', alpha: 'C', base: 'BIN', label: 'log' },
-  { id: 'SIN', shift: 'sin⁻¹', alpha: 'D', label: 'sin' },
-  { id: 'COS', shift: 'cos⁻¹', alpha: 'E', label: 'cos' },
-  { id: 'TAN', shift: 'tan⁻¹', alpha: 'F', label: 'tan' },
+  { id: 'POW', shift: 'nroot', base: 'HEX', label: 'x□' },
+  { id: 'LOGB', shift: '10^■', base: 'BIN', label: 'log□□' },
+  { id: 'LN', shift: 'e^■', base: 'OCT', label: 'ln' },
   // Row 3
-  { id: 'STO', shift: 'RCL', label: 'STO' },
-  { id: 'ENG', shift: '←', alpha: 'i', label: 'ENG' },
-  { id: 'LPAREN', label: '(' },
+  { id: 'NEG', shift: 'log', hexAlpha: 'A', label: '(−)' },
+  { id: 'DMS', shift: 'FACT', hexAlpha: 'B', label: '°′″' },
+  { id: 'INV', shift: 'x!', hexAlpha: 'C', label: 'x⁻¹' },
+  { id: 'SIN', shift: 'sin⁻¹', hexAlpha: 'D', label: 'sin' },
+  { id: 'COS', shift: 'cos⁻¹', hexAlpha: 'E', label: 'cos' },
+  { id: 'TAN', shift: 'tan⁻¹', hexAlpha: 'F', label: 'tan' },
+  // Row 4
+  { id: 'STO', shift: '调用', label: 'STO' },
+  { id: 'ENG', shift: '∠ ←', base: 'i', label: 'ENG' },
+  { id: 'LPAREN', shift: 'Abs', label: '(' },
   { id: 'RPAREN', shift: ',', alpha: 'x', label: ')' },
-  { id: 'SD', shift: 'a b/c', alpha: 'y', label: 'S⇔D' },
-  { id: 'MPLUS', shift: 'M-', alpha: 'M', label: 'M+' },
+  { id: 'SD', shift: 'a b/c⇔d/c', alpha: 'y', label: 'S⇔D' },
+  { id: 'MPLUS', shift: 'M−', alpha: 'M', label: 'M+' },
 ];
 
 const NUM_KEYS = [
   // Row 1
-  { id: '7', shift: '常数', label: '7', cls: 'is-num' },
-  { id: '8', shift: '单位', label: '8', cls: 'is-num' },
-  { id: '9', shift: '重置', label: '9', cls: 'is-num' },
-  { id: 'DEL', shift: 'INS', label: 'DEL', cls: 'is-blue' },
-  { id: 'AC', shift: 'OFF', label: 'AC', cls: 'is-blue' },
+  { id: '7', shift: '科学常数', label: '7', cls: 'is-num' },
+  { id: '8', shift: '单位换算', label: '8', cls: 'is-num' },
+  { id: '9', shift: '复位', label: '9', cls: 'is-num' },
+  { id: 'DEL', shift: '插入', alpha: '撤消', label: 'DEL', cls: 'is-blue' },
+  { id: 'AC', shift: '关机', label: 'AC', cls: 'is-blue' },
   // Row 2
   { id: '4', label: '4', cls: 'is-num' },
   { id: '5', label: '5', cls: 'is-num' },
@@ -161,7 +163,7 @@ const NUM_KEYS = [
   { id: 'SUB', shift: 'Rec', label: '−', cls: 'is-op' },
   // Row 4
   { id: '0', shift: 'Rnd', label: '0', cls: 'is-num' },
-  { id: 'DOT', shift: 'Ran#', label: '.', cls: 'is-num' },
+  { id: 'DOT', shift: 'Ran#', alpha: 'RanInt', label: 'dot', cls: 'is-num' },
   { id: 'EXP', shift: 'π', alpha: 'e', label: '×10ˣ', cls: 'is-ans' },
   { id: 'ANS', shift: '%', label: 'Ans', cls: 'is-ans' },
   { id: 'EQ', shift: '≈', label: '=', cls: 'is-op is-eq-key' },
@@ -181,21 +183,72 @@ const MODE_LABEL_ZH = {
   ratio: '比例',
 };
 
+function renderShiftLegend(token) {
+  if (token === 'mixed') {
+    return (
+      <span className="casio-leg-shift casio-leg-mixed">
+        <span className="casio-box-solid" />
+        <span className="casio-mini-frac">
+          <span className="casio-box-hollow" />
+          <i />
+          <span className="casio-box-hollow" />
+        </span>
+      </span>
+    );
+  }
+  if (token === 'cbrt') return <span className="casio-leg-shift">³√<span className="casio-box-hollow" /></span>;
+  if (token === 'nroot') return <span className="casio-leg-shift"><span className="casio-box-hollow is-xs" />√<span className="casio-box-solid" /></span>;
+  if (token === '10^■') return <span className="casio-leg-shift">10<sup className="casio-sup-box" /></span>;
+  if (token === 'e^■') return <span className="casio-leg-shift"><i>e</i><sup className="casio-sup-box" /></span>;
+  if (token === 'x³') return <span className="casio-leg-shift"><i>x</i><sup>3</sup></span>;
+  if (token === 'x!') return <span className="casio-leg-shift"><i>x</i>!</span>;
+  if (token === 'a b/c⇔d/c') return <span className="casio-leg-shift casio-leg-tight">a<sup>b</sup>/<sub>c</sub>⇔<sup>d</sup>/<sub>c</sub></span>;
+  return <span className="casio-leg-shift">{token}</span>;
+}
+
 function renderKeyCap(label) {
   if (label === 'frac') {
     return (
       <span className="casio-glyph-frac" aria-hidden="true">
-        <span>□</span>
+        <span className="casio-cap-box-solid" />
         <i />
-        <span>□</span>
+        <span className="casio-cap-box-hollow" />
       </span>
     );
   }
-  if (label === 'x²') return <span className="casio-glyph-sup">x<sup>2</sup></span>;
-  if (label === 'x□') return <span className="casio-glyph-sup">x<sup>□</sup></span>;
-  if (label === 'x⁻¹') return <span className="casio-glyph-sup">x<sup>−1</sup></span>;
-  if (label === 'log□□') return <span className="casio-glyph-sub">log<sub>□</sub>□</span>;
-  if (label === '×10ˣ') return <span className="casio-glyph-sup">×10<sup>x</sup></span>;
+  if (label === 'sqrt') {
+    return (
+      <span className="casio-glyph-sqrt" aria-hidden="true">
+        √<span className="casio-cap-box-solid is-sm" />
+      </span>
+    );
+  }
+  if (label === 'intg') {
+    return (
+      <span className="casio-glyph-intg" aria-hidden="true">
+        <span className="casio-intg-sym">∫</span>
+        <span className="casio-intg-bounds">
+          <span className="casio-cap-box-hollow is-xs" />
+          <span className="casio-cap-box-hollow is-xs" />
+        </span>
+        <span className="casio-cap-box-solid is-sm" />
+      </span>
+    );
+  }
+  if (label === 'x') return <span className="casio-glyph-x">x</span>;
+  if (label === 'x²') return <span className="casio-glyph-sup"><i>x</i><sup>2</sup></span>;
+  if (label === 'x□') return <span className="casio-glyph-sup"><i>x</i><sup className="casio-sup-cap-box"><span className="casio-cap-box-solid is-xs" /></sup></span>;
+  if (label === 'x⁻¹') return <span className="casio-glyph-sup"><i>x</i><sup>−1</sup></span>;
+  if (label === 'log□□') {
+    return (
+      <span className="casio-glyph-sub">
+        log<sub className="casio-sub-cap-box"><span className="casio-cap-box-solid is-xxs" /></sub><span className="casio-cap-box-hollow is-sm" />
+      </span>
+    );
+  }
+  if (label === '°′″') return <span className="casio-glyph-dms">° ′ ″</span>;
+  if (label === 'dot') return <span className="casio-glyph-dot" aria-label="小数点" />;
+  if (label === '×10ˣ') return <span className="casio-glyph-sup">×10<sup><i>x</i></sup></span>;
   if (label === '=') return <span className="casio-glyph-eq" aria-label="等于"><i /><i /></span>;
   return label;
 }
@@ -253,6 +306,8 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
   // 通用表达式 AST（用于 comp / cmplx / matrix calc / vector calc）
   const [slot, setSlot] = useState(() => createEmptySlot());
   const [cursor, setCursor] = useState(() => createRootCursor(0));
+  const [undoSnap, setUndoSnap] = useState(null);
+  const [poweredOff, setPoweredOff] = useState(false);
   const [result, setResult] = useState(null);
   // result shape: { kind: 'real'|'complex'|'matrix'|'vector'|'solve', value, latex, plain, exact, showing, preferExact, sdMode, engActive, engShift, residual? }
   const [errorMsg, setErrorMsg] = useState(null);
@@ -561,6 +616,7 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
 
       // ON 开机/强清
       if (rawKey === 'ON') {
+        setPoweredOff(false);
         setShiftOn(false);
         setAlphaOn(false);
         setStoPending(false);
@@ -572,8 +628,17 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
         setCursor(createRootCursor(0));
         setResult(null);
         setJustEvaluated(false);
-        flashNotice('CASIO fx-991CN X 中文版');
+        flashNotice('CASIO CLASSWIZ');
         return;
+      }
+
+      // 关机休眠态：按任意键唤醒或仅开机键唤醒（为不误卡测试，演示或 ON 直接唤醒）
+      if (poweredOff) {
+        if (fromDemo || rawKey === 'AC') {
+          setPoweredOff(false);
+        } else {
+          return;
+        }
       }
 
       // 出错时按 AC / ◀ / ▶ 退出错误界面
@@ -633,13 +698,23 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
         return;
       }
 
-      // SHIFT+7 科学常数 / SHIFT+9 清除重置
+      // SHIFT+7 科学常数 / SHIFT+8 单位换算 / SHIFT+9 复位 / SHIFT+AC 关机
       if (useShift && rawKey === '7') {
         setOverlay('const');
         return;
       }
+      if (useShift && rawKey === '8') {
+        setOverlay('conv');
+        return;
+      }
       if (useShift && rawKey === '9') {
         setOverlay('clr');
+        return;
+      }
+      if (useShift && rawKey === 'AC') {
+        setOverlay(null);
+        setCalcPrompt(null);
+        setPoweredOff(true);
         return;
       }
 
@@ -706,6 +781,21 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
             setJustEvaluated(false);
             setOverlay(null);
             flashNotice(`已插入 ${c.label}`);
+          }
+          return;
+        }
+        if (overlay === 'conv') {
+          const idx = Number(rawKey) - 1;
+          if (idx >= 0 && idx < UNIT_CONVERSIONS_991.length) {
+            const u = UNIT_CONVERSIONS_991[idx];
+            const baseValNum = typeof ansVal === 'number' ? ansVal : 1;
+            const converted = baseValNum * u.factor;
+            const f = formatCasioResult(converted, fmtOpts);
+            setAnsVal(converted);
+            setResult({ kind: 'real', value: converted, ...f, sdMode: 'decimal' });
+            setJustEvaluated(true);
+            setOverlay(null);
+            flashNotice(`${u.label} (${f.plain})`);
           }
           return;
         }
@@ -870,7 +960,7 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
       if (mode === 'basen') {
         if (rawKey === 'SQ') { setBaseType('DEC'); return; }
         if (rawKey === 'POW') { setBaseType('HEX'); return; }
-        if (rawKey === 'LOG') { setBaseType('BIN'); return; }
+        if (rawKey === 'LOGB' || rawKey === 'LOG') { setBaseType('BIN'); return; }
         if (rawKey === 'LN') { setBaseType('OCT'); return; }
         if (rawKey === 'AC') { setBaseExpr(''); setBaseVal(0); return; }
         if (rawKey === 'DEL') { setBaseExpr((p) => p.slice(0, -1)); return; }
@@ -1365,6 +1455,14 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
       }
 
       if (rawKey === 'DEL') {
+        if (useAlpha && undoSnap) {
+          setSlot(undoSnap.slot);
+          setCursor(undoSnap.cursor);
+          setUndoSnap(null);
+          flashNotice('已撤消上一步');
+          return;
+        }
+        setUndoSnap({ slot, cursor });
         setJustEvaluated(false);
         const res = deleteBackward(slot, cursor);
         setSlot(res.root);
@@ -1486,19 +1584,27 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
       }
 
       const pushTok = (v) => {
+        setUndoSnap({ slot: baseSlot, cursor: baseCur });
         const res = insertToken(baseSlot, baseCur, v);
         setSlot(res.root);
         setCursor(res.cursor);
       };
       const pushNode = (node, enterKey = null) => {
+        setUndoSnap({ slot: baseSlot, cursor: baseCur });
         const res = insertNode(baseSlot, baseCur, node, enterKey);
         setSlot(res.root);
         setCursor(res.cursor);
       };
 
-      // ALPHA 变量 (A-F, X, Y, M, e)
+      // ALPHA 变量 (A-F, X, Y, M, e, RanInt)
       if (useAlpha) {
         if (rawKey === 'EXP') { pushTok('e'); return; }
+        if (rawKey === 'DOT') {
+          const ri = String(Math.floor(Math.random() * 9) + 1);
+          pushTok(ri);
+          flashNotice(`RanInt = ${ri}`);
+          return;
+        }
         if (VAR_BY_KEY[rawKey]) { pushTok(VAR_BY_KEY[rawKey]); return; }
       }
 
@@ -1512,6 +1618,16 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
         return;
       }
 
+      // 独立变量键 x / SHIFT+x = Σ 求和（完全对照参考图第一行最右）
+      if (rawKey === 'X_VAR') {
+        if (useShift) {
+          pushNode({ t: 'sum', expr: [], lower: [], upper: [] }, 'expr');
+        } else {
+          pushTok('X');
+        }
+        return;
+      }
+
       // x⁻¹ / SHIFT+x⁻¹ = x!
       if (rawKey === 'INV') {
         if (useShift) pushTok('!');
@@ -1519,11 +1635,12 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
         return;
       }
 
-      // 科学功能键
+      // 科学功能键（严格按参考图 SHIFT 功能映射）
       if (rawKey === 'FRAC') {
         if (useShift) {
           pushNode({ t: 'mixed', whole: [], num: [], den: [] }, 'whole');
         } else {
+          setUndoSnap({ slot: baseSlot, cursor: baseCur });
           const res = insertFraction(baseSlot, baseCur);
           setSlot(res.root);
           setCursor(res.cursor);
@@ -1544,7 +1661,7 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
         return;
       }
       if (rawKey === 'LOGB') {
-        if (useShift) pushNode({ t: 'sum', expr: [], lower: [], upper: [] }, 'expr');
+        if (useShift) pushNode({ t: 'exp10', exp: [] }, 'exp');
         else pushNode({ t: 'logbase', base: [], arg: [] }, 'base');
         return;
       }
@@ -1553,25 +1670,43 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
         else pushTok('ln(');
         return;
       }
+      // 保留 LOG 兼容（键盘/脚本），SHIFT+(-) 为真机常用对数 log(
       if (rawKey === 'LOG') {
         if (useShift) pushNode({ t: 'exp10', exp: [] }, 'exp');
         else pushTok('log(');
         return;
       }
       if (rawKey === 'NEG') {
-        if (useShift) pushTok('∠');
+        if (useShift) pushTok('log(');
         else pushTok('(-)');
         return;
       }
       if (rawKey === 'DMS') {
-        if (useShift) pushNode({ t: 'abs', arg: [] }, 'arg');
-        else pushTok('°');
+        if (useShift) {
+          if (result?.kind === 'real') {
+            const fac = factorizeInteger(result.value);
+            if (fac) {
+              setResult({ ...result, latex: fac, plain: fac.replace(/\\times\s*/g, '×') });
+              flashNotice('FACT 质因数分解');
+            } else {
+              flashNotice('FACT 仅适用于绝对值 ≥ 2 的整数');
+            }
+          } else {
+            flashNotice('请先算出整数结果再按 SHIFT+°′″');
+          }
+          return;
+        }
+        pushTok('°');
         return;
       }
       if (rawKey === 'SIN') { pushTok(useShift ? 'asin(' : 'sin('); return; }
       if (rawKey === 'COS') { pushTok(useShift ? 'acos(' : 'cos('); return; }
       if (rawKey === 'TAN') { pushTok(useShift ? 'atan(' : 'tan('); return; }
-      if (rawKey === 'LPAREN') { pushTok(useShift ? '%' : '('); return; }
+      if (rawKey === 'LPAREN') {
+        if (useShift) pushNode({ t: 'abs', arg: [] }, 'arg');
+        else pushTok('(');
+        return;
+      }
       if (rawKey === 'RPAREN') { pushTok(useShift ? ',' : ')'); return; }
       if (rawKey === 'MUL') { pushTok(useShift ? 'P' : '×'); return; }
       if (rawKey === 'DIV') { pushTok(useShift ? 'C' : '÷'); return; }
@@ -1585,7 +1720,6 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
         return;
       }
       if (/^[0-9]$/.test(rawKey)) { pushTok(rawKey); return; }
-      if (rawKey === 'X_VAR') { pushTok('X'); return; }
     },
     [
       alphaOn, angleMode, ansVal, baseExpr, baseType, baseVal, calcPrompt, changeAngle, cursor,
@@ -1593,10 +1727,10 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
       eqnOrder, eqnPolyData, eqnResult, eqnView, errorMsg, evaluateCurrentExpr, flashNotice, fmtOpts,
       histIdx, ineqBuf, ineqCoeffs, ineqDeg, ineqIdx, ineqOp, ineqView, justEvaluated, localHist,
       matCell, matDimDraft, matEditName, matView, mathIO, matrices, menuCursor, mode, onCommitResult,
-      onUserInterruptDemo, overlay, persistVars, ratioBuf, ratioIdx, ratioType, ratioVals, ratioView,
-      rclPending, result, shiftOn, slot, statCursor, statRows, statType, statView, stoPending,
-      tableBuf, tableFSlot, tableGSlot, tableParams, tableRows.length, tableStep, vars, vctCell,
-      vctEditName, vctView, vectors,
+      onUserInterruptDemo, overlay, persistVars, poweredOff, ratioBuf, ratioIdx, ratioType, ratioVals,
+      ratioView, rclPending, result, shiftOn, slot, statCursor, statRows, statType, statView,
+      stoPending, tableBuf, tableFSlot, tableGSlot, tableParams, tableRows.length, tableStep,
+      undoSnap, vars, vctCell, vctEditName, vctView, vectors,
     ]
   );
 
@@ -1611,6 +1745,7 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
       },
       importAndEval(rawExpr) {
         const parsed = parseExternalToSlot(rawExpr);
+        setPoweredOff(false);
         setMode('comp');
         setOverlay(null);
         setCalcPrompt(null);
@@ -1639,6 +1774,16 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
   const statSummary = useMemo(() => (mode === 'stat' && statView === 'summary' ? computeStat991(statRows, statType) : null), [mode, statRows, statType, statView]);
 
   const renderLcdBody = () => {
+    // 关机休眠画面
+    if (poweredOff) {
+      return (
+        <div className="casio-lcd-error" id="casioLcdPowerOff">
+          <div className="casio-lcd-error-title" style={{ letterSpacing: '0.16em' }}>CASIO</div>
+          <div className="casio-lcd-error-sub">已关机 · 按右上角「开机」恢复</div>
+        </div>
+      );
+    }
+
     // 错误界面
     if (errorMsg) {
       return (
@@ -1742,6 +1887,20 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
             {SCIENTIFIC_CONSTANTS_991.map((c, idx) => (
               <button key={c.id} type="button" className="casio-lcd-menu-item" onClick={() => handleKey(String(idx + 1))}>
                 {idx + 1}:{c.id}={c.value}
+              </button>
+            ))}
+          </div>
+        </div>
+      );
+    }
+    if (overlay === 'conv') {
+      return (
+        <div className="casio-lcd-menu">
+          <div className="casio-lcd-menu-title">单位换算（对当前 Ans 换算）</div>
+          <div className="casio-lcd-menu-grid">
+            {UNIT_CONVERSIONS_991.map((u, idx) => (
+              <button key={u.id} type="button" className="casio-lcd-menu-item" onClick={() => handleKey(String(idx + 1))}>
+                {idx + 1}:{u.label}
               </button>
             ))}
           </div>
@@ -2441,7 +2600,7 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
             </span>
           )}
         </div>
-        <div className="casio-lcd-result-row" id="casioLcdResult">
+        <div className={`casio-lcd-result-row ${result?.kind === 'solve' ? 'is-solve' : ''}`} id="casioLcdResult">
           {result?.kind === 'solve' && (
             <>
               <span className="casio-lcd-result-tag">
@@ -2477,99 +2636,145 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
   const hasM = Math.abs(Number(vars.M) || 0) > 1e-13;
 
   return (
-    <div
-      id="casioFx991Chassis"
-      className={`casio-chassis is-991 ${compactDemo ? 'is-demo-compact' : ''}`}
-      data-casio-model="fx-991CN-X"
-    >
-      {/* 1. 顶部品牌铭牌 + CLASSWIZ 太阳能双电源板（纯 CSS 绘制，零图片） */}
+    <div className="casio-chassis-wrap">
+      <div
+        id="casioFx991Chassis"
+        className={`casio-chassis is-991 ${compactDemo ? 'is-demo-compact' : ''}`}
+        data-casio-model="fx-991CN-X"
+      >
+      {/* 1. 顶部品牌铭牌（严格照参考图：左上 CASIO 白字，居中下方 CLASSWIZ 红字） */}
       <div className="casio-brand-bar">
-        <div className="casio-brand-left">
-          <span className="casio-logo">CASIO</span>
-          <span className="casio-model">fx-991CN X</span>
-          <span className="casio-model-edition">CLASSWIZ</span>
-        </div>
-        <div className="casio-brand-right">
-          <span className="casio-solar" aria-hidden="true">
-            <i /><i /><i /><i />
-          </span>
-          <span className="casio-vpam">中文版</span>
-        </div>
+        <span className="casio-logo">CASIO</span>
+        <span className="casio-classwiz">CLASSWIZ</span>
       </div>
 
-      {/* 2. 高清浅绿点阵液晶屏 */}
+      {/* 2. 浅绿底黑框高分点阵液晶屏 */}
       <div className="casio-lcd-bezel">
         <div className="casio-lcd-screen" id="casioLcdScreen">
-          {/* 状态指示条 */}
+          {/* 屏幕顶部状态指示（严格照图：√、R/D/G、S/A/M 激活标 + 右上 ▲） */}
           <div className="casio-lcd-status">
             <div className="casio-lcd-flags">
-              <span className={`casio-flag is-box ${shiftOn ? 'is-on' : ''}`}>S</span>
-              <span className={`casio-flag is-box ${alphaOn ? 'is-on' : ''}`}>A</span>
-              <span className={`casio-flag ${hasM ? 'is-on' : ''}`}>M</span>
+              {shiftOn && <span className="casio-flag is-box is-on">S</span>}
+              {alphaOn && <span className="casio-flag is-box is-on">A</span>}
+              {hasM && <span className="casio-flag is-on">M</span>}
               {stoPending && <span className="casio-flag is-on">STO</span>}
               {rclPending && <span className="casio-flag is-on">RCL</span>}
+              {mathIO && <span className="casio-flag casio-flag-mathio is-on" title="数学输入/输出">√</span>}
               <span className="casio-flag is-box is-on" id="casioAngleBadge">{angleLetter}</span>
               {displayMode === 'fix' && <span className="casio-flag is-on">FIX</span>}
               {displayMode === 'sci' && <span className="casio-flag is-on">SCI</span>}
-              <span className={`casio-flag ${mathIO ? 'is-on' : ''}`}>√</span>
               {mode === 'cmplx' && <span className="casio-flag is-box is-on">i</span>}
               {mode === 'basen' && <span className="casio-flag is-box is-on">{baseType}</span>}
               {MODE_LABEL_ZH[mode] && mode !== 'cmplx' && mode !== 'basen' && (
                 <span className="casio-flag is-box is-on">{MODE_LABEL_ZH[mode]}</span>
               )}
             </div>
-            <span className="casio-flag-arrows" aria-hidden="true">▲▼</span>
+            <span className="casio-flag-arrows" aria-hidden="true">▲</span>
           </div>
 
           {renderLcdBody()}
         </div>
       </div>
 
-      {/* 3. 顶部控制簇：SHIFT / ALPHA + 四向方向键 + MENU设置 / ON + OPTN / CALC(SOLVE) / ∫dx(d/dx) / x⁻¹(x!) */}
+      {/* 3. 第一行控制区 + 首行功能键（6 列与下方科学区严格垂直对齐，中央 2 列为菱形四向方向键） */}
       <div className="casio-top-cluster">
-        {/* Row 1 Col 1 */}
-        <div className="casio-key-cell">
-          <div className="casio-key-legends is-center" />
-          <button type="button" data-casio-key="SHIFT" className={keyClass('SHIFT', `is-round is-shift-btn ${shiftOn ? 'is-active' : ''}`)} onClick={() => handleKey('SHIFT')}>
-            SHIFT
-          </button>
+        {/* Row 1 Col 1: SHIFT 纯灰圆键 */}
+        <div className="casio-key-cell is-round-cell">
+          <div className="casio-key-legends is-center">
+            <span className="casio-leg-shift casio-leg-top">SHIFT</span>
+          </div>
+          <button
+            type="button"
+            data-casio-key="SHIFT"
+            aria-label="SHIFT"
+            className={keyClass('SHIFT', `is-round is-shift-btn ${shiftOn ? 'is-active' : ''}`)}
+            onClick={() => handleKey('SHIFT')}
+          />
         </div>
 
-        {/* Row 1 Col 2 */}
-        <div className="casio-key-cell">
-          <div className="casio-key-legends is-center" />
-          <button type="button" data-casio-key="ALPHA" className={keyClass('ALPHA', `is-round is-alpha-btn ${alphaOn ? 'is-active' : ''}`)} onClick={() => handleKey('ALPHA')}>
-            ALPHA
-          </button>
+        {/* Row 1 Col 2: ALPHA 纯灰圆键 */}
+        <div className="casio-key-cell is-round-cell">
+          <div className="casio-key-legends is-center">
+            <span className="casio-leg-alpha casio-leg-top">ALPHA</span>
+          </div>
+          <button
+            type="button"
+            data-casio-key="ALPHA"
+            aria-label="ALPHA"
+            className={keyClass('ALPHA', `is-round is-alpha-btn ${alphaOn ? 'is-active' : ''}`)}
+            onClick={() => handleKey('ALPHA')}
+          />
         </div>
 
-        {/* 中央四向方向键 */}
+        {/* 中央菱形 4 瓣分体方向键（纯 SVG 几何 45° 斜缝 + 4 独立按键，跨 Col 3-4, Row 1-2） */}
         <div className="casio-dpad-slot">
           <div className="casio-dpad">
-            <div className="casio-dpad-center">REPLAY</div>
-            <button type="button" data-casio-key="UP" aria-label="上" className={dpadClass('UP', 'is-up')} onClick={() => handleKey('UP')}>▲</button>
-            <button type="button" data-casio-key="DOWN" aria-label="下" className={dpadClass('DOWN', 'is-down')} onClick={() => handleKey('DOWN')}>▼</button>
-            <button type="button" data-casio-key="LEFT" aria-label="左" className={dpadClass('LEFT', 'is-left')} onClick={() => handleKey('LEFT')}>◀</button>
-            <button type="button" data-casio-key="RIGHT" aria-label="右" className={dpadClass('RIGHT', 'is-right')} onClick={() => handleKey('RIGHT')}>▶</button>
+            <svg className="casio-dpad-svg" viewBox="0 0 112 76" aria-hidden="true">
+              {/* 暗灰圆角菱形底座 */}
+              <path
+                d="M 56,2 C 77,2 109,19 109,38 C 109,57 77,74 56,74 C 35,74 3,57 3,38 C 3,19 35,2 56,2 Z"
+                fill="#353535"
+              />
+              {/* 上瓣 */}
+              <path
+                className={`casio-dpad-petal ${pressedKey === 'UP' ? 'is-pressed' : ''} ${demoTargetKey === 'UP' ? 'is-demo-target' : ''} ${demoPressedKey === 'UP' ? 'is-demo-pressed' : ''}`}
+                d="M 56,6 C 70,6 83,12 89,18 L 73,29 C 68,24 62,22 56,22 C 50,22 44,24 39,29 L 23,18 C 29,12 42,6 56,6 Z"
+              />
+              {/* 下瓣 */}
+              <path
+                className={`casio-dpad-petal ${pressedKey === 'DOWN' ? 'is-pressed' : ''} ${demoTargetKey === 'DOWN' ? 'is-demo-target' : ''} ${demoPressedKey === 'DOWN' ? 'is-demo-pressed' : ''}`}
+                d="M 56,70 C 70,70 83,64 89,58 L 73,47 C 68,52 62,54 56,54 C 50,54 44,52 39,47 L 23,58 C 29,64 42,70 56,70 Z"
+              />
+              {/* 左瓣 */}
+              <path
+                className={`casio-dpad-petal ${pressedKey === 'LEFT' ? 'is-pressed' : ''} ${demoTargetKey === 'LEFT' ? 'is-demo-target' : ''} ${demoPressedKey === 'LEFT' ? 'is-demo-pressed' : ''}`}
+                d="M 7,38 C 7,29 12,24 18,21 L 34,32 C 32,34 31,36 31,38 C 31,40 32,42 34,44 L 18,55 C 12,52 7,47 7,38 Z"
+              />
+              {/* 右瓣 */}
+              <path
+                className={`casio-dpad-petal ${pressedKey === 'RIGHT' ? 'is-pressed' : ''} ${demoTargetKey === 'RIGHT' ? 'is-demo-target' : ''} ${demoPressedKey === 'RIGHT' ? 'is-demo-pressed' : ''}`}
+                d="M 105,38 C 105,29 100,24 94,21 L 78,32 C 80,34 81,36 81,38 C 81,40 80,42 78,44 L 94,55 C 100,52 105,47 105,38 Z"
+              />
+              {/* 中央深灰圆角菱形孔 */}
+              <path
+                d="M 56,25 C 63,25 74,31 74,38 C 74,45 63,51 56,51 C 49,51 38,45 38,38 C 38,31 49,25 56,25 Z"
+                fill="#393939"
+              />
+            </svg>
+            <button type="button" data-casio-key="UP" aria-label="上" className={dpadClass('UP', 'is-up')} onClick={() => handleKey('UP')} />
+            <button type="button" data-casio-key="DOWN" aria-label="下" className={dpadClass('DOWN', 'is-down')} onClick={() => handleKey('DOWN')} />
+            <button type="button" data-casio-key="LEFT" aria-label="左" className={dpadClass('LEFT', 'is-left')} onClick={() => handleKey('LEFT')} />
+            <button type="button" data-casio-key="RIGHT" aria-label="右" className={dpadClass('RIGHT', 'is-right')} onClick={() => handleKey('RIGHT')} />
           </div>
         </div>
 
-        {/* Row 1 Col 4 */}
-        <div className="casio-key-cell">
-          <div className="casio-key-legends is-center">
+        {/* Row 1 Col 5: 菜单 / 设置 纯灰圆键 */}
+        <div className="casio-key-cell is-round-cell">
+          <div className="casio-key-legends is-center casio-leg-pair">
+            <span className="casio-leg-white">菜单</span>
             <span className="casio-leg-shift">设置</span>
           </div>
-          <button type="button" data-casio-key="MENU" className={keyClass('MENU', `is-round ${overlay === 'menu' || overlay === 'setup' ? 'is-active' : ''}`)} onClick={() => handleKey('MENU')}>
-            MENU
-          </button>
+          <button
+            type="button"
+            data-casio-key="MENU"
+            aria-label="菜单/设置"
+            className={keyClass('MENU', `is-round ${overlay === 'menu' || overlay === 'setup' ? 'is-active' : ''}`)}
+            onClick={() => handleKey('MENU')}
+          />
         </div>
 
-        {/* Row 1 Col 5 */}
-        <div className="casio-key-cell">
-          <div className="casio-key-legends is-center" />
-          <button type="button" data-casio-key="ON" className={keyClass('ON', 'is-round')} onClick={() => handleKey('ON')}>
-            ON
-          </button>
+        {/* Row 1 Col 6: 开机 纯灰圆键 */}
+        <div className="casio-key-cell is-round-cell">
+          <div className="casio-key-legends is-center">
+            <span className="casio-leg-white">开机</span>
+          </div>
+          <button
+            type="button"
+            data-casio-key="ON"
+            aria-label="开机"
+            className={keyClass('ON', 'is-round')}
+            onClick={() => handleKey('ON')}
+          />
         </div>
 
         {/* Row 2 Col 1: OPTN */}
@@ -2580,7 +2785,7 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
           </button>
         </div>
 
-        {/* Row 2 Col 2: CALC (SHIFT: SOLVE, ALPHA: =) */}
+        {/* Row 2 Col 2: CALC (上方黄 SOLVE + 红 =) */}
         <div className="casio-key-cell">
           <div className="casio-key-legends">
             <span className="casio-leg-shift">SOLVE</span>
@@ -2591,39 +2796,49 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
           </button>
         </div>
 
-        {/* Row 2 Col 4: ∫dx (SHIFT: d/dx) */}
+        {/* Row 2 Col 5: 定积分 ∫□■ (上方黄 d/dx■ + 红 :) */}
         <div className="casio-key-cell">
           <div className="casio-key-legends">
-            <span className="casio-leg-shift">d/dx</span>
-            <span className="casio-leg-alpha">:</span>
+            <span className="casio-leg-shift casio-leg-ddx">
+              <span className="casio-mini-frac">
+                <span>d</span>
+                <i />
+                <span>dx</span>
+              </span>
+              <span className="casio-box-solid" />
+            </span>
+            <span className="casio-leg-alpha casio-leg-punct">:</span>
           </div>
-          <button type="button" data-casio-key="INTG" className={keyClass('INTG')} onClick={() => handleKey('INTG')}>
-            ∫□
+          <button type="button" data-casio-key="INTG" aria-label="定积分" className={keyClass('INTG')} onClick={() => handleKey('INTG')}>
+            {renderKeyCap('intg')}
           </button>
         </div>
 
-        {/* Row 2 Col 5: x⁻¹ (SHIFT: x!) */}
+        {/* Row 2 Col 6: 独立变量键 x (上方黄 Σ■) */}
         <div className="casio-key-cell">
           <div className="casio-key-legends is-center">
-            <span className="casio-leg-shift">x!</span>
+            <span className="casio-leg-shift casio-leg-sum">Σ<span className="casio-box-solid" /></span>
           </div>
-          <button type="button" data-casio-key="INV" className={keyClass('INV')} onClick={() => handleKey('INV')}>
-            {renderKeyCap('x⁻¹')}
+          <button type="button" data-casio-key="X_VAR" aria-label="x" className={keyClass('X_VAR')} onClick={() => handleKey('X_VAR')}>
+            {renderKeyCap('x')}
           </button>
         </div>
       </div>
 
-      {/* 4. 科学功能区（3 行 × 6 列） */}
+      {/* 4. 科学功能区（3 行 × 6 列，黑底白字） */}
       <div className="casio-sci-grid">
         {SCI_KEYS.map((k) => (
           <div key={k.id} className="casio-key-cell">
-            <div className={`casio-key-legends ${!k.alpha && !k.base ? 'is-center' : ''}`}>
-              {k.shift && <span className="casio-leg-shift">{k.shift}</span>}
-              {mode === 'basen' && k.base ? (
-                <span className="casio-leg-base">{k.base}</span>
-              ) : (
-                k.alpha && <span className="casio-leg-alpha">{k.alpha}</span>
+            <div className={`casio-key-legends ${!k.alpha && !k.base && !k.hexAlpha ? 'is-center' : ''}`}>
+              {k.shift && renderShiftLegend(k.shift)}
+              {k.base && <span className="casio-leg-base">{k.base}</span>}
+              {k.hexAlpha && (
+                <span className="casio-leg-hexalpha">
+                  <i className="casio-hex-corner" aria-hidden="true" />
+                  <span>{k.hexAlpha}</span>
+                </span>
               )}
+              {k.alpha && <span className="casio-leg-alpha">{k.alpha}</span>}
             </div>
             <button
               type="button"
@@ -2637,13 +2852,17 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
         ))}
       </div>
 
-      {/* 5. 数字与主运算区（4 行 × 5 列，DEL/AC 蓝键） */}
+      {/* 5. 数字与主运算区（4 行 × 5 列：白底黑字大键 + 亮蓝白字 DEL/AC） */}
       <div className="casio-num-grid">
         {NUM_KEYS.map((k) => (
           <div key={k.id} className="casio-key-cell">
-            <div className={`casio-key-legends ${!k.alpha ? 'is-center' : ''}`}>
+            <div className={`casio-key-legends ${!k.alpha ? 'is-center' : ''} ${k.id === 'EXP' ? 'is-inward' : ''}`}>
               {k.shift && <span className="casio-leg-shift">{k.shift}</span>}
-              {k.alpha && <span className="casio-leg-alpha">{k.alpha}</span>}
+              {k.alpha && (
+                <span className={`casio-leg-alpha ${k.alpha === 'e' ? 'is-italic' : ''}`}>
+                  {k.alpha}
+                </span>
+              )}
             </div>
             <button
               type="button"
@@ -2655,23 +2874,6 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
             </button>
           </div>
         ))}
-      </div>
-
-      {/* 6. 底部紧凑状态提示与已存变量 */}
-      <div className="casio-chassis-foot">
-        <div className="casio-foot-vars">
-          {CASIO_VARS.filter((v) => Math.abs(Number(vars[v]) || 0) > 1e-13)
-            .slice(0, 4)
-            .map((v) => (
-              <span key={v} className="casio-var-chip">
-                {v}={formatCasioDecimal(vars[v], fmtOpts).plain}
-              </span>
-            ))}
-          {CASIO_VARS.every((v) => Math.abs(Number(vars[v]) || 0) <= 1e-13) && (
-            <span>MENU 11 模式 · 键盘直打 · Esc=AC</span>
-          )}
-        </div>
-        <span>{angleMode === 'deg' ? '度' : angleMode === 'rad' ? '弧度' : '百分度'}</span>
       </div>
 
       {/* 7. 虚拟手指（相对机身绝对定位，平滑指示演示按键） */}
@@ -2694,6 +2896,22 @@ const CasioFx991Body = forwardRef(function CasioFx991Body(
               strokeLinejoin="round"
             />
           </svg>
+        </div>
+      )}
+      </div>
+
+      {/* 6. 已存变量胶囊置于物理机身外下方，保持机身恒定 1:1 比例 */}
+      {CASIO_VARS.some((v) => Math.abs(Number(vars[v]) || 0) > 1e-13) && (
+        <div className="casio-chassis-foot">
+          <div className="casio-foot-vars">
+            {CASIO_VARS.filter((v) => Math.abs(Number(vars[v]) || 0) > 1e-13)
+              .slice(0, 4)
+              .map((v) => (
+                <span key={v} className="casio-var-chip">
+                  {v}={formatCasioDecimal(vars[v], fmtOpts).plain}
+                </span>
+              ))}
+          </div>
         </div>
       )}
     </div>
