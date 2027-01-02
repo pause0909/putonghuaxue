@@ -644,6 +644,48 @@
             }
           ],
           "finalTakeaway": "遇到 $\\varphi^{\\ominus}$ 相近（如 Sn/Pb）或浓差电池（同电对不同浓度）时，切忌跳过非标电势计算，务必先算各电极实际 φ，再“大作正、小作负”求 E = $\\varphi_{\\text{大}} - \\varphi_{\\text{小}}$。"
+        },
+        {
+          "label": "雨课堂2026真题（带做）",
+          "problem": "$298.15\\ \\mathrm{K}$ 时，由 $\\ce{Fe^{3+}}(1.0\\ \\mathrm{mol\\cdot L^{-1}})/\\ce{Fe^{2+}}(0.10\\ \\mathrm{mol\\cdot L^{-1}})$ 电极与 $\\ce{Ag+}(1.0\\ \\mathrm{mol\\cdot L^{-1}})/\\ce{Ag}$ 电极构成原电池（已知 $\\varphi^{\\ominus}(\\ce{Fe^{3+}}/\\ce{Fe^{2+}}) = 0.771\\ \\mathrm{V}$，$\\varphi^{\\ominus}(\\ce{Ag+}/\\ce{Ag}) = 0.799\\ \\mathrm{V}$）。分步确定正负极、电动势 $E$ 与电池反应 $K^{\\ominus}$。",
+          "steps": [
+            {
+              "stepTitle": "第 1 步：算实际电势 $\\varphi$ 并判正负极是否翻转",
+              "prompt": "已知 $\\varphi^{\\ominus}(\\ce{Fe^{3+}}/\\ce{Fe^{2+}}) = 0.771\\ \\mathrm{V}$，$c(\\ce{Fe^{3+}})=1.0$，$c(\\ce{Fe^{2+}})=0.10$，$\\varphi^{\\ominus}(\\ce{Ag+}/\\ce{Ag}) = 0.799\\ \\mathrm{V}$（$c(\\ce{Ag+})=1.0$）。实际电势 $\\varphi(\\ce{Fe^{3+}}/\\ce{Fe^{2+}})$ 与正负极判断正确的是？",
+              "options": [
+                "$\\varphi(\\ce{Fe^{3+}}/\\ce{Fe^{2+}}) = 0.8302\\ \\mathrm{V}$，高于 $0.799\\ \\mathrm{V}$，故 $\\ce{Fe^{3+}}/\\ce{Fe^{2+}}(\\ce{Pt})$ 为正极、$\\ce{Ag+}/\\ce{Ag}$ 为负极",
+                "因 $\\varphi^{\\ominus}(\\ce{Ag+}/\\ce{Ag}) > \\varphi^{\\ominus}(\\ce{Fe^{3+}}/\\ce{Fe^{2+}})$，故 $\\ce{Ag}$ 电极仍为正极",
+                "$\\varphi(\\ce{Fe^{3+}}/\\ce{Fe^{2+}}) = 0.7118\\ \\mathrm{V}$，$\\ce{Fe^{3+}}/\\ce{Fe^{2+}}$ 为负极"
+              ],
+              "correctIndex": 0,
+              "feedback": "$\\varphi(\\ce{Fe^{3+}}/\\ce{Fe^{2+}}) = 0.771 + 0.05917\\lg(1.0/0.10) = 0.8302\\ \\mathrm{V} > 0.799\\ \\mathrm{V}$，发生极性翻转！非标态绝不能直接拿 $\\varphi^{\\ominus}$ 判正负极。",
+              "formulaUsed": "$\\varphi = \\varphi^{\\ominus} + \\dfrac{0.05917}{n}\\lg\\dfrac{c(\\text{氧化态})}{c(\\text{还原态})}$"
+            },
+            {
+              "stepTitle": "第 2 步：求电池电动势 $E$ 与原电池图式",
+              "prompt": "已知正极 $\\varphi(\\ce{Fe^{3+}}/\\ce{Fe^{2+}}) = 0.8302\\ \\mathrm{V}$、负极 $\\varphi(\\ce{Ag+}/\\ce{Ag}) = 0.799\\ \\mathrm{V}$，则电动势 $E$ 和电池图式为？",
+              "options": [
+                "$E = 0.0312\\ \\mathrm{V}$，$(-)\\ \\ce{Ag} \\mid \\ce{Ag+}(1.0) \\parallel \\ce{Fe^{3+}}(1.0),\\ \\ce{Fe^{2+}}(0.10) \\mid \\ce{Pt}\\ (+)$",
+                "$E = 0.028\\ \\mathrm{V}$，$(-)\\ \\ce{Pt} \\mid \\ce{Fe^{2+}},\\ \\ce{Fe^{3+}} \\parallel \\ce{Ag+} \\mid \\ce{Ag}\\ (+)$",
+                "$E = 0.0312\\ \\mathrm{V}$，$(-)\\ \\ce{Ag} \\mid \\ce{Ag+}(1.0) \\parallel \\ce{Fe^{3+}}(1.0) \\mid \\ce{Fe^{2+}}(0.10)\\ (+)$"
+              ],
+              "correctIndex": 0,
+              "feedback": "$E = 0.8302 - 0.799 = 0.0312\\ \\mathrm{V}$；$\\ce{Fe^{3+}}/\\ce{Fe^{2+}}$ 同处一溶液用逗号分隔，且无固态导体须加惰性电极 $\\ce{Pt}$。",
+              "formulaUsed": "$E = \\varphi_{+} - \\varphi_{-}$"
+            },
+            {
+              "stepTitle": "第 3 步：求该电池反应的标准平衡常数 $K^{\\ominus}$",
+              "prompt": "电池反应为 $\\ce{Ag(s) + Fe^{3+}(aq) <=> Ag+(aq) + Fe^{2+}(aq)}$（$n = 1$），对应 $E^{\\ominus} = 0.771 - 0.799 = -0.028\\ \\mathrm{V}$（高频陷阱：不能代入非标 $E=0.0312\\ \\mathrm{V}$！），求得的 $K^{\\ominus}$ 为？",
+              "options": [
+                "$K^{\\ominus} = 3.37$",
+                "$K^{\\ominus} = 0.336$",
+                "$K^{\\ominus} = 2.98$"
+              ],
+              "correctIndex": 1,
+              "feedback": "老师红笔重点提醒：求 $K^{\\ominus}$ 必须用该反应方向对应的标准电动势 $E^{\\ominus} = -0.028\\ \\mathrm{V}$！$\\lg K^{\\ominus} = -0.028 / 0.05917 = -0.473 \\implies K^{\\ominus} = 0.336$。",
+              "formulaUsed": "$\\lg K^{\\ominus} = \\dfrac{n E^{\\ominus}}{0.05917}$"
+            }
+          ]
         }
       ]
     },
@@ -747,6 +789,36 @@
             }
           ],
           "finalTakeaway": "$\\ce{Cr2O7^2-}$ 对 $\\mathrm{pH}$ 的敏感度高达 $-0.138\\ \\mathrm{V} / \\mathrm{pH}$，比 $\\ce{MnO4^-}$（$-0.095\\ \\mathrm{V} / \\mathrm{pH}$）更陡；只需轻度升高 $\\mathrm{pH}$，即可关闭氧化 $\\ce{Br^-}$ 的通道而保留氧化 $\\ce{I^-}$ 的能力。"
+        },
+        {
+          "label": "雨课堂2026真题（带做）",
+          "problem": "$298.15\\ \\mathrm{K}$ 时，判断 $\\mathrm{pH} = 3.00$（除 $\\ce{H+}$ 外其余物质浓度均为 $1.0\\ \\mathrm{mol\\cdot L^{-1}}$）条件下，$\\ce{MnO4-}$ 能否把 $\\ce{I-}$ 和 $\\ce{Br-}$ 氧化成单质？（已知 $\\varphi^{\\ominus}(\\ce{MnO4-}/\\ce{Mn^{2+}}) = 1.507\\ \\mathrm{V}$，$\\varphi^{\\ominus}(\\ce{Br2}/\\ce{Br-}) = 1.066\\ \\mathrm{V}$，$\\varphi^{\\ominus}(\\ce{I2}/\\ce{I-}) = 0.5355\\ \\mathrm{V}$）",
+          "steps": [
+            {
+              "stepTitle": "第 1 步：计算 $\\mathrm{pH} = 3.00$ 时 $\\ce{MnO4-}/\\ce{Mn^{2+}}$ 实际电势",
+              "prompt": "半反应 $\\ce{MnO4- + 8H+ + 5e- <=> Mn^{2+} + 4H2O}$（$\\varphi^{\\ominus}=1.507\\ \\mathrm{V}$），在 $\\mathrm{pH}=3.00$（$c(\\ce{H+})=10^{-3}$）时实际电极电势 $\\varphi$ 为？",
+              "options": [
+                "$1.223\\ \\mathrm{V}$",
+                "$1.471\\ \\mathrm{V}$",
+                "$0.939\\ \\mathrm{V}$"
+              ],
+              "correctIndex": 0,
+              "feedback": "$\\varphi = 1.507 + \\frac{0.05917}{5}\\lg(10^{-3})^8 = 1.507 - 0.284 = 1.223\\ \\mathrm{V}$。切忌漏掉 $\\ce{H+}$ 的 8 次方！",
+              "formulaUsed": "$\\varphi = \\varphi^{\\ominus} + \\dfrac{0.05917}{5}\\lg\\{c(\\ce{H+})\\}^8$"
+            },
+            {
+              "stepTitle": "第 2 步：比较电势得出能否氧化结论",
+              "prompt": "已知算得 $\\varphi(\\ce{MnO4-}/\\ce{Mn^{2+}}) = 1.223\\ \\mathrm{V}$，且 $\\varphi^{\\ominus}(\\ce{Br2}/\\ce{Br-}) = 1.066\\ \\mathrm{V}$、$\\varphi^{\\ominus}(\\ce{I2}/\\ce{I-}) = 0.5355\\ \\mathrm{V}$，结论是？",
+              "options": [
+                "两者均可氧化成单质",
+                "只能氧化 $\\ce{I-}$，不能氧化 $\\ce{Br-}$",
+                "两者均不能氧化"
+              ],
+              "correctIndex": 0,
+              "feedback": "$1.223\\ \\mathrm{V} > 1.066\\ \\mathrm{V} > 0.5355\\ \\mathrm{V}$，两反应电动势均为正，故 $\\ce{MnO4-}$ 在 $\\mathrm{pH}=3.00$ 时仍可将 $\\ce{I-}$ 与 $\\ce{Br-}$ 均氧化为单质。",
+              "formulaUsed": "$\\varphi(\\text{氧化剂}) > \\varphi(\\text{还原剂}) \\implies E > 0$（自发）"
+            }
+          ]
         }
       ]
     },

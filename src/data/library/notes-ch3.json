@@ -1,1 +1,315 @@
-[{"id":"lib_note_ch3_01","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c0","isSupplement":false,"title":"分散系按粒径三分法与常见溶剂 $K_{\\mathrm{b}}$、$K_{\\mathrm{f}}$ 速查","source":"《无机化学》重点笔记(15页) P2-4","conclusion":"按分散质粒径划分为分子分散系、胶体分散系与粗分散系三大类；稀溶液沸升凝降常数仅由溶剂本性决定。","points":["分子分散系（真溶液，$< 1\\,\\mathrm{nm}$）：单相、最稳定，能透过滤纸与半透膜，电镜不可见（如 $\\mathrm{NaCl}$ 溶液）。","胶体分散系（$1\\text{–}100\\,\\mathrm{nm}$）：溶胶为多相、较稳定，高分子溶液为单相稳定；均能透过滤纸但不能透过半透膜。","粗分散系（$> 100\\,\\mathrm{nm}$）：多相、不稳定易沉降，不能透过滤纸，普通显微镜可见（如泥浆、乳浊液）。","水的依数性常数：$K_{\\mathrm{b}}(\\mathrm{H}_2\\mathrm{O}) = 0.512\\,\\mathrm{K\\cdot kg\\cdot mol^{-1}}$，$K_{\\mathrm{f}}(\\mathrm{H}_2\\mathrm{O}) = 1.86\\,\\mathrm{K\\cdot kg\\cdot mol^{-1}}$（因 $K_{\\mathrm{f}} > K_{\\mathrm{b}}$，凝固点降低法测摩尔质量更灵敏）。","等渗溶液：半透膜两侧渗透压相等的溶液（如医用 $0.9\\%$ 生理盐水与血浆等渗）。"],"formulas":["$\\Delta T_{\\mathrm{b}} = K_{\\mathrm{b}} b_{\\mathrm{B}},\\quad \\Delta T_{\\mathrm{f}} = K_{\\mathrm{f}} b_{\\mathrm{B}}$"],"pitfall":"利用依数性求凝固点时易忘符号：溶液凝固点 $T_{\\mathrm{f}} = T_{\\mathrm{f}}^* - \\Delta T_{\\mathrm{f}}$（水为 $0 - \\Delta T_{\\mathrm{f}}$，为负摄氏度），沸点则是相加。","mnemonic":"1 纳米下真溶液，1 到 100 是胶体；水凝 1.86、沸 0.512。"},{"id":"lib_note_ch3_02","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c1","isSupplement":true,"title":"离子活度、活度系数与离子强度计算","source":"《无机化学》重点笔记(15页) P4","conclusion":"强电解质溶液中异号离子氛牵制使表观有效浓度（活度）低于真实浓度，离子强度 $I$ 越大则活度系数 $\\gamma$ 越小。","points":["活度定义：$a_i = \\gamma_i (c_i/c^{\\ominus})$，其中 $\\gamma_i$ 为活度系数；在极稀溶液中 $\\gamma_i \\to 1$，可用浓度近似替代活度。","离子强度公式：$I = \\frac{1}{2}\\sum c_i z_i^2$，须对溶液中所有存在的正、负离子求和，且高价离子因电荷平方项贡献远大于一价离子。","常见价型离子强度速算（浓度 $c$）：$1\\text{-}1$ 型（$\\mathrm{NaCl}$）$I = c$；$1\\text{-}2$ 型（$\\mathrm{CaCl}_2, \\mathrm{Na}_2\\mathrm{SO}_4$）$I = 3c$；$2\\text{-}2$ 型（$\\mathrm{MgSO}_4$）$I = 4c$；$1\\text{-}3$ 型（$\\mathrm{AlCl}_3$）$I = 6c$。","近似适用边界：弱电解质稀溶液、难溶强电解质饱和溶液因离子浓度极低，$I$ 很小、$\\gamma \\approx 1$，可直接以浓度计算。"],"formulas":["$a_i = \\gamma_i c_i,\\quad I = \\frac{1}{2}\\sum c_i z_i^2$"],"pitfall":"计算 $I$ 时最常遗漏“乘 $\\frac{1}{2}$”或忘记对某一种反离子（如 $\\mathrm{Na}_2\\mathrm{SO}_4$ 中 $c(\\mathrm{Na}^+)=2c$）进行计量数加倍。","mnemonic":"离子强度半求和，浓度乘上电荷方；1-1 等 $c$，1-2 三 $c$，2-2 四 $c$。"},{"id":"lib_note_ch3_03","chapterId":"ch3","sectionId":"3.1","conceptId":"3.1_c2","isSupplement":true,"title":"溶胶稳定性三要素、胶团结构与聚沉规律","source":"《无机化学》重点笔记(15页) P4-5","conclusion":"溶胶靠布朗运动、胶粒同号带电排斥与溶剂化膜维持动力学稳定；反号离子价数越高、水化半径越小，聚沉能力越强。","points":["溶胶四大特性：光学——丁达尔效应；动力学——布朗运动；电学——电泳（胶粒定向移动）与电渗（分散剂定向移动）。","胶粒带电来源：优先吸附与胶核组成相同的离子（吸附带电，如过量 $\\mathrm{KI}$ 制得的 $\\mathrm{AgI}$ 胶团 $\\{[(\\mathrm{AgI})_m\\cdot n\\mathrm{I}^-\\cdot (n-x)\\mathrm{K}^+]^{x-}\\cdot x\\mathrm{K}^+\\}$）或表面基团解离带电。","聚沉规律（舒尔策—哈代规则）：起聚沉作用的是与胶粒电性相反的离子；反离子价数影响远大于浓度（$1:2:3$ 价离子聚沉能力约呈几何级剧增）；同价反离子水化半径越小（$\\mathrm{Li}^+>\\mathrm{Na}^+>\\mathrm{K}^+>\\mathrm{Rb}^+>\\mathrm{Cs}^+$），聚沉能力越强。","乳浊液两类：油/水型（O/W，如牛奶、豆浆）与水/油型（W/O，如原油、人造黄油）。"],"formulas":["$\\{[(\\mathrm{AgI})_m \\cdot n\\mathrm{I}^- \\cdot (n-x)\\mathrm{K}^+]^{x-} \\cdot x\\mathrm{K}^+\\}$"],"pitfall":"注意“水化离子半径”顺序与裸离子半径相反：$\\mathrm{Li}^+$ 电荷密度最大，水化层最厚，故水化半径 $\\mathrm{Li}^+ > \\mathrm{Na}^+ > \\mathrm{K}^+ > \\mathrm{Rb}^+ > \\mathrm{Cs}^+$，其聚沉能力在碱金属中最弱。","mnemonic":"布朗、带电、溶剂化稳溶胶；聚沉看反离子高价小水化。"},{"id":"lib_note_ch3_04","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","isSupplement":true,"title":"含氧酸强度的 R-O-H 规则与 Pauling 规则","source":"《无机化学》经典知识点 P1；名词解释(10页) P10","conclusion":"含氧酸酸性由中心原子吸引羟基氧电子的能力决定，实操中按结构式写为 $\\mathrm{RO}_n(\\mathrm{OH})_m$，以非羟基氧原子数 $n$ 即可精准定级。","points":["R-O-H 规则：$\\mathrm{R}$ 半径越小、电负性越大、氧化数越高（离子势 $f=z/r^+$ 越大），对羟基氧吸电子越强，$\\mathrm{O{-}H}$ 键越弱、越易释放 $\\mathrm{H}^+$。","三条递变推论：（1）同周期从左到右增强（$\\mathrm{H}_4\\mathrm{SiO}_4 < \\mathrm{H}_3\\mathrm{PO}_4 < \\mathrm{H}_2\\mathrm{SO}_4 < \\mathrm{HClO}_4$）；（2）同族从上到下减弱（$\\mathrm{HClO} > \\mathrm{HBrO} > \\mathrm{HIO}$）；（3）同元素高价强于低价（$\\mathrm{HClO}_4 > \\mathrm{HClO}_3 > \\mathrm{HClO}_2 > \\mathrm{HClO}$）。","Pauling 规则：按结构式写为 $\\mathrm{RO}_n(\\mathrm{OH})_m$，$n=0$ 为弱酸（$\\mathrm{HClO}, \\mathrm{H}_3\\mathrm{BO}_3$），$n=1$ 为中强酸（$\\mathrm{H}_3\\mathrm{PO}_4, \\mathrm{HNO}_2, \\mathrm{H}_2\\mathrm{SO}_3$），$n=2$ 为强酸（$\\mathrm{HNO}_3, \\mathrm{H}_2\\mathrm{SO}_4, \\mathrm{HClO}_3$），$n=3$ 为极强酸（$\\mathrm{HClO}_4, \\mathrm{HMnO}_4$）。","脱水缩合效应：含氧酸脱水缩合为多酸（如焦磷酸、焦硫酸）后，分子内非羟基氧数增加，酸性较原单酸增强。"],"formulas":["$\\mathrm{RO}_n(\\mathrm{OH})_m,\\quad \\mathrm{p}K_{\\mathrm{a}1}^{\\ominus} \\approx 8 - 5n$"],"pitfall":"应用 Pauling 规则严禁用最简分子式！必须按真实结构式：亚磷酸 $\\mathrm{H}_3\\mathrm{PO}_3$ 含 1 个 $\\mathrm{P{-}H}$ 键，实为 $\\mathrm{HPO}(\\mathrm{OH})_2$（$n=1$，中强酸）；次磷酸 $\\mathrm{H}_3\\mathrm{PO}_2$ 实为 $\\mathrm{H}_2\\mathrm{PO}(\\mathrm{OH})$（$n=1$，中强一元酸），且 $\\mathrm{H}_2\\mathrm{CO}_3$ 因仅少量水合呈弱酸。","mnemonic":"非羟氧数 $n$ 定酸强：0弱、1中、2强、3极强；磷的低价酸必画结构式。"},{"id":"lib_note_ch3_05","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","isSupplement":true,"title":"常见强酸相对酸性排序与溶剂拉平/区分效应","source":"《无机化学》重点笔记(15页) P14；知识点总结(29页) P5；名词解释(10页) P9","conclusion":"酸碱表现出的强度既取决于自身结构，也受溶剂酸碱性支配；水中强酸被拉平至 $\\mathrm{H}_3\\mathrm{O}^+$ 水平，在冰醋酸等弱碱性溶剂中方可区分。","points":["常见强酸本征酸性次序：$\\mathrm{HClO}_4 > \\mathrm{HI} > \\mathrm{HBr} > \\mathrm{HCl} > \\mathrm{HNO}_3 > \\mathrm{H}_2\\mathrm{SO}_4$（一级解离）。","溶剂调控规律：溶剂的碱性越强，溶质在其中表现出的酸性越强；溶剂的酸性越强，溶质表现出的碱性越强。","拉平效应：凡比溶剂合质子 $\\mathrm{H}_3\\mathrm{O}^+$ 更强的酸在水中几乎全部解离为 $\\mathrm{H}_3\\mathrm{O}^+$，水成为强酸的拉平溶剂。","区分效应：在碱性弱于水的冰醋酸（$\\mathrm{HAc}$）中，上述强酸解离程度拉开显著差距，冰醋酸成为强酸的区分溶剂；同理液氨对弱酸有拉平作用、对强碱有区分作用。"],"formulas":["$\\mathrm{HClO}_4 > \\mathrm{HI} > \\mathrm{HBr} > \\mathrm{HCl} > \\mathrm{HNO}_3 > \\mathrm{H}_2\\mathrm{SO}_4\\;(\\text{一级})$"],"pitfall":"区分强酸须选“碱性更弱（偏酸性）”的溶剂，区分强碱须选“酸性更弱（偏碱性）”的溶剂，不可选反。","mnemonic":"强酸排序高氯碘溴氯硝硫；要分强酸找弱碱（冰醋酸），要分强碱找弱酸（液氨）。"},{"id":"lib_note_ch3_06","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c0","isSupplement":true,"title":"路易斯酸碱电子理论与酸碱理论演进对比","source":"《无机化学》重点笔记(15页) P14；知识点总结(29页) P6","conclusion":"路易斯酸碱理论以“电子对得失共享”取代“质子转移”，将不含氢的氧化物反应及非水体系全部纳入广义酸碱框架。","points":["路易斯酸（电子对接受体）：必须具备空轨道，如 $\\mathrm{H}^+$、缺电子分子 $\\mathrm{BF}_3/\\mathrm{AlCl}_3$、金属阳离子、高价非金属氧化物（$\\mathrm{SO}_3, \\mathrm{CO}_2$）。","路易斯碱（电子对给予体）：必须具备孤对电子，如 $\\mathrm{NH}_3, \\mathrm{H}_2\\mathrm{O}, \\mathrm{OH}^-, \\mathrm{Cl}^-, \\mathrm{O}^{2-}$。","三大理论包含关系：阿伦尼乌斯电离理论 $\\subset$ 布朗斯特—劳里质子理论 $\\subset$ 路易斯电子理论。","反应本质：路易斯酸碱通过形成配位共价键结合生成酸碱加合物（如 $\\mathrm{BF}_3 + \\mathrm{NH}_3 \\to \\mathrm{F}_3\\mathrm{B\\leftarrow NH}_3$），不发生氧化数改变。"],"formulas":["$\\mathrm{A}(\\text{酸,空轨道}) + {:}\\mathrm{B}(\\text{碱,孤对电子}) \\longrightarrow \\mathrm{A\\leftarrow B}$"],"pitfall":"路易斯理论虽覆盖最广，但因缺乏统一的相对强度标度（受反应对象影响），定量计算水溶液 $\\mathrm{pH}$ 时仍须用质子理论。","mnemonic":"质子理论看给收 $\\mathrm{H}^+$，路易斯看空轨收电子对。"},{"id":"lib_note_ch3_07","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c1","isSupplement":true,"title":"无机化合物水解的结构决定因素与产物类型","source":"《无机化学》经典知识点 P4-5","conclusion":"无机物水解本质是离子对配位水分子的极化或中心原子空轨道配位水分子，受电荷半径、电子构型、空轨道及温酸条件四重控制。","points":["电荷与半径：离子电荷越高、半径越小，对配位水分子极化越强，越易水解（如 $\\mathrm{AlCl}_3, \\mathrm{SiCl}_4$ 剧烈水解，而 $\\mathrm{NaCl}, \\mathrm{BaCl}_2$ 不水解）。","电子层构型：非稀有气体构型阳离子（$18\\mathrm{e}^-, 9\\text{–}17\\mathrm{e}^-, 18+2\\mathrm{e}^-$）有效核电荷高、极化力远强于同价 $8\\mathrm{e}^-$ 离子，故 $\\mathrm{Zn}^{2+}, \\mathrm{Cd}^{2+}, \\mathrm{Hg}^{2+}$ 易水解而 $\\mathrm{Ca}^{2+}, \\mathrm{Ba}^{2+}$ 不水解。","空轨道效应（共价卤化物）：$\\mathrm{CCl}_4, \\mathrm{CF}_4, \\mathrm{NF}_3$ 因第二周期中心原子无 $d$ 空轨道而抗水解；$\\mathrm{SiCl}_4, \\mathrm{PF}_3$ 有 $3d$ 空轨道、$\\mathrm{BCl}_3$ 有 $2p$ 空轨道可接受水分子孤对电子，故极易剧烈水解。","外界条件与产物：水解通常吸热，升温促进水解；加酸/碱可抑制或促进；随阳离子极化力增强，水解产物依次为碱式盐 $\\to$ 氢氧化物 $\\to$ 含氧酸。"],"formulas":["$\\mathrm{SiCl}_4 + 4\\mathrm{H}_2\\mathrm{O} = \\mathrm{H}_4\\mathrm{SiO}_4 + 4\\mathrm{HCl}$","$3\\mathrm{SiF}_4 + 4\\mathrm{H}_2\\mathrm{O} = \\mathrm{H}_4\\mathrm{SiO}_4 + 4\\mathrm{H}^+ + 2\\mathrm{SiF}_6^{2-}$"],"pitfall":"解释 $\\mathrm{CCl}_4$ 不水解而 $\\mathrm{SiCl}_4$ 剧烈水解时，关键原因不是半径而是碳无低能空轨道、硅有空的 $3d$ 轨道；同理 $\\mathrm{BCl}_3$ 虽为第二周期却因 $2p$ 空轨道而强烈水解。","mnemonic":"高价小径非八电，外加空轨极易水；升温促水解，配锡盐需加酸。"},{"id":"lib_note_ch3_08","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c2","isSupplement":false,"title":"缓冲溶液常用体系、缓冲容量与最简公式失效边界","source":"《无机化学》重点笔记(15页) P14；知识点总结(29页) P6","conclusion":"缓冲对选型遵循 $\\mathrm{p}K_{\\mathrm{a}}^{\\ominus}$ 靠近目标 $\\mathrm{pH}$、缓冲比在 $0.1\\text{–}10$ 之间；但对酸性或碱性较强的缓冲对不能套用亨德森最简式。","points":["常用缓冲体系及有效 $\\mathrm{pH}$ 范围：$\\mathrm{HAc\\text{–}NaAc}$（$3.76\\text{–}5.76$）、$\\mathrm{NaH}_2\\mathrm{PO}_4\\text{–}\\mathrm{Na}_2\\mathrm{HPO}_4$（$6.21\\text{–}8.21$）、$\\mathrm{NH}_3\\text{–}\\mathrm{NH}_4\\mathrm{Cl}$（$8.25\\text{–}10.25$）、$\\mathrm{NaHCO}_3\\text{–}\\mathrm{Na}_2\\mathrm{CO}_3$（$9.33\\text{–}11.33$）。","缓冲容量 $\\beta = \\frac{\\mathrm{d}n}{V\\cdot\\mathrm{d}\\mathrm{pH}}$：总浓度越大、共轭碱与弱酸浓度比越接近 $1:1$（即 $\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}}^{\\ominus}$），抗酸抗碱能力越强。","公式失效边界：对于酸性较强（如 $\\mathrm{H}_3\\mathrm{PO}_4\\text{–}\\mathrm{H}_2\\mathrm{PO}_4^-$，$K_{\\mathrm{a}1}^{\\ominus}$ 较大）或碱性较强（如 $\\mathrm{HPO}_4^{2-}\\text{–}\\mathrm{PO}_4^{3-}$，$K_{\\mathrm{b}}^{\\ominus}$ 较大）的体系，平衡浓度不再近似等于初始浓度，必须用精确一元二次解离平衡式计算 $\\mathrm{pH}$。"],"formulas":["$\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}}^{\\ominus} + \\lg\\frac{c(\\mathrm{A}^-)}{c(\\mathrm{HA})},\\quad \\beta = \\frac{\\mathrm{d}n}{V\\cdot\\mathrm{d}\\mathrm{pH}}$"],"pitfall":"在 $\\mathrm{pH} < 2$ 或 $\\mathrm{pH} > 12$ 的强酸/强碱缓冲体系中直接套用 $\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}}^{\\ominus} + \\lg(c_{\\text{碱}}/c_{\\text{酸}})$ 会产生显著误差，因忽视了显著的质子自解离消耗。","mnemonic":"选缓冲先找 $\\mathrm{p}K_{\\mathrm{a}}^{\\ominus}$ 近目标，总浓高比 1:1 容最大；过酸过碱别套简式。"},{"id":"lib_note_ch3_09","chapterId":"ch3","sectionId":"3.2","conceptId":"3.2_c3","isSupplement":false,"title":"酸碱指示剂变色原理与理论/实际变色范围","source":"《无机化学》知识点总结(29页) P6","conclusion":"指示剂颜色取决于酸型 $\\mathrm{HIn}$ 与碱型 $\\mathrm{In}^-$ 的浓度比，理论变色范围为 $\\mathrm{p}K_{\\mathrm{a}}^{\\ominus}(\\mathrm{HIn}) \\pm 1$，实际受人眼色觉灵敏度影响常略窄。","points":["酸色区：当 $c(\\mathrm{HIn})/c(\\mathrm{In}^-) \\ge 10$，即 $\\mathrm{pH} \\le \\mathrm{p}K_{\\mathrm{a}}^{\\ominus}(\\mathrm{HIn}) - 1$ 时呈现酸型颜色。","碱色区：当 $c(\\mathrm{HIn})/c(\\mathrm{In}^-) \\le 0.1$，即 $\\mathrm{pH} \\ge \\mathrm{p}K_{\\mathrm{a}}^{\\ominus}(\\mathrm{HIn}) + 1$ 时呈现碱型颜色。","理论变色点：当 $c(\\mathrm{HIn}) = c(\\mathrm{In}^-)$，即 $\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}}^{\\ominus}(\\mathrm{HIn})$ 时呈现等比例混合色。","实际修正：因人眼对不同波段颜色（如红与黄）的敏感度存在差异，实际变色范围往往小于 $2$ 个 $\\mathrm{pH}$ 单位且不完全关于 $\\mathrm{p}K_{\\mathrm{a}}^{\\ominus}$ 对称。"],"formulas":["$\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}}^{\\ominus}(\\mathrm{HIn}) + \\lg\\frac{c(\\mathrm{In}^-)}{c(\\mathrm{HIn})}$"],"pitfall":"选择指示剂的准则是其变色范围全部或部分落在滴定突跃范围内，而非仅要求 $\\mathrm{p}K_{\\mathrm{a}}^{\\ominus}$ 精确等于计量点 $\\mathrm{pH}$；且用量宜少（1–2 滴）以免消耗滴定剂。","mnemonic":"十比一显纯色，变色范围 $\\mathrm{p}K_{\\mathrm{a}}^{\\ominus} \\pm 1$；实际视敏常缩窄。"},{"id":"lib_note_ch3_10","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c0","isSupplement":true,"title":"常见无机化合物水溶性速查规律与关键特例","source":"《无机化学》知识点总结(29页) P8-9","conclusion":"掌握常见阴离子盐类的水溶性通则与少数微溶/难溶特例，是离子鉴别、沉淀平衡与电化学电极反应判断的基础。","points":["全溶/近全溶类：$\\mathrm{K}^+, \\mathrm{Na}^+, \\mathrm{NH}_4^+$ 盐及硝酸盐、醋酸盐、高氯酸盐几乎全溶（微溶特例：$\\mathrm{KClO}_4$、$\\mathrm{Ba(NO}_3)_2$；难溶特例：$\\mathrm{Be(Ac)}_2$）。","卤化物：多数可溶；$\\mathrm{Cl}^-$ 中 $\\mathrm{AgCl}, \\mathrm{Hg}_2\\mathrm{Cl}_2$ 难溶、$\\mathrm{PbCl}_2$ 微溶；$\\mathrm{Br}^-, \\mathrm{I}^-$ 中 $\\mathrm{AgX}, \\mathrm{Hg}_2\\mathrm{X}_2, \\mathrm{PbI}_2, \\mathrm{HgI}_2$ 难溶；氟化物反而多数难溶（$\\mathrm{NaF, KF, NH}_4\\mathrm{F, AgF, BeF}_2$ 可溶，$\\mathrm{CaF}_2$ 难溶）。","硫酸盐：多数可溶；$\\mathrm{BaSO}_4, \\mathrm{SrSO}_4, \\mathrm{PbSO}_4$ 难溶；$\\mathrm{CaSO}_4, \\mathrm{Ag}_2\\mathrm{SO}_4, \\mathrm{Hg}_2\\mathrm{SO}_4$ 微溶。","氢氧化物与弱酸盐：氢氧化物仅 I A 族、$\\mathrm{Ba(OH)}_2$ 可溶，$\\mathrm{Ca(OH)}_2, \\mathrm{Sr(OH)}_2$ 微溶，其余难溶；碳酸盐/磷酸盐/亚硫酸盐/硫化物仅 I A（碳酸盐 $\\mathrm{Li}_2\\mathrm{CO}_3$ 除外）、$\\mathrm{NH}_4^+$（及硫化物 II A）可溶。"],"formulas":[],"pitfall":"两个高频反直觉特例：$\\mathrm{AgF}$ 易溶于水（其余卤化银难溶），$\\mathrm{CaF}_2$ 难溶而 $\\mathrm{CaCl}_2$ 极易溶；不可把卤化物规律直接照搬到氟化物。","mnemonic":"钾钠铵硝醋高氯溶，氯怕银亚汞微溶铅，硫酸钡锶铅难溶，氟化物恰反氯溴碘。"},{"id":"lib_note_ch3_11","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c0","isSupplement":false,"title":"不同化学计量型难溶电解质 $K_{\\mathrm{sp}}^{\\ominus}$ 与 $s$ 换算速查","source":"《无机化学》重点笔记(15页) P13","conclusion":"溶度积 $K_{\\mathrm{sp}}^{\\ominus}$ 与纯水摩尔溶解度 $s$ 的换算系数由化学计量型决定，跨类型比较溶解度绝对不能直接比较 $K_{\\mathrm{sp}}^{\\ominus}$ 大小。","points":["$\\mathrm{AB}$ 型（如 $\\mathrm{AgCl}, \\mathrm{BaSO}_4$）：$K_{\\mathrm{sp}}^{\\ominus} = s^2 \\Rightarrow s = (K_{\\mathrm{sp}}^{\\ominus})^{1/2}$。","$\\mathrm{A}_2\\mathrm{B}$ 或 $\\mathrm{AB}_2$ 型（如 $\\mathrm{Ag}_2\\mathrm{CrO}_4, \\mathrm{Mg(OH)}_2$）：$K_{\\mathrm{sp}}^{\\ominus} = 4s^3 \\Rightarrow s = (K_{\\mathrm{sp}}^{\\ominus}/4)^{1/3}$。","$\\mathrm{A}_3\\mathrm{B}$ 或 $\\mathrm{AB}_3$ 型（如 $\\mathrm{Fe(OH)}_3$）：$K_{\\mathrm{sp}}^{\\ominus} = 27s^4 \\Rightarrow s = (K_{\\mathrm{sp}}^{\\ominus}/27)^{1/4}$。","经典反例：$\\mathrm{Ag}_2\\mathrm{CrO}_4$ 的 $K_{\\mathrm{sp}}^{\\ominus} = 1.1\\times 10^{-12}$ 小于 $\\mathrm{AgCl}$ 的 $1.8\\times 10^{-10}$，但换算后 $s(\\mathrm{Ag}_2\\mathrm{CrO}_4) \\approx 6.5\\times 10^{-5}\\,\\mathrm{mol\\cdot L^{-1}} > s(\\mathrm{AgCl}) \\approx 1.3\\times 10^{-5}\\,\\mathrm{mol\\cdot L^{-1}}$。"],"formulas":["$K_{\\mathrm{sp}}^{\\ominus}(\\mathrm{A}_n\\mathrm{B}_m) = n^n m^m s^{n+m}$"],"pitfall":"若涉及水解（如 $\\mathrm{S}^{2-}, \\mathrm{CO}_3^{2-}$ 盐）或配位副反应，纯由 $K_{\\mathrm{sp}}^{\\ominus}$ 算出的理论溶解度会显著低于实际测定溶解度。","mnemonic":"同型直接比 $K_{\\mathrm{sp}}$，异型必算 $s$；一二四三次、一三二十七四次。"},{"id":"lib_note_ch3_12","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c1","isSupplement":false,"title":"沉淀平衡中同离子效应与盐效应的取舍准则","source":"《无机化学》知识点总结(29页) P9","conclusion":"同离子效应压低溶解度，盐效应略微抬高溶解度；是否计入盐效应取决于 $K_{\\mathrm{sp}}^{\\ominus}$ 大小及溶液总离子强度。","points":["同离子效应：加入含共同离子的强电解质，使溶解平衡左移，溶解度大幅降低（分析化学中常加略过量沉淀剂以减少沉淀损失）。","盐效应：加入异离子强电解质增大溶液离子强度 $I$，离子活度系数 $\\gamma$ 下降，须溶解更多固体才能满足 $a_+ a_- = K_{\\mathrm{sp}}^{\\ominus}$，从而增大溶解度。","取舍原则：当难溶电解质 $K_{\\mathrm{sp}}^{\\ominus}$ 极小时（如 $\\mathrm{AgCl}, \\mathrm{BaSO}_4$），盐效应增溶极微可忽略；当 $K_{\\mathrm{sp}}^{\\ominus}$ 较大（如 $\\mathrm{PbCl}_2, \\mathrm{CaSO}_4$）且总离子浓度高时，必须计入盐效应。","过度过量风险：沉淀剂加入过多时，盐效应乃至形成配离子（如 $\\mathrm{AgCl}$ 遇浓 $\\mathrm{Cl}^-$ 生成 $[\\mathrm{AgCl}_2]^-$）反而会使溶解度回升。"],"formulas":["$K_{\\mathrm{sp}}^{\\ominus} = a_+ a_- = \\gamma_+ \\gamma_- c_+ c_-$"],"pitfall":"切忌以为“沉淀剂加得越多沉淀越完全”——过量过多可能引发配位溶解或显著盐效应，反使沉淀损失增大。","mnemonic":"同离子压溶、异离子助溶；$K_{\\mathrm{sp}}$ 极小略盐效，沉淀剂适度莫过量。"},{"id":"lib_note_ch3_13","chapterId":"ch3","sectionId":"3.3","conceptId":"3.3_c2","isSupplement":true,"title":"分步沉淀判据与难溶金属硫化物的酸溶规律","source":"《无机化学》重点笔记(15页) P13；知识点总结(29页) P9","conclusion":"分步沉淀先后取决于达到溶度积所需的沉淀剂浓度而非单纯 $K_{\\mathrm{sp}}^{\\ominus}$；通过调节溶液 $\\mathrm{pH}$ 控制 $c(\\mathrm{S}^{2-})$ 可实现金属硫化物的选择性沉淀与酸溶分离。","points":["分步沉淀法则：分别计算各待沉淀离子开始沉淀所需的沉淀剂浓度 $c_{\\text{需}}$，$c_{\\text{需}}$ 越小越先析出；当两离子分离时，前者残留浓度降至 $10^{-5}\\,\\mathrm{mol\\cdot L^{-1}}$ 以下视为沉淀完全。","常见金属硫化物颜色与难溶度梯队：$\\mathrm{MnS}$（肉色）$>$ $\\mathrm{FeS}$（黑色）$>$ $\\mathrm{ZnS}$（白色）$>$ $\\mathrm{CdS}$（黄色）$>$ $\\mathrm{PbS}$（黑色）$>$ $\\mathrm{CuS}$（黑色）$>$ $\\mathrm{HgS}$（黑色，$K_{\\mathrm{sp}}^{\\ominus}$ 极小）。","酸中溶度积与酸度调控：$\\mathrm{MS}(\\mathrm{s}) + 2\\mathrm{H}^+ \\rightleftharpoons \\mathrm{M}^{2+} + \\mathrm{H}_2\\mathrm{S}(\\mathrm{aq})$，其平衡常数 $K_{\\mathrm{spa}}^{\\ominus} = K_{\\mathrm{sp}}^{\\ominus}(\\mathrm{MS}) / (K_{\\mathrm{a}1}^{\\ominus} K_{\\mathrm{a}2}^{\\ominus})$。","分离应用：增大酸度降低 $c(\\mathrm{S}^{2-})$，可使 $\\mathrm{MnS, FeS, ZnS}$ 溶于稀酸，而 $\\mathrm{CuS, PbS, CdS, HgS}$ 仍保持沉淀（$\\mathrm{HgS}$ 甚至不溶于浓硝酸，仅溶于王水）。"],"formulas":["$K_{\\mathrm{spa}}^{\\ominus} = \\frac{K_{\\mathrm{sp}}^{\\ominus}(\\mathrm{MS})}{K_{\\mathrm{a}1}^{\\ominus}(\\mathrm{H}_2\\mathrm{S}) K_{\\mathrm{a}2}^{\\ominus}(\\mathrm{H}_2\\mathrm{S})}$"],"pitfall":"在莫尔法（$\\mathrm{Cl}^-$ 与 $\\mathrm{CrO}_4^{2-}$ 共存滴加 $\\mathrm{Ag}^+$）中，尽管 $K_{\\mathrm{sp}}^{\\ominus}(\\mathrm{Ag}_2\\mathrm{CrO}_4) < K_{\\mathrm{sp}}^{\\ominus}(\\mathrm{AgCl})$，但算得生成 $\\mathrm{AgCl}$ 所需 $c(\\mathrm{Ag}^+)$ 更低，故 $\\mathrm{AgCl}$ 先沉淀。","mnemonic":"分步沉淀比需浓，不比裸 $K_{\\mathrm{sp}}$；控 $\\mathrm{pH}$ 调硫离子，酸溶锰铁锌、留下铅铜汞。"}]
+[
+  {
+    "id": "lib_note_ch3_01",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c0",
+    "isSupplement": false,
+    "title": "分散系按粒径三分法与常见溶剂 $K_{\\mathrm{b}}$、$K_{\\mathrm{f}}$ 速查",
+    "source": "《无机化学》重点笔记(15页) P2-4",
+    "conclusion": "按分散质粒径划分为分子分散系、胶体分散系与粗分散系三大类；稀溶液沸升凝降常数仅由溶剂本性决定。",
+    "points": [
+      "分子分散系（真溶液，$< 1\\,\\mathrm{nm}$）：单相、最稳定，能透过滤纸与半透膜，电镜不可见（如 $\\mathrm{NaCl}$ 溶液）。",
+      "胶体分散系（$1\\text{–}100\\,\\mathrm{nm}$）：溶胶为多相、较稳定，高分子溶液为单相稳定；均能透过滤纸但不能透过半透膜。",
+      "粗分散系（$> 100\\,\\mathrm{nm}$）：多相、不稳定易沉降，不能透过滤纸，普通显微镜可见（如泥浆、乳浊液）。",
+      "水的依数性常数：$K_{\\mathrm{b}}(\\mathrm{H}_2\\mathrm{O}) = 0.512\\,\\mathrm{K\\cdot kg\\cdot mol^{-1}}$，$K_{\\mathrm{f}}(\\mathrm{H}_2\\mathrm{O}) = 1.86\\,\\mathrm{K\\cdot kg\\cdot mol^{-1}}$（因 $K_{\\mathrm{f}} > K_{\\mathrm{b}}$，凝固点降低法测摩尔质量更灵敏）。",
+      "等渗溶液：半透膜两侧渗透压相等的溶液（如医用 $0.9\\%$ 生理盐水与血浆等渗）。"
+    ],
+    "formulas": [
+      "$\\Delta T_{\\mathrm{b}} = K_{\\mathrm{b}} b_{\\mathrm{B}},\\quad \\Delta T_{\\mathrm{f}} = K_{\\mathrm{f}} b_{\\mathrm{B}}$"
+    ],
+    "pitfall": "利用依数性求凝固点时易忘符号：溶液凝固点 $T_{\\mathrm{f}} = T_{\\mathrm{f}}^* - \\Delta T_{\\mathrm{f}}$（水为 $0 - \\Delta T_{\\mathrm{f}}$，为负摄氏度），沸点则是相加。",
+    "mnemonic": "1 纳米下真溶液，1 到 100 是胶体；水凝 1.86、沸 0.512。"
+  },
+  {
+    "id": "lib_note_ch3_02",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c1",
+    "isSupplement": true,
+    "title": "离子活度、活度系数与离子强度计算",
+    "source": "《无机化学》重点笔记(15页) P4",
+    "conclusion": "强电解质溶液中异号离子氛牵制使表观有效浓度（活度）低于真实浓度，离子强度 $I$ 越大则活度系数 $\\gamma$ 越小。",
+    "points": [
+      "活度定义：$a_i = \\gamma_i (c_i/c^{\\ominus})$，其中 $\\gamma_i$ 为活度系数；在极稀溶液中 $\\gamma_i \\to 1$，可用浓度近似替代活度。",
+      "离子强度公式：$I = \\frac{1}{2}\\sum c_i z_i^2$，须对溶液中所有存在的正、负离子求和，且高价离子因电荷平方项贡献远大于一价离子。",
+      "常见价型离子强度速算（浓度 $c$）：$1\\text{-}1$ 型（$\\mathrm{NaCl}$）$I = c$；$1\\text{-}2$ 型（$\\mathrm{CaCl}_2, \\mathrm{Na}_2\\mathrm{SO}_4$）$I = 3c$；$2\\text{-}2$ 型（$\\mathrm{MgSO}_4$）$I = 4c$；$1\\text{-}3$ 型（$\\mathrm{AlCl}_3$）$I = 6c$。",
+      "近似适用边界：弱电解质稀溶液、难溶强电解质饱和溶液因离子浓度极低，$I$ 很小、$\\gamma \\approx 1$，可直接以浓度计算。"
+    ],
+    "formulas": [
+      "$a_i = \\gamma_i c_i,\\quad I = \\frac{1}{2}\\sum c_i z_i^2$"
+    ],
+    "pitfall": "计算 $I$ 时最常遗漏“乘 $\\frac{1}{2}$”或忘记对某一种反离子（如 $\\mathrm{Na}_2\\mathrm{SO}_4$ 中 $c(\\mathrm{Na}^+)=2c$）进行计量数加倍。",
+    "mnemonic": "离子强度半求和，浓度乘上电荷方；1-1 等 $c$，1-2 三 $c$，2-2 四 $c$。"
+  },
+  {
+    "id": "lib_note_ch3_03",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c2",
+    "isSupplement": true,
+    "title": "溶胶稳定性三要素、胶团结构与聚沉规律",
+    "source": "《无机化学》重点笔记(15页) P4-5",
+    "conclusion": "溶胶靠布朗运动、胶粒同号带电排斥与溶剂化膜维持动力学稳定；反号离子价数越高、水化半径越小，聚沉能力越强。",
+    "points": [
+      "溶胶四大特性：光学——丁达尔效应；动力学——布朗运动；电学——电泳（胶粒定向移动）与电渗（分散剂定向移动）。",
+      "胶粒带电来源：优先吸附与胶核组成相同的离子（吸附带电，如过量 $\\mathrm{KI}$ 制得的 $\\mathrm{AgI}$ 胶团 $\\{[(\\mathrm{AgI})_m\\cdot n\\mathrm{I}^-\\cdot (n-x)\\mathrm{K}^+]^{x-}\\cdot x\\mathrm{K}^+\\}$）或表面基团解离带电。",
+      "聚沉规律（舒尔策—哈代规则）：起聚沉作用的是与胶粒电性相反的离子；反离子价数影响远大于浓度（$1:2:3$ 价离子聚沉能力约呈几何级剧增）；同价反离子水化半径越小（$\\mathrm{Li}^+>\\mathrm{Na}^+>\\mathrm{K}^+>\\mathrm{Rb}^+>\\mathrm{Cs}^+$），聚沉能力越强。",
+      "乳浊液两类：油/水型（O/W，如牛奶、豆浆）与水/油型（W/O，如原油、人造黄油）。"
+    ],
+    "formulas": [
+      "$\\{[(\\mathrm{AgI})_m \\cdot n\\mathrm{I}^- \\cdot (n-x)\\mathrm{K}^+]^{x-} \\cdot x\\mathrm{K}^+\\}$"
+    ],
+    "pitfall": "注意“水化离子半径”顺序与裸离子半径相反：$\\mathrm{Li}^+$ 电荷密度最大，水化层最厚，故水化半径 $\\mathrm{Li}^+ > \\mathrm{Na}^+ > \\mathrm{K}^+ > \\mathrm{Rb}^+ > \\mathrm{Cs}^+$，其聚沉能力在碱金属中最弱。",
+    "mnemonic": "布朗、带电、溶剂化稳溶胶；聚沉看反离子高价小水化。"
+  },
+  {
+    "id": "lib_note_ch3_04",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "isSupplement": true,
+    "title": "含氧酸强度的 R-O-H 规则与 Pauling 规则",
+    "source": "《无机化学》经典知识点 P1；名词解释(10页) P10",
+    "conclusion": "含氧酸酸性由中心原子吸引羟基氧电子的能力决定，实操中按结构式写为 $\\mathrm{RO}_n(\\mathrm{OH})_m$，以非羟基氧原子数 $n$ 即可精准定级。",
+    "points": [
+      "R-O-H 规则：$\\mathrm{R}$ 半径越小、电负性越大、氧化数越高（离子势 $f=z/r^+$ 越大），对羟基氧吸电子越强，$\\mathrm{O{-}H}$ 键越弱、越易释放 $\\mathrm{H}^+$。",
+      "三条递变推论：（1）同周期从左到右增强（$\\mathrm{H}_4\\mathrm{SiO}_4 < \\mathrm{H}_3\\mathrm{PO}_4 < \\mathrm{H}_2\\mathrm{SO}_4 < \\mathrm{HClO}_4$）；（2）同族从上到下减弱（$\\mathrm{HClO} > \\mathrm{HBrO} > \\mathrm{HIO}$）；（3）同元素高价强于低价（$\\mathrm{HClO}_4 > \\mathrm{HClO}_3 > \\mathrm{HClO}_2 > \\mathrm{HClO}$）。",
+      "Pauling 规则：按结构式写为 $\\mathrm{RO}_n(\\mathrm{OH})_m$，$n=0$ 为弱酸（$\\mathrm{HClO}, \\mathrm{H}_3\\mathrm{BO}_3$），$n=1$ 为中强酸（$\\mathrm{H}_3\\mathrm{PO}_4, \\mathrm{HNO}_2, \\mathrm{H}_2\\mathrm{SO}_3$），$n=2$ 为强酸（$\\mathrm{HNO}_3, \\mathrm{H}_2\\mathrm{SO}_4, \\mathrm{HClO}_3$），$n=3$ 为极强酸（$\\mathrm{HClO}_4, \\mathrm{HMnO}_4$）。",
+      "脱水缩合效应：含氧酸脱水缩合为多酸（如焦磷酸、焦硫酸）后，分子内非羟基氧数增加，酸性较原单酸增强。"
+    ],
+    "formulas": [
+      "$\\mathrm{RO}_n(\\mathrm{OH})_m,\\quad \\mathrm{p}K_{\\mathrm{a}1}^{\\ominus} \\approx 8 - 5n$"
+    ],
+    "pitfall": "应用 Pauling 规则严禁用最简分子式！必须按真实结构式：亚磷酸 $\\mathrm{H}_3\\mathrm{PO}_3$ 含 1 个 $\\mathrm{P{-}H}$ 键，实为 $\\mathrm{HPO}(\\mathrm{OH})_2$（$n=1$，中强酸）；次磷酸 $\\mathrm{H}_3\\mathrm{PO}_2$ 实为 $\\mathrm{H}_2\\mathrm{PO}(\\mathrm{OH})$（$n=1$，中强一元酸），且 $\\mathrm{H}_2\\mathrm{CO}_3$ 因仅少量水合呈弱酸。",
+    "mnemonic": "非羟氧数 $n$ 定酸强：0弱、1中、2强、3极强；磷的低价酸必画结构式。"
+  },
+  {
+    "id": "lib_note_ch3_05",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "isSupplement": true,
+    "title": "常见强酸相对酸性排序与溶剂拉平/区分效应",
+    "source": "《无机化学》重点笔记(15页) P14；知识点总结(29页) P5；名词解释(10页) P9",
+    "conclusion": "酸碱表现出的强度既取决于自身结构，也受溶剂酸碱性支配；水中强酸被拉平至 $\\mathrm{H}_3\\mathrm{O}^+$ 水平，在冰醋酸等弱碱性溶剂中方可区分。",
+    "points": [
+      "常见强酸本征酸性次序：$\\mathrm{HClO}_4 > \\mathrm{HI} > \\mathrm{HBr} > \\mathrm{HCl} > \\mathrm{HNO}_3 > \\mathrm{H}_2\\mathrm{SO}_4$（一级解离）。",
+      "溶剂调控规律：溶剂的碱性越强，溶质在其中表现出的酸性越强；溶剂的酸性越强，溶质表现出的碱性越强。",
+      "拉平效应：凡比溶剂合质子 $\\mathrm{H}_3\\mathrm{O}^+$ 更强的酸在水中几乎全部解离为 $\\mathrm{H}_3\\mathrm{O}^+$，水成为强酸的拉平溶剂。",
+      "区分效应：在碱性弱于水的冰醋酸（$\\mathrm{HAc}$）中，上述强酸解离程度拉开显著差距，冰醋酸成为强酸的区分溶剂；同理液氨对弱酸有拉平作用、对强碱有区分作用。"
+    ],
+    "formulas": [
+      "$\\mathrm{HClO}_4 > \\mathrm{HI} > \\mathrm{HBr} > \\mathrm{HCl} > \\mathrm{HNO}_3 > \\mathrm{H}_2\\mathrm{SO}_4\\;(\\text{一级})$"
+    ],
+    "pitfall": "区分强酸须选“碱性更弱（偏酸性）”的溶剂，区分强碱须选“酸性更弱（偏碱性）”的溶剂，不可选反。",
+    "mnemonic": "强酸排序高氯碘溴氯硝硫；要分强酸找弱碱（冰醋酸），要分强碱找弱酸（液氨）。"
+  },
+  {
+    "id": "lib_note_ch3_06",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "isSupplement": true,
+    "title": "路易斯酸碱电子理论与酸碱理论演进对比",
+    "source": "《无机化学》重点笔记(15页) P14；知识点总结(29页) P6",
+    "conclusion": "路易斯酸碱理论以“电子对得失共享”取代“质子转移”，将不含氢的氧化物反应及非水体系全部纳入广义酸碱框架。",
+    "points": [
+      "路易斯酸（电子对接受体）：必须具备空轨道，如 $\\mathrm{H}^+$、缺电子分子 $\\mathrm{BF}_3/\\mathrm{AlCl}_3$、金属阳离子、高价非金属氧化物（$\\mathrm{SO}_3, \\mathrm{CO}_2$）。",
+      "路易斯碱（电子对给予体）：必须具备孤对电子，如 $\\mathrm{NH}_3, \\mathrm{H}_2\\mathrm{O}, \\mathrm{OH}^-, \\mathrm{Cl}^-, \\mathrm{O}^{2-}$。",
+      "三大理论包含关系：阿伦尼乌斯电离理论 $\\subset$ 布朗斯特—劳里质子理论 $\\subset$ 路易斯电子理论。",
+      "反应本质：路易斯酸碱通过形成配位共价键结合生成酸碱加合物（如 $\\mathrm{BF}_3 + \\mathrm{NH}_3 \\to \\mathrm{F}_3\\mathrm{B\\leftarrow NH}_3$），不发生氧化数改变。"
+    ],
+    "formulas": [
+      "$\\mathrm{A}(\\text{酸,空轨道}) + {:}\\mathrm{B}(\\text{碱,孤对电子}) \\longrightarrow \\mathrm{A\\leftarrow B}$"
+    ],
+    "pitfall": "路易斯理论虽覆盖最广，但因缺乏统一的相对强度标度（受反应对象影响），定量计算水溶液 $\\mathrm{pH}$ 时仍须用质子理论。",
+    "mnemonic": "质子理论看给收 $\\mathrm{H}^+$，路易斯看空轨收电子对。"
+  },
+  {
+    "id": "lib_note_ch3_07",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c1",
+    "isSupplement": true,
+    "title": "无机化合物水解的结构决定因素与产物类型",
+    "source": "《无机化学》经典知识点 P4-5",
+    "conclusion": "无机物水解本质是离子对配位水分子的极化或中心原子空轨道配位水分子，受电荷半径、电子构型、空轨道及温酸条件四重控制。",
+    "points": [
+      "电荷与半径：离子电荷越高、半径越小，对配位水分子极化越强，越易水解（如 $\\mathrm{AlCl}_3, \\mathrm{SiCl}_4$ 剧烈水解，而 $\\mathrm{NaCl}, \\mathrm{BaCl}_2$ 不水解）。",
+      "电子层构型：非稀有气体构型阳离子（$18\\mathrm{e}^-, 9\\text{–}17\\mathrm{e}^-, 18+2\\mathrm{e}^-$）有效核电荷高、极化力远强于同价 $8\\mathrm{e}^-$ 离子，故 $\\mathrm{Zn}^{2+}, \\mathrm{Cd}^{2+}, \\mathrm{Hg}^{2+}$ 易水解而 $\\mathrm{Ca}^{2+}, \\mathrm{Ba}^{2+}$ 不水解。",
+      "空轨道效应（共价卤化物）：$\\mathrm{CCl}_4, \\mathrm{CF}_4, \\mathrm{NF}_3$ 因第二周期中心原子无 $d$ 空轨道而抗水解；$\\mathrm{SiCl}_4, \\mathrm{PF}_3$ 有 $3d$ 空轨道、$\\mathrm{BCl}_3$ 有 $2p$ 空轨道可接受水分子孤对电子，故极易剧烈水解。",
+      "外界条件与产物：水解通常吸热，升温促进水解；加酸/碱可抑制或促进；随阳离子极化力增强，水解产物依次为碱式盐 $\\to$ 氢氧化物 $\\to$ 含氧酸。"
+    ],
+    "formulas": [
+      "$\\mathrm{SiCl}_4 + 4\\mathrm{H}_2\\mathrm{O} = \\mathrm{H}_4\\mathrm{SiO}_4 + 4\\mathrm{HCl}$",
+      "$3\\mathrm{SiF}_4 + 4\\mathrm{H}_2\\mathrm{O} = \\mathrm{H}_4\\mathrm{SiO}_4 + 4\\mathrm{H}^+ + 2\\mathrm{SiF}_6^{2-}$"
+    ],
+    "pitfall": "解释 $\\mathrm{CCl}_4$ 不水解而 $\\mathrm{SiCl}_4$ 剧烈水解时，关键原因不是半径而是碳无低能空轨道、硅有空的 $3d$ 轨道；同理 $\\mathrm{BCl}_3$ 虽为第二周期却因 $2p$ 空轨道而强烈水解。",
+    "mnemonic": "高价小径非八电，外加空轨极易水；升温促水解，配锡盐需加酸。"
+  },
+  {
+    "id": "lib_note_ch3_08",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c2",
+    "isSupplement": false,
+    "title": "缓冲溶液常用体系、缓冲容量与最简公式失效边界",
+    "source": "《无机化学》重点笔记(15页) P14；知识点总结(29页) P6",
+    "conclusion": "缓冲对选型遵循 $\\mathrm{p}K_{\\mathrm{a}}^{\\ominus}$ 靠近目标 $\\mathrm{pH}$、缓冲比在 $0.1\\text{–}10$ 之间；但对酸性或碱性较强的缓冲对不能套用亨德森最简式。",
+    "points": [
+      "常用缓冲体系及有效 $\\mathrm{pH}$ 范围：$\\mathrm{HAc\\text{–}NaAc}$（$3.76\\text{–}5.76$）、$\\mathrm{NaH}_2\\mathrm{PO}_4\\text{–}\\mathrm{Na}_2\\mathrm{HPO}_4$（$6.21\\text{–}8.21$）、$\\mathrm{NH}_3\\text{–}\\mathrm{NH}_4\\mathrm{Cl}$（$8.25\\text{–}10.25$）、$\\mathrm{NaHCO}_3\\text{–}\\mathrm{Na}_2\\mathrm{CO}_3$（$9.33\\text{–}11.33$）。",
+      "缓冲容量 $\\beta = \\frac{\\mathrm{d}n}{V\\cdot\\mathrm{d}\\mathrm{pH}}$：总浓度越大、共轭碱与弱酸浓度比越接近 $1:1$（即 $\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}}^{\\ominus}$），抗酸抗碱能力越强。",
+      "公式失效边界：对于酸性较强（如 $\\mathrm{H}_3\\mathrm{PO}_4\\text{–}\\mathrm{H}_2\\mathrm{PO}_4^-$，$K_{\\mathrm{a}1}^{\\ominus}$ 较大）或碱性较强（如 $\\mathrm{HPO}_4^{2-}\\text{–}\\mathrm{PO}_4^{3-}$，$K_{\\mathrm{b}}^{\\ominus}$ 较大）的体系，平衡浓度不再近似等于初始浓度，必须用精确一元二次解离平衡式计算 $\\mathrm{pH}$。"
+    ],
+    "formulas": [
+      "$\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}}^{\\ominus} + \\lg\\frac{c(\\mathrm{A}^-)}{c(\\mathrm{HA})},\\quad \\beta = \\frac{\\mathrm{d}n}{V\\cdot\\mathrm{d}\\mathrm{pH}}$"
+    ],
+    "pitfall": "在 $\\mathrm{pH} < 2$ 或 $\\mathrm{pH} > 12$ 的强酸/强碱缓冲体系中直接套用 $\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}}^{\\ominus} + \\lg(c_{\\text{碱}}/c_{\\text{酸}})$ 会产生显著误差，因忽视了显著的质子自解离消耗。",
+    "mnemonic": "选缓冲先找 $\\mathrm{p}K_{\\mathrm{a}}^{\\ominus}$ 近目标，总浓高比 1:1 容最大；过酸过碱别套简式。"
+  },
+  {
+    "id": "lib_note_ch3_09",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c3",
+    "isSupplement": false,
+    "title": "酸碱指示剂变色原理与理论/实际变色范围",
+    "source": "《无机化学》知识点总结(29页) P6",
+    "conclusion": "指示剂颜色取决于酸型 $\\mathrm{HIn}$ 与碱型 $\\mathrm{In}^-$ 的浓度比，理论变色范围为 $\\mathrm{p}K_{\\mathrm{a}}^{\\ominus}(\\mathrm{HIn}) \\pm 1$，实际受人眼色觉灵敏度影响常略窄。",
+    "points": [
+      "酸色区：当 $c(\\mathrm{HIn})/c(\\mathrm{In}^-) \\ge 10$，即 $\\mathrm{pH} \\le \\mathrm{p}K_{\\mathrm{a}}^{\\ominus}(\\mathrm{HIn}) - 1$ 时呈现酸型颜色。",
+      "碱色区：当 $c(\\mathrm{HIn})/c(\\mathrm{In}^-) \\le 0.1$，即 $\\mathrm{pH} \\ge \\mathrm{p}K_{\\mathrm{a}}^{\\ominus}(\\mathrm{HIn}) + 1$ 时呈现碱型颜色。",
+      "理论变色点：当 $c(\\mathrm{HIn}) = c(\\mathrm{In}^-)$，即 $\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}}^{\\ominus}(\\mathrm{HIn})$ 时呈现等比例混合色。",
+      "实际修正：因人眼对不同波段颜色（如红与黄）的敏感度存在差异，实际变色范围往往小于 $2$ 个 $\\mathrm{pH}$ 单位且不完全关于 $\\mathrm{p}K_{\\mathrm{a}}^{\\ominus}$ 对称。"
+    ],
+    "formulas": [
+      "$\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}}^{\\ominus}(\\mathrm{HIn}) + \\lg\\frac{c(\\mathrm{In}^-)}{c(\\mathrm{HIn})}$"
+    ],
+    "pitfall": "选择指示剂的准则是其变色范围全部或部分落在滴定突跃范围内，而非仅要求 $\\mathrm{p}K_{\\mathrm{a}}^{\\ominus}$ 精确等于计量点 $\\mathrm{pH}$；且用量宜少（1–2 滴）以免消耗滴定剂。",
+    "mnemonic": "十比一显纯色，变色范围 $\\mathrm{p}K_{\\mathrm{a}}^{\\ominus} \\pm 1$；实际视敏常缩窄。"
+  },
+  {
+    "id": "lib_note_ch3_10",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c0",
+    "isSupplement": true,
+    "title": "常见无机化合物水溶性速查规律与关键特例",
+    "source": "《无机化学》知识点总结(29页) P8-9",
+    "conclusion": "掌握常见阴离子盐类的水溶性通则与少数微溶/难溶特例，是离子鉴别、沉淀平衡与电化学电极反应判断的基础。",
+    "points": [
+      "全溶/近全溶类：$\\mathrm{K}^+, \\mathrm{Na}^+, \\mathrm{NH}_4^+$ 盐及硝酸盐、醋酸盐、高氯酸盐几乎全溶（微溶特例：$\\mathrm{KClO}_4$、$\\mathrm{Ba(NO}_3)_2$；难溶特例：$\\mathrm{Be(Ac)}_2$）。",
+      "卤化物：多数可溶；$\\mathrm{Cl}^-$ 中 $\\mathrm{AgCl}, \\mathrm{Hg}_2\\mathrm{Cl}_2$ 难溶、$\\mathrm{PbCl}_2$ 微溶；$\\mathrm{Br}^-, \\mathrm{I}^-$ 中 $\\mathrm{AgX}, \\mathrm{Hg}_2\\mathrm{X}_2, \\mathrm{PbI}_2, \\mathrm{HgI}_2$ 难溶；氟化物反而多数难溶（$\\mathrm{NaF, KF, NH}_4\\mathrm{F, AgF, BeF}_2$ 可溶，$\\mathrm{CaF}_2$ 难溶）。",
+      "硫酸盐：多数可溶；$\\mathrm{BaSO}_4, \\mathrm{SrSO}_4, \\mathrm{PbSO}_4$ 难溶；$\\mathrm{CaSO}_4, \\mathrm{Ag}_2\\mathrm{SO}_4, \\mathrm{Hg}_2\\mathrm{SO}_4$ 微溶。",
+      "氢氧化物与弱酸盐：氢氧化物仅 I A 族、$\\mathrm{Ba(OH)}_2$ 可溶，$\\mathrm{Ca(OH)}_2, \\mathrm{Sr(OH)}_2$ 微溶，其余难溶；碳酸盐/磷酸盐/亚硫酸盐/硫化物仅 I A（碳酸盐 $\\mathrm{Li}_2\\mathrm{CO}_3$ 除外）、$\\mathrm{NH}_4^+$（及硫化物 II A）可溶。"
+    ],
+    "formulas": [],
+    "pitfall": "两个高频反直觉特例：$\\mathrm{AgF}$ 易溶于水（其余卤化银难溶），$\\mathrm{CaF}_2$ 难溶而 $\\mathrm{CaCl}_2$ 极易溶；不可把卤化物规律直接照搬到氟化物。",
+    "mnemonic": "钾钠铵硝醋高氯溶，氯怕银亚汞微溶铅，硫酸钡锶铅难溶，氟化物恰反氯溴碘。"
+  },
+  {
+    "id": "lib_note_ch3_11",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c0",
+    "isSupplement": false,
+    "title": "不同化学计量型难溶电解质 $K_{\\mathrm{sp}}^{\\ominus}$ 与 $s$ 换算速查",
+    "source": "《无机化学》重点笔记(15页) P13",
+    "conclusion": "溶度积 $K_{\\mathrm{sp}}^{\\ominus}$ 与纯水摩尔溶解度 $s$ 的换算系数由化学计量型决定，跨类型比较溶解度绝对不能直接比较 $K_{\\mathrm{sp}}^{\\ominus}$ 大小。",
+    "points": [
+      "$\\mathrm{AB}$ 型（如 $\\mathrm{AgCl}, \\mathrm{BaSO}_4$）：$K_{\\mathrm{sp}}^{\\ominus} = s^2 \\Rightarrow s = (K_{\\mathrm{sp}}^{\\ominus})^{1/2}$。",
+      "$\\mathrm{A}_2\\mathrm{B}$ 或 $\\mathrm{AB}_2$ 型（如 $\\mathrm{Ag}_2\\mathrm{CrO}_4, \\mathrm{Mg(OH)}_2$）：$K_{\\mathrm{sp}}^{\\ominus} = 4s^3 \\Rightarrow s = (K_{\\mathrm{sp}}^{\\ominus}/4)^{1/3}$。",
+      "$\\mathrm{A}_3\\mathrm{B}$ 或 $\\mathrm{AB}_3$ 型（如 $\\mathrm{Fe(OH)}_3$）：$K_{\\mathrm{sp}}^{\\ominus} = 27s^4 \\Rightarrow s = (K_{\\mathrm{sp}}^{\\ominus}/27)^{1/4}$。",
+      "经典反例：$\\mathrm{Ag}_2\\mathrm{CrO}_4$ 的 $K_{\\mathrm{sp}}^{\\ominus} = 1.1\\times 10^{-12}$ 小于 $\\mathrm{AgCl}$ 的 $1.8\\times 10^{-10}$，但换算后 $s(\\mathrm{Ag}_2\\mathrm{CrO}_4) \\approx 6.5\\times 10^{-5}\\,\\mathrm{mol\\cdot L^{-1}} > s(\\mathrm{AgCl}) \\approx 1.3\\times 10^{-5}\\,\\mathrm{mol\\cdot L^{-1}}$。"
+    ],
+    "formulas": [
+      "$K_{\\mathrm{sp}}^{\\ominus}(\\mathrm{A}_n\\mathrm{B}_m) = n^n m^m s^{n+m}$"
+    ],
+    "pitfall": "若涉及水解（如 $\\mathrm{S}^{2-}, \\mathrm{CO}_3^{2-}$ 盐）或配位副反应，纯由 $K_{\\mathrm{sp}}^{\\ominus}$ 算出的理论溶解度会显著低于实际测定溶解度。",
+    "mnemonic": "同型直接比 $K_{\\mathrm{sp}}$，异型必算 $s$；一二四三次、一三二十七四次。"
+  },
+  {
+    "id": "lib_note_ch3_12",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c1",
+    "isSupplement": false,
+    "title": "沉淀平衡中同离子效应与盐效应的取舍准则",
+    "source": "《无机化学》知识点总结(29页) P9",
+    "conclusion": "同离子效应压低溶解度，盐效应略微抬高溶解度；是否计入盐效应取决于 $K_{\\mathrm{sp}}^{\\ominus}$ 大小及溶液总离子强度。",
+    "points": [
+      "同离子效应：加入含共同离子的强电解质，使溶解平衡左移，溶解度大幅降低（分析化学中常加略过量沉淀剂以减少沉淀损失）。",
+      "盐效应：加入异离子强电解质增大溶液离子强度 $I$，离子活度系数 $\\gamma$ 下降，须溶解更多固体才能满足 $a_+ a_- = K_{\\mathrm{sp}}^{\\ominus}$，从而增大溶解度。",
+      "取舍原则：当难溶电解质 $K_{\\mathrm{sp}}^{\\ominus}$ 极小时（如 $\\mathrm{AgCl}, \\mathrm{BaSO}_4$），盐效应增溶极微可忽略；当 $K_{\\mathrm{sp}}^{\\ominus}$ 较大（如 $\\mathrm{PbCl}_2, \\mathrm{CaSO}_4$）且总离子浓度高时，必须计入盐效应。",
+      "过度过量风险：沉淀剂加入过多时，盐效应乃至形成配离子（如 $\\mathrm{AgCl}$ 遇浓 $\\mathrm{Cl}^-$ 生成 $[\\mathrm{AgCl}_2]^-$）反而会使溶解度回升。"
+    ],
+    "formulas": [
+      "$K_{\\mathrm{sp}}^{\\ominus} = a_+ a_- = \\gamma_+ \\gamma_- c_+ c_-$"
+    ],
+    "pitfall": "切忌以为“沉淀剂加得越多沉淀越完全”——过量过多可能引发配位溶解或显著盐效应，反使沉淀损失增大。",
+    "mnemonic": "同离子压溶、异离子助溶；$K_{\\mathrm{sp}}$ 极小略盐效，沉淀剂适度莫过量。"
+  },
+  {
+    "id": "lib_note_ch3_13",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "conceptId": "3.3_c2",
+    "isSupplement": true,
+    "title": "分步沉淀判据与难溶金属硫化物的酸溶规律",
+    "source": "《无机化学》重点笔记(15页) P13；知识点总结(29页) P9",
+    "conclusion": "分步沉淀先后取决于达到溶度积所需的沉淀剂浓度而非单纯 $K_{\\mathrm{sp}}^{\\ominus}$；通过调节溶液 $\\mathrm{pH}$ 控制 $c(\\mathrm{S}^{2-})$ 可实现金属硫化物的选择性沉淀与酸溶分离。",
+    "points": [
+      "分步沉淀法则：分别计算各待沉淀离子开始沉淀所需的沉淀剂浓度 $c_{\\text{需}}$，$c_{\\text{需}}$ 越小越先析出；当两离子分离时，前者残留浓度降至 $10^{-5}\\,\\mathrm{mol\\cdot L^{-1}}$ 以下视为沉淀完全。",
+      "常见金属硫化物颜色与难溶度梯队：$\\mathrm{MnS}$（肉色）$>$ $\\mathrm{FeS}$（黑色）$>$ $\\mathrm{ZnS}$（白色）$>$ $\\mathrm{CdS}$（黄色）$>$ $\\mathrm{PbS}$（黑色）$>$ $\\mathrm{CuS}$（黑色）$>$ $\\mathrm{HgS}$（黑色，$K_{\\mathrm{sp}}^{\\ominus}$ 极小）。",
+      "酸中溶度积与酸度调控：$\\mathrm{MS}(\\mathrm{s}) + 2\\mathrm{H}^+ \\rightleftharpoons \\mathrm{M}^{2+} + \\mathrm{H}_2\\mathrm{S}(\\mathrm{aq})$，其平衡常数 $K_{\\mathrm{spa}}^{\\ominus} = K_{\\mathrm{sp}}^{\\ominus}(\\mathrm{MS}) / (K_{\\mathrm{a}1}^{\\ominus} K_{\\mathrm{a}2}^{\\ominus})$。",
+      "分离应用：增大酸度降低 $c(\\mathrm{S}^{2-})$，可使 $\\mathrm{MnS, FeS, ZnS}$ 溶于稀酸，而 $\\mathrm{CuS, PbS, CdS, HgS}$ 仍保持沉淀（$\\mathrm{HgS}$ 甚至不溶于浓硝酸，仅溶于王水）。"
+    ],
+    "formulas": [
+      "$K_{\\mathrm{spa}}^{\\ominus} = \\frac{K_{\\mathrm{sp}}^{\\ominus}(\\mathrm{MS})}{K_{\\mathrm{a}1}^{\\ominus}(\\mathrm{H}_2\\mathrm{S}) K_{\\mathrm{a}2}^{\\ominus}(\\mathrm{H}_2\\mathrm{S})}$"
+    ],
+    "pitfall": "在莫尔法（$\\mathrm{Cl}^-$ 与 $\\mathrm{CrO}_4^{2-}$ 共存滴加 $\\mathrm{Ag}^+$）中，尽管 $K_{\\mathrm{sp}}^{\\ominus}(\\mathrm{Ag}_2\\mathrm{CrO}_4) < K_{\\mathrm{sp}}^{\\ominus}(\\mathrm{AgCl})$，但算得生成 $\\mathrm{AgCl}$ 所需 $c(\\mathrm{Ag}^+)$ 更低，故 $\\mathrm{AgCl}$ 先沉淀。",
+    "mnemonic": "分步沉淀比需浓，不比裸 $K_{\\mathrm{sp}}$；控 $\\mathrm{pH}$ 调硫离子，酸溶锰铁锌、留下铅铜汞。"
+  },
+  {
+    "id": "lib_note_ch3_14",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "conceptId": "3.1_c2",
+    "isSupplement": true,
+    "title": "反渗透淡化、等渗溶液与【非重点标注】沉淀平衡范围对齐",
+    "source": "无机化学知识点整理2026.pdf P4-6（与老师重整版对齐）",
+    "conclusion": "外加压力大于渗透压时产生反渗透（海水淡化）；同种溶剂恒有 $k_{\\mathrm{fp}} > k_{\\mathrm{bp}}$；沉淀平衡在两份资料中均属低优先级。",
+    "points": [
+      "三态相变与蒸气压：同种溶剂温度越高蒸气压越大；加入难挥发溶质使蒸气压降低，且同种溶剂 $k_{\\mathrm{fp}} > k_{\\mathrm{bp}}$（凝固点下降幅度大于沸点上升）。",
+      "反渗透与等渗溶液：外压 $> \\Pi$ 时溶剂由溶液向纯溶剂反向流动，广泛用于海水淡化与工业废水处理；渗透压与人体体液相近者为等渗溶液。",
+      "【范围对齐 · 了解即可/非重点】《知识点整理2026》P6 第 22–27 条（难溶盐、溶度积 $K_s^{\\ominus}$、沉淀溶解与转化）被原稿黄色大叉划除，与 `chemistry_reorganized.docx`“沉淀平衡降低优先级/了解即可”完全一致，复习以 3.2 节酸碱与缓冲为核心。"
+    ],
+    "formulas": [
+      "$\\Pi = cRT,\\quad \\Delta T_{\\mathrm{fp}} = k_{\\mathrm{fp}} m,\\quad \\Delta T_{\\mathrm{bp}} = k_{\\mathrm{bp}} m$"
+    ],
+    "pitfall": "原稿 P5 写“水的蒸气压小于冰的蒸气压”仅指过冷水或稀溶液曲线相对纯冰，0℃ 时纯水与冰的蒸气压严格相等。",
+    "mnemonic": "外压超渗透反流出纯水；同溶剂凝降大于沸升；沉淀平衡了解即可。"
+  },
+  {
+    "id": "lib_note_ch3_15",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "conceptId": "3.2_c0",
+    "isSupplement": true,
+    "title": "质子理论“无盐概念”、两性酸式根与缓冲有效范围",
+    "source": "无机化学知识点整理2026.pdf P5-6",
+    "conclusion": "酸碱质子理论取消传统“盐”的独立分类，所有酸式根与水均为两性物质；有效缓冲范围为 $\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}}^{\\ominus} \\pm 1$。",
+    "points": [
+      "质子理论无盐概念：如 $\\ce{NH4Cl}$ 视为共轭酸 $\\ce{NH4+}$ 与中性离子 $\\ce{Cl-}$ 组成的酸碱复合物，水解本质即离子的质子转移。",
+      "两性物质速判：$\\ce{H2O}$ 与所有多元酸酸式根（如 $\\ce{HCO3-}$、$\\ce{H2PO4-}$、$\\ce{HPO4^{2-}}$、$\\ce{HS-}$）既能给质子又能受质子。",
+      "缓冲能力三要素：① $\\mathrm{p}K_{\\mathrm{a}}^{\\ominus}$ 接近目标 $\\mathrm{pH}$；② 总浓度较大；③ 共轭酸碱浓度比在 $0.1\\sim 10$（$1:1$ 时最强），对应有效缓冲范围 $\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}}^{\\ominus} \\pm 1$。",
+      "单位提醒：计算 $K_{\\mathrm{a}}$、$\\mathrm{pH}$ 时浓度须为 $\\mathrm{mol\\cdot dm^{-3}}$（即 $\\mathrm{mol\\cdot L^{-1}}$），$K_{\\mathrm{a}}$ 无量纲。"
+    ],
+    "formulas": [
+      "$\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}}^{\\ominus} - \\lg\\dfrac{c(\\text{共轭酸})}{c(\\text{共轭碱})},\\quad \\text{有效范围：}\\mathrm{p}K_{\\mathrm{a}}^{\\ominus} \\pm 1$"
+    ],
+    "pitfall": "求缓冲 $\\mathrm{pH}$ 时把分子分母写反：减号后是“酸/碱”，加号后是“碱/酸”，切勿混用。",
+    "mnemonic": "质子论里无盐类，酸式根全是两性体；减酸除碱、加碱除酸，有效正负一。"
+  }
+]

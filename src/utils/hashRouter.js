@@ -33,6 +33,9 @@ export function buildHashPath(route = {}) {
     if (route.subView === 'examples') {
       return `/chapter/${cid}/examples`;
     }
+    if (route.subView === 'methods') {
+      return `/chapter/${cid}/methods`;
+    }
     return `/chapter/${cid}`;
   }
 
@@ -108,6 +111,9 @@ export function parseHashPath(rawHash) {
     if (parts[2] === 'examples') {
       return { view: 'chapter', chapterId: cid, subView: 'examples' };
     }
+    if (parts[2] === 'methods') {
+      return { view: 'chapter', chapterId: cid, subView: 'methods' };
+    }
     return { view: 'chapter', chapterId: cid };
   }
 
@@ -170,7 +176,7 @@ export function parseHashPath(rawHash) {
 export function getParentRoute(route = {}) {
   const view = route.view || 'home';
   if (view === 'chapter') {
-    if (route.conceptId || route.subView === 'exercises' || route.subView === 'examples') {
+    if (route.conceptId || route.subView === 'exercises' || route.subView === 'examples' || route.subView === 'methods') {
       return { view: 'chapter', chapterId: route.chapterId || 'ch1' };
     }
     return { view: 'home' };

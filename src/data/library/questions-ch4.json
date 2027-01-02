@@ -1377,5 +1377,48 @@
       "电化学测pH与Ka",
       "能斯特方程"
     ]
+  },
+  {
+    "id": "qb_ch4_yk26_c01",
+    "chapterId": "ch4",
+    "sectionId": "4.3",
+    "conceptId": "4.3_c1",
+    "type": "calc",
+    "difficulty": "medium",
+    "source": "第四章练习计算（雨课堂）第2题",
+    "stem": "$298.15\\ \\mathrm{K}$ 时，用计算说明在 $\\mathrm{pH} = 3.00$（除 $\\ce{H+}$ 外其余各组分均为标准态 $1.0\\ \\mathrm{mol\\cdot L^{-1}}$）时，$\\ce{MnO4-}$ 是否可以把 $\\ce{I-}$ 和 $\\ce{Br-}$ 氧化成单质？\n已知：$\\ce{MnO4- + 8H+ + 5e- <=> Mn^{2+} + 4H2O}$，$\\varphi^{\\ominus} = 1.507\\ \\mathrm{V}$；$\\ce{Br2 + 2e- <=> 2Br-}$，$\\varphi^{\\ominus} = 1.066\\ \\mathrm{V}$；$\\ce{I2 + 2e- <=> 2I-}$，$\\varphi^{\\ominus} = 0.5355\\ \\mathrm{V}$。",
+    "options": [],
+    "answer": "$\\varphi(\\ce{MnO4-}/\\ce{Mn^{2+}}) = 1.223\\ \\mathrm{V}$，大于 $1.066\\ \\mathrm{V}$ 和 $0.5355\\ \\mathrm{V}$，故可以氧化 $\\ce{I-}$ 和 $\\ce{Br-}$",
+    "explain": "解：$\\mathrm{pH} = 3.00$ 时 $c(\\ce{H+}) = 10^{-3.00}\\ \\mathrm{mol\\cdot L^{-1}}$，代入能斯特方程：\n$\\varphi(\\ce{MnO4-}/\\ce{Mn^{2+}}) = \\varphi^{\\ominus} + \\frac{0.05917}{5}\\lg\\{c(\\ce{H+})\\}^8 = 1.507 + \\frac{0.05917}{5}\\lg(10^{-3})^8 = 1.507 - 0.284 = 1.223\\ \\mathrm{V}$。\n因为 $\\varphi(\\ce{MnO4-}/\\ce{Mn^{2+}}) = 1.223\\ \\mathrm{V} > \\varphi^{\\ominus}(\\ce{Br2}/\\ce{Br-}) = 1.066\\ \\mathrm{V} > \\varphi^{\\ominus}(\\ce{I2}/\\ce{I-}) = 0.5355\\ \\mathrm{V}$，\n所以在该条件下 $\\ce{MnO4-}$ 可以把 $\\ce{I-}$ 和 $\\ce{Br-}$ 均氧化成单质。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "2026雨课堂",
+      "酸度影响电极电势",
+      "能斯特方程",
+      "计算题"
+    ]
+  },
+  {
+    "id": "qb_ch4_yk26_c02",
+    "chapterId": "ch4",
+    "sectionId": "4.2",
+    "conceptId": "4.2_c2",
+    "type": "calc",
+    "difficulty": "hard",
+    "source": "第四章练习计算（雨课堂）第3题",
+    "stem": "$298.15\\ \\mathrm{K}$ 时，由 $\\ce{Fe^{3+}}/\\ce{Fe^{2+}}$ 电极（$c(\\ce{Fe^{3+}}) = 1.0\\ \\mathrm{mol\\cdot L^{-1}}$，$c(\\ce{Fe^{2+}}) = 0.10\\ \\mathrm{mol\\cdot L^{-1}}$）和 $\\ce{Ag+}/\\ce{Ag}$ 电极（$c(\\ce{Ag+}) = 1.0\\ \\mathrm{mol\\cdot L^{-1}}$）构成原电池（已知查表标准电极电势：$\\varphi^{\\ominus}(\\ce{Fe^{3+}}/\\ce{Fe^{2+}}) = 0.771\\ \\mathrm{V}$，$\\varphi^{\\ominus}(\\ce{Ag+}/\\ce{Ag}) = 0.799\\ \\mathrm{V}$）。\n（1）写出原电池图式和电池反应；\n（2）求电池电动势 $E$；\n（3）求该电池反应的标准平衡常数 $K^{\\ominus}$。",
+    "options": [],
+    "answer": "（1）图式：$(-)\\ \\ce{Ag} \\mid \\ce{Ag+}(1.0\\ \\mathrm{mol\\cdot L^{-1}}) \\parallel \\ce{Fe^{3+}}(1.0\\ \\mathrm{mol\\cdot L^{-1}}),\\ \\ce{Fe^{2+}}(0.10\\ \\mathrm{mol\\cdot L^{-1}}) \\mid \\ce{Pt}\\ (+)$；电池反应：$\\ce{Ag(s) + Fe^{3+}(aq) <=> Ag+(aq) + Fe^{2+}(aq)}$；（2）$E = 0.0312\\ \\mathrm{V}$；（3）$K^{\\ominus} = 0.336$",
+    "explain": "解：（1）先算实际电极电势判断正负极（不可直接用 $\\varphi^{\\ominus}$ 判极性！）：\n$\\varphi(\\ce{Fe^{3+}}/\\ce{Fe^{2+}}) = 0.771 + \\frac{0.05917}{1}\\lg\\frac{1.0}{0.10} = 0.8302\\ \\mathrm{V} > \\varphi(\\ce{Ag+}/\\ce{Ag}) = 0.799\\ \\mathrm{V}$。\n故 $\\ce{Ag+}/\\ce{Ag}$ 作负极（失电子氧化），$\\ce{Fe^{3+}}/\\ce{Fe^{2+}}$ 作正极（得电子还原，须配惰性电极 $\\ce{Pt}$）。\n原电池图式：$(-)\\ \\ce{Ag} \\mid \\ce{Ag+}(1.0\\ \\mathrm{mol\\cdot L^{-1}}) \\parallel \\ce{Fe^{3+}}(1.0\\ \\mathrm{mol\\cdot L^{-1}}),\\ \\ce{Fe^{2+}}(0.10\\ \\mathrm{mol\\cdot L^{-1}}) \\mid \\ce{Pt}\\ (+)$；\n电池反应：$\\ce{Ag(s) + Fe^{3+}(aq) <=> Ag+(aq) + Fe^{2+}(aq)}$（转移电子数 $n = 1$）。\n（2）电池电动势：$E = \\varphi_{+} - \\varphi_{-} = 0.8302 - 0.799 = 0.0312\\ \\mathrm{V}$。\n（3）注意求该电池反应的 $K^{\\ominus}$ 时，必须按此反应方向用对应的标准电动势 $E^{\\ominus} = \\varphi^{\\ominus}_{+} - \\varphi^{\\ominus}_{-} = 0.771 - 0.799 = -0.028\\ \\mathrm{V}$：\n$\\lg K^{\\ominus} = \\frac{n E^{\\ominus}}{0.05917} = \\frac{1\\times (-0.028)}{0.05917} = -0.473 \\implies K^{\\ominus} = 10^{-0.473} = 0.336$。",
+    "uncertain": false,
+    "uncertainReason": "",
+    "tags": [
+      "2026雨课堂",
+      "正负极翻转",
+      "原电池图式",
+      "标准平衡常数",
+      "计算题"
+    ]
   }
 ]

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "method_ch5_01",
+    "chapterId": "ch5",
+    "sectionId": "5.1",
+    "title": "四个量子数制约关系与波函数/电子云概念辨析",
+    "applicable": "判断量子数 $(n, l, m, m_{\\mathrm{s}})$ 组合是否合法、计算指定能层轨道数/最大电子容量及辨析原子轨道与电子云物理意义的题型。",
+    "steps": [
+      "严格核对量子数取值链路：$n = 1, 2, 3\\cdots$；给定 $n$ 时 $l$ 可取 $0, 1, \\cdots, n-1$（对应 $\\mathrm{s}, \\mathrm{p}, \\mathrm{d}, \\mathrm{f}$ 亚层）；给定 $l$ 时 $m$ 可取 $0, \\pm 1, \\cdots, \\pm l$（共 $2l+1$ 条轨道）；$m_{\\mathrm{s}} = \\pm 1/2$。",
+      "运用轨道与容量通式：第 $n$ 电子层轨道总数为 $n^{2}$，最多容纳电子数为 $2n^{2}$。",
+      "区分微观统计图像与宏观经典轨迹：原子轨道即单电子波函数 $\\psi(n, l, m)$，电子云表示概率密度 $|\\psi|^{2}$ 的空间疏密分布，角度分布图（如 $\\mathrm{p}$ 轨道“8”字形）不代表电子运行轨迹。",
+      "区分单电子与多电子能级决定因素：氢原子（单电子）轨道能级仅取决于 $n$；多电子原子因屏蔽效应与钻穿效应，轨道能级由 $n$ 和 $l$ 共同决定。"
+    ],
+    "example": {
+      "stem": "判断下列叙述是否正确，如有错误请改正：(1) 当主量子数 $n = 2$ 时，角量子数 $l$ 只能取 $1$；(2) $\\mathrm{p}$ 轨道的角度分布图为“8”字形，这表明电子是沿“8”字轨迹运动的；(3) 多电子原子轨道的能级只与主量子数 $n$ 有关。",
+      "solution": "(1) 错误。$l$ 的取值为 $0, 1, \\cdots, n-1$，故当 $n = 2$ 时，$l$ 可以取 $0$（对应 $2\\mathrm{s}$ 轨道）和 $1$（对应 $2\\mathrm{p}$ 轨道）。\n(2) 错误。电子运动具有波粒二象性，不具有经典力学中的固定轨道轨迹；$\\mathrm{p}$ 轨道角度分布图的“8”字形仅表示电子在核外空间不同角度方向上出现概率密度的相对大小。\n(3) 错误。单电子原子（如氢原子）的轨道能级只与 $n$ 有关，而多电子原子由于电子间存在屏蔽效应与钻穿效应，轨道能级由 $n$ 和 $l$ 共同决定（如出现 $E_{4\\mathrm{s}} < E_{3\\mathrm{d}}$ 的能级交错）。"
+    },
+    "pitfall": "误认为当 $n$ 确定时 $l$ 只能取最大值 $n-1$，或把 $\\mathrm{p}$ 轨道角度分布图误解为电子绕核运动的“8”字形几何轨迹。",
+    "source": "《普通化学解题指南》P84, P91",
+    "lowPriority": false
+  },
+  {
+    "id": "method_ch5_02",
+    "chapterId": "ch5",
+    "sectionId": "5.2",
+    "title": "原子与离子电子构型书写、先失 $n\\mathrm{s}$ 规则及离子构型归类",
+    "applicable": "书写多电子原子或常见阳/阴离子外层电子分布式，判定元素在周期表中的周期/族/分区及离子所属电子构型类型的题型。",
+    "steps": [
+      "按近似能级顺序（$1\\mathrm{s}<2\\mathrm{s}<2\\mathrm{p}<3\\mathrm{s}<3\\mathrm{p}<4\\mathrm{s}<3\\mathrm{d}<4\\mathrm{p}<5\\mathrm{s}\\cdots$）及三原则排布基态原子电子，注意 $\\mathrm{Cr}(3\\mathrm{d}^{5}4\\mathrm{s}^{1})$、$\\mathrm{Cu}(3\\mathrm{d}^{10}4\\mathrm{s}^{1})$、$\\mathrm{Mo}(4\\mathrm{d}^{5}5\\mathrm{s}^{1})$ 等半充满/全充满特例。",
+      "书写阳离子电子构型遵循“先失最外层 $n\\mathrm{s}$，再失次外层 $(n-1)\\mathrm{d}$”铁律，切忌因先填 $4\\mathrm{s}$ 就先失 $3\\mathrm{d}$。",
+      "按能层由内到外整理电子分布式，根据最外层（及次外层）电子数归类离子构型：2 电子（$1\\mathrm{s}^{2}$）、8 电子（$n\\mathrm{s}^{2}n\\mathrm{p}^{6}$）、18 电子（$n\\mathrm{s}^{2}n\\mathrm{p}^{6}n\\mathrm{d}^{10}$）、$18+2$ 电子（$(n-1)\\mathrm{s}^{2}(n-1)\\mathrm{p}^{6}(n-1)\\mathrm{d}^{10}n\\mathrm{s}^{2}$）与 $9\\sim 17$ 电子不饱和构型。",
+      "定位原子周期系位置：最高能层数 $n$ 即周期数，结合价电子构型区分 $\\mathrm{s}$、$\\mathrm{p}$、$\\mathrm{d}$、$\\mathrm{ds}$、$\\mathrm{f}$ 五大分区。"
+    ],
+    "example": {
+      "stem": "写出下列各种离子的外层电子分布式，并指出它们的外层电子构型各属何种构型：(1) $\\mathrm{Sn}^{2+}$；(2) $\\mathrm{Cd}^{2+}$；(3) $\\mathrm{Fe}^{2+}$；(4) $\\mathrm{Be}^{2+}$；(5) $\\mathrm{Se}^{2-}$；(6) $\\mathrm{Cu}^{2+}$；(7) $\\mathrm{Ti}^{4+}$。",
+      "solution": "先由对应基态原子按“先失最外层 $n\\mathrm{s}$、再失次外层 $(n-1)\\mathrm{d}$”写出电子构型，再判别离子类型：\n(1) $\\mathrm{Sn}^{2+}$（$\\mathrm{Sn}$ 为 $5\\mathrm{s}^{2}5\\mathrm{p}^{2}$）：$4\\mathrm{s}^{2}4\\mathrm{p}^{6}4\\mathrm{d}^{10}5\\mathrm{s}^{2}$，属 $18+2$ 电子构型；\n(2) $\\mathrm{Cd}^{2+}$（$\\mathrm{Cd}$ 为 $4\\mathrm{d}^{10}5\\mathrm{s}^{2}$）：$4\\mathrm{s}^{2}4\\mathrm{p}^{6}4\\mathrm{d}^{10}$，属 $18$ 电子构型；\n(3) $\\mathrm{Fe}^{2+}$（$\\mathrm{Fe}$ 为 $3\\mathrm{d}^{6}4\\mathrm{s}^{2}$）：$3\\mathrm{s}^{2}3\\mathrm{p}^{6}3\\mathrm{d}^{6}$，属 $9\\sim 17$ 电子构型（$14$ 电子）；\n(4) $\\mathrm{Be}^{2+}$：$1\\mathrm{s}^{2}$，属 $2$ 电子构型；\n(5) $\\mathrm{Se}^{2-}$（$\\mathrm{Se}$ 为 $4\\mathrm{s}^{2}4\\mathrm{p}^{4}$）：$4\\mathrm{s}^{2}4\\mathrm{p}^{6}$，属 $8$ 电子构型；\n(6) $\\mathrm{Cu}^{2+}$（$\\mathrm{Cu}$ 为 $3\\mathrm{d}^{10}4\\mathrm{s}^{1}$）：$3\\mathrm{s}^{2}3\\mathrm{p}^{6}3\\mathrm{d}^{9}$，属 $9\\sim 17$ 电子构型（$17$ 电子）；\n(7) $\\mathrm{Ti}^{4+}$（$\\mathrm{Ti}$ 为 $3\\mathrm{d}^{2}4\\mathrm{s}^{2}$）：$3\\mathrm{s}^{2}3\\mathrm{p}^{6}$，属 $8$ 电子构型。"
+    },
+    "pitfall": "写过渡金属离子（如 $\\mathrm{Fe}^{2+}$、$\\mathrm{Cu}^{2+}$）时错把内层 $3\\mathrm{d}$ 电子先于 $4\\mathrm{s}$ 失去，写成 $3\\mathrm{d}^{4}4\\mathrm{s}^{2}$ 或 $3\\mathrm{d}^{8}4\\mathrm{s}^{1}$。",
+    "source": "《普通化学解题指南》P87, P91-92",
+    "lowPriority": false
+  },
+  {
+    "id": "method_ch5_03",
+    "chapterId": "ch5",
+    "sectionId": "5.4",
+    "title": "共价键类型识别与键能估算气相反应热（含液态水修正）",
+    "applicable": "识别分子中 $\\sigma$ 键、$\\pi$ 键及配位键数目，以及利用平均键能数据估算气相反应焓变 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 或标准摩尔燃烧焓的题型。",
+    "steps": [
+      "画出分子或离子的路易斯结构式：共价单键均为 $1$ 个 $\\sigma$ 键，双键含 $1$ 个 $\\sigma$ 键和 $1$ 个 $\\pi$ 键，三键含 $1$ 个 $\\sigma$ 键和 $2$ 个 $\\pi$ 键（配位键属共价单键亦计为 $\\sigma$ 键）。",
+      "严格核对反应物质聚集状态：键能定义于气态分子断键过程，估算反应热公式 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} \\approx \\sum E(\\text{反应物断键}) - \\sum E(\\text{生成物成键})$ 仅直接适用于全气相反应。",
+      "若题目要求标准摩尔燃烧焓 $\\Delta_{\\mathrm{c}}H_{\\mathrm{m}}^{\\ominus}$（规定生成液态水 $\\mathrm{H}_{2}\\mathrm{O}(\\mathrm{l})$），须先算生成气态水 $\\mathrm{H}_{2}\\mathrm{O}(\\mathrm{g})$ 的焓变，再减去水蒸气凝结放热 $n_{\\mathrm{H}_{2}\\mathrm{O}}\\cdot\\Delta_{\\mathrm{vap}}H_{\\mathrm{m}}^{\\ominus}(\\mathrm{H}_{2}\\mathrm{O})$。",
+      "若进一步换算热值与气体体积发热量，由理想气体状态方程 $n = pV/(RT)$ 结合摩尔质量与质量热值计算。"
+    ],
+    "example": {
+      "stem": "利用键能数据估算甲烷 $\\mathrm{CH}_{4}(\\mathrm{g})$ 的标准摩尔燃烧焓 $\\Delta_{\\mathrm{c}}H_{\\mathrm{m}}^{\\ominus}(298\\ \\mathrm{K})$ 及标准态下 $1\\ \\mathrm{m}^{3}$ 天然气（按 $100\\%$ $\\mathrm{CH}_{4}$、$298.15\\ \\mathrm{K}$、$100\\ \\mathrm{kPa}$ 计）的发热量。（已知键能 $E(\\mathrm{C-H}) = 413\\ \\mathrm{kJ\\cdot mol^{-1}}$，$E(\\mathrm{O=O}) = 498\\ \\mathrm{kJ\\cdot mol^{-1}}$，$E(\\mathrm{C=O}) = 803\\ \\mathrm{kJ\\cdot mol^{-1}}$，$E(\\mathrm{H-O}) = 463\\ \\mathrm{kJ\\cdot mol^{-1}}$；$\\mathrm{H}_{2}\\mathrm{O}$ 的汽化焓 $\\Delta_{\\mathrm{vap}}H_{\\mathrm{m}}^{\\ominus} = 40.6\\ \\mathrm{kJ\\cdot mol^{-1}}$）",
+      "solution": "1. 估算全气相反应 $\\mathrm{CH}_{4}(\\mathrm{g}) + 2\\mathrm{O}_{2}(\\mathrm{g}) \\longrightarrow \\mathrm{CO}_{2}(\\mathrm{g}) + 2\\mathrm{H}_{2}\\mathrm{O}(\\mathrm{g})$ 的反应焓变：\n$\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} = (4\\times 413 + 2\\times 498 - 2\\times 803 - 4\\times 463)\\ \\mathrm{kJ\\cdot mol^{-1}} = (2648 - 3458)\\ \\mathrm{kJ\\cdot mol^{-1}} = -810\\ \\mathrm{kJ\\cdot mol^{-1}}$\n2. 校正为生成液态水 $\\mathrm{H}_{2}\\mathrm{O}(\\mathrm{l})$ 的标准摩尔燃烧焓：\n$\\Delta_{\\mathrm{c}}H_{\\mathrm{m}}^{\\ominus}(298\\ \\mathrm{K}) = (-810 - 2\\times 40.6)\\ \\mathrm{kJ\\cdot mol^{-1}} = -891.2\\ \\mathrm{kJ\\cdot mol^{-1}}$\n3. 计算热值与 $1\\ \\mathrm{m}^{3}$ 天然气发热量：\n质量热值 $\\Delta_{\\mathrm{c}}h^{\\ominus} = -891.2\\ \\mathrm{kJ\\cdot mol^{-1}} / 16\\ \\mathrm{g\\cdot mol^{-1}} = -55.7\\ \\mathrm{MJ\\cdot kg^{-1}}$；\n$n(\\mathrm{CH}_{4}) = \\frac{pV}{RT} = \\frac{100\\ \\mathrm{kPa}\\times 1\\ \\mathrm{m}^{3}}{8.314\\ \\mathrm{Pa\\cdot m^{3}\\cdot K^{-1}\\cdot mol^{-1}}\\times 298.15\\ \\mathrm{K}} = 40.34\\ \\mathrm{mol}$，质量 $m = 40.34\\times 16\\ \\mathrm{g} = 0.645\\ \\mathrm{kg}$；\n故发热量为 $55.7\\ \\mathrm{MJ\\cdot kg^{-1}}\\times 0.645\\ \\mathrm{kg} = 35.9\\ \\mathrm{MJ}$。"
+    },
+    "pitfall": "在 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 估算中把“反应物键能和减生成物键能和”算反符号，或忘记对燃烧反应生成的液态水扣除汽化焓而直接当作 $\\Delta_{\\mathrm{c}}H_{\\mathrm{m}}^{\\ominus}$。",
+    "source": "《普通化学解题指南》P88, P93-94",
+    "lowPriority": false
+  },
+  {
+    "id": "method_ch5_04",
+    "chapterId": "ch5",
+    "sectionId": "5.3",
+    "title": "中心原子杂化类型、分子空间构型与极性判别",
+    "applicable": "已知分子式要求确定中心原子杂化轨道类型（等性或不等性）、推断分子几何构型并判断分子偶极矩 $\\mu$（极性或非极性）的题型。",
+    "steps": [
+      "统计中心原子周围的成键原子数与孤电子对数：对主族 $\\mathrm{AB}_{m}$ 型简单分子，孤电子对数 $= \\frac{1}{2}(\\text{中心原子价电子数} - m\\times \\text{配体成键所需电子数})$。",
+      "由总电子对数（$\\sigma$ 键对数 $+$ 孤对电子数）确定杂化类型：2 对为 $\\mathrm{sp}$ 杂化，3 对为 $\\mathrm{sp}^{2}$ 杂化，4 对为 $\\mathrm{sp}^{3}$ 杂化。",
+      "区分等性与不等性杂化以定空间构型：无孤对电子时为等性杂化（直线形、平面三角形、正四面体）；含孤对电子时为不等性杂化，真实空间构型只计原子核位置（如 $\\mathrm{sp}^{3}$ 含 1 对孤对为三角锥形，含 2 对孤对为 $\\mathrm{V}$ 形）。",
+      "由空间对称性判定极性：等性杂化且配体相同、空间完全对称者，键偶极矩矢量和为零（非极性分子，$\\mu = 0$）；不等性杂化不对称分子一般为极性分子（$\\mu > 0$）。"
+    ],
+    "example": {
+      "stem": "说明下列各分子中中心原子的杂化轨道类型、分子的空间几何构型以及分子的极性：(1) $\\mathrm{SiH}_{4}$；(2) $\\mathrm{H}_{2}\\mathrm{S}$；(3) $\\mathrm{BCl}_{3}$；(4) $\\mathrm{BeCl}_{2}$；(5) $\\mathrm{PH}_{3}$。",
+      "solution": "(1) $\\mathrm{SiH}_{4}$：$\\mathrm{Si}$ 属 ⅣA 族（4 价电子，无孤对），4 个 $\\sigma$ 键，采用 $\\mathrm{sp}^{3}$ 等性杂化，正四面体构型，非极性分子（$\\mu = 0$）；\n(2) $\\mathrm{H}_{2}\\mathrm{S}$：$\\mathrm{S}$ 属 ⅥA 族（6 价电子，成 2 个 $\\sigma$ 键余 2 对孤对），采用 $\\mathrm{sp}^{3}$ 不等性杂化，$\\mathrm{V}$ 形（折线形）构型，极性分子（$\\mu > 0$）；\n(3) $\\mathrm{BCl}_{3}$：$\\mathrm{B}$ 属 ⅢA 族（3 价电子全成键，无孤对），采用 $\\mathrm{sp}^{2}$ 等性杂化，平面三角形构型，非极性分子（$\\mu = 0$）；\n(4) $\\mathrm{BeCl}_{2}$：$\\mathrm{Be}$ 属 ⅡA 族（2 价电子全成键，无孤对），采用 $\\mathrm{sp}$ 等性杂化，直线形构型，非极性分子（$\\mu = 0$）；\n(5) $\\mathrm{PH}_{3}$：$\\mathrm{P}$ 属 ⅤA 族（5 价电子，成 3 个 $\\sigma$ 键余 1 对孤对），采用 $\\mathrm{sp}^{3}$ 不等性杂化，三角锥形构型，极性分子（$\\mu > 0$）。"
+    },
+    "pitfall": "被分子式表观通式误导，例如混淆同样为 $\\mathrm{AB}_{3}$ 型的 $\\mathrm{BCl}_{3}$（$\\mathrm{sp}^{2}$ 平面三角形、非极性）与 $\\mathrm{PH}_{3}$（$\\mathrm{sp}^{3}$ 不等性杂化、三角锥形、极性）。",
+    "source": "《普通化学解题指南》P88, P94",
+    "lowPriority": false
+  },
+  {
+    "id": "method_ch5_05",
+    "chapterId": "ch5",
+    "sectionId": "5.6",
+    "title": "晶体类型判定、分子间作用力识别与熔点排序",
+    "applicable": "判定物质晶体类型、列举分子间作用力清单（范德华力与氢键）以及比较不同物质熔沸点高低的题型。",
+    "steps": [
+      "第一层先判晶体类型：常见顺序一般为原子晶体（共价键网状，如 $\\mathrm{SiC}$、$\\mathrm{SiO}_{2}$）$\\gg$ 离子晶体（正负离子静电库仑作用）$>$ 分子晶体（分子间作用力）。",
+      "第二层比较同类离子晶体晶格能：离子电荷 $Z_{+}Z_{-}$ 越大、核间距 $r_{0}$ 越小，晶格能越大、熔点越高（如 $\\mathrm{BaO}$ 远高于 $\\mathrm{KCl}$）。",
+      "第三层判断分子晶体有无分子间氢键：分子中含与高电负性 $\\mathrm{F}$、$\\mathrm{O}$、$\\mathrm{N}$ 直接相连的氢键供体（$\\mathrm{F-H}$、$\\mathrm{O-H}$、$\\mathrm{N-H}$）且存在孤对受体时形成氢键，熔沸点显著高于无氢键同系物；注意甲醛 $\\mathrm{HCHO}$ 无 $\\mathrm{O-H}$ 键，分子间不形成氢键。",
+      "第四层判断范德华力与同系物色散力：非极性分子间仅存色散力，极性分子间存在取向力、诱导力与色散力；对无氢键同类分子晶体（如 $\\mathrm{SiX}_{4}$、$\\mathrm{PX}_{3}$），摩尔质量越大、极化率越高则色散力越强，熔沸点越高。"
+    ],
+    "example": {
+      "stem": "判断下列各种物质各属何种晶体类型，并写出熔点从高至低的顺序：(1) $\\mathrm{KCl}$；(2) $\\mathrm{SiC}$；(3) $\\mathrm{HI}$；(4) $\\mathrm{BaO}$。",
+      "solution": "1. 判别晶体类型：\n$\\mathrm{SiC}$ 为原子晶体（三维共价键网状结构）；$\\mathrm{BaO}$ 与 $\\mathrm{KCl}$ 均为离子晶体；$\\mathrm{HI}$ 为分子晶体（极性分子间靠范德华力结合，无氢键）。\n2. 比较同属离子晶体的 $\\mathrm{BaO}$ 与 $\\mathrm{KCl}$：\n$\\mathrm{BaO}$ 中离子电荷为 $+2$ 与 $-2$（$|Z_{+}Z_{-}| = 4$），而 $\\mathrm{KCl}$ 中离子电荷为 $+1$ 与 $-1$（$|Z_{+}Z_{-}| = 1$），故 $\\mathrm{BaO}$ 晶格能远大于 $\\mathrm{KCl}$，熔点 $\\mathrm{BaO} > \\mathrm{KCl}$。\n3. 熔点从高至低顺序：(2) $\\mathrm{SiC}$ > (4) $\\mathrm{BaO}$ > (1) $\\mathrm{KCl}$ > (3) $\\mathrm{HI}$。"
+    },
+    "pitfall": "误以为只要分子同时含 $\\mathrm{O}$ 和 $\\mathrm{H}$（如甲醛 $\\mathrm{HCHO}$）就能形成分子间氢键，或对比 $\\mathrm{SiX}_{4}$ 与 $\\mathrm{PX}_{3}$ 时误以为极性取向力主导熔点而忽略色散力随摩尔质量增大的主导作用。",
+    "source": "《普通化学解题指南》P90-91, P95",
+    "lowPriority": false
+  }
+]

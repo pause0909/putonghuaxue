@@ -1,0 +1,102 @@
+[
+  {
+    "id": "method_ch4_01",
+    "chapterId": "ch4",
+    "sectionId": "4.1",
+    "title": "原电池半反应拆分配平与标准电池图式书写",
+    "applicable": "给出氧化还原总反应要求拆写正/负极半反应、配平电极反应式或规范书写原电池图式的题型。",
+    "steps": [
+      "标定变价物种与电极极性：失电子（化合价升高）的氧化反应在负极（阳极）发生；得电子（化合价降低）的还原反应在正极（阴极）发生。",
+      "分别拆写并配平半反应：先配平变价原子数，再依据介质酸碱性用 $\\mathrm{H}^{+}$、$\\mathrm{OH}^{-}$ 与 $\\mathrm{H}_{2}\\mathrm{O}$ 配平氧、氢原子，最后用 $\\mathrm{e}^{-}$ 配平电荷，得失电子数取最小公倍数可还原总反应。",
+      "按“左负右正”写出电池图式：负极放左侧 `(-)`、正极放右侧 `(+)`，相界面用单竖线 `|` 隔开，盐桥用双竖线 `‖` 表示，同一溶液相中并存物种用逗号 `,` 隔开。",
+      "补全惰性电极与状态标注：若电极半反应无导电固体金属参与（如气体电极或 $\\mathrm{Fe}^{3+}/\\mathrm{Fe}^{2+}$ 等离子电对），须在最外端加惰性电极 $\\mathrm{Pt}$（或石墨），非标态时标明浓度或分压。"
+    ],
+    "example": {
+      "stem": "将反应 $5\\mathrm{Fe}^{2+}(\\mathrm{aq}) + 8\\mathrm{H}^{+}(\\mathrm{aq}) + \\mathrm{MnO}_{4}^{-}(\\mathrm{aq}) \\rightleftharpoons \\mathrm{Mn}^{2+}(\\mathrm{aq}) + 5\\mathrm{Fe}^{3+}(\\mathrm{aq}) + 4\\mathrm{H}_{2}\\mathrm{O}(\\mathrm{l})$ 组成原电池，分别写出正、负极反应并用电池图式表示。",
+      "solution": "1. 确定电极极性与半反应：$\\mathrm{Fe}^{2+}$ 失电子被氧化为 $\\mathrm{Fe}^{3+}$，作负极；$\\mathrm{MnO}_{4}^{-}$ 在酸性介质中得电子被还原为 $\\mathrm{Mn}^{2+}$，作正极。\n负极（氧化）：$\\mathrm{Fe}^{2+}(\\mathrm{aq}) \\rightleftharpoons \\mathrm{Fe}^{3+}(\\mathrm{aq}) + \\mathrm{e}^{-}$（或 $5\\mathrm{Fe}^{2+}(\\mathrm{aq}) \\rightleftharpoons 5\\mathrm{Fe}^{3+}(\\mathrm{aq}) + 5\\mathrm{e}^{-}$）\n正极（还原）：$\\mathrm{MnO}_{4}^{-}(\\mathrm{aq}) + 8\\mathrm{H}^{+}(\\mathrm{aq}) + 5\\mathrm{e}^{-} \\rightleftharpoons \\mathrm{Mn}^{2+}(\\mathrm{aq}) + 4\\mathrm{H}_{2}\\mathrm{O}(\\mathrm{l})$\n2. 书写电池图式：两极半反应均无固态金属导体参与，须在两侧最外端引入惰性电极 $\\mathrm{Pt}$，同一溶液中的离子用逗号分隔，故图式为：$(-)\\mathrm{Pt}\\mid\\mathrm{Fe}^{2+},\\mathrm{Fe}^{3+}\\parallel\\mathrm{Mn}^{2+},\\mathrm{MnO}_{4}^{-},\\mathrm{H}^{+}\\mid\\mathrm{Pt}(+)$。"
+    },
+    "pitfall": "无固态金属参加电极反应时漏写惰性电极 $\\mathrm{Pt}$，或将同一溶液相中的 $\\mathrm{Fe}^{2+}$ 与 $\\mathrm{Fe}^{3+}$ 误用 `|` 隔开。",
+    "source": "《普通化学解题指南》P62-63, P78-79",
+    "lowPriority": false
+  },
+  {
+    "id": "method_ch4_02",
+    "chapterId": "ch4",
+    "sectionId": "4.2",
+    "title": "能斯特方程定量计算电极电势与正负极翻转判断",
+    "applicable": "已知非标准离子浓度或气体分压，求算单电极电势 $\\varphi$、电池电动势 $E$（含浓差电池）及判断浓度改变后正负极是否翻转。",
+    "steps": [
+      "以还原形式写出电极半反应：$\\text{氧化型} + z\\mathrm{e}^{-} \\rightleftharpoons \\text{还原型}$，查表得到 $298.15\\ \\mathrm{K}$ 下的标准电极电势 $\\varphi^{\\ominus}$。",
+      "代入能斯特方程计算实际电势：$\\varphi = \\varphi^{\\ominus} + \\frac{0.05917\\ \\mathrm{V}}{z}\\lg\\frac{\\prod (c_{\\text{氧}}/c^{\\ominus})^{\\nu}(p_{\\text{氧}}/p^{\\ominus})^{\\nu}}{\\prod (c_{\\text{还}}/c^{\\ominus})^{\\nu}(p_{\\text{还}}/p^{\\ominus})^{\\nu}}$，纯固体与纯液体不写入表达式。",
+      "比较两极实际电势确定正负极与电动势：$\\varphi$ 较大（较正）者为正极（$\\varphi_{+}$），较小者为负极（$\\varphi_{-}$），由 $E = \\varphi_{+} - \\varphi_{-} > 0$ 计算电动势。",
+      "若浓度变化使两电极 $\\varphi$ 大小顺序逆转，原电池的正负极、电池图式左右位置及总反应方向均随之翻转。"
+    ],
+    "example": {
+      "stem": "将锡和铅金属片分别插入含有该金属离子的溶液中组成原电池（$298.15\\ \\mathrm{K}$，已知 $\\varphi^{\\ominus}(\\mathrm{Sn}^{2+}/\\mathrm{Sn}) = -0.1375\\ \\mathrm{V}$，$\\varphi^{\\ominus}(\\mathrm{Pb}^{2+}/\\mathrm{Pb}) = -0.1262\\ \\mathrm{V}$）：(1) $c(\\mathrm{Sn}^{2+}) = 0.0100\\ \\mathrm{mol\\cdot dm^{-3}}$，$c(\\mathrm{Pb}^{2+}) = 1.00\\ \\mathrm{mol\\cdot dm^{-3}}$；(2) $c(\\mathrm{Sn}^{2+}) = 1.00\\ \\mathrm{mol\\cdot dm^{-3}}$，$c(\\mathrm{Pb}^{2+}) = 0.100\\ \\mathrm{mol\\cdot dm^{-3}}$。分别计算原电池电动势，写出电池图式与电池总反应式。",
+      "solution": "(1) $\\varphi(\\mathrm{Sn}^{2+}/\\mathrm{Sn}) = -0.1375\\ \\mathrm{V} + \\frac{0.05917\\ \\mathrm{V}}{2}\\lg 0.0100 = -0.197\\ \\mathrm{V}$；$\\varphi(\\mathrm{Pb}^{2+}/\\mathrm{Pb}) = \\varphi^{\\ominus}(\\mathrm{Pb}^{2+}/\\mathrm{Pb}) = -0.1262\\ \\mathrm{V}$。\n因 $\\varphi(\\mathrm{Pb}^{2+}/\\mathrm{Pb}) > \\varphi(\\mathrm{Sn}^{2+}/\\mathrm{Sn})$，故 $\\mathrm{Sn}$ 为负极、$\\mathrm{Pb}$ 为正极：\n图式：$(-)\\mathrm{Sn}\\mid\\mathrm{Sn}^{2+}(0.0100\\ \\mathrm{mol\\cdot dm^{-3}})\\parallel\\mathrm{Pb}^{2+}(1.00\\ \\mathrm{mol\\cdot dm^{-3}})\\mid\\mathrm{Pb}(+)$；总反应：$\\mathrm{Pb}^{2+} + \\mathrm{Sn} \\rightleftharpoons \\mathrm{Pb} + \\mathrm{Sn}^{2+}$；\n电动势：$E = -0.1262\\ \\mathrm{V} - (-0.197\\ \\mathrm{V}) = 0.071\\ \\mathrm{V}$。\n(2) $\\varphi(\\mathrm{Sn}^{2+}/\\mathrm{Sn}) = -0.1375\\ \\mathrm{V}$；$\\varphi(\\mathrm{Pb}^{2+}/\\mathrm{Pb}) = -0.1262\\ \\mathrm{V} + \\frac{0.05917\\ \\mathrm{V}}{2}\\lg 0.100 = -0.156\\ \\mathrm{V}$。\n此时 $\\varphi(\\mathrm{Sn}^{2+}/\\mathrm{Sn}) > \\varphi(\\mathrm{Pb}^{2+}/\\mathrm{Pb})$，极性翻转，$\\mathrm{Pb}$ 为负极、$\\mathrm{Sn}$ 为正极：\n图式：$(-)\\mathrm{Pb}\\mid\\mathrm{Pb}^{2+}(0.100\\ \\mathrm{mol\\cdot dm^{-3}})\\parallel\\mathrm{Sn}^{2+}(1.00\\ \\mathrm{mol\\cdot dm^{-3}})\\mid\\mathrm{Sn}(+)$；总反应：$\\mathrm{Sn}^{2+} + \\mathrm{Pb} \\rightleftharpoons \\mathrm{Sn} + \\mathrm{Pb}^{2+}$；\n电动势：$E = -0.1375\\ \\mathrm{V} - (-0.156\\ \\mathrm{V}) = 0.019\\ \\mathrm{V}$。"
+    },
+    "pitfall": "计算极性相近的电对时未算实际 $\\varphi$ 就直接套用 $\\varphi^{\\ominus}$ 定正负极，或在能斯特方程中漏掉物质化学计量数作指数。",
+    "source": "《普通化学解题指南》P63-64, P79-80",
+    "lowPriority": false
+  },
+  {
+    "id": "method_ch4_03",
+    "chapterId": "ch4",
+    "sectionId": "4.3",
+    "title": "酸度（pH）调控氧化还原方向与平衡常数判断",
+    "applicable": "判断给定酸度（pH）或其他非标准条件下氧化还原反应能否自发进行，以及由电动势求标准平衡常数 $K^{\\ominus}$ 的题型。",
+    "steps": [
+      "按待判反应的正方向拆出得电子正极半反应（氧化剂电对）与失电子负极半反应（还原剂电对）。",
+      "若体系偏离标准态（特别是含 $\\mathrm{H}^{+}$ 参与反应的含氧酸根电对，如 $\\mathrm{Cr}_{2}\\mathrm{O}_{7}^{2-}/\\mathrm{Cr}^{3+}$、$\\mathrm{MnO}_{4}^{-}/\\mathrm{Mn}^{2+}$），须将 $c(\\mathrm{H}^{+}) = 10^{-\\mathrm{pH}}\\ \\mathrm{mol\\cdot dm^{-3}}$ 按高次幂代入能斯特方程计算实际 $\\varphi$。",
+      "比较两电对实际电极电势：当 $E = \\varphi_{+} - \\varphi_{-} > 0$ 时反应正向自发；若 $\\varphi_{+} < \\varphi_{-}$，则正反应不能自发进行。",
+      "求算标准平衡常数时使用 $\\lg K^{\\ominus} = \\frac{z E^{\\ominus}}{0.05917\\ \\mathrm{V}}$（$298.15\\ \\mathrm{K}$），其中 $z$ 必须取总反应配平后实际转移的电子数。"
+    ],
+    "example": {
+      "stem": "在 $\\mathrm{pH} = 4.0$ 时，除 $\\mathrm{H}^{+}$ 及 $\\mathrm{OH}^{-}$ 外其余物质均处于标准条件下（$298.15\\ \\mathrm{K}$，已知 $\\varphi^{\\ominus}(\\mathrm{Cr}_{2}\\mathrm{O}_{7}^{2-}/\\mathrm{Cr}^{3+}) = 1.232\\ \\mathrm{V}$，$\\varphi^{\\ominus}(\\mathrm{Br}_{2}/\\mathrm{Br}^{-}) = 1.066\\ \\mathrm{V}$），判断反应 $\\mathrm{Cr}_{2}\\mathrm{O}_{7}^{2-}(\\mathrm{aq}) + \\mathrm{H}^{+}(\\mathrm{aq}) + \\mathrm{Br}^{-}(\\mathrm{aq}) \\longrightarrow \\mathrm{Br}_{2}(\\mathrm{l}) + \\mathrm{Cr}^{3+}(\\mathrm{aq}) + \\mathrm{H}_{2}\\mathrm{O}(\\mathrm{l})$ 能否自发进行？",
+      "solution": "1. 拆写半反应：\n正极：$\\mathrm{Cr}_{2}\\mathrm{O}_{7}^{2-} + 14\\mathrm{H}^{+} + 6\\mathrm{e}^{-} \\rightleftharpoons 2\\mathrm{Cr}^{3+} + 7\\mathrm{H}_{2}\\mathrm{O}$\n负极：$2\\mathrm{Br}^{-} \\rightleftharpoons \\mathrm{Br}_{2} + 2\\mathrm{e}^{-}$\n2. 计算 $\\mathrm{pH} = 4.0$ 时的实际电极电势（除 $\\mathrm{H}^{+}$ 外其余组分浓度均为 $1\\ \\mathrm{mol\\cdot dm^{-3}}$）：\n$\\varphi(\\mathrm{Cr}_{2}\\mathrm{O}_{7}^{2-}/\\mathrm{Cr}^{3+}) = 1.232\\ \\mathrm{V} + \\frac{0.05917\\ \\mathrm{V}}{6}\\lg(10^{-4.0})^{14} = 1.232\\ \\mathrm{V} - 0.552\\ \\mathrm{V} = 0.680\\ \\mathrm{V}$\n$\\varphi(\\mathrm{Br}_{2}/\\mathrm{Br}^{-}) = \\varphi^{\\ominus}(\\mathrm{Br}_{2}/\\mathrm{Br}^{-}) = 1.066\\ \\mathrm{V}$\n3. 结论：因 $\\varphi(\\mathrm{Cr}_{2}\\mathrm{O}_{7}^{2-}/\\mathrm{Cr}^{3+}) = 0.680\\ \\mathrm{V} < \\varphi(\\mathrm{Br}_{2}/\\mathrm{Br}^{-}) = 1.066\\ \\mathrm{V}$（$E = -0.386\\ \\mathrm{V} < 0$），故在 $\\mathrm{pH} = 4.0$ 时该正反应不能自发进行。"
+    },
+    "pitfall": "误用标准电极电势 $\\varphi^{\\ominus}$ 直接判断非 $\\mathrm{pH}=0$ 体系的反应方向，忽视 $\\mathrm{H}^{+}$ 高次幂对含氧酸根电势的剧烈拉低作用。",
+    "source": "《普通化学解题指南》P68-69, P80-81",
+    "lowPriority": false
+  },
+  {
+    "id": "method_ch4_04",
+    "chapterId": "ch4",
+    "sectionId": "4.3",
+    "title": "沉淀平衡耦合电极电势与新电对 $\\varphi^{\\ominus}$ 计算",
+    "applicable": "难溶电解质沉淀或配位反应使金属离子浓度大幅降低，求新电对标准电势、解释反应方向逆转（如金属溶于特定酸）或由电动势求 $K_{\\mathrm{s}}^{\\ominus}$。",
+    "steps": [
+      "建立沉淀平衡与金属电极的耦合关系：写出如 $\\mathrm{AgX}(\\mathrm{s}) \\rightleftharpoons \\mathrm{Ag}^{+}(\\mathrm{aq}) + \\mathrm{X}^{-}(\\mathrm{aq})$ 或组合原电池总反应 $\\mathrm{Ag}(\\mathrm{s}) + \\mathrm{X}^{-}(\\mathrm{aq}) \\longrightarrow \\mathrm{AgX}(\\mathrm{s}) + \\mathrm{e}^{-}$（与 $\\mathrm{Ag}^{+}/\\mathrm{Ag}$ 构成平衡常数 $K^{\\ominus} = 1/K_{\\mathrm{s}}^{\\ominus}$）。",
+      "用溶度积换算游离金属离子浓度：在 $c(\\mathrm{X}^{-}) = 1\\ \\mathrm{mol\\cdot dm^{-3}}$ 标准态下，$c(\\mathrm{Ag}^{+})/c^{\\ominus} = K_{\\mathrm{s}}^{\\ominus}(\\mathrm{AgX})$。",
+      "代入能斯特方程（或 $\\lg K^{\\ominus} = \\frac{z E^{\\ominus}}{0.05917\\ \\mathrm{V}}$）求新电对标准电势：$\\varphi^{\\ominus}(\\mathrm{AgX}/\\mathrm{Ag}) = \\varphi^{\\ominus}(\\mathrm{Ag}^{+}/\\mathrm{Ag}) + 0.05917\\ \\mathrm{V}\\cdot\\lg K_{\\mathrm{s}}^{\\ominus}(\\mathrm{AgX})$。",
+      "将新电对 $\\varphi^{\\ominus}$ 与 $\\varphi^{\\ominus}(\\mathrm{H}^{+}/\\mathrm{H}_{2}) = 0\\ \\mathrm{V}$ 等比较，判断沉淀形成是否使还原性增强并逆转氧化还原方向。"
+    ],
+    "example": {
+      "stem": "为什么银不溶于 $\\mathrm{HCl}(\\mathrm{aq})$ 却能溶于 $\\mathrm{HI}(\\mathrm{aq})$ 并放出氢气？（已知 $298.15\\ \\mathrm{K}$ 时 $\\varphi^{\\ominus}(\\mathrm{Ag}^{+}/\\mathrm{Ag}) = 0.7990\\ \\mathrm{V}$，$K_{\\mathrm{s}}(\\mathrm{AgCl}) = 1.77 \\times 10^{-10}$，$K_{\\mathrm{s}}(\\mathrm{AgI}) = 8.51 \\times 10^{-17}$，$\\varphi^{\\ominus}(\\mathrm{H}^{+}/\\mathrm{H}_{2}) = 0\\ \\mathrm{V}$）",
+      "solution": "1. 利用能斯特方程（或组合原电池 $\\mathrm{Ag} + \\mathrm{X}^{-} + \\mathrm{Ag}^{+} \\rightleftharpoons \\mathrm{AgX} + \\mathrm{Ag}$，其 $K^{\\ominus} = 1/K_{\\mathrm{s}}$）求沉淀电对标准电势：\n(1) $\\mathrm{AgCl}/\\mathrm{Ag}$ 电对：$K^{\\ominus} = \\frac{1}{1.77\\times 10^{-10}} = 5.65\\times 10^{9}$，由 $\\lg K^{\\ominus} = \\frac{z E^{\\ominus}}{0.05917\\ \\mathrm{V}}$ 得：\n$\\lg(5.65\\times 10^{9}) = \\frac{1\\times[0.7990 - \\varphi^{\\ominus}(\\mathrm{AgCl}/\\mathrm{Ag})]}{0.05917}$，解得 $\\varphi^{\\ominus}(\\mathrm{AgCl}/\\mathrm{Ag}) = 0.222\\ \\mathrm{V}$。\n因 $\\varphi^{\\ominus}(\\mathrm{AgCl}/\\mathrm{Ag}) = 0.222\\ \\mathrm{V} > \\varphi^{\\ominus}(\\mathrm{H}^{+}/\\mathrm{H}_{2}) = 0\\ \\mathrm{V}$，故 $\\mathrm{Ag}$ 不能置换 $\\mathrm{HCl}$ 中的 $\\mathrm{H}^{+}$ 放出 $\\mathrm{H}_{2}$。\n(2) $\\mathrm{AgI}/\\mathrm{Ag}$ 电对：$K^{\\ominus} = \\frac{1}{8.51\\times 10^{-17}} = 1.175\\times 10^{16}$，同理：\n$\\lg(1.175\\times 10^{16}) = \\frac{1\\times[0.7990 - \\varphi^{\\ominus}(\\mathrm{AgI}/\\mathrm{Ag})]}{0.05917}$，解得 $\\varphi^{\\ominus}(\\mathrm{AgI}/\\mathrm{Ag}) = -0.152\\ \\mathrm{V}$。\n因 $\\varphi^{\\ominus}(\\mathrm{AgI}/\\mathrm{Ag}) = -0.152\\ \\mathrm{V} < \\varphi^{\\ominus}(\\mathrm{H}^{+}/\\mathrm{H}_{2}) = 0\\ \\mathrm{V}$，故 $\\mathrm{Ag}$ 能将 $\\mathrm{HI}$ 中的 $\\mathrm{H}^{+}$ 还原为 $\\mathrm{H}_{2}$ 而溶解。"
+    },
+    "pitfall": "在存在沉淀剂 $\\mathrm{I}^{-}$ 或配体时仍直接用 $\\varphi^{\\ominus}(\\mathrm{Ag}^{+}/\\mathrm{Ag}) = +0.7990\\ \\mathrm{V}$ 判断反应，或在由实验电动势反算 $K_{\\mathrm{s}}^{\\ominus}$ 时漏乘已知的卤离子浓度。",
+    "source": "《普通化学解题指南》P75-76, P81-82",
+    "lowPriority": true
+  },
+  {
+    "id": "method_ch4_05",
+    "chapterId": "ch4",
+    "sectionId": "4.5",
+    "title": "电解阴极析出顺序与氢超电势（塔菲尔公式）计算",
+    "applicable": "判断电解水溶液中阴极优先析出金属还是 $\\mathrm{H}_{2}$，以及结合氢超电势 $\\eta$ 或塔菲尔公式 $\\eta = a + b\\lg j$ 计算抑制析氢的最小电流密度 $j$ 或临界 $\\mathrm{pH}$。",
+    "steps": [
+      "由能斯特方程计算阴极待还原金属电对的实际电极电势 $\\varphi(\\mathrm{M}^{n+}/\\mathrm{M})$，以及理论析氢电势 $\\varphi(\\mathrm{H}^{+}/\\mathrm{H}_{2}) = -0.05917\\ \\mathrm{V}\\cdot\\mathrm{pH}$（设 $p(\\mathrm{H}_{2}) = 100\\ \\mathrm{kPa}$）。",
+      "计入阴极超电势 $\\eta$：阴极发生还原反应，超电势使实际析出电势变得更负，即 $\\varphi_{\\text{析出}}(\\mathrm{H}_{2}) = \\varphi(\\mathrm{H}^{+}/\\mathrm{H}_{2}) - \\eta_{\\mathrm{H}_{2}}$。",
+      "比较析出先后：$\\varphi_{\\text{析出}}$ 越大（越正）者越容易优先得电子析出；若要只析出金属而不析氢，必须满足 $\\varphi_{\\text{析出}}(\\mathrm{H}_{2}) < \\varphi(\\mathrm{M}^{n+}/\\mathrm{M})$。",
+      "若已知塔菲尔方程 $\\eta = a + b\\lg j$，将不等式化为 $\\eta > \\varphi(\\mathrm{H}^{+}/\\mathrm{H}_{2}) - \\varphi(\\mathrm{M}^{n+}/\\mathrm{M})$ 后反解所需最小电流密度 $j$。"
+    ],
+    "example": {
+      "stem": "用锌作阴极电解 $0.1\\ \\mathrm{mol\\cdot kg^{-1}}$、$\\mathrm{pH} = 7.0$ 的 $\\mathrm{ZnSO}_{4}$ 溶液（$298.15\\ \\mathrm{K}$），已知 $\\varphi^{\\ominus}(\\mathrm{Zn}^{2+}/\\mathrm{Zn}) = -0.7618\\ \\mathrm{V}$，$\\mathrm{H}_{2}$ 在锌电极上的超电势随电流密度 $j$ 按塔菲尔公式 $\\eta = 0.72\\ \\mathrm{V} + 0.116\\ \\mathrm{V}\\lg[j/(\\mathrm{A\\cdot cm^{-2}})]$ 变化。为使电解时阴极上不与锌同时析出 $\\mathrm{H}_{2}$，电流密度 $j$ 应控制在什么范围？",
+      "solution": "1. 计算金属锌电极的理论析出电势：\n$\\varphi(\\mathrm{Zn}^{2+}/\\mathrm{Zn}) = -0.7618\\ \\mathrm{V} + \\frac{0.05917\\ \\mathrm{V}}{2}\\lg 0.1 = -0.7914\\ \\mathrm{V}$\n2. 计算 $\\mathrm{pH} = 7.0$ 时 $\\mathrm{H}_{2}$ 的平衡电极电势：\n$\\varphi(\\mathrm{H}^{+}/\\mathrm{H}_{2}) = 0 + 0.05917\\ \\mathrm{V}\\lg 10^{-7.0} = -0.4142\\ \\mathrm{V}$\n3. 列出只析出锌不析氢的条件 $\\varphi_{\\text{析出}}(\\mathrm{H}_{2}) < \\varphi(\\mathrm{Zn}^{2+}/\\mathrm{Zn})$：\n$-0.4142\\ \\mathrm{V} - \\eta < -0.7914\\ \\mathrm{V} \\implies \\eta > 0.3772\\ \\mathrm{V}$\n4. 代入塔菲尔公式解出电流密度 $j$：\n$0.72 + 0.116\\lg[j/(\\mathrm{A\\cdot cm^{-2}})] > 0.3772 \\implies \\lg[j/(\\mathrm{A\\cdot cm^{-2}})] > -2.955$\n解得 $j > 1.1\\times 10^{-3}\\ \\mathrm{A\\cdot cm^{-2}}$。"
+    },
+    "pitfall": "计算阴极实际析出电势时把超电势错写为 $+\\eta$（阴极过电位必减 $\\eta$，阳极过电位才加 $\\eta$），从而得出相反的析出顺序。",
+    "source": "《普通化学解题指南》P76-77, P82-83",
+    "lowPriority": true
+  }
+]

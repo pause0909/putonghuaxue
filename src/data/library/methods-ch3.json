@@ -1,0 +1,102 @@
+[
+  {
+    "id": "method_ch3_01",
+    "chapterId": "ch3",
+    "sectionId": "3.1",
+    "title": "稀溶液依数性与电解质粒子数校正",
+    "applicable": "已知溶质浓度（含强电解质解离），估算稀溶液的凝固点降低、沸点升高、渗透压或反渗透最小压力。",
+    "steps": [
+      "判别溶质类型：非电解质校正因子 $i = 1$；稀强电解质按完全解离计算总离子倍数（如 $\\mathrm{NaCl}$ 取 $i \\approx 2$，$\\mathrm{CaCl_2}$ 取 $i \\approx 3$）。",
+      "用有效总质点质量摩尔浓度 $i b_{\\mathrm{B}}$ 计算凝固点降低 $\\Delta T_{\\mathrm{f}} = k_{\\mathrm{fp}} \\cdot i b_{\\mathrm{B}}$（$T_{\\mathrm{f}} = T_{\\mathrm{f}}^* - \\Delta T_{\\mathrm{f}}$）和沸点升高 $\\Delta T_{\\mathrm{b}} = k_{\\mathrm{bp}} \\cdot i b_{\\mathrm{B}}$（$T_{\\mathrm{b}} = T_{\\mathrm{b}}^* + \\Delta T_{\\mathrm{b}}$）。",
+      "用有效总质点物质的量浓度 $i c_{\\mathrm{B}}$ 计算渗透压 $\\Pi = i c_{\\mathrm{B}} R T$（反渗透淡化所需最小外压等于 $\\Pi$）。",
+      "统一体积与压力单位：将 $c_{\\mathrm{B}}$（$\\mathrm{mol\\cdot dm^{-3}}$）乘以 $10^3\\ \\mathrm{dm^3\\cdot m^{-3}}$ 化为 $\\mathrm{mol\\cdot m^{-3}}$，配合 $R = 8.314\\ \\mathrm{Pa\\cdot m^3\\cdot mol^{-1}\\cdot K^{-1}}$ 直接得 $\\mathrm{Pa}$。"
+    ],
+    "example": {
+      "stem": "（习题 3.6）海水中盐的总浓度约为 $0.60\\ \\mathrm{mol\\cdot dm^{-3}}$（以质量分数计约为 $3.5\\%$）。若均以主要组分 $\\mathrm{NaCl}$ 计，试估算海水开始结冰的温度和沸腾的温度，以及在 $25^\\circ\\mathrm{C}$ 时用反渗透法提取纯水所需的最低压力（设海水中盐的总浓度若以质量摩尔浓度表示时也近似为 $0.60\\ \\mathrm{mol\\cdot kg^{-1}}$）。",
+      "solution": "$\\mathrm{NaCl}$ 近似完全解离，粒子数 $i = 2$（书中采用 $k_{\\mathrm{fp}} = 1.853\\ \\mathrm{K\\cdot kg\\cdot mol^{-1}}$，$k_{\\mathrm{bp}} = 0.515\\ \\mathrm{K\\cdot kg\\cdot mol^{-1}}$）：\n（1）$\\Delta T_{\\mathrm{fp}} = 1.853\\times 2\\times 0.60 = 2.2\\ \\mathrm{K}$，故海水开始结冰温度为 $0.0^\\circ\\mathrm{C} - 2.2^\\circ\\mathrm{C} = -2.2^\\circ\\mathrm{C}$。\n（2）$\\Delta T_{\\mathrm{bp}} = 0.515\\times 2\\times 0.60 = 0.62\\ \\mathrm{K}$，故海水沸腾温度为 $100.00^\\circ\\mathrm{C} + 0.62^\\circ\\mathrm{C} = 100.62^\\circ\\mathrm{C}$。\n（3）$\\Pi = c_{\\text{总}}RT = 2\\times 0.60\\ \\mathrm{mol\\cdot dm^{-3}}\\times 10^3\\ \\mathrm{dm^3\\cdot m^{-3}}\\times 8.314\\ \\mathrm{Pa\\cdot m^3\\cdot mol^{-1}\\cdot K^{-1}}\\times 298.15\\ \\mathrm{K} = 3.0\\times 10^6\\ \\mathrm{Pa} = 3.0\\ \\mathrm{MPa}$，故最低压力为 $3.0\\ \\mathrm{MPa}$。"
+    },
+    "pitfall": "计算电解质溶液依数性时忘记乘以解离离子数 $i$，或算渗透压 $\\Pi$ 时忘记将 $\\mathrm{mol\\cdot dm^{-3}}$ 换算为 $\\mathrm{mol\\cdot m^{-3}}$ 导致数量级差 $10^3$ 倍。",
+    "source": "《普通化学解题指南》P44-45, P57",
+    "lowPriority": true
+  },
+  {
+    "id": "method_ch3_02",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "title": "一元弱酸/弱碱 $\\mathrm{pH}$ 近似计算与同离子效应",
+    "applicable": "已知一元弱酸（或弱碱）的浓度与解离常数，求其纯溶液或加入同离子强电解质后的 $\\mathrm{H^+}$ / $\\mathrm{OH^-}$ 浓度、$\\mathrm{pH}$ 及解离度 $\\alpha$。",
+    "steps": [
+      "写出解离平衡式及 $K_{\\mathrm{a}}^{\\ominus}$（或 $K_{\\mathrm{b}}^{\\ominus}$）表达式，校验稀释定律近似条件：当 $c_0 / K^{\\ominus} \\ge 500$（即 $\\alpha < 5\\%$）时可忽略 $x$。",
+      "纯一元弱酸（或弱碱）直接用最简式：$c^{\\mathrm{eq}}(\\mathrm{H^+}) \\approx \\sqrt{c_0 K_{\\mathrm{a}}^{\\ominus}}$ 或 $c^{\\mathrm{eq}}(\\mathrm{OH^-}) \\approx \\sqrt{c_0 K_{\\mathrm{b}}^{\\ominus}}$。",
+      "加入含同离子的强电解质后，共轭酸和共轭碱平衡浓度分别近似等于初始浓度，直接用 $c^{\\mathrm{eq}}(\\mathrm{OH^-}) \\approx K_{\\mathrm{b}}^{\\ominus}\\frac{c(\\text{弱碱})}{c(\\text{共轭酸})}$（或酸式）。",
+      "由 $\\mathrm{pH} = -\\lg c^{\\mathrm{eq}}(\\mathrm{H^+}) = 14 - \\mathrm{pOH}$ 与 $\\alpha = \\frac{\\text{已解离浓度}}{c_0}$ 得出结果。"
+    ],
+    "example": {
+      "stem": "（习题 3.11）已知氨水溶液的浓度为 $0.20\\ \\mathrm{mol\\cdot dm^{-3}}$（$K_{\\mathrm{b}}^{\\ominus}(\\mathrm{NH_3}) = 1.77\\times 10^{-5}$）。（1）求该溶液中的 $\\mathrm{OH^-}$ 的浓度、$\\mathrm{pH}$ 和氨的解离度。（2）在上述溶液中加入 $\\mathrm{NH_4Cl}$ 晶体，使其溶解后 $\\mathrm{NH_4Cl}$ 的浓度为 $0.20\\ \\mathrm{mol\\cdot dm^{-3}}$。求所得溶液的 $\\mathrm{OH^-}$ 的浓度、$\\mathrm{pH}$ 和氨的解离度。（3）比较上述（1）、（2）两小题的计算结果，说明了什么？",
+      "solution": "（1）$c_0/K_{\\mathrm{b}}^{\\ominus} > 500$，$c^{\\mathrm{eq}}(\\mathrm{OH^-}) \\approx \\sqrt{K_{\\mathrm{b}}^{\\ominus} c_0} = \\sqrt{1.77\\times 10^{-5}\\times 0.20} = 1.9\\times 10^{-3}\\ \\mathrm{mol\\cdot dm^{-3}}$；\n$\\mathrm{pH} = 14 - (-\\lg 1.9\\times 10^{-3}) = 11.3$；$\\alpha = \\frac{1.9\\times 10^{-3}}{0.20}\\times 100\\% = 0.95\\%$。\n（2）加入 $\\mathrm{NH_4Cl}$ 后，$c^{\\mathrm{eq}}(\\mathrm{OH^-}) = K_{\\mathrm{b}}^{\\ominus}\\frac{c^{\\mathrm{eq}}(\\mathrm{NH_3})}{c^{\\mathrm{eq}}(\\mathrm{NH_4^+})} = 1.77\\times 10^{-5}\\times \\frac{0.20}{0.20} = 1.8\\times 10^{-5}\\ \\mathrm{mol\\cdot dm^{-3}}$；\n$\\mathrm{pH} = 14 + \\lg(1.8\\times 10^{-5}) = 9.3$；$\\alpha = \\frac{1.8\\times 10^{-5}}{0.20}\\times 100\\% = 0.0090\\%$。\n（3）说明同离子效应可使弱碱在水中的解离度大大降低，从而显著减小 $c^{\\mathrm{eq}}(\\mathrm{OH^-})$。"
+    },
+    "pitfall": "算完弱碱溶液的 $c^{\\mathrm{eq}}(\\mathrm{OH^-})$ 后，忘记用 $\\mathrm{pH} = 14 - \\mathrm{pOH}$ 转换而直接把 $\\mathrm{pOH}$ 当成 $\\mathrm{pH}$。",
+    "source": "《普通化学解题指南》P47-48, P57-58",
+    "lowPriority": false
+  },
+  {
+    "id": "method_ch3_03",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "title": "中强酸非近似 $\\mathrm{pH}$ 计算（一元二次方程法）",
+    "applicable": "对中强酸或较稀弱酸溶液，当 $c_0/K_{\\mathrm{a}}^{\\ominus} < 500$（如 $0.10\\ \\mathrm{mol\\cdot dm^{-3}}$ 酸的 $K_{\\mathrm{a}}^{\\ominus} > 10^{-4}$）时精确求算 $\\mathrm{pH}$。",
+    "steps": [
+      "若为多元弱酸且 $K_{\\mathrm{a}1}^{\\ominus} \\gg K_{\\mathrm{a}2}^{\\ominus}$，忽略二级及以后解离，仅按一级解离处理。",
+      "列出一级解离平衡浓度的三段式：反应物平衡浓度写为 $c_0 - x$，生成物各为 $x$。",
+      "因不能满足 $c_0 - x \\approx c_0$ 近似条件，列出精确平衡常数方程 $\\frac{x^2}{c_0 - x} = K_{\\mathrm{a}1}^{\\ominus}$。",
+      "化为标准一元二次方程 $x^2 + K_{\\mathrm{a}1}^{\\ominus}x - c_0 K_{\\mathrm{a}1}^{\\ominus} = 0$，取正根 $x = c^{\\mathrm{eq}}(\\mathrm{H^+})$ 并计算 $\\mathrm{pH}$。"
+    ],
+    "example": {
+      "stem": "（习题 3.12）试计算 $25^\\circ\\mathrm{C}$ 时 $0.10\\ \\mathrm{mol\\cdot dm^{-3}\\ H_3PO_4}$ 溶液中 $\\mathrm{H^+}$ 的浓度和溶液的 $\\mathrm{pH}$（已知 $K_{\\mathrm{a}1}^{\\ominus} = 7.52\\times 10^{-3}$，$K_{\\mathrm{a}2}^{\\ominus} = 6.25\\times 10^{-8}$；提示：在 $0.10\\ \\mathrm{mol\\cdot dm^{-3}}$ 酸溶液中，当 $K_{\\mathrm{a}} > 10^{-4}$ 时，不能应用稀释定律近似计算）。",
+      "solution": "$\\mathrm{H_3PO_4}$ 为中强酸，$K_{\\mathrm{a}1}^{\\ominus} = 7.52\\times 10^{-3} > 10^{-4}$，不能使用近似式；又 $K_{\\mathrm{a}2}^{\\ominus} \\ll K_{\\mathrm{a}1}^{\\ominus}$，按一级解离计算。\n设 $c^{\\mathrm{eq}}(\\mathrm{H^+}) = x\\ \\mathrm{mol\\cdot dm^{-3}}$，对 $\\mathrm{H_3PO_4(aq)} \\rightleftharpoons \\mathrm{H^+(aq)} + \\mathrm{H_2PO_4^-(aq)}$：\n$K_{\\mathrm{a}1}^{\\ominus} = \\frac{x^2}{0.10 - x} = 7.52\\times 10^{-3}$，即 $x^2 + 7.52\\times 10^{-3}x - 7.52\\times 10^{-4} = 0$。\n求解一元二次方程得正根 $x = 2.4\\times 10^{-2}\\ \\mathrm{mol\\cdot dm^{-3}}$，故 $c^{\\mathrm{eq}}(\\mathrm{H^+}) = 2.4\\times 10^{-2}\\ \\mathrm{mol\\cdot dm^{-3}}$，$\\mathrm{pH} = -\\lg(2.4\\times 10^{-2}) = 1.6$。"
+    },
+    "pitfall": "对 $\\mathrm{H_3PO_4}$、$\\mathrm{HF}$ 等中强酸直接套用 $\\sqrt{K_{\\mathrm{a}} c_0}$ 导致结果偏大（如本题用近似式会算得 $2.74\\times 10^{-2}$ 而非 $2.4\\times 10^{-2}$）。",
+    "source": "《普通化学解题指南》P48, P57",
+    "lowPriority": false
+  },
+  {
+    "id": "method_ch3_04",
+    "chapterId": "ch3",
+    "sectionId": "3.2",
+    "title": "酸碱混合分区判断与缓冲溶液 $\\mathrm{pH}$ 计算",
+    "applicable": "弱酸与强碱（或弱碱与强酸）按不同体积比混合，计算各阶段混合溶液的 $\\mathrm{pH}$ 及缓冲溶液配比。",
+    "steps": [
+      "先算混合后各反应物的物质的量 $n = cV$，判断过量情况与反应后溶液的真正溶质组成。",
+      "若弱酸（或弱碱）过量且同时生成共轭碱（或共轭酸），则构成缓冲溶液，套用缓冲公式 $\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}}^{\\ominus} - \\lg\\frac{c(\\text{酸})}{c(\\text{碱})}$（注意用混合后总体积计算浓度，比值中总体积可约去）。",
+      "若恰好等当量完全中和，溶液实质为单一共轭盐溶液，按盐的水解（即共轭弱酸 $\\sqrt{K_{\\mathrm{a}}^{\\ominus} c}$ 或共轭弱碱 $\\sqrt{K_{\\mathrm{b}}^{\\ominus} c}$）计算 $\\mathrm{pH}$。",
+      "若强酸（或强碱）过量，忽略弱酸（碱）的微弱解离，直接用过量强酸（碱）的混合后浓度计算 $\\mathrm{pH}$。"
+    ],
+    "example": {
+      "stem": "（习题 3.15）在烧杯中盛放 $20.00\\ \\mathrm{cm^3}$ $0.100\\ \\mathrm{mol\\cdot dm^{-3}}$ 氨的水溶液，逐步加入 $0.100\\ \\mathrm{mol\\cdot dm^{-3}\\ HCl}$ 溶液（已知 $K_{\\mathrm{a}}^{\\ominus}(\\mathrm{NH_4^+}) = 5.65\\times 10^{-10}$）。试计算：（1）当加入 $10.00\\ \\mathrm{cm^3\\ HCl}$ 后，混合液的 $\\mathrm{pH}$；（2）当加入 $20.00\\ \\mathrm{cm^3\\ HCl}$ 后，混合液的 $\\mathrm{pH}$；（3）当加入 $30.00\\ \\mathrm{cm^3\\ HCl}$ 后，混合液的 $\\mathrm{pH}$。",
+      "solution": "（1）$\\mathrm{NH_3}$ 过量且生成 $\\mathrm{NH_4Cl}$，组成 $\\mathrm{NH_4^+ - NH_3}$ 缓冲溶液：\n$c^{\\mathrm{eq}}(\\mathrm{H^+}) = K_{\\mathrm{a}}^{\\ominus}\\frac{c^{\\mathrm{eq}}(\\mathrm{NH_4^+})}{c^{\\mathrm{eq}}(\\mathrm{NH_3})} = 5.65\\times 10^{-10}\\times \\frac{0.100\\times 10.00/30.00}{0.100\\times 10.00/30.00} = 5.65\\times 10^{-10}\\ \\mathrm{mol\\cdot dm^{-3}}$，$\\mathrm{pH} = 9.25$。\n（2）等量中和生成 $\\mathrm{NH_4^+}$，$c(\\mathrm{NH_4^+}) = \\frac{0.100\\times 20.00}{20.00 + 20.00} = 0.0500\\ \\mathrm{mol\\cdot dm^{-3}}$。\n$c^{\\mathrm{eq}}(\\mathrm{H^+}) \\approx \\sqrt{K_{\\mathrm{a}}^{\\ominus} c} = \\sqrt{5.65\\times 10^{-10}\\times 0.0500} = 5.32\\times 10^{-6}\\ \\mathrm{mol\\cdot dm^{-3}}$，$\\mathrm{pH} = 5.27$。\n（3）$\\mathrm{HCl}$ 过量，$c(\\mathrm{HCl}) = \\frac{0.100\\times(30.00 - 20.00)}{20.00 + 30.00} = 0.0200\\ \\mathrm{mol\\cdot dm^{-3}}$，$\\mathrm{pH} = -\\lg 0.0200 = 1.70$。"
+    },
+    "pitfall": "在混合或稀释计算中忘记除以混合后的总体积 $V_{\\text{总}}$（尤其是等当量点和强酸过量区，稀释倍数直接改变浓度）。",
+    "source": "《普通化学解题指南》P49-50, P57-58",
+    "lowPriority": false
+  },
+  {
+    "id": "method_ch3_05",
+    "chapterId": "ch3",
+    "sectionId": "3.3",
+    "title": "难溶电解质 $Q\\text{-}K_{\\mathrm{s}}^{\\ominus}$ 沉淀判据与残留离子计算",
+    "applicable": "利用溶度积常数 $K_{\\mathrm{s}}^{\\ominus}$ 判断溶液混合后是否生成沉淀、求开始沉淀的临界离子浓度及沉淀后残留离子浓度。",
+    "steps": [
+      "写出难溶电解质的溶解平衡式 $\\mathrm{A}_m\\mathrm{B}_n(\\mathrm{s}) \\rightleftharpoons m\\mathrm{A}^{n+}(\\mathrm{aq}) + n\\mathrm{B}^{m-}(\\mathrm{aq})$ 及 $K_{\\mathrm{s}}^{\\ominus} = \\{c^{\\mathrm{eq}}(\\mathrm{A}^{n+})\\}^m\\{c^{\\mathrm{eq}}(\\mathrm{B}^{m-})\\}^n$（涉及混合需先按总体积折算初始浓度）。",
+      "计算实时离子积 $Q = \\{c(\\mathrm{A}^{n+})\\}^m\\{c(\\mathrm{B}^{m-})\\}^n$，并与 $K_{\\mathrm{s}}^{\\ominus}$ 比较：$Q > K_{\\mathrm{s}}^{\\ominus}$ 生成沉淀，$Q = K_{\\mathrm{s}}^{\\ominus}$ 饱和，$Q < K_{\\mathrm{s}}^{\\ominus}$ 无沉淀。",
+      "求临界沉淀浓度或给定沉淀剂浓度下的残留离子浓度时，令 $Q = K_{\\mathrm{s}}^{\\ominus}$ 反解未知离子浓度即可。",
+      "若求在纯水中的溶解度 $s$，注意构型幂次关系（如 $\\mathrm{AB}$ 型 $K_{\\mathrm{s}}^{\\ominus} = s^2$，$\\mathrm{AB_2}$ 型 $K_{\\mathrm{s}}^{\\ominus} = 4s^3$）。"
+    ],
+    "example": {
+      "stem": "（习题 3.21）将 $\\mathrm{Pb(NO_3)_2}$ 溶液与 $\\mathrm{NaCl}$ 溶液混合，设混合液中 $\\mathrm{Pb(NO_3)_2}$ 的浓度为 $0.20\\ \\mathrm{mol\\cdot dm^{-3}}$（已知 $K_{\\mathrm{s}}^{\\ominus}(\\mathrm{PbCl_2}) = 1.17\\times 10^{-5}$），问：（1）当在混合溶液中 $\\mathrm{Cl^-}$ 的浓度等于 $5.0\\times 10^{-4}\\ \\mathrm{mol\\cdot dm^{-3}}$ 时，是否有沉淀生成？（2）当混合溶液中 $\\mathrm{Cl^-}$ 的浓度多大时，开始生成沉淀？（3）当混合溶液中 $\\mathrm{Cl^-}$ 的浓度为 $6.0\\times 10^{-2}\\ \\mathrm{mol\\cdot dm^{-3}}$ 时，残留于溶液中 $\\mathrm{Pb^{2+}}$ 的浓度为多少？",
+      "solution": "对溶解平衡 $\\mathrm{PbCl_2(s)} \\rightleftharpoons \\mathrm{Pb^{2+}(aq)} + 2\\mathrm{Cl^-(aq)}$，$K_{\\mathrm{s}}^{\\ominus}(\\mathrm{PbCl_2}) = \\{c^{\\mathrm{eq}}(\\mathrm{Pb^{2+}})\\}\\cdot\\{c^{\\mathrm{eq}}(\\mathrm{Cl^-})\\}^2 = 1.17\\times 10^{-5}$。\n（1）$Q = 0.20\\times(5.0\\times 10^{-4})^2 = 5.0\\times 10^{-8} < K_{\\mathrm{s}}^{\\ominus}$，故无沉淀生成。\n（2）开始沉淀临界条件为 $c(\\mathrm{Cl^-}) \\ge \\sqrt{K_{\\mathrm{s}}^{\\ominus}(\\mathrm{PbCl_2}) / c(\\mathrm{Pb^{2+}})} = \\sqrt{1.17\\times 10^{-5} / 0.20} = 7.6\\times 10^{-3}\\ \\mathrm{mol\\cdot dm^{-3}}$。\n（3）$c^{\\mathrm{eq}}(\\mathrm{Pb^{2+}}) = K_{\\mathrm{s}}^{\\ominus}(\\mathrm{PbCl_2}) / \\{c^{\\mathrm{eq}}(\\mathrm{Cl^-})\\}^2 = 1.17\\times 10^{-5} / (6.0\\times 10^{-2})^2 = 3.3\\times 10^{-3}\\ \\mathrm{mol\\cdot dm^{-3}}$。"
+    },
+    "pitfall": "在 $Q$ 和 $K_{\\mathrm{s}}^{\\ominus}$ 表达式中漏写系数幂次（如把 $\\mathrm{PbCl_2}$ 的 $[\\mathrm{Cl^-}]$ 忘记平方），或比较不同化学计量的难溶盐溶解度时直接比较 $K_{\\mathrm{s}}^{\\ominus}$ 大小。",
+    "source": "《普通化学解题指南》P54, P58-59",
+    "lowPriority": true
+  }
+]

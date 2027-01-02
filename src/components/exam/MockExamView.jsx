@@ -133,7 +133,10 @@ export default function MockExamView({
     async (paperId, restoreDraft = null) => {
       setLoadingPaperId(paperId);
       try {
-        const p = await loadMockPaper(paperId);
+        const p =
+          restoreDraft && restoreDraft.paperId === paperId && restoreDraft.dynamicPaper
+            ? restoreDraft.dynamicPaper
+            : await loadMockPaper(paperId);
         const flat = flattenPaper(p);
         setPaper(p);
         setFlatQs(flat);
@@ -202,6 +205,7 @@ export default function MockExamView({
       startedAt,
       elapsedSec,
       savedAt: Date.now(),
+      ...(paper.id === 'paper-dynamic' ? { dynamicPaper: paper } : {}),
     };
     saveDraft(draft);
     setSavedDraftInfo(draft);

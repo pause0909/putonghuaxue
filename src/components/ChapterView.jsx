@@ -4,6 +4,7 @@ import {
   BookOpen,
   Check,
   ChevronRight,
+  Compass,
   Flame,
   GraduationCap,
   Play,
@@ -14,6 +15,7 @@ import {
 import { getConceptExtra } from '../data/conceptExtras';
 import { getConceptVideo } from '../data/biliVideos';
 import { getConceptPriority, getSectionPriority, renderStarsText } from '../data/examMeta';
+import { LIBRARY_META } from '../data/library/libraryLoader';
 import { getMastery, isExampleDone } from '../utils/storage';
 import { LeiBoxButton, LeiBoxCard } from './leibox';
 import { ChemText, stripChemToPlain } from '../utils/katex';
@@ -22,6 +24,7 @@ import '../styles/concept-card.css';
 const ConceptDetailView = lazy(() => import('./ConceptDetailView'));
 const ExamplesStage = lazy(() => import('./ExamplesStage'));
 const ExercisesStage = lazy(() => import('./ExercisesStage'));
+const ChapterMethodsStage = lazy(() => import('./ChapterMethodsStage'));
 
 function StageFallback({ text = '正在按需加载本节内容…' }) {
   return <div className="lazy-view-loader">{text}</div>;
@@ -34,7 +37,7 @@ export default function ChapterView({
   state,
   memoryState,
   activeConceptId = null,
-  subView = null, // null | 'concept' | 'exercises' | 'examples'
+  subView = null, // null | 'concept' | 'exercises' | 'examples' | 'methods'
   activeSecId = null,
   memoryDueCount,
   highlightedSecId,
@@ -44,6 +47,7 @@ export default function ChapterView({
   onSwitchConceptDetail,
   onOpenSectionExercises,
   onOpenChapterExamples,
+  onOpenChapterMethods,
   onBackFromDetail,
   onNavigateMemory,
   onStartChapterQuiz,
@@ -229,6 +233,41 @@ export default function ChapterView({
     );
   }
 
+  // 3b. 本章解题方法与题型套路独立子界面（总览 → 章节列表 → 解题方法）
+  if (subView === 'methods') {
+    const methodCount = LIBRARY_META.methodsByChapter?.[chapterSummary.id] || 0;
+    return (
+      <div className="layered-page detail-page-root rb-page-enter" id="chapterMethodsView">
+        <div className="detail-topbar-sticky">
+          <button
+            type="button"
+            id="btnDetailBack"
+            className="detail-back-btn"
+            onClick={onBackFromDetail}
+          >
+            <ArrowLeft size={18} strokeWidth={1.75} />
+            <span>返回</span>
+          </button>
+          <div className="detail-topbar-mid">
+            <span className="detail-topbar-crumb">
+              {chapterSummary.title} · 解题方法与题型套路
+            </span>
+            <span className="detail-topbar-progress num-tab">
+              共 {methodCount} 套方法
+            </span>
+          </div>
+        </div>
+
+        <Suspense fallback={<StageFallback text="正在按需加载本章解题方法卡…" />}>
+          <ChapterMethodsStage
+            chapterId={chapterSummary.id}
+            chapterTitle={chapterSummary.title}
+          />
+        </Suspense>
+      </div>
+    );
+  }
+
   // 4. 章节主视图：清爽的卡片列表（只显示标题、口诀预览、掌握状态、星级；点击进入独立详情页）
   const workedDoneCount = chapter
     ? (chapter.workedExamples || []).filter((ex) => isExampleDone(state, ex)).length
@@ -280,6 +319,19 @@ export default function ChapterView({
               <GraduationCap size={16} strokeWidth={1.75} />
               <span className="num-tab">
                 母题精讲 ({workedDoneCount}/{chapter.workedExamples.length})
+              </span>
+            </LeiBoxButton>
+          )}
+          {(LIBRARY_META.methodsByChapter?.[chapterSummary.id] || 0) > 0 && (
+            <LeiBoxButton
+              variant="secondary"
+              weight="light"
+              id="btnOpenChapterMethods"
+              onClick={() => onOpenChapterMethods?.(chapterSummary.id)}
+            >
+              <Compass size={16} strokeWidth={1.75} />
+              <span className="num-tab">
+                解题方法 ({LIBRARY_META.methodsByChapter[chapterSummary.id]})
               </span>
             </LeiBoxButton>
           )}

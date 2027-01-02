@@ -11,30 +11,38 @@ export const LIBRARY_CHAPTERS = [
 ];
 
 export const LIBRARY_META = {
-  "totalQuestions": 492,
+  "totalQuestions": 510,
   "questionsByChapter": {
     "ch1": 52,
     "ch2": 95,
-    "ch3": 125,
-    "ch4": 64,
+    "ch3": 141,
+    "ch4": 66,
     "ch5": 156
   },
   "questionsByType": {
-    "single": 223,
+    "single": 231,
     "multi": 24,
-    "tf": 69,
-    "fill": 126,
-    "calc": 50
+    "tf": 71,
+    "fill": 128,
+    "calc": 56
   },
-  "uncertainQuestions": 0,
-  "totalPdfNotes": 58,
-  "totalNotesMerged": 108,
+  "uncertainQuestions": 2,
+  "totalPdfNotes": 69,
+  "totalNotesMerged": 119,
   "notesByChapter": {
-    "ch1": 10,
-    "ch2": 11,
-    "ch3": 13,
-    "ch4": 10,
-    "ch5": 14
+    "ch1": 12,
+    "ch2": 13,
+    "ch3": 15,
+    "ch4": 12,
+    "ch5": 17
+  },
+  "totalMethods": 24,
+  "methodsByChapter": {
+    "ch1": 4,
+    "ch2": 5,
+    "ch3": 5,
+    "ch4": 5,
+    "ch5": 5
   },
   "totalGlossary": 125,
   "glossaryByChapter": {
@@ -63,8 +71,17 @@ const noteImporters = {
   ch5: () => import('./notes-ch5.json'),
 };
 
+const methodImporters = {
+  ch1: () => import('./methods-ch1.json'),
+  ch2: () => import('./methods-ch2.json'),
+  ch3: () => import('./methods-ch3.json'),
+  ch4: () => import('./methods-ch4.json'),
+  ch5: () => import('./methods-ch5.json'),
+};
+
 const qCache = new Map();
 const nCache = new Map();
+const mCache = new Map();
 let allQPromise = null;
 let glossaryPromise = null;
 
@@ -92,6 +109,15 @@ export async function loadLibraryNotes(chapterId) {
   const mod = await noteImporters[id]();
   const data = mod.default || mod;
   nCache.set(id, data);
+  return data;
+}
+
+export async function loadChapterMethods(chapterId) {
+  const id = methodImporters[chapterId] ? chapterId : 'ch1';
+  if (mCache.has(id)) return mCache.get(id);
+  const mod = await methodImporters[id]();
+  const data = mod.default || mod;
+  mCache.set(id, data);
   return data;
 }
 

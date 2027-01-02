@@ -1,0 +1,102 @@
+[
+  {
+    "id": "method_ch2_01",
+    "chapterId": "ch2",
+    "sectionId": "2.1",
+    "title": "任意温度与非标准态反应方向判据（等温方程）",
+    "applicable": "已知 $298\\ \\mathrm{K}$ 热力学数据，判断反应在非 $298\\ \\mathrm{K}$ 温度或非标准分压/浓度条件下的自发进行方向。",
+    "steps": [
+      "由 $298\\ \\mathrm{K}$ 附录数据分别计算 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}(298\\ \\mathrm{K}) = \\sum\\nu_{\\mathrm{B}}\\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus}(\\mathrm{B})$ 与 $\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus}(298\\ \\mathrm{K}) = \\sum\\nu_{\\mathrm{B}}S_{\\mathrm{m}}^{\\ominus}(\\mathrm{B})$。",
+      "忽略 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 和 $\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus}$ 随温度的变化，计算目标温度 $T$ 下的标准吉布斯函数变：$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}(T) \\approx \\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}(298\\ \\mathrm{K}) - T\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus}(298\\ \\mathrm{K})$。",
+      "若在非标准态下进行，由给定分压（除以 $p^{\\ominus} = 100\\ \\mathrm{kPa}$）或浓度写出反应商 $Q$。",
+      "代入等温方程 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}(T) = \\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}(T) + RT\\ln Q$，由 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}(T) < 0$ 判正向自发、$> 0$ 判逆向自发、$= 0$ 为平衡态。"
+    ],
+    "example": {
+      "stem": "（习题 2.16）利用标准热力学数据，计算反应 $\\mathrm{CO_2(g)} + \\mathrm{H_2(g)} \\rightleftharpoons \\mathrm{CO(g)} + \\mathrm{H_2O(g)}$ 在 $873\\ \\mathrm{K}$ 时的 $K^{\\ominus}$；若在 $873\\ \\mathrm{K}$ 时，混合气体中 $\\mathrm{CO_2}$、$\\mathrm{H_2}$、$\\mathrm{CO}$ 和 $\\mathrm{H_2O(g)}$ 的分压依次为 $127\\ \\mathrm{kPa}$、$127\\ \\mathrm{kPa}$、$76\\ \\mathrm{kPa}$ 和 $76\\ \\mathrm{kPa}$，试判断反应向哪一方向进行？（$298\\ \\mathrm{K}$ 时各物质 $\\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus}$ 与 $S_{\\mathrm{m}}^{\\ominus}$：$\\mathrm{CO_2(g)}$ 为 $-393.509\\ \\mathrm{kJ\\cdot mol^{-1}}$、$213.74\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$；$\\mathrm{H_2(g)}$ 为 $0$、$130.684\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$；$\\mathrm{CO(g)}$ 为 $-110.525\\ \\mathrm{kJ\\cdot mol^{-1}}$、$197.674\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$；$\\mathrm{H_2O(g)}$ 为 $-241.818\\ \\mathrm{kJ\\cdot mol^{-1}}$、$188.825\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$）",
+      "solution": "（1）$\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}(298\\ \\mathrm{K}) = (-110.525 - 241.818) - (-393.509 + 0) = +41.17\\ \\mathrm{kJ\\cdot mol^{-1}}$；\n$\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus}(298\\ \\mathrm{K}) = (197.674 + 188.825) - (213.74 + 130.684) = +42.08\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$。\n（2）$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}(873\\ \\mathrm{K}) \\approx 41.17 - 873\\times 42.08\\times 10^{-3} = +4.43\\ \\mathrm{kJ\\cdot mol^{-1}}$。\n由 $\\ln K^{\\ominus}(873\\ \\mathrm{K}) = -\\frac{\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}}{RT} = -\\frac{4.43\\times 10^3}{8.314\\times 873} = -0.610$，得 $K^{\\ominus}(873\\ \\mathrm{K}) = 0.54$。\n（3）非标准态下，$Q = \\frac{(76/100)\\times(76/100)}{(127/100)\\times(127/100)} = (\\frac{76}{127})^2 = 0.358$。\n$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}(873\\ \\mathrm{K}) = 4.43 + 8.314\\times 10^{-3}\\times 873\\times \\ln 0.358 = 4.43 - 7.45 = -3.0\\ \\mathrm{kJ\\cdot mol^{-1}} < 0$，故反应正向自发进行。"
+    },
+    "pitfall": "在非 $298\\ \\mathrm{K}$ 条件下直接套用 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}(298\\ \\mathrm{K})$ 而不重算 $-T\\Delta_{\\mathrm{r}}S_{\\mathrm{m}}^{\\ominus}$，或直接用 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}$ 的正负代替 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}$ 判断非标准态方向。",
+    "source": "《普通化学解题指南》P32-34, P39",
+    "lowPriority": false
+  },
+  {
+    "id": "method_ch2_02",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "title": "气体平衡三段式与 $K^{\\ominus}$、转化率计算",
+    "applicable": "已知反应初始投料量及平衡总压（或某组分平衡分压/转化率），求解平衡分压、转化率及标准平衡常数 $K^{\\ominus}$。",
+    "steps": [
+      "列出“起始量—变化量—平衡量”三段式，设某物质的变化量或产物生成量为 $x\\ \\mathrm{mol}$。",
+      "若已知恒温恒容下总压由 $p_0$ 变为 $p_{\\text{总}}$，利用同温同容下 $p \\propto n$ 的关系（$p_0 / p_{\\text{总}} = n_0 / n_{\\text{总}}$）解出 $x$。",
+      "由 $p_{\\mathrm{B}} = \\frac{n_{\\mathrm{B}}}{n_{\\text{总}}} p_{\\text{总}}$ 求出各气体的平衡分压，并计算转化率 $\\alpha = \\Delta n / n_0$。",
+      "将各平衡分压除以标准压力 $p^{\\ominus} = 100\\ \\mathrm{kPa}$（若题目压力单位为 $\\mathrm{kPa}$）代入 $K^{\\ominus} = \\prod (p_{\\mathrm{B}}^{\\mathrm{eq}}/p^{\\ominus})^{\\nu_{\\mathrm{B}}}$ 计算。"
+    ],
+    "example": {
+      "stem": "（习题 2.12）在一定温度和容积不变的容器中，通入 $8.0\\ \\mathrm{mol\\ SO_2}$ 和 $4.0\\ \\mathrm{mol\\ O_2}$，混合气体的初始总压为 $300\\ \\mathrm{kPa}$。反应 $2\\mathrm{SO_2(g)} + \\mathrm{O_2(g)} \\rightleftharpoons 2\\mathrm{SO_3(g)}$ 达到平衡时，总压下降到 $220\\ \\mathrm{kPa}$。试计算：（1）平衡时 $\\mathrm{SO_2}$ 的转化率；（2）平衡时各组分的分压；（3）此温度下反应的平衡常数 $K^{\\ominus}$。",
+      "solution": "（1）设平衡时生成 $\\mathrm{SO_3}$ 为 $x\\ \\mathrm{mol}$，则：\n起始物质的量/$\\mathrm{mol}$：$n(\\mathrm{SO_2}) = 8.0$，$n(\\mathrm{O_2}) = 4.0$，$n(\\mathrm{SO_3}) = 0$，$n_0 = 12.0$；\n平衡物质的量/$\\mathrm{mol}$：$8.0 - x$，$4.0 - \\frac{x}{2}$，$x$，$n_{\\text{总}} = 12.0 - \\frac{x}{2}$。\n恒温恒容下 $\\frac{300}{220} = \\frac{12.0}{12.0 - x/2}$，解得 $12.0 - \\frac{x}{2} = 8.8$，$x = 6.4\\ \\mathrm{mol}$。\n$\\mathrm{SO_2}$ 转化率 $\\alpha(\\mathrm{SO_2}) = \\frac{6.4}{8.0}\\times 100\\% = 80\\%$。\n（2）$n_{\\text{总}} = 8.8\\ \\mathrm{mol}$，平衡时 $n(\\mathrm{SO_2}) = 1.6\\ \\mathrm{mol}$，$n(\\mathrm{O_2}) = 0.8\\ \\mathrm{mol}$，$n(\\mathrm{SO_3}) = 6.4\\ \\mathrm{mol}$。\n各组分平衡分压：$p^{\\mathrm{eq}}(\\mathrm{SO_2}) = \\frac{1.6}{8.8}\\times 220 = 40\\ \\mathrm{kPa}$，$p^{\\mathrm{eq}}(\\mathrm{O_2}) = \\frac{0.8}{8.8}\\times 220 = 20\\ \\mathrm{kPa}$，$p^{\\mathrm{eq}}(\\mathrm{SO_3}) = \\frac{6.4}{8.8}\\times 220 = 160\\ \\mathrm{kPa}$。\n（3）$K^{\\ominus} = \\frac{(160/100)^2}{(40/100)^2(20/100)} = 80$。"
+    },
+    "pitfall": "代入 $K^{\\ominus}$ 时忘记用 $p^{\\ominus} = 100\\ \\mathrm{kPa}$ 归一化（尤其是气体总分子数前后不等时，$\\Delta\\nu \\neq 0$ 会直接导致 $K^{\\ominus}$ 差出 $100^{\\Delta\\nu}$ 倍）。",
+    "source": "《普通化学解题指南》P29-30, P39-40",
+    "lowPriority": false
+  },
+  {
+    "id": "method_ch2_03",
+    "chapterId": "ch2",
+    "sectionId": "2.2",
+    "title": "范特霍夫等压方程求变温平衡常数 $K^{\\ominus}(T_2)$",
+    "applicable": "已知反应在温度 $T_1$ 下的 $K_1^{\\ominus}$ 与 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$，求另一温度 $T_2$ 下的 $K_2^{\\ominus}$ 或反推 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$。",
+    "steps": [
+      "写出目标反应并计算（或读取）其标准摩尔反应焓变 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$，统一化为 $\\mathrm{J\\cdot mol^{-1}}$。",
+      "将两温度化为热力学温度 $T_1$、$T_2$（单位 $\\mathrm{K}$）。",
+      "套用范特霍夫等压方程：$\\ln\\frac{K_2^{\\ominus}}{K_1^{\\ominus}} = \\frac{\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right) = \\frac{\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}(T_2 - T_1)}{R T_1 T_2}$。",
+      "取指数求出 $K_2^{\\ominus}$，并用“吸热升温 $K^{\\ominus}$ 变大、放热升温 $K^{\\ominus}$ 变小”复核量级。"
+    ],
+    "example": {
+      "stem": "（习题 2.15）已知反应 $\\frac{1}{2}\\mathrm{H_2(g)} + \\frac{1}{2}\\mathrm{Cl_2(g)} \\rightleftharpoons \\mathrm{HCl(g)}$ 在 $298\\ \\mathrm{K}$ 时 $K^{\\ominus} = 4.9\\times 10^{16}$，$\\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus}(\\mathrm{HCl, g}) = -92.31\\ \\mathrm{kJ\\cdot mol^{-1}}$。试计算该反应在 $500\\ \\mathrm{K}$ 时的标准平衡常数 $K^{\\ominus}$。",
+      "solution": "该反应恰好是 $\\mathrm{HCl(g)}$ 的生成反应，故 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} = -92.31\\ \\mathrm{kJ\\cdot mol^{-1}} = -9.231\\times 10^4\\ \\mathrm{J\\cdot mol^{-1}}$。\n代入范特霍夫方程（以 $T_1 = 298.15\\ \\mathrm{K}$，$T_2 = 500\\ \\mathrm{K}$）：\n$\\ln\\frac{K_2^{\\ominus}}{4.9\\times 10^{16}} = \\frac{-9.231\\times 10^4}{8.314}\\left(\\frac{1}{298.15} - \\frac{1}{500}\\right) = \\frac{-9.231\\times 10^4 \\times 201.85}{8.314\\times 298.15\\times 500} = -15.03$（注：原书 P32 该行中间数误印为 $-22.5$，实为 $-15.03$）。\n则 $K_2^{\\ominus} = 4.9\\times 10^{16}\\times e^{-15.03} = 1.4\\times 10^{10}$（与原书最终结果一致，放热反应升温 $K^{\\ominus}$ 显著减小）。"
+    },
+    "pitfall": "把 $\\frac{1}{T_1} - \\frac{1}{T_2}$ 与 $\\frac{1}{T_2} - \\frac{1}{T_1}$ 的正负号记反，或把 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 误用 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}$ 代入范特霍夫方程。",
+    "source": "《普通化学解题指南》P32, P40",
+    "lowPriority": false
+  },
+  {
+    "id": "method_ch2_04",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "title": "基元反应速率方程与浓度/体积倍率计算",
+    "applicable": "已知反应为基元反应，要求写出速率方程、确定反应级数，或计算体积/浓度变化引起的速率倍数变化。",
+    "steps": [
+      "确认“基元反应”（或“元反应”）前提：仅基元反应可直接将反应物化学计量数写为速率方程中的浓度指数；非基元反应级数须由实验测定。",
+      "写出速率方程 $v = k\\{c(\\mathrm{A})\\}^a\\{c(\\mathrm{B})\\}^b$，反应总级数 $n = a + b$。",
+      "若容器体积变为原来的 $\\lambda$ 倍，各气态反应物浓度同时变为原来的 $1/\\lambda$；若单组分浓度变为原来的 $m$ 倍，其余不变。",
+      "将新浓度代入速率方程作比 $v'/v$，直接求得速率变化倍数。"
+    ],
+    "example": {
+      "stem": "（习题 2.18）研究指出下列反应在一定温度范围内为元反应：$2\\mathrm{NO(g)} + \\mathrm{Cl_2(g)} \\longrightarrow 2\\mathrm{NOCl(g)}$。（1）写出该反应的速率方程。（2）该反应的级数是多少？（3）其他条件不变，如果将容器的体积增加到原来的 $2$ 倍，反应速率如何变化？（4）如果容器体积不变而将 $\\mathrm{NO}$ 的浓度增加到原来的 $3$ 倍，反应速率又将怎样变化？",
+      "solution": "（1）速率方程为：$v = k\\{c(\\mathrm{NO})\\}^2\\cdot\\{c(\\mathrm{Cl_2})\\}$。\n（2）反应级数为 $2 + 1 = 3$（三级反应）。\n（3）体积增加到原来的 $2$ 倍，各气体浓度均降为原来的 $\\frac{1}{2}$，则 $v' = k\\left(\\frac{1}{2}c(\\mathrm{NO})\\right)^2\\left(\\frac{1}{2}c(\\mathrm{Cl_2})\\right) = \\frac{1}{8}v$，速率减小为原来的 $\\frac{1}{8}$。\n（4）$\\mathrm{NO}$ 浓度增加到原来的 $3$ 倍，则 $v'' = k\\{3c(\\mathrm{NO})\\}^2\\{c(\\mathrm{Cl_2})\\} = 9v$，速率增大为原来的 $9$ 倍。"
+    },
+    "pitfall": "对非基元反应也擅自按配平系数写指数，或算容器体积加倍时只缩放某一种气体而漏掉另一种反应气体。",
+    "source": "《普通化学解题指南》P34-35, P40",
+    "lowPriority": false
+  },
+  {
+    "id": "method_ch2_05",
+    "chapterId": "ch2",
+    "sectionId": "2.3",
+    "title": "阿伦尼乌斯方程求温度对速率常数的影响",
+    "applicable": "已知反应的活化能 $E_{\\mathrm{a}}$ 及两个温度 $T_1$、$T_2$，求速率常数（或反应速率）变化倍数，或由两温度下速率反推 $E_{\\mathrm{a}}$。",
+    "steps": [
+      "将活化能 $E_{\\mathrm{a}}$ 由 $\\mathrm{kJ\\cdot mol^{-1}}$ 换算为 $\\mathrm{J\\cdot mol^{-1}}$，温度化为热力学温度 $T_1$、$T_2$（$\\mathrm{K}$）。",
+      "在浓度不变时 $\\frac{v_2}{v_1} = \\frac{k_2}{k_1}$，应用阿伦尼乌斯公式：$\\ln\\frac{k_2}{k_1} = \\frac{E_{\\mathrm{a}}(T_2 - T_1)}{R T_1 T_2}$。",
+      "若已知半衰期或反应完成相同百分率所需时间 $t$，利用 $k \\propto 1/t$ 得 $\\ln\\frac{k_2}{k_1} = \\ln\\frac{t_1}{t_2}$。",
+      "取自然指数 $e^{(\\cdots)}$ 得到 $k_2 / k_1$（升温必增大，且 $E_{\\mathrm{a}}$ 越大温度效应越显著）。"
+    ],
+    "example": {
+      "stem": "（习题 2.20）根据实验结果，在高温时焦炭中碳与二氧化碳的反应：$\\mathrm{C + CO_2 \\longrightarrow 2CO}$，其活化能为 $167.4\\ \\mathrm{kJ\\cdot mol^{-1}}$，计算自 $900\\ \\mathrm{K}$ 升高到 $1000\\ \\mathrm{K}$ 时，反应速率的变化。",
+      "solution": "设 $\\mathrm{CO_2}$ 浓度不变，由阿伦尼乌斯公式：\n$\\ln\\frac{v(T_2)}{v(T_1)} = \\ln\\frac{k(T_2)}{k(T_1)} = \\frac{E_{\\mathrm{a}}(T_2 - T_1)}{R T_1 T_2} = \\frac{167.4\\times 10^3\\ \\mathrm{J\\cdot mol^{-1}} \\times (1000 - 900)\\ \\mathrm{K}}{8.314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}\\times 900\\ \\mathrm{K}\\times 1000\\ \\mathrm{K}} = 2.24$。\n解得 $\\frac{v(T_2)}{v(T_1)} = e^{2.24} = 9.4$，即反应速率增大为原来的 $9.4$ 倍。"
+    },
+    "pitfall": "混淆阿伦尼乌斯公式中的 $E_{\\mathrm{a}}$（永远为正，升温 $k$ 恒增）与范特霍夫公式中的 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$（可正可负，决定 $K^{\\ominus}$ 增减方向）。",
+    "source": "《普通化学解题指南》P35-36, P40-41",
+    "lowPriority": true
+  }
+]

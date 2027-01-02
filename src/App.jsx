@@ -2619,6 +2619,12 @@ export default function App() {
                     subView: 'examples',
                   })
                 }
+                onOpenChapterMethods={(cid) =>
+                  navigateTo('chapter', {
+                    chapterId: cid,
+                    subView: 'methods',
+                  })
+                }
                 onBackFromDetail={handleBackFromDetail}
                 onNavigateMemory={() => navigateTo('memory')}
                 onStartChapterQuiz={(cid) =>

@@ -7,7 +7,7 @@
 
 .gf-hud-root {
   position: fixed;
-  top: calc(var(--topbar-h, 60px) + 48px);
+  top: calc(var(--topbar-h, 60px) + 58px);
   right: 16px;
   z-index: 10390;
   pointer-events: none;
@@ -30,7 +30,13 @@ body:has(#floatingCalcPanel) .gf-hud-root {
 }
 
 @media (max-width: 640px) {
-  body:has(#floatingCalcPanel) .gf-hud-root {
+  body:has(#floatingCalcPanel) .gf-hud-root,
+  body:has(#symbolDetailPopover) .gf-hud-root {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  body:has(#symbolDetailPopover) .calc-fab {
     opacity: 0;
     pointer-events: none;
   }

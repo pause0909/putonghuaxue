@@ -4,7 +4,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 const SymbolDetailPopover = lazy(() => import('./SymbolDetailPopover'));
 
 const SKIP_SELECTOR =
-  '.calc-key, .no-sym-pop, .sym-tool-card-copy, .lb-quiz-opt, .quiz-single-options button, .step-options button, .subitem-controls button, .qb-opt, .mock-opt, .quiz-opt, .opt-btn, .mcq-opt';
+  '.calc-key, .no-sym-pop, .sym-tool-card-copy, .lb-quiz-opt, .lib-opt-btn:not(.is-locked), .me-opt, .quiz-single-options button, .step-options button, .subitem-controls button, .qb-opt, .mock-opt, .quiz-opt, .opt-btn, .mcq-opt';
 
 /**
  * 顶层极轻量符号点选监听器：
@@ -106,11 +106,15 @@ export default function SymbolPopoverHost({
     };
     document.addEventListener('click', onClick, false);
     document.addEventListener('keydown', onKeyDown, false);
+    window.addEventListener('hashchange', close);
+    window.addEventListener('popstate', close);
     return () => {
       document.removeEventListener('click', onClick, false);
       document.removeEventListener('keydown', onKeyDown, false);
+      window.removeEventListener('hashchange', close);
+      window.removeEventListener('popstate', close);
     };
-  }, [triggerFromTarget]);
+  }, [triggerFromTarget, close]);
 
   if (!active) return null;
 

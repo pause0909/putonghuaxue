@@ -566,6 +566,36 @@
             }
           ],
           "finalTakeaway": "遇到 $\\ce{HF}$、$\\ce{H3PO4}$ 或极稀弱酸时，c/$K_{\\mathrm{a}}^{\\ominus}$ < 500 是高频陷阱：最简式一定会高估 c($\\ce{H^+}$)，解一元二次方程一步到位最稳妥。"
+        },
+        {
+          "label": "雨课堂2026真题（带做）",
+          "problem": "$298.15\\ \\mathrm{K}$ 时，由实验测得 $0.500\\ \\mathrm{mol\\cdot L^{-1}}$ 的某弱一元酸溶液中有 $0.00368\\%$ 的酸分子发生解离。分步计算该酸的离解常数 $K_{\\mathrm{a}}^{\\ominus}$、溶液中的 $c(\\ce{H+})$ 和 $\\mathrm{pH}$。",
+          "steps": [
+            {
+              "stepTitle": "第 1 步：换算解离度 $\\alpha$ 并求 $K_{\\mathrm{a}}^{\\ominus}$",
+              "prompt": "已知 $c = 0.500\\ \\mathrm{mol\\cdot L^{-1}}$，解离百分率为 $0.00368\\%$（即 $\\alpha = 3.68\\times 10^{-5} \\ll 5\\%$），利用 $K_{\\mathrm{a}}^{\\ominus} \\approx c\\alpha^2$ 算得的 $K_{\\mathrm{a}}^{\\ominus}$ 为？",
+              "options": [
+                "$6.77\\times 10^{-10}$",
+                "$6.77\\times 10^{-6}$",
+                "$1.84\\times 10^{-5}$"
+              ],
+              "correctIndex": 0,
+              "feedback": "注意把百分号化成小数：$\\alpha = 0.00368\\% = 3.68\\times 10^{-5}$，代入 $K_{\\mathrm{a}}^{\\ominus} = 0.500\\times (3.68\\times 10^{-5})^2 = 6.77\\times 10^{-10}$。",
+              "formulaUsed": "$K_{\\mathrm{a}}^{\\ominus} = \\dfrac{c\\alpha^2}{1-\\alpha} \\approx c\\alpha^2$"
+            },
+            {
+              "stepTitle": "第 2 步：检验最简式并求 $c(\\ce{H+})$ 与 $\\mathrm{pH}$",
+              "prompt": "已知 $c = 0.500\\ \\mathrm{mol\\cdot L^{-1}}$、$K_{\\mathrm{a}}^{\\ominus} = 6.77\\times 10^{-10}$（满足 $c/K_{\\mathrm{a}}^{\\ominus} > 500$），则该溶液的 $c(\\ce{H+})$ 与 $\\mathrm{pH}$ 分别是？",
+              "options": [
+                "$c(\\ce{H+}) = 1.84\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pH} = 4.74$",
+                "$c(\\ce{H+}) = 3.68\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pH} = 4.43$",
+                "$c(\\ce{H+}) = 1.84\\times 10^{-3}\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pH} = 2.74$"
+              ],
+              "correctIndex": 0,
+              "feedback": "$c(\\ce{H+}) = \\sqrt{K_{\\mathrm{a}}^{\\ominus}\\cdot c} = 1.84\\times 10^{-5}\\ \\mathrm{mol\\cdot L^{-1}}$，$\\mathrm{pH} = -\\lg(1.84\\times 10^{-5}) = 4.74$。",
+              "formulaUsed": "$c(\\ce{H+}) = \\sqrt{K_{\\mathrm{a}}^{\\ominus}\\cdot c},\\quad \\mathrm{pH} = -\\lg c(\\ce{H+})$"
+            }
+          ]
         }
       ]
     },
@@ -678,6 +708,36 @@
             }
           ],
           "finalTakeaway": "酸碱滴定三段心法：欠量看缓冲（半中和 $\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}}^{\\ominus}$ 或 $\\mathrm{pOH} = \\mathrm{p}K_{\\mathrm{b}}^{\\ominus}$），等量看盐解离（别忘体积稀释），过量看强酸/强碱剩余（别忘除以总体积）。"
+        },
+        {
+          "label": "雨课堂2026真题（带做）",
+          "problem": "配制 $\\mathrm{pH} = 8.25$ 的缓冲溶液，问在 $200\\ \\mathrm{mL}\\ 0.20\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{NH3\\cdot H2O}$ 中应加入 $0.50\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HCl}$ 多少毫升？（已知 $\\ce{NH3\\cdot H2O}$ 的 $\\mathrm{p}K_{\\mathrm{b}}^{\\ominus} = 4.75$）",
+          "steps": [
+            {
+              "stepTitle": "第 1 步：由目标 $\\mathrm{pH}$ 求缓冲比 $c(\\ce{NH3\\cdot H2O})/c(\\ce{NH4+})$",
+              "prompt": "已知目标 $\\mathrm{pH} = 8.25$（$\\mathrm{pOH} = 14 - 8.25 = 5.75$），$\\mathrm{p}K_{\\mathrm{b}}^{\\ominus} = 4.75$。代入 $\\mathrm{pOH} = \\mathrm{p}K_{\\mathrm{b}}^{\\ominus} - \\lg\\frac{c(\\ce{NH3\\cdot H2O})}{c(\\ce{NH4+})}$，解得比值 $c(\\ce{NH3\\cdot H2O})/c(\\ce{NH4+})$ 为？",
+              "options": [
+                "$10$",
+                "$0.1$",
+                "$1.0$"
+              ],
+              "correctIndex": 1,
+              "feedback": "$5.75 = 4.75 - \\lg\\frac{c(\\ce{NH3\\cdot H2O})}{c(\\ce{NH4+})} \\implies \\lg\\frac{c(\\ce{NH3\\cdot H2O})}{c(\\ce{NH4+})} = -1.00 \\implies \\frac{c(\\ce{NH3\\cdot H2O})}{c(\\ce{NH4+})} = 0.1$。",
+              "formulaUsed": "$\\mathrm{pOH} = \\mathrm{p}K_{\\mathrm{b}}^{\\ominus} - \\lg\\dfrac{c(\\text{共轭碱})}{c(\\text{共轭酸})}$"
+            },
+            {
+              "stepTitle": "第 2 步：列中和后物质的量方程求 $V(\\ce{HCl})$",
+              "prompt": "已知 $n_0(\\ce{NH3}) = 200\\times 0.20 = 40\\ \\mathrm{mmol}$，设加入 $0.50\\ \\mathrm{mol\\cdot L^{-1}}\\ \\ce{HCl}$ 体积为 $x\\ \\mathrm{mL}$，满足 $\\frac{40 - 0.50 x}{0.50 x} = 0.1$，解得 $x$ 为？",
+              "options": [
+                "$72.73\\ \\mathrm{mL}$",
+                "$40.00\\ \\mathrm{mL}$",
+                "$80.00\\ \\mathrm{mL}$"
+              ],
+              "correctIndex": 0,
+              "feedback": "$40 - 0.50x = 0.05x \\implies 0.55x = 40 \\implies x = 72.73\\ \\mathrm{mL}$。注意共轭酸碱同处一混合液，总体积 $(200+x)$ 在比值中直接约去。",
+              "formulaUsed": "$\\dfrac{n_{\\text{剩}}(\\ce{NH3})}{n_{\\text{生}}(\\ce{NH4+})} = 0.1$"
+            }
+          ]
         }
       ]
     },

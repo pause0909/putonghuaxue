@@ -36,7 +36,9 @@
 .calc-key [data-sym],
 .no-sym-pop [data-sym],
 .quiz-opt:not(.is-locked) [data-sym],
-.opt-btn:not(.is-locked) [data-sym] {
+.opt-btn:not(.is-locked) [data-sym],
+.lib-opt-btn:not(.is-locked) [data-sym],
+.me-opt [data-sym] {
   cursor: inherit;
   text-decoration: none;
   background: transparent !important;

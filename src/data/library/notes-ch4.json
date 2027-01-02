@@ -1,1 +1,253 @@
-[{"id":"lib_note_ch4_01","chapterId":"ch4","sectionId":"4.1","conceptId":"4.1_c0","isSupplement":true,"title":"元素氧化数确定的七条核心规则与特例","source":"《无机化学》知识点总结(29页) P9","conclusion":"按电负性与优先次序赋值可快速求得任意化合物或离子中各元素的氧化数，重点防范氢化物、过氧化物及氟化氧三大特例。","points":["基础三条：（1）单质中元素氧化数为 $0$；（2）单原子离子氧化数等于离子电荷数；（3）中性分子代数和为 $0$，多原子离子代数和等于离子电荷数。","固定高优先元素：氟在一切化合物中恒为 $-1$；碱金属（I A）恒为 $+1$，碱土金属（II A）恒为 $+2$。","氢的常规与特例：绝大多数化合物中 $\\mathrm{H}$ 为 $+1$，但在金属氢化物（如 $\\mathrm{NaH}, \\mathrm{CaH}_2, \\mathrm{LiAlH}_4$）中 $\\mathrm{H}$ 为 $-1$。","氧的常规与特例：通常为 $-2$；在过氧化物（$\\mathrm{H}_2\\mathrm{O}_2, \\mathrm{Na}_2\\mathrm{O}_2, \\mathrm{BaO}_2$）中为 $-1$；在超氧化物（$\\mathrm{KO}_2$）中为 $-\\frac{1}{2}$；在氟化物 $\\mathrm{OF}_2$ 中为 $+2$、$\\mathrm{O}_2\\mathrm{F}_2$ 中为 $+1$。"],"formulas":["$\\sum n_i \\cdot \\mathrm{ON}_i = q_{\\text{离子}}$"],"pitfall":"遇到含过氧键的物种（如 $\\mathrm{S}_2\\mathrm{O}_8^{2-}, \\mathrm{CrO}_5$）不能机械按 $\\mathrm{O}=-2$ 算出超过最高族价的氧化数，须识别过氧键中 $\\mathrm{O}=-1$。","mnemonic":"氟负一、碱正一、碱土正二稳居先；金属氢负一，过氧负一氟氧正。"},{"id":"lib_note_ch4_02","chapterId":"ch4","sectionId":"4.1","conceptId":"4.1_c0","isSupplement":true,"title":"氧化还原方程式离子—电子法配平介质口诀","source":"《无机化学》重点笔记(15页) P15","conclusion":"离子—电子法拆分为氧化/还原两个半反应分别配平原子与电荷，关键在于依据介质酸碱性选用正确的 $\\mathrm{H}_2\\mathrm{O}/\\mathrm{H}^+/\\mathrm{OH}^-$ 补氧规则。","points":["五步标准流程：拆分半反应 $\\to$ 配平主元素 $\\to$ 按介质配平 $\\mathrm{O, H}$ $\\to$ 补电子配平电荷 $\\to$ 最小公倍数约去电子合并化简。","酸性介质补氧规则：缺 $n$ 个 $\\mathrm{O}$ 的一端补 $n\\mathrm{H}_2\\mathrm{O}$，另一端补 $2n\\mathrm{H}^+$。","碱性介质补氧规则：多 $n$ 个 $\\mathrm{O}$ 的一端补 $n\\mathrm{H}_2\\mathrm{O}$，另一端补 $2n\\mathrm{OH}^-$（也可先按酸性介质配平，再在两端同加等量 $\\mathrm{OH}^-$ 中和 $\\mathrm{H}^+$ 约水）。","验算防错：合并后须同时检查各元素原子守恒与左右两端总电荷守恒。"],"formulas":["$\\text{酸性：缺 }n\\mathrm{O}\\text{ 端}+n\\mathrm{H}_2\\mathrm{O}\\text{，对端}+2n\\mathrm{H}^+$","$\\text{碱性：多 }n\\mathrm{O}\\text{ 端}+n\\mathrm{H}_2\\mathrm{O}\\text{，对端}+2n\\mathrm{OH}^-$"],"pitfall":"在碱性介质中切勿写错为“缺氧补水”，那样会越配越乱；记不住时用“先酸后碱中和法”最稳妥零出错。","mnemonic":"酸缺氧补水对端补氢，碱多氧补水对端双羟；两头查原子再查电荷。"},{"id":"lib_note_ch4_03","chapterId":"ch4","sectionId":"4.1","conceptId":"4.1_c2","isSupplement":true,"title":"法拉第定律定量核算与可逆电池双重条件","source":"《无机化学》知识点总结(29页) P9-10","conclusion":"电极上物质转化量由电量与转移电子数精确锁定；仅当电池满足化学可逆且电流趋近于零时，端电压才等于热力学电动势 $E$。","points":["法拉第定律算式：$m(\\mathrm{B}) = \\frac{Q}{zF} M(\\mathrm{B}) = \\frac{It}{zF} M(\\mathrm{B})$，其中 $F = eN_{\\mathrm{A}} \\approx 96485\\,\\mathrm{C\\cdot mol^{-1}}$。","端电压与电动势区别：原电池有实际电流输出时，因内阻与极化消耗能量，两极端电压必小于开路电动势 $E$，且电流越大降幅越显著。","可逆电池两项严苛条件：（1）电极反应可逆（反向通电即逆向进行）；（2）通过电流无限小（无限接近平衡态，常以电位差计对消法测得 $E$）。"],"formulas":["$m(\\mathrm{B}) = \\frac{It}{zF} M(\\mathrm{B}),\\quad F = 9.6485 \\times 10^4\\,\\mathrm{C\\cdot mol^{-1}}$"],"pitfall":"计算电解或放电产气量时，$z$ 必须对应 $1\\,\\mathrm{mol}$ 该产物转移的电子数（如 $1\\,\\mathrm{mol}\\,\\mathrm{O}_2$ 对应 $z=4$，$1\\,\\mathrm{mol}\\,\\mathrm{H}_2$ 对应 $z=2$）。","mnemonic":"电量除 $zF$ 得摩尔，零流开路方为电动势。"},{"id":"lib_note_ch4_04","chapterId":"ch4","sectionId":"4.2","conceptId":"4.2_c0","isSupplement":false,"title":"参比电极体系与标准电极电势符号测定原理","source":"《无机化学》知识点总结(29页) P10","conclusion":"电极绝对电势不可测，必须以标准氢电极（SHE）为零点参比，依据待测电极相对 SHE 的正负极性直接确定 $\\varphi^{\\ominus}$ 正负号。","points":["基准设定：人为规定任意温度下 $\\varphi^{\\ominus}(\\mathrm{H}^+/\\mathrm{H}_2) = 0\\,\\mathrm{V}$。","符号测定规则：将标准态待测半电池与 SHE 组成原电池，若待测电极作正极（得电子），则 $\\varphi^{\\ominus} = +E^{\\ominus} > 0$；若作负极（失电子），则 $\\varphi^{\\ominus} = -E^{\\ominus} < 0$。","二级参比电极：因 SHE 需通氢气、操作不便，实验室最常用饱和甘汞电极（SCE，电极反应 $\\mathrm{Hg}_2\\mathrm{Cl}_2 + 2\\mathrm{e}^- \\rightleftharpoons 2\\mathrm{Hg} + 2\\mathrm{Cl}^-$）或 $\\mathrm{Ag/AgCl}$ 电极作日常参比。"],"formulas":["$E^{\\ominus} = \\varphi_+^{\\ominus} - \\varphi_-^{\\ominus}$"],"pitfall":"若电池图式书写时按“左 SHE、右待测”排列，测得电池电动势带符号即等于待测电极的 $\\varphi^{\\ominus}$；但按实际放电判断正负极时须满足 $E > 0$。","mnemonic":"比氢高正极得正电势，比氢低负极得负电势；实验常用甘汞替氢极。"},{"id":"lib_note_ch4_05","chapterId":"ch4","sectionId":"4.2","conceptId":"4.2_c1","isSupplement":false,"title":"沉淀副反应对电极电势方向的定量调控规律","source":"《无机化学》知识点总结(29页) P10","conclusion":"向电对引入沉淀剂会极大压低对应态的游离离子浓度：氧化型沉淀使 $\\varphi$ 降低，还原型沉淀使 $\\varphi$ 升高，从而可逆转氧化还原方向。","points":["氧化型生成难溶物：游离氧化态浓度骤降，由能斯特方程可知 $\\varphi$ 显著变小，氧化态氧化性减弱、还原态还原性增强（如加 $\\mathrm{I}^-$ 使 $\\varphi(\\mathrm{Ag}^+/\\mathrm{Ag})$ 剧降）。","还原型生成难溶物：游离还原态浓度骤降，$\\varphi$ 显著变大，氧化态氧化性增强（如加 $\\mathrm{I}^-$ 生成 $\\mathrm{CuI}\\downarrow$，使 $\\varphi(\\mathrm{Cu}^{2+}/\\mathrm{CuI})$ 升至高于 $\\varphi(\\mathrm{I}_2/\\mathrm{I}^-)$，驱动 $\\mathrm{Cu}^{2+}$ 氧化 $\\mathrm{I}^-$）。","两态同时沉淀：比较两者溶度积 $K_{\\mathrm{sp}}^{\\ominus}$，若 $K_{\\mathrm{sp}}^{\\ominus}(\\text{氧}) < K_{\\mathrm{sp}}^{\\ominus}(\\text{还})$（氧化型更难溶），则 $\\varphi$ 变小；反之 $\\varphi$ 变大（同类游离离子浓度压低效应亦适用于酸度调控）。"],"formulas":["$\\varphi^{\\ominus}(\\mathrm{AgX}/\\mathrm{Ag}) = \\varphi^{\\ominus}(\\mathrm{Ag}^+/\\mathrm{Ag}) + 0.0592\\,\\mathrm{V}\\cdot\\lg K_{\\mathrm{sp}}^{\\ominus}(\\mathrm{AgX})$"],"pitfall":"经典应用题：为何标态下 $\\varphi^{\\ominus}(\\mathrm{Cu}^{2+}/\\mathrm{Cu}^+)=0.159\\,\\mathrm{V} < \\varphi^{\\ominus}(\\mathrm{I}_2/\\mathrm{I}^-)=0.536\\,\\mathrm{V}$，但 $\\mathrm{Cu}^{2+}$ 与 $\\mathrm{I}^-$ 混合却能自发反应？正是因为还原型 $\\mathrm{Cu}^+$ 沉淀为极难溶的 $\\mathrm{CuI}$ 大幅拉高了电势。","mnemonic":"抓氧化型电势降，抓还原型电势升；两头都抓看谁抓得更牢。"},{"id":"lib_note_ch4_06","chapterId":"ch4","sectionId":"4.3","conceptId":"4.3_c0","isSupplement":true,"title":"含氧酸及其盐氧化性强弱的五大规律与反极化机理","source":"《无机化学》经典知识点 P1-2","conclusion":"含氧酸氧化性不仅受中心原子吸电子能力支配，还受分子稳定性与 $\\mathrm{H}^+$ 反极化削弱 $\\mathrm{R{-}O}$ 键的强烈影响，常呈现“低价强于高价、浓酸强于稀酸”的反直觉特征。","points":["规律一（同周期最高价）：从左到右中心原子半径减小、电负性增大，氧化性递增（如 $\\mathrm{H}_4\\mathrm{SiO}_4 < \\mathrm{H}_3\\mathrm{PO}_4 < \\mathrm{H}_2\\mathrm{SO}_4 < \\mathrm{HClO}_4$；$\\mathrm{VO}_4^{3-} < \\mathrm{Cr}_2\\mathrm{O}_7^{2-} < \\mathrm{MnO}_4^-$）。","规律二（同周期主副族对比）：相应高价态下主族含氧酸氧化性强于副族（如 $\\mathrm{BrO}_4^- > \\mathrm{MnO}_4^-$、$\\mathrm{SeO}_4^{2-} > \\mathrm{CrO}_4^{2-}$）。","规律三（同元素不同价态）：高价态含氧酸结构对称稳定（如 $\\mathrm{HClO}_4$），反而低氧化态因不稳定且弱酸分子中 $\\mathrm{H}^+$ 反极化削弱 $\\mathrm{R{-}O}$ 键而显更强氧化性（酸性中 $\\mathrm{HClO} > \\mathrm{HClO}_2 > \\mathrm{HClO}_3 > \\mathrm{HClO}_4$）。","规律四（同族变化）：低氧化态从上到下递减（$\\mathrm{HClO} > \\mathrm{HBrO} > \\mathrm{HIO}$）；最高氧化态受第四周期次级周期性影响呈锯齿形峰（$\\mathrm{HBrO}_4 > \\mathrm{HClO}_4, \\mathrm{H}_5\\mathrm{IO}_6$；$\\mathrm{H}_2\\mathrm{SeO}_4 > \\mathrm{H}_2\\mathrm{SO}_4, \\mathrm{H}_6\\mathrm{TeO}_6$）。","规律五（介质与形态）：浓酸 $>$ 稀酸（浓酸多未解离分子，有 $\\mathrm{H}^+$ 反极化）、含氧酸 $>$ 含氧酸盐（$\\mathrm{M}^{n+}$ 反极化弱于 $\\mathrm{H}^+$）、酸性介质 $>$ 碱性介质（能斯特方程中 $\\mathrm{H}^+$ 项拉高电势）。"],"formulas":["$\\text{稳定性：}\\mathrm{HClO}_4 > \\mathrm{HClO}_3 > \\mathrm{HClO}_2 > \\mathrm{HClO}$","$\\text{氧化性（水溶液）：}\\mathrm{HClO} > \\mathrm{HClO}_2 > \\mathrm{HClO}_3 > \\mathrm{HClO}_4$"],"pitfall":"切勿把“酸性顺序”与“氧化性顺序”混为一谈！在氯的含氧酸中，酸性与热稳定性均为高价强于低价，而水溶液氧化性恰恰是低价强于高价。","mnemonic":"氯含氧酸两极反：高价最酸最稳定，低价不稳氧化强；浓强于稀、酸强于盐。"},{"id":"lib_note_ch4_07","chapterId":"ch4","sectionId":"4.3","conceptId":"4.3_c1","isSupplement":false,"title":"电动势与吉布斯自由能的反应方向联判规则","source":"《无机化学》重点笔记(15页) P15；知识点总结(29页) P10","conclusion":"原电池电动势 $E$ 与反应吉布斯自由能变 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}$ 符号严格相反，实际反应方向须结合非标态 $E$（高电势氧化型氧化低电势还原型）判定。","points":["热力学关联：$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}} = -zFE$，标准态 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} = -zFE^{\\ominus} = -RT\\ln K^{\\ominus}$。","三态判据：$E > 0$（$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}} < 0$）正向自发；$E = 0$（$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}} = 0$）达电化学平衡；$E < 0$（$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}} > 0$）逆向自发。","定性经验阈值：若标态 $|E^{\\ominus}| > 0.2\\,\\mathrm{V}$（对 $z=2$ 约对应 $|\\Delta G^{\\ominus}| \\approx 39\\,\\mathrm{kJ\\cdot mol^{-1}}$），常规浓度改变难以逆转方向；若 $|E^{\\ominus}| < 0.2\\,\\mathrm{V}$，则改变浓度、酸度或加沉淀剂极易翻转反应方向。"],"formulas":["$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}} = -zFE,\\quad \\lg K^{\\ominus} = \\frac{zE^{\\ominus}}{0.0592\\,\\mathrm{V}}\\;(298.15\\,\\mathrm{K})$"],"pitfall":"由 $E^{\\ominus}$ 算 $K^{\\ominus}$ 时，$z$ 必须是按该反应方程式配平后的总转移电子数，不可漏乘系数。","mnemonic":"$E$ 正 $G$ 负正向走；大于 0.2 V 定乾坤，小于 0.2 V 浓度可翻盘。"},{"id":"lib_note_ch4_08","chapterId":"ch4","sectionId":"4.3","conceptId":"4.3_c2","isSupplement":true,"title":"拉蒂默元素电势图与歧化/归中反应判据","source":"《无机化学》知识点总结(29页) P10-11；重点笔记(15页) P15","conclusion":"在按氧化数从左高到右低排列的元素电势图中，凡出现“右大左小”则中间态自发歧化，“左大右小”则中间态稳定且高低价可归中。","points":["图示约定：同一元素各物种按氧化数由高到低自左向右排列，横线上标注相邻两物种电对的标准电极电势（分别有酸性 $\\varphi_{\\mathrm{A}}^{\\ominus}$ 与碱性 $\\varphi_{\\mathrm{B}}^{\\ominus}$ 两套图）。","歧化判据：对 $\\mathrm{A} \\xrightarrow{\\varphi_{\\text{左}}^{\\ominus}} \\mathrm{B} \\xrightarrow{\\varphi_{\\text{右}}^{\\ominus}} \\mathrm{C}$，若 $\\varphi_{\\text{右}}^{\\ominus} > \\varphi_{\\text{左}}^{\\ominus}$，则 $\\mathrm{B}$ 发生歧化（$E^{\\ominus} = \\varphi_{\\text{右}}^{\\ominus} - \\varphi_{\\text{左}}^{\\ominus} > 0$）。","稳定与归中判据：若 $\\varphi_{\\text{右}}^{\\ominus} < \\varphi_{\\text{左}}^{\\ominus}$，则 $\\mathrm{B}$ 热力学稳定不歧化，且 $\\mathrm{A}$ 与 $\\mathrm{C}$ 相遇会自发归中生成 $\\mathrm{B}$。","经典实验应用：$\\mathrm{Fe}^{3+} \\xrightarrow{+0.771\\,\\mathrm{V}} \\mathrm{Fe}^{2+} \\xrightarrow{-0.440\\,\\mathrm{V}} \\mathrm{Fe}$，因右小左大，$\\mathrm{Fe}^{3+}$ 与铁屑归中生成 $\\mathrm{Fe}^{2+}$，故配制 $\\mathrm{FeSO}_4$ 溶液须加铁屑防氧化；相反 $\\mathrm{Cu}^+$ 在水中因右大左小极易歧化为 $\\mathrm{Cu}^{2+}$ 和 $\\mathrm{Cu}$。"],"formulas":["$\\mathrm{A} \\xrightarrow{\\varphi_{\\text{左}}^{\\ominus}} \\mathrm{B} \\xrightarrow{\\varphi_{\\text{右}}^{\\ominus}} \\mathrm{C}$","$\\varphi_{\\text{右}}^{\\ominus} > \\varphi_{\\text{左}}^{\\ominus} \\Rightarrow \\text{歧化};\\quad \\varphi_{\\text{右}}^{\\ominus} < \\varphi_{\\text{左}}^{\\ominus} \\Rightarrow \\text{归中}$"],"pitfall":"使用元素电势图前务必核对介质条件（酸性或碱性）以及排列顺序是否为“左高右低”，若题目倒序给出须先反转再套判据。","mnemonic":"左高右低排成行，右大左小必歧化，左大右小能归中。"},{"id":"lib_note_ch4_09","chapterId":"ch4","sectionId":"4.3","conceptId":"4.3_c2","isSupplement":false,"title":"跨越多个氧化态电极电势的电子数加权换算公式","source":"《无机化学》知识点总结(29页) P10-11","conclusion":"电极电势是强度性质不能直接加减，必须借助广度性质 $\\Delta G^{\\ominus} = -zF\\varphi^{\\ominus}$ 的加和性，按转移电子数加权求跨步电势。","points":["推导本质：对连续还原 $\\mathrm{A} \\xrightarrow{z_1\\mathrm{e}^-,\\,\\varphi_1^{\\ominus}} \\mathrm{B} \\xrightarrow{z_2\\mathrm{e}^-,\\,\\varphi_2^{\\ominus}} \\mathrm{C}$，总反应 $\\Delta G_{\\text{总}}^{\\ominus} = \\Delta G_1^{\\ominus} + \\Delta G_2^{\\ominus}$，消去 $-F$ 即得 $z_{\\text{总}}\\varphi_{\\text{总}}^{\\ominus} = z_1\\varphi_1^{\\ominus} + z_2\\varphi_2^{\\ominus}$。","多步通式：跨 $k$ 步还原的总标准电极电势为 $\\varphi_{\\text{总}}^{\\ominus} = \\frac{\\sum z_i \\varphi_i^{\\ominus}}{\\sum z_i}$。","反向反推：已知大跨步与其中一段电势求另一段电势时，同样用总电子数乘总电势减去已知段电子数乘已知电势，再除以未知段电子数。"],"formulas":["$\\varphi_{\\text{总}}^{\\ominus} = \\frac{z_1\\varphi_1^{\\ominus} + z_2\\varphi_2^{\\ominus}}{z_1 + z_2}$"],"pitfall":"若两步转移电子数 $z_1 \\neq z_2$，切不可直接算术平均 $(\\varphi_1^{\\ominus}+\\varphi_2^{\\ominus})/2$，也不可直接相加 $\\varphi_1^{\\ominus}+\\varphi_2^{\\ominus}$。","mnemonic":"电势强度不能加，转为 $z\\varphi$ 才相加，最后除以总电子。"},{"id":"lib_note_ch4_10","chapterId":"ch4","sectionId":"4.2","conceptId":"4.2_c1","isSupplement":false,"title":"能斯特方程常温双形式与常见列式纠错","source":"《无机化学》知识点总结(29页) P10","conclusion":"常温 $298.15\\,\\mathrm{K}$ 下能斯特方程有自然对数（$0.0257\\,\\mathrm{V}$）与常用对数（$0.0592\\,\\mathrm{V}$）两种等价形式，符号与分子分母必须严格配对。","points":["加号配“氧上还下”：$\\varphi = \\varphi^{\\ominus} + \\frac{0.0592\\,\\mathrm{V}}{z}\\lg\\frac{[\\text{氧化型}]^a}{[\\text{还原型}]^b} = \\varphi^{\\ominus} + \\frac{0.0257\\,\\mathrm{V}}{z}\\ln\\frac{[\\text{氧化型}]^a}{[\\text{还原型}]^b}$。","减号配“还上氧下”：$\\varphi = \\varphi^{\\ominus} - \\frac{0.0592\\,\\mathrm{V}}{z}\\lg\\frac{[\\text{还原型}]^b}{[\\text{氧化型}]^a}$（两种写法数学完全等价，建议固定只用“加号+氧上还下”以防笔误）。","介质离子必写入：凡半反应中出现的 $\\mathrm{H}^+$、$\\mathrm{OH}^-$ 均按所在一侧（氧化型侧在分子、还原型侧在分母）以其化学计量数为幂次写入，如 $\\mathrm{MnO}_4^-/\\mathrm{Mn}^{2+}$ 分子含 $[\\mathrm{H}^+]^8$，每降 $1$ 个 $\\mathrm{pH}$ 电势显著升高。","纯固、纯液与溶剂水不写入，气体写入相对分压 $p/p^{\\ominus}$。"],"formulas":["$\\varphi = \\varphi^{\\ominus} + \\frac{0.0592\\,\\mathrm{V}}{z}\\lg\\frac{[\\text{氧}]^a}{[\\text{还}]^b} = \\varphi^{\\ominus} + \\frac{0.0257\\,\\mathrm{V}}{z}\\ln\\frac{[\\text{氧}]^a}{[\\text{还}]^b}$"],"pitfall":"切勿把“减号”与“氧上还下”混搭！自查口诀：增大氧化型浓度（或酸介质中 $\\mathrm{H}^+$ 浓度）必须使 $\\varphi$ 增大，若算小了说明符号写反。","mnemonic":"加号配氧上还下，系数 0.0592 配 lg；酸碱介质别漏写幂次。"}]
+[
+  {
+    "id": "lib_note_ch4_01",
+    "chapterId": "ch4",
+    "sectionId": "4.1",
+    "conceptId": "4.1_c0",
+    "isSupplement": true,
+    "title": "元素氧化数确定的七条核心规则与特例",
+    "source": "《无机化学》知识点总结(29页) P9",
+    "conclusion": "按电负性与优先次序赋值可快速求得任意化合物或离子中各元素的氧化数，重点防范氢化物、过氧化物及氟化氧三大特例。",
+    "points": [
+      "基础三条：（1）单质中元素氧化数为 $0$；（2）单原子离子氧化数等于离子电荷数；（3）中性分子代数和为 $0$，多原子离子代数和等于离子电荷数。",
+      "固定高优先元素：氟在一切化合物中恒为 $-1$；碱金属（I A）恒为 $+1$，碱土金属（II A）恒为 $+2$。",
+      "氢的常规与特例：绝大多数化合物中 $\\mathrm{H}$ 为 $+1$，但在金属氢化物（如 $\\mathrm{NaH}, \\mathrm{CaH}_2, \\mathrm{LiAlH}_4$）中 $\\mathrm{H}$ 为 $-1$。",
+      "氧的常规与特例：通常为 $-2$；在过氧化物（$\\mathrm{H}_2\\mathrm{O}_2, \\mathrm{Na}_2\\mathrm{O}_2, \\mathrm{BaO}_2$）中为 $-1$；在超氧化物（$\\mathrm{KO}_2$）中为 $-\\frac{1}{2}$；在氟化物 $\\mathrm{OF}_2$ 中为 $+2$、$\\mathrm{O}_2\\mathrm{F}_2$ 中为 $+1$。"
+    ],
+    "formulas": [
+      "$\\sum n_i \\cdot \\mathrm{ON}_i = q_{\\text{离子}}$"
+    ],
+    "pitfall": "遇到含过氧键的物种（如 $\\mathrm{S}_2\\mathrm{O}_8^{2-}, \\mathrm{CrO}_5$）不能机械按 $\\mathrm{O}=-2$ 算出超过最高族价的氧化数，须识别过氧键中 $\\mathrm{O}=-1$。",
+    "mnemonic": "氟负一、碱正一、碱土正二稳居先；金属氢负一，过氧负一氟氧正。"
+  },
+  {
+    "id": "lib_note_ch4_02",
+    "chapterId": "ch4",
+    "sectionId": "4.1",
+    "conceptId": "4.1_c0",
+    "isSupplement": true,
+    "title": "氧化还原方程式离子—电子法配平介质口诀",
+    "source": "《无机化学》重点笔记(15页) P15",
+    "conclusion": "离子—电子法拆分为氧化/还原两个半反应分别配平原子与电荷，关键在于依据介质酸碱性选用正确的 $\\mathrm{H}_2\\mathrm{O}/\\mathrm{H}^+/\\mathrm{OH}^-$ 补氧规则。",
+    "points": [
+      "五步标准流程：拆分半反应 $\\to$ 配平主元素 $\\to$ 按介质配平 $\\mathrm{O, H}$ $\\to$ 补电子配平电荷 $\\to$ 最小公倍数约去电子合并化简。",
+      "酸性介质补氧规则：缺 $n$ 个 $\\mathrm{O}$ 的一端补 $n\\mathrm{H}_2\\mathrm{O}$，另一端补 $2n\\mathrm{H}^+$。",
+      "碱性介质补氧规则：多 $n$ 个 $\\mathrm{O}$ 的一端补 $n\\mathrm{H}_2\\mathrm{O}$，另一端补 $2n\\mathrm{OH}^-$（也可先按酸性介质配平，再在两端同加等量 $\\mathrm{OH}^-$ 中和 $\\mathrm{H}^+$ 约水）。",
+      "验算防错：合并后须同时检查各元素原子守恒与左右两端总电荷守恒。"
+    ],
+    "formulas": [
+      "$\\text{酸性：缺 }n\\mathrm{O}\\text{ 端}+n\\mathrm{H}_2\\mathrm{O}\\text{，对端}+2n\\mathrm{H}^+$",
+      "$\\text{碱性：多 }n\\mathrm{O}\\text{ 端}+n\\mathrm{H}_2\\mathrm{O}\\text{，对端}+2n\\mathrm{OH}^-$"
+    ],
+    "pitfall": "在碱性介质中切勿写错为“缺氧补水”，那样会越配越乱；记不住时用“先酸后碱中和法”最稳妥零出错。",
+    "mnemonic": "酸缺氧补水对端补氢，碱多氧补水对端双羟；两头查原子再查电荷。"
+  },
+  {
+    "id": "lib_note_ch4_03",
+    "chapterId": "ch4",
+    "sectionId": "4.1",
+    "conceptId": "4.1_c2",
+    "isSupplement": true,
+    "title": "法拉第定律定量核算与可逆电池双重条件",
+    "source": "《无机化学》知识点总结(29页) P9-10",
+    "conclusion": "电极上物质转化量由电量与转移电子数精确锁定；仅当电池满足化学可逆且电流趋近于零时，端电压才等于热力学电动势 $E$。",
+    "points": [
+      "法拉第定律算式：$m(\\mathrm{B}) = \\frac{Q}{zF} M(\\mathrm{B}) = \\frac{It}{zF} M(\\mathrm{B})$，其中 $F = eN_{\\mathrm{A}} \\approx 96485\\,\\mathrm{C\\cdot mol^{-1}}$。",
+      "端电压与电动势区别：原电池有实际电流输出时，因内阻与极化消耗能量，两极端电压必小于开路电动势 $E$，且电流越大降幅越显著。",
+      "可逆电池两项严苛条件：（1）电极反应可逆（反向通电即逆向进行）；（2）通过电流无限小（无限接近平衡态，常以电位差计对消法测得 $E$）。"
+    ],
+    "formulas": [
+      "$m(\\mathrm{B}) = \\frac{It}{zF} M(\\mathrm{B}),\\quad F = 9.6485 \\times 10^4\\,\\mathrm{C\\cdot mol^{-1}}$"
+    ],
+    "pitfall": "计算电解或放电产气量时，$z$ 必须对应 $1\\,\\mathrm{mol}$ 该产物转移的电子数（如 $1\\,\\mathrm{mol}\\,\\mathrm{O}_2$ 对应 $z=4$，$1\\,\\mathrm{mol}\\,\\mathrm{H}_2$ 对应 $z=2$）。",
+    "mnemonic": "电量除 $zF$ 得摩尔，零流开路方为电动势。"
+  },
+  {
+    "id": "lib_note_ch4_04",
+    "chapterId": "ch4",
+    "sectionId": "4.2",
+    "conceptId": "4.2_c0",
+    "isSupplement": false,
+    "title": "参比电极体系与标准电极电势符号测定原理",
+    "source": "《无机化学》知识点总结(29页) P10",
+    "conclusion": "电极绝对电势不可测，必须以标准氢电极（SHE）为零点参比，依据待测电极相对 SHE 的正负极性直接确定 $\\varphi^{\\ominus}$ 正负号。",
+    "points": [
+      "基准设定：人为规定任意温度下 $\\varphi^{\\ominus}(\\mathrm{H}^+/\\mathrm{H}_2) = 0\\,\\mathrm{V}$。",
+      "符号测定规则：将标准态待测半电池与 SHE 组成原电池，若待测电极作正极（得电子），则 $\\varphi^{\\ominus} = +E^{\\ominus} > 0$；若作负极（失电子），则 $\\varphi^{\\ominus} = -E^{\\ominus} < 0$。",
+      "二级参比电极：因 SHE 需通氢气、操作不便，实验室最常用饱和甘汞电极（SCE，电极反应 $\\mathrm{Hg}_2\\mathrm{Cl}_2 + 2\\mathrm{e}^- \\rightleftharpoons 2\\mathrm{Hg} + 2\\mathrm{Cl}^-$）或 $\\mathrm{Ag/AgCl}$ 电极作日常参比。"
+    ],
+    "formulas": [
+      "$E^{\\ominus} = \\varphi_+^{\\ominus} - \\varphi_-^{\\ominus}$"
+    ],
+    "pitfall": "若电池图式书写时按“左 SHE、右待测”排列，测得电池电动势带符号即等于待测电极的 $\\varphi^{\\ominus}$；但按实际放电判断正负极时须满足 $E > 0$。",
+    "mnemonic": "比氢高正极得正电势，比氢低负极得负电势；实验常用甘汞替氢极。"
+  },
+  {
+    "id": "lib_note_ch4_05",
+    "chapterId": "ch4",
+    "sectionId": "4.2",
+    "conceptId": "4.2_c1",
+    "isSupplement": false,
+    "title": "沉淀副反应对电极电势方向的定量调控规律",
+    "source": "《无机化学》知识点总结(29页) P10",
+    "conclusion": "向电对引入沉淀剂会极大压低对应态的游离离子浓度：氧化型沉淀使 $\\varphi$ 降低，还原型沉淀使 $\\varphi$ 升高，从而可逆转氧化还原方向。",
+    "points": [
+      "氧化型生成难溶物：游离氧化态浓度骤降，由能斯特方程可知 $\\varphi$ 显著变小，氧化态氧化性减弱、还原态还原性增强（如加 $\\mathrm{I}^-$ 使 $\\varphi(\\mathrm{Ag}^+/\\mathrm{Ag})$ 剧降）。",
+      "还原型生成难溶物：游离还原态浓度骤降，$\\varphi$ 显著变大，氧化态氧化性增强（如加 $\\mathrm{I}^-$ 生成 $\\mathrm{CuI}\\downarrow$，使 $\\varphi(\\mathrm{Cu}^{2+}/\\mathrm{CuI})$ 升至高于 $\\varphi(\\mathrm{I}_2/\\mathrm{I}^-)$，驱动 $\\mathrm{Cu}^{2+}$ 氧化 $\\mathrm{I}^-$）。",
+      "两态同时沉淀：比较两者溶度积 $K_{\\mathrm{sp}}^{\\ominus}$，若 $K_{\\mathrm{sp}}^{\\ominus}(\\text{氧}) < K_{\\mathrm{sp}}^{\\ominus}(\\text{还})$（氧化型更难溶），则 $\\varphi$ 变小；反之 $\\varphi$ 变大（同类游离离子浓度压低效应亦适用于酸度调控）。"
+    ],
+    "formulas": [
+      "$\\varphi^{\\ominus}(\\mathrm{AgX}/\\mathrm{Ag}) = \\varphi^{\\ominus}(\\mathrm{Ag}^+/\\mathrm{Ag}) + 0.0592\\,\\mathrm{V}\\cdot\\lg K_{\\mathrm{sp}}^{\\ominus}(\\mathrm{AgX})$"
+    ],
+    "pitfall": "经典应用题：为何标态下 $\\varphi^{\\ominus}(\\mathrm{Cu}^{2+}/\\mathrm{Cu}^+)=0.159\\,\\mathrm{V} < \\varphi^{\\ominus}(\\mathrm{I}_2/\\mathrm{I}^-)=0.536\\,\\mathrm{V}$，但 $\\mathrm{Cu}^{2+}$ 与 $\\mathrm{I}^-$ 混合却能自发反应？正是因为还原型 $\\mathrm{Cu}^+$ 沉淀为极难溶的 $\\mathrm{CuI}$ 大幅拉高了电势。",
+    "mnemonic": "抓氧化型电势降，抓还原型电势升；两头都抓看谁抓得更牢。"
+  },
+  {
+    "id": "lib_note_ch4_06",
+    "chapterId": "ch4",
+    "sectionId": "4.3",
+    "conceptId": "4.3_c0",
+    "isSupplement": true,
+    "title": "含氧酸及其盐氧化性强弱的五大规律与反极化机理",
+    "source": "《无机化学》经典知识点 P1-2",
+    "conclusion": "含氧酸氧化性不仅受中心原子吸电子能力支配，还受分子稳定性与 $\\mathrm{H}^+$ 反极化削弱 $\\mathrm{R{-}O}$ 键的强烈影响，常呈现“低价强于高价、浓酸强于稀酸”的反直觉特征。",
+    "points": [
+      "规律一（同周期最高价）：从左到右中心原子半径减小、电负性增大，氧化性递增（如 $\\mathrm{H}_4\\mathrm{SiO}_4 < \\mathrm{H}_3\\mathrm{PO}_4 < \\mathrm{H}_2\\mathrm{SO}_4 < \\mathrm{HClO}_4$；$\\mathrm{VO}_4^{3-} < \\mathrm{Cr}_2\\mathrm{O}_7^{2-} < \\mathrm{MnO}_4^-$）。",
+      "规律二（同周期主副族对比）：相应高价态下主族含氧酸氧化性强于副族（如 $\\mathrm{BrO}_4^- > \\mathrm{MnO}_4^-$、$\\mathrm{SeO}_4^{2-} > \\mathrm{CrO}_4^{2-}$）。",
+      "规律三（同元素不同价态）：高价态含氧酸结构对称稳定（如 $\\mathrm{HClO}_4$），反而低氧化态因不稳定且弱酸分子中 $\\mathrm{H}^+$ 反极化削弱 $\\mathrm{R{-}O}$ 键而显更强氧化性（酸性中 $\\mathrm{HClO} > \\mathrm{HClO}_2 > \\mathrm{HClO}_3 > \\mathrm{HClO}_4$）。",
+      "规律四（同族变化）：低氧化态从上到下递减（$\\mathrm{HClO} > \\mathrm{HBrO} > \\mathrm{HIO}$）；最高氧化态受第四周期次级周期性影响呈锯齿形峰（$\\mathrm{HBrO}_4 > \\mathrm{HClO}_4, \\mathrm{H}_5\\mathrm{IO}_6$；$\\mathrm{H}_2\\mathrm{SeO}_4 > \\mathrm{H}_2\\mathrm{SO}_4, \\mathrm{H}_6\\mathrm{TeO}_6$）。",
+      "规律五（介质与形态）：浓酸 $>$ 稀酸（浓酸多未解离分子，有 $\\mathrm{H}^+$ 反极化）、含氧酸 $>$ 含氧酸盐（$\\mathrm{M}^{n+}$ 反极化弱于 $\\mathrm{H}^+$）、酸性介质 $>$ 碱性介质（能斯特方程中 $\\mathrm{H}^+$ 项拉高电势）。"
+    ],
+    "formulas": [
+      "$\\text{稳定性：}\\mathrm{HClO}_4 > \\mathrm{HClO}_3 > \\mathrm{HClO}_2 > \\mathrm{HClO}$",
+      "$\\text{氧化性（水溶液）：}\\mathrm{HClO} > \\mathrm{HClO}_2 > \\mathrm{HClO}_3 > \\mathrm{HClO}_4$"
+    ],
+    "pitfall": "切勿把“酸性顺序”与“氧化性顺序”混为一谈！在氯的含氧酸中，酸性与热稳定性均为高价强于低价，而水溶液氧化性恰恰是低价强于高价。",
+    "mnemonic": "氯含氧酸两极反：高价最酸最稳定，低价不稳氧化强；浓强于稀、酸强于盐。"
+  },
+  {
+    "id": "lib_note_ch4_07",
+    "chapterId": "ch4",
+    "sectionId": "4.3",
+    "conceptId": "4.3_c1",
+    "isSupplement": false,
+    "title": "电动势与吉布斯自由能的反应方向联判规则",
+    "source": "《无机化学》重点笔记(15页) P15；知识点总结(29页) P10",
+    "conclusion": "原电池电动势 $E$ 与反应吉布斯自由能变 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}$ 符号严格相反，实际反应方向须结合非标态 $E$（高电势氧化型氧化低电势还原型）判定。",
+    "points": [
+      "热力学关联：$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}} = -zFE$，标准态 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus} = -zFE^{\\ominus} = -RT\\ln K^{\\ominus}$。",
+      "三态判据：$E > 0$（$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}} < 0$）正向自发；$E = 0$（$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}} = 0$）达电化学平衡；$E < 0$（$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}} > 0$）逆向自发。",
+      "定性经验阈值：若标态 $|E^{\\ominus}| > 0.2\\,\\mathrm{V}$（对 $z=2$ 约对应 $|\\Delta G^{\\ominus}| \\approx 39\\,\\mathrm{kJ\\cdot mol^{-1}}$），常规浓度改变难以逆转方向；若 $|E^{\\ominus}| < 0.2\\,\\mathrm{V}$，则改变浓度、酸度或加沉淀剂极易翻转反应方向。"
+    ],
+    "formulas": [
+      "$\\Delta_{\\mathrm{r}}G_{\\mathrm{m}} = -zFE,\\quad \\lg K^{\\ominus} = \\frac{zE^{\\ominus}}{0.0592\\,\\mathrm{V}}\\;(298.15\\,\\mathrm{K})$"
+    ],
+    "pitfall": "由 $E^{\\ominus}$ 算 $K^{\\ominus}$ 时，$z$ 必须是按该反应方程式配平后的总转移电子数，不可漏乘系数。",
+    "mnemonic": "$E$ 正 $G$ 负正向走；大于 0.2 V 定乾坤，小于 0.2 V 浓度可翻盘。"
+  },
+  {
+    "id": "lib_note_ch4_08",
+    "chapterId": "ch4",
+    "sectionId": "4.3",
+    "conceptId": "4.3_c2",
+    "isSupplement": true,
+    "title": "拉蒂默元素电势图与歧化/归中反应判据",
+    "source": "《无机化学》知识点总结(29页) P10-11；重点笔记(15页) P15",
+    "conclusion": "在按氧化数从左高到右低排列的元素电势图中，凡出现“右大左小”则中间态自发歧化，“左大右小”则中间态稳定且高低价可归中。",
+    "points": [
+      "图示约定：同一元素各物种按氧化数由高到低自左向右排列，横线上标注相邻两物种电对的标准电极电势（分别有酸性 $\\varphi_{\\mathrm{A}}^{\\ominus}$ 与碱性 $\\varphi_{\\mathrm{B}}^{\\ominus}$ 两套图）。",
+      "歧化判据：对 $\\mathrm{A} \\xrightarrow{\\varphi_{\\text{左}}^{\\ominus}} \\mathrm{B} \\xrightarrow{\\varphi_{\\text{右}}^{\\ominus}} \\mathrm{C}$，若 $\\varphi_{\\text{右}}^{\\ominus} > \\varphi_{\\text{左}}^{\\ominus}$，则 $\\mathrm{B}$ 发生歧化（$E^{\\ominus} = \\varphi_{\\text{右}}^{\\ominus} - \\varphi_{\\text{左}}^{\\ominus} > 0$）。",
+      "稳定与归中判据：若 $\\varphi_{\\text{右}}^{\\ominus} < \\varphi_{\\text{左}}^{\\ominus}$，则 $\\mathrm{B}$ 热力学稳定不歧化，且 $\\mathrm{A}$ 与 $\\mathrm{C}$ 相遇会自发归中生成 $\\mathrm{B}$。",
+      "经典实验应用：$\\mathrm{Fe}^{3+} \\xrightarrow{+0.771\\,\\mathrm{V}} \\mathrm{Fe}^{2+} \\xrightarrow{-0.440\\,\\mathrm{V}} \\mathrm{Fe}$，因右小左大，$\\mathrm{Fe}^{3+}$ 与铁屑归中生成 $\\mathrm{Fe}^{2+}$，故配制 $\\mathrm{FeSO}_4$ 溶液须加铁屑防氧化；相反 $\\mathrm{Cu}^+$ 在水中因右大左小极易歧化为 $\\mathrm{Cu}^{2+}$ 和 $\\mathrm{Cu}$。"
+    ],
+    "formulas": [
+      "$\\mathrm{A} \\xrightarrow{\\varphi_{\\text{左}}^{\\ominus}} \\mathrm{B} \\xrightarrow{\\varphi_{\\text{右}}^{\\ominus}} \\mathrm{C}$",
+      "$\\varphi_{\\text{右}}^{\\ominus} > \\varphi_{\\text{左}}^{\\ominus} \\Rightarrow \\text{歧化};\\quad \\varphi_{\\text{右}}^{\\ominus} < \\varphi_{\\text{左}}^{\\ominus} \\Rightarrow \\text{归中}$"
+    ],
+    "pitfall": "使用元素电势图前务必核对介质条件（酸性或碱性）以及排列顺序是否为“左高右低”，若题目倒序给出须先反转再套判据。",
+    "mnemonic": "左高右低排成行，右大左小必歧化，左大右小能归中。"
+  },
+  {
+    "id": "lib_note_ch4_09",
+    "chapterId": "ch4",
+    "sectionId": "4.3",
+    "conceptId": "4.3_c2",
+    "isSupplement": false,
+    "title": "跨越多个氧化态电极电势的电子数加权换算公式",
+    "source": "《无机化学》知识点总结(29页) P10-11",
+    "conclusion": "电极电势是强度性质不能直接加减，必须借助广度性质 $\\Delta G^{\\ominus} = -zF\\varphi^{\\ominus}$ 的加和性，按转移电子数加权求跨步电势。",
+    "points": [
+      "推导本质：对连续还原 $\\mathrm{A} \\xrightarrow{z_1\\mathrm{e}^-,\\,\\varphi_1^{\\ominus}} \\mathrm{B} \\xrightarrow{z_2\\mathrm{e}^-,\\,\\varphi_2^{\\ominus}} \\mathrm{C}$，总反应 $\\Delta G_{\\text{总}}^{\\ominus} = \\Delta G_1^{\\ominus} + \\Delta G_2^{\\ominus}$，消去 $-F$ 即得 $z_{\\text{总}}\\varphi_{\\text{总}}^{\\ominus} = z_1\\varphi_1^{\\ominus} + z_2\\varphi_2^{\\ominus}$。",
+      "多步通式：跨 $k$ 步还原的总标准电极电势为 $\\varphi_{\\text{总}}^{\\ominus} = \\frac{\\sum z_i \\varphi_i^{\\ominus}}{\\sum z_i}$。",
+      "反向反推：已知大跨步与其中一段电势求另一段电势时，同样用总电子数乘总电势减去已知段电子数乘已知电势，再除以未知段电子数。"
+    ],
+    "formulas": [
+      "$\\varphi_{\\text{总}}^{\\ominus} = \\frac{z_1\\varphi_1^{\\ominus} + z_2\\varphi_2^{\\ominus}}{z_1 + z_2}$"
+    ],
+    "pitfall": "若两步转移电子数 $z_1 \\neq z_2$，切不可直接算术平均 $(\\varphi_1^{\\ominus}+\\varphi_2^{\\ominus})/2$，也不可直接相加 $\\varphi_1^{\\ominus}+\\varphi_2^{\\ominus}$。",
+    "mnemonic": "电势强度不能加，转为 $z\\varphi$ 才相加，最后除以总电子。"
+  },
+  {
+    "id": "lib_note_ch4_10",
+    "chapterId": "ch4",
+    "sectionId": "4.2",
+    "conceptId": "4.2_c1",
+    "isSupplement": false,
+    "title": "能斯特方程常温双形式与常见列式纠错",
+    "source": "《无机化学》知识点总结(29页) P10",
+    "conclusion": "常温 $298.15\\,\\mathrm{K}$ 下能斯特方程有自然对数（$0.0257\\,\\mathrm{V}$）与常用对数（$0.0592\\,\\mathrm{V}$）两种等价形式，符号与分子分母必须严格配对。",
+    "points": [
+      "加号配“氧上还下”：$\\varphi = \\varphi^{\\ominus} + \\frac{0.0592\\,\\mathrm{V}}{z}\\lg\\frac{[\\text{氧化型}]^a}{[\\text{还原型}]^b} = \\varphi^{\\ominus} + \\frac{0.0257\\,\\mathrm{V}}{z}\\ln\\frac{[\\text{氧化型}]^a}{[\\text{还原型}]^b}$。",
+      "减号配“还上氧下”：$\\varphi = \\varphi^{\\ominus} - \\frac{0.0592\\,\\mathrm{V}}{z}\\lg\\frac{[\\text{还原型}]^b}{[\\text{氧化型}]^a}$（两种写法数学完全等价，建议固定只用“加号+氧上还下”以防笔误）。",
+      "介质离子必写入：凡半反应中出现的 $\\mathrm{H}^+$、$\\mathrm{OH}^-$ 均按所在一侧（氧化型侧在分子、还原型侧在分母）以其化学计量数为幂次写入，如 $\\mathrm{MnO}_4^-/\\mathrm{Mn}^{2+}$ 分子含 $[\\mathrm{H}^+]^8$，每降 $1$ 个 $\\mathrm{pH}$ 电势显著升高。",
+      "纯固、纯液与溶剂水不写入，气体写入相对分压 $p/p^{\\ominus}$。"
+    ],
+    "formulas": [
+      "$\\varphi = \\varphi^{\\ominus} + \\frac{0.0592\\,\\mathrm{V}}{z}\\lg\\frac{[\\text{氧}]^a}{[\\text{还}]^b} = \\varphi^{\\ominus} + \\frac{0.0257\\,\\mathrm{V}}{z}\\ln\\frac{[\\text{氧}]^a}{[\\text{还}]^b}$"
+    ],
+    "pitfall": "切勿把“减号”与“氧上还下”混搭！自查口诀：增大氧化型浓度（或酸介质中 $\\mathrm{H}^+$ 浓度）必须使 $\\varphi$ 增大，若算小了说明符号写反。",
+    "mnemonic": "加号配氧上还下，系数 0.0592 配 lg；酸碱介质别漏写幂次。"
+  },
+  {
+    "id": "lib_note_ch4_11",
+    "chapterId": "ch4",
+    "sectionId": "4.1",
+    "conceptId": "4.1_c1",
+    "isSupplement": true,
+    "title": "原电池“负氧正还” vs 电解池“阳氧阴还”与四类电极图式表",
+    "source": "无机化学知识点整理2026.pdf P6-7（已勘误原稿 Zn 反应笔误）",
+    "conclusion": "原电池负极氧化、正极还原，盐桥中阳离子移向正极、阴离子移向负极；四类常见电极书写各有固定格式。",
+    "points": [
+      "【原文勘误】《知识点整理2026》P6 铜锌电池负极写错左端离子且表头写反——正确：负极氧化 $\\ce{Zn - 2e- <=> Zn^{2+}}$（还原剂失电子，电势低），正极还原 $\\ce{Cu^{2+} + 2e- <=> Cu}$（氧化剂得电子，电势高）。",
+      "双池核心口诀：原电池“负氧正还”（化学能→电能）；电解池“阳氧阴还”（电能→化学能）；电子走外电路导线（负→正），盐桥（饱和 $\\ce{KCl}$ 琼胶）内阳离子去正极、阴离子去负极。",
+      "四类电极标准表示：① 金属电极 $\\ce{Zn^{2+}(c) | Zn}$；② 非金属气体电极 $\\ce{Cl-(c) | Cl2(p) | Pt}$；③ 氧化还原电极 $\\ce{Fe^{3+}(c_1), Fe^{2+}(c_2) | Pt}$；④ 难溶盐电极 $\\ce{Cl-(c) | AgCl | Ag}$。",
+      "$\\varphi^{\\ominus}$ 四铁律：规定 $\\varphi^{\\ominus}(\\ce{H+}/\\ce{H2})=0\\ \\mathrm{V}$；$\\varphi$ 越大氧化性越强；反应系数倍增不改 $\\varphi^{\\ominus}$；半反应正逆写法不改 $\\varphi^{\\ominus}$ 符号。"
+    ],
+    "formulas": [
+      "$(-)\\ \\ce{Zn} \\mid \\ce{Zn^{2+}}(c_1) \\parallel \\ce{Cu^{2+}}(c_2) \\mid \\ce{Cu}\\ (+),\\quad 1\\ F = 96485\\ \\mathrm{C\\cdot mol^{-1}}$"
+    ],
+    "pitfall": "把半反应系数乘 2 时跟着把 $\\varphi^{\\ominus}$ 乘 2，或把氧化半反应的 $\\varphi^{\\ominus}$ 加负号——$\\varphi^{\\ominus}$ 是强度性质，既不倍增也不变号！",
+    "mnemonic": "原电负氧正还，电解阳氧阴还；电极电势强度量，倍增反向都不变。"
+  },
+  {
+    "id": "lib_note_ch4_12",
+    "chapterId": "ch4",
+    "sectionId": "4.5",
+    "conceptId": "4.5_c0",
+    "isSupplement": true,
+    "title": "化学电源分类、电解两极放电顺序与阴极保护法【了解即可】",
+    "source": "无机化学知识点整理2026.pdf P7-8（原稿划除区 · 了解即可）",
+    "conclusion": "本卡整理电源、电解与金属防护常识；按原稿划除标记与老师重整版权重，电化学大题重心仍在原电池与能斯特计算。",
+    "points": [
+      "【优先级说明】《知识点整理2026》P7-8 第 8–13 条被标为划除区，与 `chemistry_reorganized.docx` 将第四章计算核心聚焦在“电极电势→图式→电动势→$K^{\\ominus}$”一致，以下内容按“了解即可/选择判断常识”掌握。",
+      "化学电源三类：一次电池（不可充电，如锌-锰干电池 $1.5\\ \\mathrm{V}$）、二次电池（可充电，如铅蓄电池）、连续电池（燃料电池）。",
+      "电解池放电顺序：阳极（氧化）优先析出实际电势较小者（活泼金属阳极 $>$ $\\ce{S^{2-}} > \\ce{I-} > \\ce{Br-} > \\ce{Cl-} > \\ce{OH-}$）；阴极（还原）优先析出实际电势较大者（不活泼金属离子、$\\ce{H+}$；$\\ce{Na+}$、$\\ce{Mg^{2+}}$ 水中不放电）。",
+      "金属腐蚀与阴极保护：电化学腐蚀分酸性析氢与中性/弱酸性吸氧；阴极保护分牺牲阳极法（连更活泼 $\\ce{Zn/Al}$，原电池原理）与外加电流法（被保护金属接直流负极，电解池原理）。"
+    ],
+    "formulas": [
+      "$\\text{阳极：}4\\ce{OH-} - 4\\ce{e-} \\to 2\\ce{H2O} + \\ce{O2}\\uparrow,\\quad \\text{阴极：}2\\ce{H+} + 2\\ce{e-} \\to \\ce{H2}\\uparrow$"
+    ],
+    "pitfall": "混淆牺牲阳极保护（原电池，被保护金属作正极/阴极）与外加电流阴极保护（电解池，被保护金属接电源负极）。",
+    "mnemonic": "一次干电二次铅，燃料连续来发电；防腐护阴两条路，牺牲活泼或加直流。"
+  }
+]

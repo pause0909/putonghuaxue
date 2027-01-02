@@ -96,6 +96,7 @@ export default defineConfig({
           'symbol-archives',
           'library-q-',
           'library-n-',
+          'library-m-',
           'library-glossary',
           'exam-guide-data',
           'CheatSheetView',
@@ -136,6 +137,11 @@ export default defineConfig({
           if (id.includes('notes-ch3')) return 'library-n-ch3';
           if (id.includes('notes-ch4')) return 'library-n-ch4';
           if (id.includes('notes-ch5')) return 'library-n-ch5';
+          if (id.includes('methods-ch1')) return 'library-m-ch1';
+          if (id.includes('methods-ch2')) return 'library-m-ch2';
+          if (id.includes('methods-ch3')) return 'library-m-ch3';
+          if (id.includes('methods-ch4')) return 'library-m-ch4';
+          if (id.includes('methods-ch5')) return 'library-m-ch5';
           if (id.includes('/src/data/library/glossary') || id.includes('\\src\\data\\library\\glossary')) return 'library-glossary';
           if (id.includes('examGuideData')) return 'exam-guide-data';
           if (id.includes('mockExams/paper1') || id.includes('mockExams\\paper1')) return 'mock-paper-1';

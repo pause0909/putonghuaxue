@@ -1,1 +1,253 @@
-[{"id":"lib_note_ch1_01","chapterId":"ch1","sectionId":"1.1","conceptId":"1.1_c0","isSupplement":true,"title":"理想气体状态方程、道尔顿分压定律与分体积定律","source":"《无机化学》知识点总结(29页) P1；重点笔记(15页) P1","conclusion":"高温低压下实际气体近似服从 $pV=nRT$，混合理想气体中各组分分压与分体积均严格正比于其摩尔分数 $x_i$。","points":["适用条件：实际气体在高温（高于 $273\\,\\mathrm{K}$）、低压（低于数百千帕）时，分子体积与分子间引力可忽略，趋近理想气体。","分压定律：某组分分压 $p_i$ 等于该组分单独占有混合气体总体积时的压力，满足 $p_{\\text{总}} = \\sum p_i$ 与 $p_i = x_i p_{\\text{总}}$。","分体积定律：同温同压下混合气体总体积等于各组分单独在总压下所占体积之和，$V_i = x_i V_{\\text{总}}$。","气体常数 $R$ 换算：$8.314\\,\\mathrm{Pa\\cdot m^3\\cdot mol^{-1}\\cdot K^{-1}} = 8.314\\,\\mathrm{kPa\\cdot L\\cdot mol^{-1}\\cdot K^{-1}} = 8.314\\,\\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$；STP（$0\\,^\\circ\\mathrm{C}$，$101.325\\,\\mathrm{kPa}$）与热力学标准压力（$100\\,\\mathrm{kPa}$）须区分。"],"formulas":["$pV = nRT$","$p_i = x_i p_{\\text{总}},\\quad V_i = x_i V_{\\text{总}}$"],"pitfall":"代入 $pV=nRT$ 时切忌单位混用：用 $R=8.314$ 时，$p$ 取 $\\mathrm{kPa}$ 则 $V$ 必须取 $\\mathrm{L}$，$p$ 取 $\\mathrm{Pa}$ 则 $V$ 必须取 $\\mathrm{m^3}$。","mnemonic":"高温低压近理想，分压分体乘摩尔分数；千帕配升、帕配立方米。"},{"id":"lib_note_ch1_02","chapterId":"ch1","sectionId":"1.1","conceptId":"1.1_c0","isSupplement":true,"title":"格雷厄姆气体扩散定律与实际气体范德华修正","source":"《无机化学》重点笔记(15页) P1","conclusion":"同温同压下气体扩散速率与摩尔质量平方根成反比；高压低温下须以范德华方程同步修正分子引力与自身体积。","points":["气体扩散定律：气体自发由高密度向低密度迁移，同温同压下因 $\\rho \\propto M$，故扩散速率之比 $\\frac{u_{\\mathrm{A}}}{u_{\\mathrm{B}}} = \\sqrt{\\frac{\\rho_{\\mathrm{B}}}{\\rho_{\\mathrm{A}}}} = \\sqrt{\\frac{M_{\\mathrm{B}}}{M_{\\mathrm{A}}}}$。","范德华压力修正：分子间引力减弱对器壁撞击，使实测压力偏小，需补加内压项 $\\frac{n^2 a}{V^2}$。","范德华体积修正：分子自身占有不可压缩体积，使自由活动空间变小，需从容器体积扣除 $nb$。","气体分子运动论五大假设：无规则运动、质点无体积、无相互作用力、弹性碰撞、平均动能仅正比于热力学温度 $T$。"],"formulas":["$\\frac{u_{\\mathrm{A}}}{u_{\\mathrm{B}}} = \\sqrt{\\frac{\\rho_{\\mathrm{B}}}{\\rho_{\\mathrm{A}}}} = \\sqrt{\\frac{M_{\\mathrm{B}}}{M_{\\mathrm{A}}}}$","$\\left(p + \\frac{n^2 a}{V^2}\\right)(V - nb) = nRT$"],"pitfall":"范德华方程中压力项是“加”引力修正、体积项是“减”自身体积，二者符号不可颠倒。","mnemonic":"轻气跑得快，反比根号 $M$；范氏修实际，压加引力、体扣自身。"},{"id":"lib_note_ch1_03","chapterId":"ch1","sectionId":"1.1","conceptId":"1.1_c0","isSupplement":true,"title":"饱和蒸气压、克劳修斯—克拉贝龙方程与临界常数","source":"《无机化学》重点笔记(15页) P2","conclusion":"蒸气压随温度指数升高，当蒸气压等于外压时液体沸腾；高于临界温度 $T_{\\mathrm{c}}$ 时气体不能单靠加压液化。","points":["蒸气压与挥发性：同温下蒸气压大者易挥发；同一液体升温使高动能分子数增多，蒸气压迅速升高。","克劳修斯—克拉贝龙方程定量联系两温度下的饱和蒸气压与摩尔汽化焓 $\\Delta_{\\text{vap}}H_{\\mathrm{m}}$。","减压蒸馏原理：降低外界压力可显著降低沸点，适用于分离提纯高沸点、常压易分解或易被氧化的物质。","临界常数与三相点：$T > T_{\\mathrm{c}}$ 无法加压液化；水在三相点（$0.01\\,^\\circ\\mathrm{C}$，$0.611\\,\\mathrm{kPa}$）实现固、液、气三相平衡共存。"],"formulas":["$\\lg\\frac{p_2}{p_1} = \\frac{\\Delta_{\\text{vap}}H_{\\mathrm{m}}}{2.303 R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)$"],"pitfall":"克—克方程中温度必须是热力学温度 $\\mathrm{K}$，且 $p_2/p_1$ 对应括号内为 $\\frac{1}{T_1} - \\frac{1}{T_2}$（先 $1$ 后 $2$）。","mnemonic":"蒸气压等外压就沸腾，减压降沸防分解；超 $T_{\\mathrm{c}}$ 压不液。"},{"id":"lib_note_ch1_04","chapterId":"ch1","sectionId":"1.1","conceptId":"1.1_c0","isSupplement":false,"title":"相的界定、热力学标准态与热化学方程式书写四规范","source":"《无机化学》知识点总结(29页) P1-2；重点笔记(15页) P5-6","conclusion":"热力学标准态仅固定压力 $p^{\\ominus}=100\\,\\mathrm{kPa}$ 与溶质标准浓度而不固定温度；热化学方程式必须标明聚集态与晶型。","points":["相的判断：系统中物理和化学性质完全均匀且有明确界面分隔的部分称为相；任意气体混合均为单相，互溶液体为单相，不同固体颗粒各自成相。","四类标准态：纯气体/混合气体组分分压为 $p^{\\ominus}=100\\,\\mathrm{kPa}$；纯液/纯固处于 $p^{\\ominus}$；溶液溶质处于 $b^{\\ominus}=1\\,\\mathrm{mol\\cdot kg^{-1}}$（近似 $c^{\\ominus}=1\\,\\mathrm{mol\\cdot L^{-1}}$）假想无限稀释态。","热化学方程式规范：须注明 $T, p$（$298.15\\,\\mathrm{K}$、$100\\,\\mathrm{kPa}$ 可省略）；标明 $\\mathrm{g, l, s, aq}$ 及固体晶型（如石墨、白磷）；计量系数可用分数，且 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 随系数成倍变化。","符号含义：$\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 中左下角 $\\mathrm{r}$ 表反应、右下角 $\\mathrm{m}$ 表反应进度 $\\xi = 1\\,\\mathrm{mol}$、右上角 $\\ominus$ 表标准态。"],"formulas":["$p^{\\ominus} = 100\\,\\mathrm{kPa},\\quad b^{\\ominus} = 1\\,\\mathrm{mol\\cdot kg^{-1}} \\approx c^{\\ominus} = 1\\,\\mathrm{mol\\cdot L^{-1}}$"],"pitfall":"切勿把“标准状态”与“标准状况（STP，$0\\,^\\circ\\mathrm{C}$、$101.325\\,\\mathrm{kPa}$）”混淆，热力学标准态可在任意指定温度 $T$ 下定义。","mnemonic":"标准态定压不定温，写热化学式必标态与晶型。"},{"id":"lib_note_ch1_05","chapterId":"ch1","sectionId":"1.1","conceptId":"1.1_c1","isSupplement":false,"title":"状态函数双特征与广度/强度性质快速识别","source":"《无机化学》重点笔记(15页) P5；知识点总结(29页) P1","conclusion":"判别某物理量是否为状态函数看“状态定则值定、增量与途径无关”，并需严格区分具加和性的广度性质与不具加和性的强度性质。","points":["广度性质（容量性质）：与系统物质的量成正比、可加和，如 $m, n, V, U, H, S, G$。","强度性质：与系统物质的量无关、不可直接加和，如 $T, p, \\rho, c, \\varphi^{\\ominus}$；两个广度性质之比构成强度性质（如摩尔焓 $H_{\\mathrm{m}} = H/n$）。","五类常见热力学过程：定温（$\\Delta T=0$）、定压（$\\Delta p=0$）、定容（$\\Delta V=0$）、绝热（$Q=0$）、循环过程（所有状态函数 $\\Delta X = 0$）。","热 $Q$ 和功 $W$ 仅在状态变化过程中出现，属于途径函数，绝不可写作 $\\Delta Q$ 或 $\\Delta W$。"],"formulas":["$\\oint \\mathrm{d}X = 0\\;(\\text{状态函数 }X)$"],"pitfall":"在多步组合计算中，广度性质（$\\Delta H, \\Delta G$）可直接加减，而强度性质（如电极电势 $\\varphi^{\\ominus}$）绝不能直接加减！","mnemonic":"广度可加、强度不加，热功记途径、切莫加 $\\Delta$。"},{"id":"lib_note_ch1_06","chapterId":"ch1","sectionId":"1.1","conceptId":"1.1_c2","isSupplement":false,"title":"反应进度与化学计量数符号规则应用","source":"《无机化学》知识点总结(29页) P1；重点笔记(15页) P5","conclusion":"反应进度 $\\xi$ 将各物种物质的量变化统一到一个标尺下，但 $\\xi$ 的数值严格依赖于所写的化学反应计量方程式。","points":["化学计量数约定：反应物的 $\\nu_{\\mathrm{B}}$ 取负值，生成物的 $\\nu_{\\mathrm{B}}$ 取正值，从而保证正向进行时 $\\xi = (n_{\\mathrm{B}} - n_{\\mathrm{B},0})/\\nu_{\\mathrm{B}} > 0$。","同一方程式下，无论选取哪一种反应物或产物计算，$\\xi$ 的数值完全相同。","方程式系数倍增效应：若把整条方程式乘以 $k$，则同等实际反应量对应的 $\\xi$ 缩小为 $1/k$，而 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 与 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}$ 扩大为 $k$ 倍。"],"formulas":["$\\xi = \\frac{n_{\\mathrm{B}} - n_{\\mathrm{B},0}}{\\nu_{\\mathrm{B}}}\\;(\\text{单位：}\\mathrm{mol})$"],"pitfall":"“$\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 单位是 $\\mathrm{kJ\\cdot mol^{-1}}$”并非指某单一物质 $1\\,\\mathrm{mol}$，而是指按所写方程式反应进度 $\\xi = 1\\,\\mathrm{mol}$ 时的焓变。","mnemonic":"反负生正算 $\\xi$，方程翻倍焓翻倍。"},{"id":"lib_note_ch1_07","chapterId":"ch1","sectionId":"1.2","conceptId":"1.2_c0","isSupplement":false,"title":"热力学第一定律符号约定与体积功/有用功区分","source":"《无机化学》重点笔记(15页) P5；知识点总结(29页) P1","conclusion":"化学热力学采用“以系统为视角”的符号规则：能量进入系统（吸热或环境做功）取正，能量离开系统（放热或对外做功）取负。","points":["热与功符号：系统吸热 $Q>0$、放热 $Q<0$；环境压缩系统做功 $W>0$、系统膨胀对外做功 $W<0$。","功的分类：系统体积变化反抗外压交换的称体积功（膨胀功 $W_{\\mathrm{e}} = -p_{\\text{外}}\\Delta V$）；其余电功、表面功等统称非体积功（有用功 $W'$）。","恒容条件（$\\Delta V=0, W'=0$）：$W=0$，故 $Q_V = \\Delta U$。","恒压条件（$p=p_{\\text{外}}, W'=0$）：$Q_p = \\Delta U + p\\Delta V = \\Delta H$。"],"formulas":["$\\Delta U = Q + W = Q + W_{\\mathrm{e}} + W'$","$Q_V = \\Delta U,\\quad Q_p = \\Delta H$"],"pitfall":"物理教材常写 $\\Delta U = Q - W$（以系统对外做功为正），而无机/物理化学教材统一采用 $\\Delta U = Q + W$（环境对系统做功为正），切勿混淆符号。","mnemonic":"进系统全为正，出系统全为负；定容看内能，定压看焓变。"},{"id":"lib_note_ch1_08","chapterId":"ch1","sectionId":"1.2","conceptId":"1.2_c3","isSupplement":false,"title":"标准摩尔生成焓参考态特例与盖斯定律算式对照","source":"《无机化学》知识点总结(29页) P2；重点笔记(15页) P6","conclusion":"参考态单质通常取最稳定单质，但磷例外以白磷为参考态；用生成焓求反应热为“产物减反应物”，与燃烧焓方向恰好相反。","points":["常见参考态单质（$\\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus} = 0$）：$\\mathrm{O}_2(\\mathrm{g})$、$\\mathrm{H}_2(\\mathrm{g})$、$\\mathrm{C}(\\text{石墨})$、$\\mathrm{Br}_2(\\mathrm{l})$、$\\mathrm{I}_2(\\mathrm{s})$、$\\mathrm{Hg}(\\mathrm{l})$、$\\mathrm{S}(\\text{斜方})$，以及水溶液基准 $\\mathrm{H}^+(\\mathrm{aq})$。","经典特例：磷的参考状态规定为白磷 $\\mathrm{P}_4(\\mathrm{s,白})$ 而非更稳定的红磷或黑磷（因白磷易于提纯重现）。","盖斯定律推论：正逆反应 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 数值相等、符号相反；多式加减则 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 同向加减。","方向对比：生成焓用“产物之和 $-$ 反应物之和”；燃烧焓用“反应物之和 $-$ 产物之和”。"],"formulas":["$\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} = \\sum \\nu_{\\mathrm{B}}\\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus}(\\text{产物}) - \\sum |\\nu_{\\mathrm{B}}|\\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus}(\\text{反应物})$"],"pitfall":"在任何温度下参考态单质的 $\\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus}$ 均为零，但非参考态同素异形体（如金刚石、臭氧、红磷）的 $\\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus} \\neq 0$。","mnemonic":"生成焓产减反，燃烧焓反减产；磷选白磷不选红，石墨金刚勿搞混。"},{"id":"lib_note_ch1_09","chapterId":"ch1","sectionId":"1.2","conceptId":"1.2_c3","isSupplement":true,"title":"标准摩尔燃烧焓的指定氧化产物与单质归零陷阱","source":"《无机化学》重点笔记(15页) P6；知识点总结(29页) P2","conclusion":"应用燃烧焓计算反应热必须核对完全氧化指定产物（尤其是液态水），且切记参考态单质虽生成焓为零但燃烧焓绝不为零。","points":["完全燃烧指定产物：$\\mathrm{C}\\to\\mathrm{CO}_2(\\mathrm{g})$、$\\mathrm{H}\\to\\mathrm{H}_2\\mathrm{O}(\\mathrm{l})$、$\\mathrm{S}\\to\\mathrm{SO}_2(\\mathrm{g})$、$\\mathrm{N}\\to\\mathrm{N}_2(\\mathrm{g})$、$\\mathrm{Cl}\\to\\mathrm{HCl}(\\mathrm{aq})$。","归零对象不同：上述完全燃烧产物的 $\\Delta_{\\mathrm{c}}H_{\\mathrm{m}}^{\\ominus} = 0$（不可再燃烧），而可燃单质（如 $\\mathrm{C}(\\text{石墨})$、$\\mathrm{H}_2(\\mathrm{g})$）的 $\\Delta_{\\mathrm{c}}H_{\\mathrm{m}}^{\\ominus} < 0$，绝不能当零漏写！","与生成焓的桥梁：$\\Delta_{\\mathrm{c}}H_{\\mathrm{m}}^{\\ominus}(\\mathrm{H}_2,\\mathrm{g}) = \\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus}(\\mathrm{H}_2\\mathrm{O},\\mathrm{l})$；$\\Delta_{\\mathrm{c}}H_{\\mathrm{m}}^{\\ominus}(\\mathrm{C},\\text{石墨}) = \\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus}(\\mathrm{CO}_2,\\mathrm{g})$。"],"formulas":["$\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} = \\sum |\\nu_{\\mathrm{B}}|\\Delta_{\\mathrm{c}}H_{\\mathrm{m}}^{\\ominus}(\\text{反应物}) - \\sum \\nu_{\\mathrm{B}}\\Delta_{\\mathrm{c}}H_{\\mathrm{m}}^{\\ominus}(\\text{产物})$"],"pitfall":"最高频扣分点：用燃烧焓求含单质（如 $\\mathrm{H}_2, \\mathrm{C}$）反应的焓变时，受生成焓思维惯性影响误将单质燃烧焓当作 $0$。","mnemonic":"水必液态碳成二，烧完产物才归零；碳氢单质能燃烧，万不可当零来扔。"},{"id":"lib_note_ch1_10","chapterId":"ch1","sectionId":"1.2","conceptId":"1.2_c3","isSupplement":true,"title":"化学反应焓变与正逆反应活化能的动力学关联","source":"《无机化学》重点笔记(15页) P9；知识点总结(29页) P3","conclusion":"过渡态理论从微观势能面打通热力学与动力学：反应焓变近似等于正反应活化能减去逆反应活化能。","points":["吸热反应：正向势垒高于逆向势垒，即 $E_{\\mathrm{a}}(\\text{正}) > E_{\\mathrm{a}}(\\text{逆})$，故 $\\Delta_{\\mathrm{r}}H > 0$。","放热反应：正向势垒低于逆向势垒，即 $E_{\\mathrm{a}}(\\text{正}) < E_{\\mathrm{a}}(\\text{逆})$，故 $\\Delta_{\\mathrm{r}}H < 0$。","催化不变性解释：催化剂将正、逆反应的活化能降低相同数值 $\\Delta E_{\\mathrm{a}}$，因此二者之差 $\\Delta_{\\mathrm{r}}H$ 严格不变。"],"formulas":["$\\Delta_{\\mathrm{r}}H = E_{\\mathrm{a}}(\\text{正}) - E_{\\mathrm{a}}(\\text{逆})$"],"pitfall":"注意是“正减逆”而非“逆减正”；且该式由势能差得出，说明反应放热再多也不能保证 $E_{\\mathrm{a}}(\\text{正})$ 很小（如室温氢氧混合气）。","mnemonic":"焓变等于正减逆，吸热正垒高，放热逆垒高。"}]
+[
+  {
+    "id": "lib_note_ch1_01",
+    "chapterId": "ch1",
+    "sectionId": "1.1",
+    "conceptId": "1.1_c0",
+    "isSupplement": true,
+    "title": "理想气体状态方程、道尔顿分压定律与分体积定律",
+    "source": "《无机化学》知识点总结(29页) P1；重点笔记(15页) P1",
+    "conclusion": "高温低压下实际气体近似服从 $pV=nRT$，混合理想气体中各组分分压与分体积均严格正比于其摩尔分数 $x_i$。",
+    "points": [
+      "适用条件：实际气体在高温（高于 $273\\,\\mathrm{K}$）、低压（低于数百千帕）时，分子体积与分子间引力可忽略，趋近理想气体。",
+      "分压定律：某组分分压 $p_i$ 等于该组分单独占有混合气体总体积时的压力，满足 $p_{\\text{总}} = \\sum p_i$ 与 $p_i = x_i p_{\\text{总}}$。",
+      "分体积定律：同温同压下混合气体总体积等于各组分单独在总压下所占体积之和，$V_i = x_i V_{\\text{总}}$。",
+      "气体常数 $R$ 换算：$8.314\\,\\mathrm{Pa\\cdot m^3\\cdot mol^{-1}\\cdot K^{-1}} = 8.314\\,\\mathrm{kPa\\cdot L\\cdot mol^{-1}\\cdot K^{-1}} = 8.314\\,\\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$；STP（$0\\,^\\circ\\mathrm{C}$，$101.325\\,\\mathrm{kPa}$）与热力学标准压力（$100\\,\\mathrm{kPa}$）须区分。"
+    ],
+    "formulas": [
+      "$pV = nRT$",
+      "$p_i = x_i p_{\\text{总}},\\quad V_i = x_i V_{\\text{总}}$"
+    ],
+    "pitfall": "代入 $pV=nRT$ 时切忌单位混用：用 $R=8.314$ 时，$p$ 取 $\\mathrm{kPa}$ 则 $V$ 必须取 $\\mathrm{L}$，$p$ 取 $\\mathrm{Pa}$ 则 $V$ 必须取 $\\mathrm{m^3}$。",
+    "mnemonic": "高温低压近理想，分压分体乘摩尔分数；千帕配升、帕配立方米。"
+  },
+  {
+    "id": "lib_note_ch1_02",
+    "chapterId": "ch1",
+    "sectionId": "1.1",
+    "conceptId": "1.1_c0",
+    "isSupplement": true,
+    "title": "格雷厄姆气体扩散定律与实际气体范德华修正",
+    "source": "《无机化学》重点笔记(15页) P1",
+    "conclusion": "同温同压下气体扩散速率与摩尔质量平方根成反比；高压低温下须以范德华方程同步修正分子引力与自身体积。",
+    "points": [
+      "气体扩散定律：气体自发由高密度向低密度迁移，同温同压下因 $\\rho \\propto M$，故扩散速率之比 $\\frac{u_{\\mathrm{A}}}{u_{\\mathrm{B}}} = \\sqrt{\\frac{\\rho_{\\mathrm{B}}}{\\rho_{\\mathrm{A}}}} = \\sqrt{\\frac{M_{\\mathrm{B}}}{M_{\\mathrm{A}}}}$。",
+      "范德华压力修正：分子间引力减弱对器壁撞击，使实测压力偏小，需补加内压项 $\\frac{n^2 a}{V^2}$。",
+      "范德华体积修正：分子自身占有不可压缩体积，使自由活动空间变小，需从容器体积扣除 $nb$。",
+      "气体分子运动论五大假设：无规则运动、质点无体积、无相互作用力、弹性碰撞、平均动能仅正比于热力学温度 $T$。"
+    ],
+    "formulas": [
+      "$\\frac{u_{\\mathrm{A}}}{u_{\\mathrm{B}}} = \\sqrt{\\frac{\\rho_{\\mathrm{B}}}{\\rho_{\\mathrm{A}}}} = \\sqrt{\\frac{M_{\\mathrm{B}}}{M_{\\mathrm{A}}}}$",
+      "$\\left(p + \\frac{n^2 a}{V^2}\\right)(V - nb) = nRT$"
+    ],
+    "pitfall": "范德华方程中压力项是“加”引力修正、体积项是“减”自身体积，二者符号不可颠倒。",
+    "mnemonic": "轻气跑得快，反比根号 $M$；范氏修实际，压加引力、体扣自身。"
+  },
+  {
+    "id": "lib_note_ch1_03",
+    "chapterId": "ch1",
+    "sectionId": "1.1",
+    "conceptId": "1.1_c0",
+    "isSupplement": true,
+    "title": "饱和蒸气压、克劳修斯—克拉贝龙方程与临界常数",
+    "source": "《无机化学》重点笔记(15页) P2",
+    "conclusion": "蒸气压随温度指数升高，当蒸气压等于外压时液体沸腾；高于临界温度 $T_{\\mathrm{c}}$ 时气体不能单靠加压液化。",
+    "points": [
+      "蒸气压与挥发性：同温下蒸气压大者易挥发；同一液体升温使高动能分子数增多，蒸气压迅速升高。",
+      "克劳修斯—克拉贝龙方程定量联系两温度下的饱和蒸气压与摩尔汽化焓 $\\Delta_{\\text{vap}}H_{\\mathrm{m}}$。",
+      "减压蒸馏原理：降低外界压力可显著降低沸点，适用于分离提纯高沸点、常压易分解或易被氧化的物质。",
+      "临界常数与三相点：$T > T_{\\mathrm{c}}$ 无法加压液化；水在三相点（$0.01\\,^\\circ\\mathrm{C}$，$0.611\\,\\mathrm{kPa}$）实现固、液、气三相平衡共存。"
+    ],
+    "formulas": [
+      "$\\lg\\frac{p_2}{p_1} = \\frac{\\Delta_{\\text{vap}}H_{\\mathrm{m}}}{2.303 R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)$"
+    ],
+    "pitfall": "克—克方程中温度必须是热力学温度 $\\mathrm{K}$，且 $p_2/p_1$ 对应括号内为 $\\frac{1}{T_1} - \\frac{1}{T_2}$（先 $1$ 后 $2$）。",
+    "mnemonic": "蒸气压等外压就沸腾，减压降沸防分解；超 $T_{\\mathrm{c}}$ 压不液。"
+  },
+  {
+    "id": "lib_note_ch1_04",
+    "chapterId": "ch1",
+    "sectionId": "1.1",
+    "conceptId": "1.1_c0",
+    "isSupplement": false,
+    "title": "相的界定、热力学标准态与热化学方程式书写四规范",
+    "source": "《无机化学》知识点总结(29页) P1-2；重点笔记(15页) P5-6",
+    "conclusion": "热力学标准态仅固定压力 $p^{\\ominus}=100\\,\\mathrm{kPa}$ 与溶质标准浓度而不固定温度；热化学方程式必须标明聚集态与晶型。",
+    "points": [
+      "相的判断：系统中物理和化学性质完全均匀且有明确界面分隔的部分称为相；任意气体混合均为单相，互溶液体为单相，不同固体颗粒各自成相。",
+      "四类标准态：纯气体/混合气体组分分压为 $p^{\\ominus}=100\\,\\mathrm{kPa}$；纯液/纯固处于 $p^{\\ominus}$；溶液溶质处于 $b^{\\ominus}=1\\,\\mathrm{mol\\cdot kg^{-1}}$（近似 $c^{\\ominus}=1\\,\\mathrm{mol\\cdot L^{-1}}$）假想无限稀释态。",
+      "热化学方程式规范：须注明 $T, p$（$298.15\\,\\mathrm{K}$、$100\\,\\mathrm{kPa}$ 可省略）；标明 $\\mathrm{g, l, s, aq}$ 及固体晶型（如石墨、白磷）；计量系数可用分数，且 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 随系数成倍变化。",
+      "符号含义：$\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 中左下角 $\\mathrm{r}$ 表反应、右下角 $\\mathrm{m}$ 表反应进度 $\\xi = 1\\,\\mathrm{mol}$、右上角 $\\ominus$ 表标准态。"
+    ],
+    "formulas": [
+      "$p^{\\ominus} = 100\\,\\mathrm{kPa},\\quad b^{\\ominus} = 1\\,\\mathrm{mol\\cdot kg^{-1}} \\approx c^{\\ominus} = 1\\,\\mathrm{mol\\cdot L^{-1}}$"
+    ],
+    "pitfall": "切勿把“标准状态”与“标准状况（STP，$0\\,^\\circ\\mathrm{C}$、$101.325\\,\\mathrm{kPa}$）”混淆，热力学标准态可在任意指定温度 $T$ 下定义。",
+    "mnemonic": "标准态定压不定温，写热化学式必标态与晶型。"
+  },
+  {
+    "id": "lib_note_ch1_05",
+    "chapterId": "ch1",
+    "sectionId": "1.1",
+    "conceptId": "1.1_c1",
+    "isSupplement": false,
+    "title": "状态函数双特征与广度/强度性质快速识别",
+    "source": "《无机化学》重点笔记(15页) P5；知识点总结(29页) P1",
+    "conclusion": "判别某物理量是否为状态函数看“状态定则值定、增量与途径无关”，并需严格区分具加和性的广度性质与不具加和性的强度性质。",
+    "points": [
+      "广度性质（容量性质）：与系统物质的量成正比、可加和，如 $m, n, V, U, H, S, G$。",
+      "强度性质：与系统物质的量无关、不可直接加和，如 $T, p, \\rho, c, \\varphi^{\\ominus}$；两个广度性质之比构成强度性质（如摩尔焓 $H_{\\mathrm{m}} = H/n$）。",
+      "五类常见热力学过程：定温（$\\Delta T=0$）、定压（$\\Delta p=0$）、定容（$\\Delta V=0$）、绝热（$Q=0$）、循环过程（所有状态函数 $\\Delta X = 0$）。",
+      "热 $Q$ 和功 $W$ 仅在状态变化过程中出现，属于途径函数，绝不可写作 $\\Delta Q$ 或 $\\Delta W$。"
+    ],
+    "formulas": [
+      "$\\oint \\mathrm{d}X = 0\\;(\\text{状态函数 }X)$"
+    ],
+    "pitfall": "在多步组合计算中，广度性质（$\\Delta H, \\Delta G$）可直接加减，而强度性质（如电极电势 $\\varphi^{\\ominus}$）绝不能直接加减！",
+    "mnemonic": "广度可加、强度不加，热功记途径、切莫加 $\\Delta$。"
+  },
+  {
+    "id": "lib_note_ch1_06",
+    "chapterId": "ch1",
+    "sectionId": "1.1",
+    "conceptId": "1.1_c2",
+    "isSupplement": false,
+    "title": "反应进度与化学计量数符号规则应用",
+    "source": "《无机化学》知识点总结(29页) P1；重点笔记(15页) P5",
+    "conclusion": "反应进度 $\\xi$ 将各物种物质的量变化统一到一个标尺下，但 $\\xi$ 的数值严格依赖于所写的化学反应计量方程式。",
+    "points": [
+      "化学计量数约定：反应物的 $\\nu_{\\mathrm{B}}$ 取负值，生成物的 $\\nu_{\\mathrm{B}}$ 取正值，从而保证正向进行时 $\\xi = (n_{\\mathrm{B}} - n_{\\mathrm{B},0})/\\nu_{\\mathrm{B}} > 0$。",
+      "同一方程式下，无论选取哪一种反应物或产物计算，$\\xi$ 的数值完全相同。",
+      "方程式系数倍增效应：若把整条方程式乘以 $k$，则同等实际反应量对应的 $\\xi$ 缩小为 $1/k$，而 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 与 $\\Delta_{\\mathrm{r}}G_{\\mathrm{m}}^{\\ominus}$ 扩大为 $k$ 倍。"
+    ],
+    "formulas": [
+      "$\\xi = \\frac{n_{\\mathrm{B}} - n_{\\mathrm{B},0}}{\\nu_{\\mathrm{B}}}\\;(\\text{单位：}\\mathrm{mol})$"
+    ],
+    "pitfall": "“$\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 单位是 $\\mathrm{kJ\\cdot mol^{-1}}$”并非指某单一物质 $1\\,\\mathrm{mol}$，而是指按所写方程式反应进度 $\\xi = 1\\,\\mathrm{mol}$ 时的焓变。",
+    "mnemonic": "反负生正算 $\\xi$，方程翻倍焓翻倍。"
+  },
+  {
+    "id": "lib_note_ch1_07",
+    "chapterId": "ch1",
+    "sectionId": "1.2",
+    "conceptId": "1.2_c0",
+    "isSupplement": false,
+    "title": "热力学第一定律符号约定与体积功/有用功区分",
+    "source": "《无机化学》重点笔记(15页) P5；知识点总结(29页) P1",
+    "conclusion": "化学热力学采用“以系统为视角”的符号规则：能量进入系统（吸热或环境做功）取正，能量离开系统（放热或对外做功）取负。",
+    "points": [
+      "热与功符号：系统吸热 $Q>0$、放热 $Q<0$；环境压缩系统做功 $W>0$、系统膨胀对外做功 $W<0$。",
+      "功的分类：系统体积变化反抗外压交换的称体积功（膨胀功 $W_{\\mathrm{e}} = -p_{\\text{外}}\\Delta V$）；其余电功、表面功等统称非体积功（有用功 $W'$）。",
+      "恒容条件（$\\Delta V=0, W'=0$）：$W=0$，故 $Q_V = \\Delta U$。",
+      "恒压条件（$p=p_{\\text{外}}, W'=0$）：$Q_p = \\Delta U + p\\Delta V = \\Delta H$。"
+    ],
+    "formulas": [
+      "$\\Delta U = Q + W = Q + W_{\\mathrm{e}} + W'$",
+      "$Q_V = \\Delta U,\\quad Q_p = \\Delta H$"
+    ],
+    "pitfall": "物理教材常写 $\\Delta U = Q - W$（以系统对外做功为正），而无机/物理化学教材统一采用 $\\Delta U = Q + W$（环境对系统做功为正），切勿混淆符号。",
+    "mnemonic": "进系统全为正，出系统全为负；定容看内能，定压看焓变。"
+  },
+  {
+    "id": "lib_note_ch1_08",
+    "chapterId": "ch1",
+    "sectionId": "1.2",
+    "conceptId": "1.2_c3",
+    "isSupplement": false,
+    "title": "标准摩尔生成焓参考态特例与盖斯定律算式对照",
+    "source": "《无机化学》知识点总结(29页) P2；重点笔记(15页) P6",
+    "conclusion": "参考态单质通常取最稳定单质，但磷例外以白磷为参考态；用生成焓求反应热为“产物减反应物”，与燃烧焓方向恰好相反。",
+    "points": [
+      "常见参考态单质（$\\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus} = 0$）：$\\mathrm{O}_2(\\mathrm{g})$、$\\mathrm{H}_2(\\mathrm{g})$、$\\mathrm{C}(\\text{石墨})$、$\\mathrm{Br}_2(\\mathrm{l})$、$\\mathrm{I}_2(\\mathrm{s})$、$\\mathrm{Hg}(\\mathrm{l})$、$\\mathrm{S}(\\text{斜方})$，以及水溶液基准 $\\mathrm{H}^+(\\mathrm{aq})$。",
+      "经典特例：磷的参考状态规定为白磷 $\\mathrm{P}_4(\\mathrm{s,白})$ 而非更稳定的红磷或黑磷（因白磷易于提纯重现）。",
+      "盖斯定律推论：正逆反应 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 数值相等、符号相反；多式加减则 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 同向加减。",
+      "方向对比：生成焓用“产物之和 $-$ 反应物之和”；燃烧焓用“反应物之和 $-$ 产物之和”。"
+    ],
+    "formulas": [
+      "$\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} = \\sum \\nu_{\\mathrm{B}}\\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus}(\\text{产物}) - \\sum |\\nu_{\\mathrm{B}}|\\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus}(\\text{反应物})$"
+    ],
+    "pitfall": "在任何温度下参考态单质的 $\\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus}$ 均为零，但非参考态同素异形体（如金刚石、臭氧、红磷）的 $\\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus} \\neq 0$。",
+    "mnemonic": "生成焓产减反，燃烧焓反减产；磷选白磷不选红，石墨金刚勿搞混。"
+  },
+  {
+    "id": "lib_note_ch1_09",
+    "chapterId": "ch1",
+    "sectionId": "1.2",
+    "conceptId": "1.2_c3",
+    "isSupplement": true,
+    "title": "标准摩尔燃烧焓的指定氧化产物与单质归零陷阱",
+    "source": "《无机化学》重点笔记(15页) P6；知识点总结(29页) P2",
+    "conclusion": "应用燃烧焓计算反应热必须核对完全氧化指定产物（尤其是液态水），且切记参考态单质虽生成焓为零但燃烧焓绝不为零。",
+    "points": [
+      "完全燃烧指定产物：$\\mathrm{C}\\to\\mathrm{CO}_2(\\mathrm{g})$、$\\mathrm{H}\\to\\mathrm{H}_2\\mathrm{O}(\\mathrm{l})$、$\\mathrm{S}\\to\\mathrm{SO}_2(\\mathrm{g})$、$\\mathrm{N}\\to\\mathrm{N}_2(\\mathrm{g})$、$\\mathrm{Cl}\\to\\mathrm{HCl}(\\mathrm{aq})$。",
+      "归零对象不同：上述完全燃烧产物的 $\\Delta_{\\mathrm{c}}H_{\\mathrm{m}}^{\\ominus} = 0$（不可再燃烧），而可燃单质（如 $\\mathrm{C}(\\text{石墨})$、$\\mathrm{H}_2(\\mathrm{g})$）的 $\\Delta_{\\mathrm{c}}H_{\\mathrm{m}}^{\\ominus} < 0$，绝不能当零漏写！",
+      "与生成焓的桥梁：$\\Delta_{\\mathrm{c}}H_{\\mathrm{m}}^{\\ominus}(\\mathrm{H}_2,\\mathrm{g}) = \\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus}(\\mathrm{H}_2\\mathrm{O},\\mathrm{l})$；$\\Delta_{\\mathrm{c}}H_{\\mathrm{m}}^{\\ominus}(\\mathrm{C},\\text{石墨}) = \\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus}(\\mathrm{CO}_2,\\mathrm{g})$。"
+    ],
+    "formulas": [
+      "$\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} = \\sum |\\nu_{\\mathrm{B}}|\\Delta_{\\mathrm{c}}H_{\\mathrm{m}}^{\\ominus}(\\text{反应物}) - \\sum \\nu_{\\mathrm{B}}\\Delta_{\\mathrm{c}}H_{\\mathrm{m}}^{\\ominus}(\\text{产物})$"
+    ],
+    "pitfall": "最高频扣分点：用燃烧焓求含单质（如 $\\mathrm{H}_2, \\mathrm{C}$）反应的焓变时，受生成焓思维惯性影响误将单质燃烧焓当作 $0$。",
+    "mnemonic": "水必液态碳成二，烧完产物才归零；碳氢单质能燃烧，万不可当零来扔。"
+  },
+  {
+    "id": "lib_note_ch1_10",
+    "chapterId": "ch1",
+    "sectionId": "1.2",
+    "conceptId": "1.2_c3",
+    "isSupplement": true,
+    "title": "化学反应焓变与正逆反应活化能的动力学关联",
+    "source": "《无机化学》重点笔记(15页) P9；知识点总结(29页) P3",
+    "conclusion": "过渡态理论从微观势能面打通热力学与动力学：反应焓变近似等于正反应活化能减去逆反应活化能。",
+    "points": [
+      "吸热反应：正向势垒高于逆向势垒，即 $E_{\\mathrm{a}}(\\text{正}) > E_{\\mathrm{a}}(\\text{逆})$，故 $\\Delta_{\\mathrm{r}}H > 0$。",
+      "放热反应：正向势垒低于逆向势垒，即 $E_{\\mathrm{a}}(\\text{正}) < E_{\\mathrm{a}}(\\text{逆})$，故 $\\Delta_{\\mathrm{r}}H < 0$。",
+      "催化不变性解释：催化剂将正、逆反应的活化能降低相同数值 $\\Delta E_{\\mathrm{a}}$，因此二者之差 $\\Delta_{\\mathrm{r}}H$ 严格不变。"
+    ],
+    "formulas": [
+      "$\\Delta_{\\mathrm{r}}H = E_{\\mathrm{a}}(\\text{正}) - E_{\\mathrm{a}}(\\text{逆})$"
+    ],
+    "pitfall": "注意是“正减逆”而非“逆减正”；且该式由势能差得出，说明反应放热再多也不能保证 $E_{\\mathrm{a}}(\\text{正})$ 很小（如室温氢氧混合气）。",
+    "mnemonic": "焓变等于正减逆，吸热正垒高，放热逆垒高。"
+  },
+  {
+    "id": "lib_note_ch1_11",
+    "chapterId": "ch1",
+    "sectionId": "1.1",
+    "conceptId": "1.1_c3",
+    "isSupplement": true,
+    "title": "弹式/火焰量热计双液分算与【权威勘误】相的判别",
+    "source": "无机化学知识点整理2026.pdf P1（已按教材与老师重点勘误）",
+    "conclusion": "弹式量热计测定容热 $q_V = \\Delta U$，火焰热量计测等压热 $q_p = \\Delta H$；气体无论几种混合均为单相，不同固体各自成相。",
+    "points": [
+      "【冲突勘误 · 以教材与老师重整版为准】《知识点整理2026》P1 原文误作“一个气态（固体）一个相”且漏印隔离系统“无”字——正确规则：气体无论几种混合均为单相；不同固体各自成相；液体互溶为单相，不互溶则几种液体几个相；碳的同素异形体为不同相。",
+      "量热计对应关系：弹式量热计对应等容热效应 $q_V = \\Delta U$；火焰热量计对应等压热效应 $q_p = \\Delta U + p\\Delta V = \\Delta H$。",
+      "双液混合量热易错点：两种液体混合反应时，若比热容不同须分别计算吸收/放出的热量（$q = -\\sum c_{s,i} m_{s,i}\\Delta T$），并注意比热容单位与 $\\mathrm{kJ}$ 换算。",
+      "热化学方程式默认标准条件：未注明 $T, p$ 时，默认 $T = 298.15\\ \\mathrm{K}$、$p^{\\ominus} = 100\\ \\mathrm{kPa}$。"
+    ],
+    "formulas": [
+      "$q = -c_s m_s (T_2 - T_1) = -C_s \\Delta T,\\quad q_V = \\Delta U,\\quad q_p = \\Delta H$"
+    ],
+    "pitfall": "把多种混合气体误算成多个相；或在混合溶液量热计算中忽略比热容差异与 $\\mathrm{J}/\\mathrm{kJ}$ 单位换算。",
+    "mnemonic": "混气永远是一相，固体各成独立相；弹式定容火焰压，双液比热分开算。"
+  },
+  {
+    "id": "lib_note_ch1_12",
+    "chapterId": "ch1",
+    "sectionId": "1.2",
+    "conceptId": "1.2_c3",
+    "isSupplement": true,
+    "title": "标准摩尔生成焓热稳定性判据与 $q_p/q_V$ 相等条件",
+    "source": "无机化学知识点整理2026.pdf P2",
+    "conclusion": "化合物的 $\\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus}$ 负值越大，表明化学键越强、对热越稳定；无气体或 $\\Delta n(\\mathrm{g})=0$ 时 $q_p = q_V$。",
+    "points": [
+      "热稳定性定性判据：同类化合物中，标准摩尔生成焓 $\\Delta_{\\mathrm{f}}H_{\\mathrm{m}}^{\\ominus}$ 越负（放出热量越多），生成物能量越低、键能越大，热稳定性越高。",
+      "指定单质归零与 $\\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus}$ 区分：下标 $\\mathrm{f}$ 指由指定单质生成 $1\\ \\mathrm{mol}$ 纯物质，下标 $\\mathrm{r}$ 指一般化学反应进度 $\\xi = 1\\ \\mathrm{mol}$ 的焓变。",
+      "$q_p$ 与 $q_V$ 快速分类：无气体参与或气态物质的量变化 $\\Delta n(\\mathrm{g}) = 0$ 时，$q_p = q_V$；有气体参与且 $\\Delta n(\\mathrm{g}) \\neq 0$ 时，$q_p - q_V = \\Delta n(\\mathrm{g})RT$。"
+    ],
+    "formulas": [
+      "$q_p - q_V = \\Delta n(\\mathrm{g})RT,\\quad \\Delta_{\\mathrm{r}}H_{\\mathrm{m}}^{\\ominus} = \\sum_{\\mathrm{B}}\\nu_{\\mathrm{B}}\\Delta_{\\mathrm{f}}H_{\\mathrm{m},\\mathrm{B}}^{\\ominus}$"
+    ],
+    "pitfall": "把正值较大误当成热稳定，实际生成焓负值越大（绝对值大且为负）才越稳定。",
+    "mnemonic": "生成焓越负键越牢，对热越稳不易散；气数不变 $q_p$ 等 $q_V$。"
+  }
+]
