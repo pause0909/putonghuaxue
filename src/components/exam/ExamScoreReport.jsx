@@ -9,8 +9,8 @@ import {
   TrendingUp,
   XCircle,
 } from 'lucide-react';
-import { LucianButton } from '../lucian';
-import { LucianChapterRadar } from '../lucian/LucianCharts';
+import { LeiBoxButton } from '../leibox';
+import { LeiBoxChapterRadar } from '../leibox/LeiBoxCharts';
 import { chemHtml as html, useKatexReady } from '../../utils/katex';
 
 const CH_LABELS = [
@@ -36,7 +36,7 @@ const CONFETTI_SEEDS = [
  * 轻量纯矢量五章能力雷达图（按需随成绩单加载，零重型图表依赖）
  */
 function ChapterRadarSvg({ chapterScores }) {
-  return <LucianChapterRadar chapters={CH_LABELS} chapterScores={chapterScores} />;
+  return <LeiBoxChapterRadar chapters={CH_LABELS} chapterScores={chapterScores} />;
 }
 
 export default function ExamScoreReport({
@@ -159,15 +159,15 @@ export default function ExamScoreReport({
         <p style={{ margin: 0, fontWeight: 700, color: 'var(--ink-1)' }}>{tierInfo.title}</p>
 
         <div className="eg-card-actions">
-          <LucianButton variant="primary" weight="light" size="sm" onClick={onBackHub}>
+          <LeiBoxButton variant="primary" weight="light" size="sm" onClick={onBackHub}>
             <span>返回 5 套模拟卷</span>
-          </LucianButton>
-          <LucianButton variant="secondary" weight="light" size="sm" onClick={onRetry}>
+          </LeiBoxButton>
+          <LeiBoxButton variant="secondary" weight="light" size="sm" onClick={onRetry}>
             <RotateCcw size={16} strokeWidth={1.75} />
             <span>重考本套</span>
-          </LucianButton>
+          </LeiBoxButton>
           {wrongItems.length > 0 && (
-            <LucianButton
+            <LeiBoxButton
               variant="secondary"
               weight="light"
               size="sm"
@@ -179,7 +179,7 @@ export default function ExamScoreReport({
             >
               <BookmarkPlus size={16} strokeWidth={1.75} />
               <span>{synced ? '已全部同步至错题本与 FSRS' : `将 ${wrongItems.length} 道错题入记忆队列`}</span>
-            </LucianButton>
+            </LeiBoxButton>
           )}
         </div>
       </section>

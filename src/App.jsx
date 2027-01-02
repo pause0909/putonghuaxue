@@ -125,12 +125,12 @@ import {
 } from './utils/hashRouter';
 // AuroraBackground removed for clean neutral canvas & lower GPU/bundle overhead
 import {
-  LucianBackToTop,
-  LucianButton,
-  LucianChapterBar,
-  LucianOdometer,
-  LucianToastStack,
-} from './components/lucian';
+  LeiBoxBackToTop,
+  LeiBoxButton,
+  LeiBoxChapterBar,
+  LeiBoxOdometer,
+  LeiBoxToastStack,
+} from './components/leibox';
 import TopNav from './components/TopNav';
 import BottomNav from './components/BottomNav';
 import CalculatorLauncher from './components/tools/CalculatorLauncher';
@@ -1878,13 +1878,13 @@ export default function App() {
   );
 
   return (
-    <div className="ux" data-ui-lib="lucian" data-active-view={view}>
+    <div className="lb" data-ui-lib="leibox" data-active-view={view}>
       {splashNeeded && (
         <Suspense fallback={null}>
           <SplashIntro />
         </Suspense>
       )}
-      <LucianToastStack toasts={toasts} />
+      <LeiBoxToastStack toasts={toasts} />
       <GameFeedbackOverlay
         event={gameEvent}
         combo={view === 'mock-exam' ? 0 : gameState.combo || 0}
@@ -1894,7 +1894,7 @@ export default function App() {
         onOpenAchievements={openAchievementsModal}
         onClear={clearGameEvent}
       />
-      <LucianBackToTop />
+      <LeiBoxBackToTop />
 
       <div className="pt-shell">
         <TopNav
@@ -1994,7 +1994,7 @@ export default function App() {
                 </div>
 
                 <div className="home-continue-bar">
-                  <LucianChapterBar
+                  <LeiBoxChapterBar
                     segments={chapterSegments}
                     onSelectSegment={(seg) => navigateTo('chapter', { chapterId: seg.id })}
                   />
@@ -2012,7 +2012,7 @@ export default function App() {
                         : '进度与答题记录自动保存，下次直接继续'}
                     </small>
                   </div>
-                  <LucianButton
+                  <LeiBoxButton
                     variant="primary"
                     weight="light"
                     size="sm"
@@ -2027,7 +2027,7 @@ export default function App() {
                   >
                     <Play size={14} strokeWidth={1.75} />
                     <span>{lastStudyInfo ? '继续学习' : '开始第 1 章'}</span>
-                  </LucianButton>
+                  </LeiBoxButton>
                 </div>
               </section>
 
@@ -2221,7 +2221,7 @@ export default function App() {
                   </div>
                   <div className="home-review-right">
                     <span className="u-pill-badge is-accent num-tab" id="homeMemoryBadge">
-                      <LucianOdometer value={memorySummary.todayQueueCount} /> 张待复习
+                      <LeiBoxOdometer value={memorySummary.todayQueueCount} /> 张待复习
                     </span>
                     <ArrowRight size={16} className="tool-arrow" strokeWidth={1.75} />
                   </div>
@@ -2929,11 +2929,11 @@ export default function App() {
             <span className="rb-credit">
               界面组件采用{' '}
               <a
-                href="https://lucianlabs.dev/uxui-prompt/"
+                href="https://leiboxlabs.dev/uxui-prompt/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Lucian UX/UI Prompt
+                LeiBox Prompt
               </a>{' '}
               (MIT License, Copyright 2026 Seokwoooo)
             </span>

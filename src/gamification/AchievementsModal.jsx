@@ -11,7 +11,7 @@ import {
   Star,
   Trophy,
 } from 'lucide-react';
-import { LucianPillTabs, LucianSheet } from '../components/lucian';
+import { LeiBoxPillTabs, LeiBoxSheet } from '../components/leibox';
 import {
   ACHIEVEMENTS,
   ANTI_FARM_RULES,
@@ -34,7 +34,7 @@ export default function AchievementsModal({ open, gameState, onEquipTitle, onClo
   const activeTitle = getActiveRealmTitle(gameState);
 
   return (
-    <LucianSheet
+    <LeiBoxSheet
       open={open}
       title={`斗气修炼与成就墙（${unlockedCount}/${ACHIEVEMENTS.length}）`}
       onClose={onClose}
@@ -138,8 +138,8 @@ export default function AchievementsModal({ open, gameState, onEquipTitle, onClo
         </div>
       </div>
 
-      {/* 3. 分页切换：Lucian #039 滑动药丸选项卡 */}
-      <LucianPillTabs
+      {/* 3. 分页切换：LeiBox #039 滑动药丸选项卡 */}
+      <LeiBoxPillTabs
         className="ach-tabs"
         ariaLabel="修炼与成就分组"
         activeId={activeTab}
@@ -281,6 +281,6 @@ export default function AchievementsModal({ open, gameState, onEquipTitle, onClo
         <Flame size={14} strokeWidth={1.75} />
         <span>所有经验、斗破境界、称号与历史成就均自动本地保存，旧存档经验无损继承。</span>
       </p>
-    </LucianSheet>
+    </LeiBoxSheet>
   );
 }

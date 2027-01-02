@@ -1,6 +1,6 @@
-/* Lucian UX/UI Prompt #027 · #039 · #092 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#027 */
+/* LeiBox UI · Source: https://ui.byunie.com */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { LucianPillTabs } from './lucian';
+import { LeiBoxPillTabs } from './leibox';
 import {
   BookOpen,
   FileText,
@@ -230,7 +230,7 @@ export default function FullScreenSearch({
 
         {/* 分类筛选标签 */}
         <div className="fs-search-filters">
-          <LucianPillTabs
+          <LeiBoxPillTabs
             ariaLabel="按内容类型筛选"
             tabs={FILTER_TABS}
             activeId={filterKind}

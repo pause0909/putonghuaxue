@@ -25,7 +25,7 @@ html, body, #root {
 
 main, section, article, aside, header, nav,
 .pt-shell, .layered-main, .home-view, .layered-page,
-.u-card, .glass-card, .u050-card, .u044-it,
+.u-card, .glass-card, .lb-stamp-card, .lb-blister,
 .ex-card, .subitem-box, .quiz-single-card, .example-workspace,
 .concept-item, .appendix-row-card, .appendix-val-row,
 .appendix-val-info, .acc-titles, .toc-card-title-wrap {
@@ -52,8 +52,8 @@ html[data-search-active="1"] [data-anim-type] * {
   .minimal-topbar,
   .mobile-bottom-nav,
   .fs-search-overlay,
-  .u050-card,
-  .u044-it,
+  .lb-stamp-card,
+  .lb-blister,
   .glass-card {
   }
   .minimal-topbar {
@@ -983,7 +983,7 @@ html[data-search-active="1"] [data-anim-type] * {
   z-index: 1090 !important;
 }
 
-.u450-top {
+.lb-back-top {
   bottom: calc(var(--bottom-nav-h) + 80px + env(safe-area-inset-bottom, 0px)) !important;
   z-index: 940 !important;
 }
@@ -1005,7 +1005,7 @@ html[data-search-active="1"] [data-anim-type] * {
   }
 
   /* 移动端回到顶部移至左下角，避免与右下角悬浮计算器垂直堆叠挡住内容 */
-  .u450-top {
+  .lb-back-top {
     left: 10px !important;
     right: auto !important;
     bottom: calc(var(--bottom-nav-h) + 8px + env(safe-area-inset-bottom, 0px)) !important;
@@ -1076,7 +1076,7 @@ html[data-search-active="1"] [data-anim-type] * {
     min-height: 44px !important;
   }
 
-  .calc-aux-key {
+  .calc-alb-key {
     min-height: 28px !important;
   }
 
@@ -1186,7 +1186,7 @@ html[data-search-active="1"] [data-anim-type] * {
   }
 }
 
-.u015-opt {
+.lb-quiz-opt {
   height: auto !important;
   min-height: 46px;
   width: 100%;
@@ -1201,7 +1201,7 @@ html[data-search-active="1"] [data-anim-type] * {
   overflow: visible;
 }
 
-.u015-opt-main {
+.lb-quiz-opt-main {
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -1210,12 +1210,12 @@ html[data-search-active="1"] [data-anim-type] * {
   max-width: 100%;
 }
 
-.u015-dot {
+.lb-quiz-dot {
   margin-top: 2px;
   flex-shrink: 0;
 }
 
-.u015-txt {
+.lb-quiz-txt {
   flex: 1 1 0;
   min-width: 0;
   max-width: 100%;
@@ -1228,11 +1228,11 @@ html[data-search-active="1"] [data-anim-type] * {
   overflow-y: hidden;
 }
 
-.u015-txt > * {
+.lb-quiz-txt > * {
   max-width: 100%;
 }
 
-.u015-mark {
+.lb-quiz-mark {
   margin-top: 2px;
   flex-shrink: 0;
 }
@@ -1242,7 +1242,7 @@ html[data-search-active="1"] [data-anim-type] * {
   max-width: 100%;
 }
 
-.u015-txt .katex {
+.lb-quiz-txt .katex {
   font-size: 0.96em;
   display: inline-block;
   max-width: 100%;
@@ -1257,7 +1257,7 @@ html[data-search-active="1"] [data-anim-type] * {
 }
 
 /* 按钮、芯片、手风琴标题、卡片标题全站防溢出与防截断 */
-.u002-btn,
+.lb-tactile-btn,
 .bili-play-cta,
 .bili-action-btn,
 .concept-recall-toggle,
@@ -1295,7 +1295,7 @@ html[data-search-active="1"] [data-anim-type] * {
 
 /* 触摸屏隐藏进度条 hover 浮窗，防止压住上方分数 */
 @media (hover: none) {
-  .u472-tip {
+  .lb-sailing-tip {
     display: none !important;
   }
 }
@@ -1329,8 +1329,8 @@ html[data-search-active="1"] [data-anim-type] * {
     text-align: center;
   }
 
-  .acc-inner-tabs .u039-tabs,
-  .memory-hero-card .u039-tabs {
+  .acc-inner-tabs .lb-pill-tabs,
+  .memory-hero-card .lb-pill-tabs {
     display: flex;
     width: 100%;
     overflow-x: visible;
@@ -1338,8 +1338,8 @@ html[data-search-active="1"] [data-anim-type] * {
     gap: 4px;
   }
 
-  .acc-inner-tabs .u039-tab,
-  .memory-hero-card .u039-tab {
+  .acc-inner-tabs .lb-pill-tab,
+  .memory-hero-card .lb-pill-tab {
     flex: 1 1 0;
     min-width: 0;
     padding: 7px 6px;
@@ -1347,8 +1347,8 @@ html[data-search-active="1"] [data-anim-type] * {
     gap: 4px;
   }
 
-  .acc-inner-tabs .u039-tab svg,
-  .memory-hero-card .u039-tab svg {
+  .acc-inner-tabs .lb-pill-tab svg,
+  .memory-hero-card .lb-pill-tab svg {
     width: 12px;
     height: 12px;
     flex-shrink: 0;
@@ -1356,11 +1356,11 @@ html[data-search-active="1"] [data-anim-type] * {
 }
 
 @media (max-width: 400px) {
-  .memory-hero-card .u039-tab svg {
+  .memory-hero-card .lb-pill-tab svg {
     display: none;
   }
 
-  .memory-hero-card .u039-tab {
+  .memory-hero-card .lb-pill-tab {
     padding: 7px 4px;
     font-size: 12px;
   }
@@ -1369,13 +1369,13 @@ html[data-search-active="1"] [data-anim-type] * {
     padding-right: 12px !important;
   }
 
-  .u015-opt {
+  .lb-quiz-opt {
     padding: 12px 13px;
     font-size: 14px;
     gap: 10px;
   }
 
-  .u015-txt .katex {
+  .lb-quiz-txt .katex {
     font-size: 0.95em;
   }
 
@@ -1391,7 +1391,7 @@ html[data-search-active="1"] [data-anim-type] * {
     gap: 12px;
   }
 
-  .u044-q {
+  .lb-blister-head {
     padding: 13px 12px;
   }
 

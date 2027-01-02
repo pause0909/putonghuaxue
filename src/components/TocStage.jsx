@@ -15,7 +15,7 @@ import {
   Sparkles,
   Target,
 } from 'lucide-react';
-import { LucianButton, LucianCard, LucianTogglePill } from './lucian';
+import { LeiBoxButton, LeiBoxCard, LeiBoxTogglePill } from './leibox';
 import BiliConceptVideo from './BiliConceptVideo';
 import { getConceptExtra } from '../data/conceptExtras';
 import { getConceptVideo } from '../data/biliVideos';
@@ -177,7 +177,7 @@ function SingleSectionCard({
   const recalls = extra?.recalls || [];
 
   return (
-    <LucianCard
+    <LeiBoxCard
       as="article"
       id={`sec-card-${sec.id}`}
       tiltStrength={1.5}
@@ -205,7 +205,7 @@ function SingleSectionCard({
             dangerouslySetInnerHTML={html(`目录批注：${sec.annotationTitle}`)}
           />
         </div>
-        <LucianTogglePill
+        <LeiBoxTogglePill
           active={done}
           offLabel="标记为已弄懂"
           onLabel="已吃透本节"
@@ -557,7 +557,7 @@ function SingleSectionCard({
           )}
         </div>
       )}
-    </LucianCard>
+    </LeiBoxCard>
   );
 }
 
@@ -596,11 +596,11 @@ export default function TocStage({
       </div>
 
       <div className="stage-footer-cta">
-        <LucianButton variant="primary" weight="light" onClick={onNextToExamples}>
+        <LeiBoxButton variant="primary" weight="light" onClick={onNextToExamples}>
           <Sparkles size={16} strokeWidth={1.75} />
           <span>概念与公式过了一遍，进入典型母题带做</span>
           <ArrowRight size={16} strokeWidth={1.75} />
-        </LucianButton>
+        </LeiBoxButton>
       </div>
     </div>
   );

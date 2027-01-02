@@ -1,19 +1,15 @@
-/* Lucian UX/UI Prompt #044 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#044 */
-/* Lucian UX/UI Prompt #050 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#050 */
-/* Lucian UX/UI Prompt #415 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#415 */
-/* Lucian UX/UI Prompt #450 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#450 */
-
+/* LeiBox Cards & Navigation: perforated-stamp-cards, blister-dropdown, sailing-toc · https://ui.byunie.com */
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUp, Check, ChevronDown, ChevronRight } from 'lucide-react';
 
 /**
- * #050 Lucian Card Surface (replaces DawnUI TiltCard — zero 3D wobble/blur, crisp Lucian elevation)
+ * LeiBox `perforated-stamp-cards` 纸质/深墨双主题卡片壳体
  */
-export function LucianCard({ as = 'div', className = '', children, interactive = false, onClick, ...rest }) {
+export function LeiBoxCard({ as = 'div', className = '', children, interactive = false, tiltStrength, glareColor, onClick, ...rest }) {
   const Comp = as;
   return (
     <Comp
-      className={`ux u050-card ${interactive ? 'is-interactive' : ''} ${className}`}
+      className={`lb lb-stamp-card ${interactive ? 'is-interactive' : ''} ${className}`}
       onClick={onClick}
       {...rest}
     >
@@ -23,19 +19,21 @@ export function LucianCard({ as = 'div', className = '', children, interactive =
 }
 
 /**
- * #044 Lucian FAQ Accordion (replaces DawnUI AccordionItem)
+ * LeiBox `blister-dropdown` 胶囊折叠手风琴
  */
-export function LucianAccordion({ id, isOpen, onToggle, headerLeft, headerRight, children, className = '' }) {
+export function LeiBoxAccordion({ id, isOpen, onToggle, headerLeft, headerRight, children, className = '' }) {
   return (
-    <div id={id} className={`ux u044-it ${isOpen ? 'is-open' : ''} ${className}`}>
-      <button type="button" className="u044-q" aria-expanded={isOpen} onClick={onToggle}>
+    <div id={id} className={`lb lb-blister ${isOpen ? 'is-open' : ''} ${className}`}>
+      <button type="button" className="lb-blister-head" aria-expanded={isOpen} onClick={onToggle}>
         <div className="acc-left">{headerLeft}</div>
         <div className="acc-right">
           {headerRight}
-          <span className="u044-pm" aria-hidden="true" />
+          <span className="lb-blister-cue" aria-hidden="true">
+            <ChevronDown size={14} strokeWidth={2} />
+          </span>
         </div>
       </button>
-      <div className="u044-body">
+      <div className="lb-blister-body">
         <div>{isOpen ? children : null}</div>
       </div>
     </div>
@@ -43,19 +41,21 @@ export function LucianAccordion({ id, isOpen, onToggle, headerLeft, headerRight,
 }
 
 /**
- * #044 Lucian Disclosure / ShowMore (replaces DawnUI ShowMore)
+ * LeiBox `blister-dropdown` 展开更多折叠区
  */
-export function LucianShowMore({ isOpen, onToggle, label, icon, children, className = '' }) {
+export function LeiBoxShowMore({ isOpen, onToggle, label, icon, children, className = '' }) {
   return (
-    <div className={`ux u044-it ${isOpen ? 'is-open' : ''} ${className}`}>
-      <button type="button" className="u044-q" aria-expanded={isOpen} onClick={onToggle}>
+    <div className={`lb lb-blister ${isOpen ? 'is-open' : ''} ${className}`}>
+      <button type="button" className="lb-blister-head" aria-expanded={isOpen} onClick={onToggle}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
           {icon}
           <span>{label}</span>
         </span>
-        <span className="u044-pm" aria-hidden="true" />
+        <span className="lb-blister-cue" aria-hidden="true">
+          <ChevronDown size={14} strokeWidth={2} />
+        </span>
       </button>
-      <div className="u044-body">
+      <div className="lb-blister-body">
         <div>{isOpen ? <div style={{ padding: '0 16px 14px' }}>{children}</div> : null}</div>
       </div>
     </div>
@@ -63,9 +63,9 @@ export function LucianShowMore({ isOpen, onToggle, label, icon, children, classN
 }
 
 /**
- * #415 Lucian Breadcrumb with Sibling Switcher (replaces DawnUI SiblingCrumbs)
+ * LeiBox `blister-dropdown` 面包屑同级弹出菜单
  */
-export function LucianBreadcrumb({ crumbs = [] }) {
+export function LeiBoxBreadcrumb({ crumbs = [] }) {
   const [openIdx, setOpenIdx] = useState(-1);
   const navRef = useRef(null);
 
@@ -78,17 +78,17 @@ export function LucianBreadcrumb({ crumbs = [] }) {
   }, []);
 
   return (
-    <nav className="ux u415-bc" ref={navRef} aria-label="路径导航">
+    <nav className="lb lb-bc" ref={navRef} aria-label="路径导航">
       {crumbs.map((crumb, idx) => {
         const isLast = idx === crumbs.length - 1;
         const hasSiblings = Boolean(crumb.siblings?.length > 1);
         const isOpen = openIdx === idx;
         return (
-          <span key={`${crumb.label}-${idx}`} className="u415-node">
-            {idx > 0 && <ChevronRight size={13} strokeWidth={1.75} style={{ color: 'var(--ux-ink-3)' }} />}
+          <span key={`${crumb.label}-${idx}`} className="lb-bc-node">
+            {idx > 0 && <ChevronRight size={13} strokeWidth={1.75} style={{ color: 'var(--lb-ink-3)' }} />}
             <button
               type="button"
-              className={`u415-btn ${isLast ? 'is-current' : ''}`}
+              className={`lb-bc-btn ${isLast ? 'is-current' : ''}`}
               aria-haspopup={hasSiblings ? 'listbox' : undefined}
               aria-expanded={hasSiblings ? isOpen : undefined}
               onClick={() => {
@@ -100,14 +100,14 @@ export function LucianBreadcrumb({ crumbs = [] }) {
               {hasSiblings && <ChevronDown size={13} strokeWidth={1.75} />}
             </button>
             {isOpen && hasSiblings && (
-              <div className="u415-menu" role="listbox" aria-label={`${crumb.label} 切换`}>
+              <div className="lb-bc-menu" role="listbox" aria-label={`${crumb.label} 切换`}>
                 {crumb.siblings.map((sib, sIdx) => (
                   <button
                     key={`${sib.label}-${sIdx}`}
                     type="button"
                     role="option"
                     aria-selected={Boolean(sib.active)}
-                    className={`u415-opt ${sib.active ? 'is-active' : ''}`}
+                    className={`lb-bc-opt ${sib.active ? 'is-active' : ''}`}
                     onClick={() => {
                       sib.onSelect?.();
                       setOpenIdx(-1);
@@ -127,9 +127,9 @@ export function LucianBreadcrumb({ crumbs = [] }) {
 }
 
 /**
- * #450 Lucian Back-to-Top with Reading Progress Ring (replaces DawnUI BackToTop)
+ * LeiBox `sailing-toc` 阅读进度环返回顶部按钮
  */
-export function LucianBackToTop() {
+export function LeiBoxBackToTop() {
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(false);
 
@@ -151,12 +151,12 @@ export function LucianBackToTop() {
   return (
     <button
       type="button"
-      className={`ux u450-top ${visible ? 'is-visible' : ''}`}
+      className={`lb lb-back-top ${visible ? 'is-visible' : ''}`}
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="回到顶部"
       title="回到顶部"
     >
-      <svg className="u450-rg" viewBox="0 0 44 44" aria-hidden="true">
+      <svg className="lb-back-top-rg" viewBox="0 0 44 44" aria-hidden="true">
         <circle cx="22" cy="22" r={R} className="tr" />
         <circle
           cx="22"

@@ -9,13 +9,13 @@ import {
   Target,
 } from 'lucide-react';
 import {
-  LucianButton,
-  LucianCard,
-  LucianChapterBar,
-  LucianChip,
-  LucianOdometer,
-  LucianQuizOption,
-} from './lucian';
+  LeiBoxButton,
+  LeiBoxCard,
+  LeiBoxChapterBar,
+  LeiBoxChip,
+  LeiBoxOdometer,
+  LeiBoxQuizOption,
+} from './leibox';
 import { extractOptTag, normalizeChoice } from '../utils/storage';
 import { chemHtml as html, stripChemToPlain, useKatexReady } from '../utils/katex';
 
@@ -361,13 +361,13 @@ export default function QuizMode({
   if (phase === 'setup') {
     return (
       <div className="quiz-shell rb-page-enter">
-        <LucianCard className="quiz-setup-card" tiltStrength={2.5} glareColor="rgba(129, 140, 248, 0.14)">
+        <LeiBoxCard className="quiz-setup-card" tiltStrength={2.5} glareColor="rgba(129, 140, 248, 0.14)">
           <div className="quiz-setup-head">
             <span className="mol3d-icon-badge" aria-hidden="true">
               <Target size={20} strokeWidth={1.75} />
             </span>
             <div>
-              <h1 className="ux-title-accent">一题一屏 · 自由刷题</h1>
+              <h1 className="lb-title-accent">一题一屏 · 自由刷题</h1>
               <p>什么都不选也能直接开刷（默认全章节全题型混合）；点选章节或题型自动按交集筛题。</p>
             </div>
           </div>
@@ -381,7 +381,7 @@ export default function QuizMode({
                 </em>
               </span>
               {selectedChapters.length > 0 && (
-                <LucianButton
+                <LeiBoxButton
                   variant="ghost"
                   weight="light"
                   size="sm"
@@ -389,7 +389,7 @@ export default function QuizMode({
                   onClick={() => setSelectedChapters([])}
                 >
                   清空章节
-                </LucianButton>
+                </LeiBoxButton>
               )}
             </div>
             <div className="quiz-chip-grid">
@@ -397,7 +397,7 @@ export default function QuizMode({
                 const cnt = chapterCountMap[ch.id] ?? 0;
                 const isOn = selectedChapters.includes(ch.id);
                 return (
-                  <LucianChip
+                  <LeiBoxChip
                     key={ch.id}
                     selected={isOn}
                     className={cnt === 0 && !isOn ? 'is-zero-stock' : ''}
@@ -405,7 +405,7 @@ export default function QuizMode({
                   >
                     <span className="quiz-chip-text">{ch.title}</span>
                     <span className="quiz-chip-count">{cnt} 题</span>
-                  </LucianChip>
+                  </LeiBoxChip>
                 );
               })}
             </div>
@@ -420,7 +420,7 @@ export default function QuizMode({
                 </em>
               </span>
               {selectedTypes.length > 0 && (
-                <LucianButton
+                <LeiBoxButton
                   variant="ghost"
                   weight="light"
                   size="sm"
@@ -428,7 +428,7 @@ export default function QuizMode({
                   onClick={() => setSelectedTypes([])}
                 >
                   清空题型
-                </LucianButton>
+                </LeiBoxButton>
               )}
             </div>
             <div className="quiz-chip-grid">
@@ -436,7 +436,7 @@ export default function QuizMode({
                 const cnt = typeCountMap[t.id] ?? 0;
                 const isOn = selectedTypes.includes(t.id);
                 return (
-                  <LucianChip
+                  <LeiBoxChip
                     key={t.id}
                     selected={isOn}
                     className={cnt === 0 && !isOn ? 'is-zero-stock' : ''}
@@ -444,7 +444,7 @@ export default function QuizMode({
                   >
                     <span className="quiz-chip-text">{t.label}</span>
                     <span className="quiz-chip-count">{cnt} 题</span>
-                  </LucianChip>
+                  </LeiBoxChip>
                 );
               })}
             </div>
@@ -493,7 +493,7 @@ export default function QuizMode({
           </div>
 
           <div className="quiz-setup-actions">
-            <LucianButton
+            <LeiBoxButton
               variant="primary"
               weight="light"
               disabled={availablePool.length === 0}
@@ -509,12 +509,12 @@ export default function QuizMode({
                         : '已筛交集'
                     }）`}
               </span>
-            </LucianButton>
-            <LucianButton variant="secondary" weight="light" onClick={onExit}>
+            </LeiBoxButton>
+            <LeiBoxButton variant="secondary" weight="light" onClick={onExit}>
               返回总览
-            </LucianButton>
+            </LeiBoxButton>
           </div>
-        </LucianCard>
+        </LeiBoxCard>
       </div>
     );
   }
@@ -523,15 +523,15 @@ export default function QuizMode({
     const pct = total ? Math.round((correctCount / total) * 100) : 0;
     return (
       <div className="quiz-shell rb-page-enter">
-        <LucianCard className="quiz-setup-card" tiltStrength={2.5} glareColor="rgba(16, 185, 129, 0.16)">
+        <LeiBoxCard className="quiz-setup-card" tiltStrength={2.5} glareColor="rgba(16, 185, 129, 0.16)">
           <div className="quiz-summary-left" style={{ marginBottom: 16 }}>
             <div className="quiz-trophy-badge" aria-hidden="true">
               <Award size={24} strokeWidth={1.75} />
             </div>
             <div>
               <h1 style={{ fontSize: 26 }}>
-                本轮刷题完成 · 得分 <LucianOdometer value={correctCount} /> / {total}（
-                <LucianOdometer value={pct} suffix="%" />）
+                本轮刷题完成 · 得分 <LeiBoxOdometer value={correctCount} /> / {total}（
+                <LeiBoxOdometer value={pct} suffix="%" />）
               </h1>
               <p style={{ color: 'var(--ink-2)', marginTop: 4 }}>
                 答对 {correctCount} 题，答错 {wrongItems.length} 题。
@@ -544,28 +544,28 @@ export default function QuizMode({
 
           <div className="quiz-setup-actions" style={{ marginBottom: reviewWrongOnly ? 20 : 0 }}>
             {wrongItems.length > 0 && (
-              <LucianButton
+              <LeiBoxButton
                 variant="primary"
                 weight="light"
                 onClick={() => setReviewWrongOnly((v) => !v)}
               >
                 <AlertCircle size={16} strokeWidth={1.75} />
                 <span>{reviewWrongOnly ? '收起本轮错题' : `回顾本轮错题 (${wrongItems.length})`}</span>
-              </LucianButton>
+              </LeiBoxButton>
             )}
             {wrongItems.length > 0 && onOpenMemory && (
-              <LucianButton variant="secondary" weight="light" onClick={onOpenMemory}>
+              <LeiBoxButton variant="secondary" weight="light" onClick={onOpenMemory}>
                 <Brain size={16} strokeWidth={1.75} />
                 <span>去记忆队列复习</span>
-              </LucianButton>
+              </LeiBoxButton>
             )}
-            <LucianButton variant="secondary" weight="light" onClick={onOpenWrongBook}>
+            <LeiBoxButton variant="secondary" weight="light" onClick={onOpenWrongBook}>
               打开全局错题本
-            </LucianButton>
-            <LucianButton variant="ghost" weight="light" onClick={() => setPhase('setup')}>
+            </LeiBoxButton>
+            <LeiBoxButton variant="ghost" weight="light" onClick={() => setPhase('setup')}>
               <RotateCcw size={14} strokeWidth={1.75} />
               <span>重新选题再练</span>
-            </LucianButton>
+            </LeiBoxButton>
           </div>
 
           {reviewWrongOnly && wrongItems.length > 0 && (
@@ -605,7 +605,7 @@ export default function QuizMode({
               ))}
             </div>
           )}
-        </LucianCard>
+        </LeiBoxCard>
       </div>
     );
   }
@@ -646,25 +646,25 @@ export default function QuizMode({
           <div className="quiz-metric is-ok">
             <span>答对</span>
             <strong>
-              <LucianOdometer value={correctCount} />
+              <LeiBoxOdometer value={correctCount} />
             </strong>
           </div>
           <div className="quiz-metric is-err">
             <span>答错</span>
             <strong>
-              <LucianOdometer value={wrongItems.length} />
+              <LeiBoxOdometer value={wrongItems.length} />
             </strong>
           </div>
           <div className="quiz-metric">
             <span>得分</span>
             <strong>
-              <LucianOdometer value={pct} suffix="%" />
+              <LeiBoxOdometer value={pct} suffix="%" />
             </strong>
           </div>
         </div>
 
         <div className="quiz-track-wrap" aria-label="刷题进度点">
-          <LucianChapterBar
+          <LeiBoxChapterBar
             segments={questionSegments}
             onSelectSegment={(_, idx) => setCurrentIdx(idx)}
           />
@@ -672,7 +672,7 @@ export default function QuizMode({
       </div>
 
       {currentQ && (
-        <LucianCard
+        <LeiBoxCard
           key={currentQ.id}
           className="quiz-single-card rb-page-enter"
           tiltStrength={2}
@@ -710,7 +710,7 @@ export default function QuizMode({
                 else optState = 'dim';
               }
               return (
-                <LucianQuizOption
+                <LeiBoxQuizOption
                   key={idx}
                   letter={opt.letter}
                   state={optState}
@@ -719,7 +719,7 @@ export default function QuizMode({
                   onClick={() => handlePick(opt.key)}
                 >
                   <span dangerouslySetInnerHTML={html(opt.label)} />
-                </LucianQuizOption>
+                </LeiBoxQuizOption>
               );
             })}
           </div>
@@ -740,17 +740,17 @@ export default function QuizMode({
           )}
 
           <div className="quiz-single-footer">
-            <LucianButton variant="secondary" weight="light" onClick={() => setPhase('setup')}>
+            <LeiBoxButton variant="secondary" weight="light" onClick={() => setPhase('setup')}>
               重新配置
-            </LucianButton>
+            </LeiBoxButton>
             {isLocked && (
-              <LucianButton variant="primary" weight="light" onClick={handleNext}>
+              <LeiBoxButton variant="primary" weight="light" onClick={handleNext}>
                 <span>{currentIdx + 1 < total ? '下一题' : '查看总分与错题回顾'}</span>
                 <ArrowRight size={16} strokeWidth={1.75} />
-              </LucianButton>
+              </LeiBoxButton>
             )}
           </div>
-        </LucianCard>
+        </LeiBoxCard>
       )}
     </div>
   );

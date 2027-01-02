@@ -9,14 +9,14 @@ import {
   Sparkles,
 } from 'lucide-react';
 import {
-  LucianButton,
-  LucianCard,
-  LucianOdometer,
-  LucianPillTabs,
-  LucianQuizOption,
-  LucianShowMore,
-  LucianSwitch,
-} from './lucian';
+  LeiBoxButton,
+  LeiBoxCard,
+  LeiBoxOdometer,
+  LeiBoxPillTabs,
+  LeiBoxQuizOption,
+  LeiBoxShowMore,
+  LeiBoxSwitch,
+} from './leibox';
 import { extractOptTag, getMastery, normalizeChoice } from '../utils/storage';
 import { getExercisePriority, renderStarsText } from '../data/examMeta';
 import { chemHtml as html, useKatexReady } from '../utils/katex';
@@ -76,7 +76,7 @@ function ExerciseCard({
   const hint2 = ex.hints?.[1] || '';
 
   return (
-    <LucianCard
+    <LeiBoxCard
       as="article"
       id={`ex-card-${ex.id}`}
       tiltStrength={2}
@@ -119,7 +119,7 @@ function ExerciseCard({
           )}
         </div>
 
-        <LucianPillTabs
+        <LeiBoxPillTabs
           tabs={MASTERY_TABS}
           activeId={st}
           onChange={(val) => onSetMastery(ex.id, val)}
@@ -128,10 +128,10 @@ function ExerciseCard({
       </div>
 
       <div style={{ marginBottom: 14 }}>
-        <LucianShowMore
+        <LeiBoxShowMore
           isOpen={openPrereq}
           onToggle={() => setOpenPrereq((v) => !v)}
-          icon={<BookOpen size={14} strokeWidth={1.75} style={{ color: 'var(--ux-accent)' }} />}
+          icon={<BookOpen size={14} strokeWidth={1.75} style={{ color: 'var(--lb-accent)' }} />}
           label="查看本题涉及的概念与公式批注"
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13.5, color: 'var(--ink-2)' }}>
@@ -147,7 +147,7 @@ function ExerciseCard({
               />
             </div>
           </div>
-        </LucianShowMore>
+        </LeiBoxShowMore>
       </div>
 
       <div className="ex-stem" dangerouslySetInnerHTML={html(ex.stem)} />
@@ -212,7 +212,7 @@ function ExerciseCard({
                       ex.type === 'tf_group' ? opt : String.fromCharCode(65 + oIdx);
 
                     return (
-                      <LucianQuizOption
+                      <LeiBoxQuizOption
                         key={oIdx}
                         letter={badgeLetter}
                         state={optState}
@@ -221,14 +221,14 @@ function ExerciseCard({
                         onClick={() => onSubChoice(key, optKey, isMulti)}
                       >
                         <span dangerouslySetInnerHTML={html(displayLabel)} />
-                      </LucianQuizOption>
+                      </LeiBoxQuizOption>
                     );
                   })}
                 </div>
 
                 {isMulti && !locked && (
                   <div style={{ marginTop: 10 }}>
-                    <LucianButton
+                    <LeiBoxButton
                       variant="primary"
                       weight="light"
                       size="sm"
@@ -237,7 +237,7 @@ function ExerciseCard({
                     >
                       <Check size={14} strokeWidth={1.75} />
                       <span>确认提交并锁定答案</span>
-                    </LucianButton>
+                    </LeiBoxButton>
                   </div>
                 )}
 
@@ -265,10 +265,10 @@ function ExerciseCard({
                 <div className="subitem-text" style={{ marginBottom: 10 }}>
                   <strong>{sub.sub}</strong> <span dangerouslySetInnerHTML={html(sub.text)} />
                 </div>
-                <LucianShowMore
+                <LeiBoxShowMore
                   isOpen={open}
                   onToggle={() => onFillToggle(key)}
-                  icon={<Sparkles size={14} strokeWidth={1.75} style={{ color: 'var(--ux-accent)' }} />}
+                  icon={<Sparkles size={14} strokeWidth={1.75} style={{ color: 'var(--lb-accent)' }} />}
                   label={open ? '收起本空答案与解析' : '核对本空答案与解析'}
                 >
                   <div className="subitem-explain" style={{ marginTop: 0 }}>
@@ -277,7 +277,7 @@ function ExerciseCard({
                     <br />
                     <span dangerouslySetInnerHTML={html(sub.explain)} />
                   </div>
-                </LucianShowMore>
+                </LeiBoxShowMore>
               </div>
             );
           })}
@@ -299,7 +299,7 @@ function ExerciseCard({
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 14 }}>
         {hint1 && (
-          <LucianShowMore
+          <LeiBoxShowMore
             isOpen={openH1}
             onToggle={() => setOpenH1((v) => !v)}
             icon={<Lightbulb size={14} strokeWidth={1.75} style={{ color: 'var(--warn-icon)' }} />}
@@ -308,11 +308,11 @@ function ExerciseCard({
             <div style={{ fontSize: 13.5, color: 'var(--ink-2)', lineHeight: 1.7 }}>
               <span dangerouslySetInnerHTML={html(hint1)} />
             </div>
-          </LucianShowMore>
+          </LeiBoxShowMore>
         )}
 
         {hint2 && (
-          <LucianShowMore
+          <LeiBoxShowMore
             isOpen={openH2}
             onToggle={() => setOpenH2((v) => !v)}
             icon={<Lightbulb size={14} strokeWidth={1.75} style={{ color: 'var(--warn-icon)' }} />}
@@ -321,13 +321,13 @@ function ExerciseCard({
             <div style={{ fontSize: 13.5, color: 'var(--ink-2)', lineHeight: 1.7 }}>
               <span dangerouslySetInnerHTML={html(hint2)} />
             </div>
-          </LucianShowMore>
+          </LeiBoxShowMore>
         )}
 
-        <LucianShowMore
+        <LeiBoxShowMore
           isOpen={openSol}
           onToggle={() => setOpenSol((v) => !v)}
-          icon={<Sparkles size={14} strokeWidth={1.75} style={{ color: 'var(--ux-accent-2)' }} />}
+          icon={<Sparkles size={14} strokeWidth={1.75} style={{ color: 'var(--lb-accent-2)' }} />}
           label={openSol ? '收起完整分步解析与答案' : '展开完整分步解析与答案'}
         >
           <div className="solution-box" style={{ marginTop: 0 }}>
@@ -354,9 +354,9 @@ function ExerciseCard({
               </div>
             )}
           </div>
-        </LucianShowMore>
+        </LeiBoxShowMore>
       </div>
-    </LucianCard>
+    </LeiBoxCard>
   );
 }
 
@@ -461,25 +461,25 @@ export default function ExercisesStage({
             <div className="quiz-metric">
               <span>客观题进度</span>
               <strong>
-                <LucianOdometer value={quizStats.answered} /> / {quizStats.total}
+                <LeiBoxOdometer value={quizStats.answered} /> / {quizStats.total}
               </strong>
             </div>
             <div className="quiz-metric is-ok">
               <span>答对</span>
               <strong>
-                <LucianOdometer value={quizStats.correct} />
+                <LeiBoxOdometer value={quizStats.correct} />
               </strong>
             </div>
             <div className="quiz-metric is-err">
               <span>答错</span>
               <strong>
-                <LucianOdometer value={quizStats.wrong} />
+                <LeiBoxOdometer value={quizStats.wrong} />
               </strong>
             </div>
             <div className="quiz-metric">
               <span>当前得分</span>
               <strong>
-                <LucianOdometer value={pct} suffix="%" />
+                <LeiBoxOdometer value={pct} suffix="%" />
               </strong>
             </div>
           </div>
@@ -510,37 +510,37 @@ export default function ExercisesStage({
           </div>
           <div className="quiz-summary-actions">
             {quizStats.wrong > 0 && (
-              <LucianButton
+              <LeiBoxButton
                 variant="primary"
                 weight="light"
                 onClick={() => onSetFilterStatus('wrongQuiz')}
               >
                 <AlertCircle size={16} strokeWidth={1.75} />
                 <span>进入错题回顾 ({quizStats.wrongExIds.size} 题)</span>
-              </LucianButton>
+              </LeiBoxButton>
             )}
-            <LucianButton
+            <LeiBoxButton
               variant="secondary"
               weight="light"
               onClick={() => onResetChapterObjectiveAnswers(chapter)}
             >
               <RotateCcw size={14} strokeWidth={1.75} />
               <span>重置客观题</span>
-            </LucianButton>
+            </LeiBoxButton>
           </div>
         </div>
       )}
 
       <div className="filter-bar glass-card">
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', flex: '1 1 auto' }}>
-          <LucianPillTabs
+          <LeiBoxPillTabs
             tabs={filterTabs}
             activeId={state.filterStatus === 'wrongQuiz' ? 'all' : state.filterStatus}
             onChange={onSetFilterStatus}
             ariaLabel="按掌握状态筛选"
           />
           {counts.wrongQuiz > 0 && (
-            <LucianSwitch
+            <LeiBoxSwitch
               checked={state.filterStatus === 'wrongQuiz'}
               onChange={(on) => onSetFilterStatus(on ? 'wrongQuiz' : 'all')}
               label={`仅看答错 (${counts.wrongQuiz})`}
@@ -579,9 +579,9 @@ export default function ExercisesStage({
       ) : (
         <div className="empty-state">
           <p style={{ marginBottom: 12 }}>当前筛选条件下没有匹配的习题。</p>
-          <LucianButton variant="secondary" weight="light" onClick={onResetFilters}>
+          <LeiBoxButton variant="secondary" weight="light" onClick={onResetFilters}>
             重置筛选，显示全部 {chapter.exercises.length} 题
-          </LucianButton>
+          </LeiBoxButton>
         </div>
       )}
     </div>

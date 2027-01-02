@@ -11,15 +11,15 @@ import {
   X,
 } from 'lucide-react';
 import {
-  LucianButton,
-  LucianCard,
-  LucianOdometer,
-  LucianPillTabs,
-  LucianQuizOption,
-  LucianStepProgress,
-  LucianSwitch,
-  LucianUnderlineTabs,
-} from './lucian';
+  LeiBoxButton,
+  LeiBoxCard,
+  LeiBoxOdometer,
+  LeiBoxPillTabs,
+  LeiBoxQuizOption,
+  LeiBoxStepProgress,
+  LeiBoxSwitch,
+  LeiBoxUnderlineTabs,
+} from './leibox';
 import { getMastery, isExampleDone, isExampleVariantDone } from '../utils/storage';
 import { chemHtml as html, useKatexReady } from '../utils/katex';
 
@@ -76,7 +76,7 @@ export default function ExamplesStage({
         id: String(i),
         label: v.label,
         badge: isExampleVariantDone(state, ex.id, i, v.steps.length) ? (
-          <Check size={14} strokeWidth={1.75} style={{ color: 'var(--ux-mint)' }} />
+          <Check size={14} strokeWidth={1.75} style={{ color: 'var(--lb-mint)' }} />
         ) : null,
       })),
     [ex, state]
@@ -91,7 +91,7 @@ export default function ExamplesStage({
 
   return (
     <div className="rb-page-enter" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <LucianPillTabs
+      <LeiBoxPillTabs
         tabs={exampleTabs}
         activeId={String(exIdx)}
         onChange={(id) => {
@@ -107,34 +107,34 @@ export default function ExamplesStage({
           <div className="quiz-metric">
             <span>步骤进度</span>
             <strong>
-              <LucianOdometer value={answeredCount} /> / {totalSteps}
+              <LeiBoxOdometer value={answeredCount} /> / {totalSteps}
             </strong>
           </div>
           <div className="quiz-metric is-ok">
             <span>答对</span>
             <strong>
-              <LucianOdometer value={correctCount} />
+              <LeiBoxOdometer value={correctCount} />
             </strong>
           </div>
           <div className="quiz-metric is-err">
             <span>答错</span>
             <strong>
-              <LucianOdometer value={wrongIndices.length} />
+              <LeiBoxOdometer value={wrongIndices.length} />
             </strong>
           </div>
           <div className="quiz-metric">
             <span>得分</span>
             <strong>
-              <LucianOdometer value={scorePct} suffix="%" />
+              <LeiBoxOdometer value={scorePct} suffix="%" />
             </strong>
           </div>
         </div>
         <div className="quiz-track-wrap" style={{ minWidth: 200 }}>
-          <LucianStepProgress statuses={stepStatuses} />
+          <LeiBoxStepProgress statuses={stepStatuses} />
         </div>
       </div>
 
-      <LucianCard
+      <LeiBoxCard
         as="section"
         className="example-workspace"
         tiltStrength={2}
@@ -152,7 +152,7 @@ export default function ExamplesStage({
         </div>
 
         <div className="variant-toolbar">
-          <LucianUnderlineTabs
+          <LeiBoxUnderlineTabs
             tabs={variantTabs}
             activeId={String(vIdx)}
             onChange={(id) => {
@@ -163,13 +163,13 @@ export default function ExamplesStage({
           />
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
             {wrongIndices.length > 0 && (
-              <LucianSwitch
+              <LeiBoxSwitch
                 checked={onlyWrongSteps}
                 onChange={setOnlyWrongSteps}
                 label={`仅看错步 (${wrongIndices.length})`}
               />
             )}
-            <LucianButton
+            <LeiBoxButton
               variant="secondary"
               weight="light"
               size="sm"
@@ -181,8 +181,8 @@ export default function ExamplesStage({
             >
               <Eye size={14} strokeWidth={1.75} />
               <span>直接展开全步讲解</span>
-            </LucianButton>
-            <LucianButton
+            </LeiBoxButton>
+            <LeiBoxButton
               variant="ghost"
               weight="light"
               size="sm"
@@ -194,7 +194,7 @@ export default function ExamplesStage({
             >
               <RotateCcw size={14} strokeWidth={1.75} />
               <span>清空重练</span>
-            </LucianButton>
+            </LeiBoxButton>
           </div>
         </div>
 
@@ -225,12 +225,12 @@ export default function ExamplesStage({
                   <span className="step-status-tag">
                     {isRight ? (
                       <>
-                        <CheckCircle2 size={14} strokeWidth={1.75} style={{ color: 'var(--ux-mint)' }} />
+                        <CheckCircle2 size={14} strokeWidth={1.75} style={{ color: 'var(--lb-mint)' }} />
                         <span style={{ color: 'var(--ok-text)' }}>回答正确</span>
                       </>
                     ) : isAnswered ? (
                       <>
-                        <X size={14} strokeWidth={1.75} style={{ color: 'var(--ux-danger)' }} />
+                        <X size={14} strokeWidth={1.75} style={{ color: 'var(--lb-danger)' }} />
                         <span style={{ color: 'var(--err-text)' }}>已作答（待复盘）</span>
                       </>
                     ) : unlocked ? (
@@ -256,7 +256,7 @@ export default function ExamplesStage({
                           else optState = 'dim';
                         }
                         return (
-                          <LucianQuizOption
+                          <LeiBoxQuizOption
                             key={oIdx}
                             letter={String.fromCharCode(65 + oIdx)}
                             state={optState}
@@ -265,7 +265,7 @@ export default function ExamplesStage({
                             onClick={() => onPickOption(recKey, variant, sIdx, oIdx)}
                           >
                             <span dangerouslySetInnerHTML={html(opt)} />
-                          </LucianQuizOption>
+                          </LeiBoxQuizOption>
                         );
                       })}
                     </div>
@@ -308,7 +308,7 @@ export default function ExamplesStage({
             </div>
             <div className="quiz-summary-actions">
               {nextVariantExists && (
-                <LucianButton
+                <LeiBoxButton
                   variant="primary"
                   weight="light"
                   onClick={() => {
@@ -318,9 +318,9 @@ export default function ExamplesStage({
                 >
                   <span>换数变式再练一遍</span>
                   <ArrowRight size={16} strokeWidth={1.75} />
-                </LucianButton>
+                </LeiBoxButton>
               )}
-              <LucianButton
+              <LeiBoxButton
                 variant="secondary"
                 weight="light"
                 onClick={() => {
@@ -330,8 +330,8 @@ export default function ExamplesStage({
               >
                 <RotateCcw size={14} strokeWidth={1.75} />
                 <span>重练一遍</span>
-              </LucianButton>
-              <LucianButton
+              </LeiBoxButton>
+              <LeiBoxButton
                 variant="ghost"
                 weight="light"
                 onClick={() => {
@@ -341,7 +341,7 @@ export default function ExamplesStage({
               >
                 <span>去实战课后习题</span>
                 <ArrowRight size={14} strokeWidth={1.75} />
-              </LucianButton>
+              </LeiBoxButton>
             </div>
           </div>
         )}
@@ -362,7 +362,7 @@ export default function ExamplesStage({
             );
           })}
         </div>
-      </LucianCard>
+      </LeiBoxCard>
     </div>
   );
 }

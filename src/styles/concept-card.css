@@ -1123,18 +1123,18 @@
   min-height: 38px;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid var(--ux-line-2);
-  background: var(--ux-surface-2);
-  color: var(--ux-ink-2);
+  border: 1px solid var(--lb-line-2);
+  background: var(--lb-surface-2);
+  color: var(--lb-ink-2);
   font-size: var(--fs-sm, 0.88rem);
   font-weight: 600;
   cursor: pointer;
   transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 .chapter-filter-chip.is-active {
-  background: var(--ux-accent-solid);
-  color: var(--ux-accent-ink);
-  border-color: var(--ux-accent-solid);
+  background: var(--lb-accent-solid);
+  color: var(--lb-accent-ink);
+  border-color: var(--lb-accent-solid);
 }
 
 .chapter-sections-list {

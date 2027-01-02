@@ -1,6 +1,6 @@
-/* Lucian UX/UI Prompt #336 · #447 · #013 · #003 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/ */
+/* LeiBox UI · Source: https://ui.byunie.com */
 import { AlertTriangle, Check, Moon, RotateCcw, Sun, Type } from 'lucide-react';
-import { LucianButton, LucianSheet, LucianSwitch, LucianThemeSwitch } from './lucian';
+import { LeiBoxButton, LeiBoxSheet, LeiBoxSwitch, LeiBoxThemeSwitch } from './leibox';
 import { chemHtml as html, ChemText, useKatexReady } from '../utils/katex';
 import { FONT_SCALE_OPTIONS } from '../utils/fontScale';
 
@@ -35,7 +35,7 @@ export default function Drawer({
   };
 
   return (
-    <LucianSheet open={isOpen} title={title} onClose={onClose}>
+    <LeiBoxSheet open={isOpen} title={title} onClose={onClose}>
       {mode === 'settings' && (
         <div className="settings-sheet-body">
           <div className="settings-group">
@@ -43,7 +43,7 @@ export default function Drawer({
               <strong>界面主题</strong>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
                 <span>自动保存，刷新不丢</span>
-                <LucianThemeSwitch
+                <LeiBoxThemeSwitch
                   theme={theme}
                   onToggle={(next) => onChangeTheme?.(next)}
                 />
@@ -158,7 +158,7 @@ export default function Drawer({
               <strong>答题正反馈音效</strong>
               <p>答对清脆音效、连击升级与成就提示音（默认开启）</p>
             </div>
-            <LucianSwitch
+            <LeiBoxSwitch
               id="btnToggleSoundMuted"
               checked={!soundMuted}
               label={soundMuted ? '已静音' : '音效开启'}
@@ -173,19 +173,19 @@ export default function Drawer({
               <strong>重置学习进度</strong>
               <p>清空做题记录、必做清单、错题本、游戏化经验与 FSRS 记忆队列（需二次确认）</p>
             </div>
-            <LucianButton variant="secondary" size="sm" onClick={() => onOpenReset?.()}>
+            <LeiBoxButton variant="secondary" size="sm" onClick={() => onOpenReset?.()}>
               <RotateCcw size={14} strokeWidth={1.75} />
               <span>去重置</span>
-            </LucianButton>
+            </LeiBoxButton>
           </div>
         </div>
       )}
 
       {mode === 'appendix' && (
         <>
-          <p style={{ fontSize: 14, color: 'var(--ux-ink-2)', marginBottom: 12 }}>
+          <p style={{ fontSize: 14, color: 'var(--lb-ink-2)', marginBottom: 12 }}>
             以下数据核对自《普通化学（第七版）》书末附录 3 至 8（P360 至 P368），专供{' '}
-            <strong style={{ color: 'var(--ux-ink)' }}>{chapter.title}</strong> 做题查表使用。
+            <strong style={{ color: 'var(--lb-ink)' }}>{chapter.title}</strong> 做题查表使用。
           </p>
           {(chapter.appendixRefs || []).length > 0 ? (
             <table className="appendix-table">
@@ -199,7 +199,7 @@ export default function Drawer({
                 {chapter.appendixRefs.map((r, i) => (
                   <tr key={i}>
                     <td>
-                      <strong style={{ color: 'var(--ux-ink)' }} dangerouslySetInnerHTML={html(r.name)} />
+                      <strong style={{ color: 'var(--lb-ink)' }} dangerouslySetInnerHTML={html(r.name)} />
                     </td>
                     <td
                       style={{ fontFamily: 'var(--font-mono)' }}
@@ -210,7 +210,7 @@ export default function Drawer({
               </tbody>
             </table>
           ) : (
-            <p style={{ fontSize: 14, color: 'var(--ux-ink-3)' }}>
+            <p style={{ fontSize: 14, color: 'var(--lb-ink-3)' }}>
               <ChemText text="本章主要考察结构规律与定性推理，基本常数 $R = 8.3145\ \mathrm{J\cdot mol^{-1}\cdot K^{-1}}$，$F = 96485\ \mathrm{C\cdot mol^{-1}}$。" />
             </p>
           )}
@@ -219,13 +219,13 @@ export default function Drawer({
               marginTop: 16,
               padding: 14,
               borderRadius: 14,
-              background: 'var(--ux-accent-soft)',
-              border: '1px solid var(--ux-line-2)',
+              background: 'var(--lb-accent-soft)',
+              border: '1px solid var(--lb-line-2)',
               fontSize: 13,
-              color: 'var(--ux-ink-2)',
+              color: 'var(--lb-ink-2)',
             }}
           >
-            <strong style={{ color: 'var(--ux-ink)' }}>常用基本常数（附录 2）：</strong>
+            <strong style={{ color: 'var(--lb-ink)' }}>常用基本常数（附录 2）：</strong>
             <br />
             <ChemText text="$R = 8.3145\ \mathrm{J\cdot mol^{-1}\cdot K^{-1}}$" />
             <br />
@@ -247,9 +247,9 @@ export default function Drawer({
               alignItems: 'flex-start',
               padding: 14,
               borderRadius: 14,
-              background: 'var(--ux-danger-soft)',
-              border: '1px solid var(--ux-danger)',
-              color: 'var(--ux-ink)',
+              background: 'var(--lb-danger-soft)',
+              border: '1px solid var(--lb-danger)',
+              color: 'var(--lb-ink)',
               fontSize: 14,
               lineHeight: 1.65,
             }}
@@ -257,33 +257,33 @@ export default function Drawer({
             <AlertTriangle
               size={20}
               strokeWidth={1.75}
-              style={{ color: 'var(--ux-danger)', flexShrink: 0, marginTop: 2 }}
+              style={{ color: 'var(--lb-danger)', flexShrink: 0, marginTop: 2 }}
             />
             <div>
               <strong style={{ display: 'block', marginBottom: 4 }}>
                 此操作会清空本浏览器内全部自动保存的学习记录
               </strong>
-              <span style={{ color: 'var(--ux-ink-2)', fontSize: 13 }}>
+              <span style={{ color: 'var(--lb-ink-2)', fontSize: 13 }}>
                 包括所有题目的绿/红作答标记、错题本、章节掌握进度条、刷题得分以及上次学习位置，清空后无法撤销。
               </span>
             </div>
           </div>
 
           <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-            <LucianButton variant="secondary" onClick={onClose}>
+            <LeiBoxButton variant="secondary" onClick={onClose}>
               取消
-            </LucianButton>
-            <LucianButton
+            </LeiBoxButton>
+            <LeiBoxButton
               variant="danger"
               id="btnConfirmResetProgress"
               onClick={handleResetConfirmed}
             >
               <RotateCcw size={16} strokeWidth={1.75} />
               <span>确认重置全部进度</span>
-            </LucianButton>
+            </LeiBoxButton>
           </div>
         </div>
       )}
-    </LucianSheet>
+    </LeiBoxSheet>
   );
 }

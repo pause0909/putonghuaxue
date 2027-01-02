@@ -1,9 +1,9 @@
-/* Lucian UX/UI Prompt #471 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#471 */
+/* LeiBox UI · Source: https://ui.byunie.com */
 import { ArrowLeft, FlaskConical, Settings, Volume2, VolumeX } from 'lucide-react';
-import { LucianCmdKButton } from './lucian';
+import { LeiBoxCmdKButton } from './leibox';
 
 /**
- * Lucian UX/UI 风格顶栏：
+ * LeiBox 风格顶栏：
  * 左侧品牌/返回按钮 + 右侧静音、设置与 #471 Command-K 快捷键搜索按钮。
  */
 export default function TopNav({
@@ -18,7 +18,7 @@ export default function TopNav({
   onOpenSettings,
 }) {
   return (
-    <header className="ux topbar minimal-topbar">
+    <header className="lb topbar minimal-topbar">
       <div className="topbar-inner minimal-topbar-inner">
         <div className="minimal-topbar-left">
           {canGoBack ? (
@@ -79,7 +79,7 @@ export default function TopNav({
             <Settings size={18} strokeWidth={1.75} />
           </button>
 
-          <LucianCmdKButton
+          <LeiBoxCmdKButton
             id="btnOpenFullSearch"
             label="搜索"
             shortcut="/"

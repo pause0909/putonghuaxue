@@ -1,19 +1,14 @@
-/* Lucian UX/UI Prompt #002 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#002 */
-/* Lucian UX/UI Prompt #003 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#003 */
-/* Lucian UX/UI Prompt #004 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#004 */
-/* Lucian UX/UI Prompt #006 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#006 */
-/* Lucian UX/UI Prompt #008 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#008 */
-/* Lucian UX/UI Prompt #471 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#471 */
-
+/* LeiBox Tactile Push Button Family · Source: https://ui.byunie.com/docs/animations/tactile-push-button */
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Download, Search, Trash2 } from 'lucide-react';
 
 /**
- * #002 Lucian Action Button (replaces DawnUI KeyPressButton)
+ * LeiBox `tactile-push-button` — 立体按压按钮（纯 CSS 双层外框+内凹按压反馈）
  */
-export function LucianButton({
+export function LeiBoxButton({
   variant = 'secondary', // 'primary' | 'secondary' | 'ghost' | 'danger'
   size = 'md', // 'md' | 'sm'
+  weight: _weight,
   className = '',
   children,
   disabled = false,
@@ -22,8 +17,8 @@ export function LucianButton({
   ...rest
 }) {
   const cls = [
-    'ux',
-    'u002-btn',
+    'lb',
+    'lb-tactile-btn',
     variant !== 'secondary' ? `is-${variant}` : '',
     size === 'sm' ? 'is-sm' : '',
     className,
@@ -33,15 +28,17 @@ export function LucianButton({
 
   return (
     <button type={type} disabled={disabled} className={cls} onClick={onClick} {...rest}>
-      {children}
+      <span className="lb-tactile-outer">
+        <span className="lb-tactile-inner">{children}</span>
+      </span>
     </button>
   );
 }
 
 /**
- * #006 Lucian Toggle Pill Button (replaces DawnUI FollowButton)
+ * LeiBox `tactile-push-button` 状态切换胶囊
  */
-export function LucianTogglePill({
+export function LeiBoxTogglePill({
   active = false,
   offLabel = '标记为已弄懂',
   onLabel = '已掌握本节概念',
@@ -51,7 +48,7 @@ export function LucianTogglePill({
   return (
     <button
       type="button"
-      className={`ux u006-btn ${active ? 'is-on' : ''} ${className}`}
+      className={`lb lb-toggle-pill ${active ? 'is-on' : ''} ${className}`}
       aria-pressed={active}
       onClick={onClick}
     >
@@ -64,10 +61,9 @@ export function LucianTogglePill({
 }
 
 /**
- * #003 Lucian Hold-to-Confirm Button (replaces DawnUI HoldConfirmButton)
- * Red fill rises smoothly while held (pointer or Space/Enter); cancels cleanly if released early.
+ * LeiBox `tactile-push-button` 长按二次确认按钮（危险操作防误触）
  */
-export function LucianHoldButton({
+export function LeiBoxHoldButton({
   label = '按住 1.2 秒清空全部本地记录',
   holdingLabel = '继续按住确认清空…',
   doneLabel = '已清空全部记录',
@@ -79,7 +75,7 @@ export function LucianHoldButton({
   const rafRef = useRef(0);
   const resetTimerRef = useRef(0);
   const stateRef = useRef({ p: 0, holding: false, done: false, last: 0 });
-  const [phase, setPhase] = useState('idle'); // 'idle' | 'holding' | 'done'
+  const [phase, setPhase] = useState('idle');
 
   useEffect(() => {
     return () => {
@@ -99,11 +95,7 @@ export function LucianHoldButton({
     const st = stateRef.current;
     const dt = (now - (st.last || now)) / 1000;
     st.last = now;
-    if (st.holding) {
-      st.p = Math.min(1, st.p + dt / holdSeconds);
-    } else {
-      st.p = Math.max(0, st.p - dt / (holdSeconds * 0.4));
-    }
+    st.p = st.holding ? Math.min(1, st.p + dt / holdSeconds) : Math.max(0, st.p - dt / (holdSeconds * 0.4));
     paint(st.p);
     if (st.holding && st.p >= 1) {
       st.holding = false;
@@ -132,8 +124,7 @@ export function LucianHoldButton({
     const st = stateRef.current;
     if (st.done) return;
     const reduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
       st.p = 1;
       paint(1);
@@ -174,7 +165,7 @@ export function LucianHoldButton({
     <button
       ref={btnRef}
       type="button"
-      className={`ux u003-btn ${phase === 'holding' ? 'is-holding' : ''} ${phase === 'done' ? 'is-done' : ''} ${className}`}
+      className={`lb lb-hold-btn ${phase === 'holding' ? 'is-holding' : ''} ${phase === 'done' ? 'is-done' : ''} ${className}`}
       onPointerDown={(e) => {
         if (e.button === 0) startHold();
       }}
@@ -191,8 +182,8 @@ export function LucianHoldButton({
         if (e.key === ' ' || e.key === 'Enter') stopHold();
       }}
     >
-      <span className="u003-fill" aria-hidden="true" />
-      <span className="u003-lab">
+      <span className="lb-hold-fill" aria-hidden="true" />
+      <span className="lb-hold-lab">
         {phase === 'done' ? <Check size={16} strokeWidth={1.75} /> : <Trash2 size={16} strokeWidth={1.75} />}
         <span>{text}</span>
       </span>
@@ -201,10 +192,10 @@ export function LucianHoldButton({
 }
 
 /**
- * #004 Lucian Progress Download Button (replaces DawnUI DownloadRingButton)
+ * LeiBox `tactile-push-button` 进度导出按钮
  */
-export function LucianDownloadButton({ label = '导出学习记录 JSON', onDownload, className = '' }) {
-  const [stage, setStage] = useState('idle'); // 'idle' | 'run' | 'done'
+export function LeiBoxDownloadButton({ label = '导出学习记录 JSON', onDownload, className = '' }) {
+  const [stage, setStage] = useState('idle');
   const [prog, setProg] = useState(0);
   const rafRef = useRef(0);
   const timerRef = useRef(0);
@@ -241,12 +232,12 @@ export function LucianDownloadButton({ label = '导出学习记录 JSON', onDown
   return (
     <button
       type="button"
-      className={`ux u004-btn ${stage === 'done' ? 'is-done' : ''} ${className}`}
+      className={`lb lb-dl-btn ${stage === 'done' ? 'is-done' : ''} ${className}`}
       style={{ '--p': prog.toFixed(3) }}
       onClick={handleClick}
     >
-      <span className="u004-bar" aria-hidden="true" />
-      <span className="u004-in">
+      <span className="lb-dl-bar" aria-hidden="true" />
+      <span className="lb-dl-in">
         {stage === 'done' ? <Check size={16} strokeWidth={1.75} /> : <Download size={16} strokeWidth={1.75} />}
         <span>{stage === 'done' ? '已导出' : stage === 'run' ? `${Math.round(prog * 100)}%` : label}</span>
       </span>
@@ -255,9 +246,9 @@ export function LucianDownloadButton({ label = '导出学习记录 JSON', onDown
 }
 
 /**
- * #008 Lucian Copy Button with Check Feedback
+ * LeiBox `tactile-push-button` 一键复制按钮
  */
-export function LucianCopyButton({ text = '', label = '复制', copiedLabel = '已复制', onCopied, className = '' }) {
+export function LeiBoxCopyButton({ text = '', label = '复制', copiedLabel = '已复制', onCopied, className = '' }) {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef(0);
 
@@ -276,7 +267,7 @@ export function LucianCopyButton({ text = '', label = '复制', copiedLabel = '�
   return (
     <button
       type="button"
-      className={`ux u008-btn ${copied ? 'is-copied' : ''} ${className}`}
+      className={`lb lb-copy-btn ${copied ? 'is-copied' : ''} ${className}`}
       onClick={handleCopy}
     >
       {copied ? <Check size={15} strokeWidth={2} /> : <Copy size={15} strokeWidth={1.75} />}
@@ -286,21 +277,21 @@ export function LucianCopyButton({ text = '', label = '复制', copiedLabel = '�
 }
 
 /**
- * #471 Lucian Command-K Search Trigger Button
+ * LeiBox `nav-expanding-pill` + `tactile-push-button` 顶部搜索触发胶囊
  */
-export function LucianCmdKButton({ id = 'btnOpenFullSearch', label = '搜索', shortcut = '/', onClick, className = '' }) {
+export function LeiBoxCmdKButton({ id = 'btnOpenFullSearch', label = '搜索', shortcut = '/', onClick, className = '' }) {
   return (
     <button
       type="button"
       id={id}
-      className={`ux u471-b ${className}`}
+      className={`lb lb-cmdk-btn ${className}`}
       aria-label={`打开全站搜索（快捷键 ${shortcut}）`}
       title={`搜索物质、知识点与习题（${shortcut}）`}
       onClick={onClick}
     >
       <Search size={16} strokeWidth={1.75} aria-hidden="true" />
       <span className="minimal-search-label">{label}</span>
-      <kbd className="u471-k minimal-search-label" aria-hidden="true">{shortcut}</kbd>
+      <kbd className="lb-cmdk-k minimal-search-label" aria-hidden="true">{shortcut}</kbd>
     </button>
   );
 }

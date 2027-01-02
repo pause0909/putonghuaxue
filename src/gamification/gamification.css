@@ -36,7 +36,7 @@ body:has(#floatingCalcPanel) .gf-hud-root {
   }
 }
 
-body:has(#floatingCalcPanel) .gf-hud-root .u435-toast,
+body:has(#floatingCalcPanel) .gf-hud-root .lb-dot-toast,
 body:has(#floatingCalcPanel) .gf-hud-root .gf-toast-xp,
 body:has(#floatingCalcPanel) .gf-hud-root > * {
   padding: 4px 12px !important;
@@ -154,8 +154,8 @@ html[data-theme="light"] .gf-corner-val {
   }
 }
 
-/* Lucian #435 Toast 栈位于底部导航栏上方，零遮挡顶栏与底栏 */
-.u435-stack {
+/* LeiBox dot-status Toast 栈位于底部导航栏上方，零遮挡顶栏与底栏 */
+.lb-dot-stack {
   top: auto !important;
   bottom: 84px !important;
   left: 50% !important;
@@ -173,28 +173,28 @@ html[data-theme="light"] .gf-corner-val {
   padding: 8px 13px 10px;
   font-size: var(--fs-sm);
   font-weight: 700;
-  color: var(--ux-ink);
-  background: var(--ux-surface);
-  border: 1px solid var(--ux-line-2);
+  color: var(--lb-ink);
+  background: var(--lb-surface);
+  border: 1px solid var(--lb-line-2);
   will-change: transform, opacity;
-  transition: opacity 220ms var(--ux-ease), transform 220ms var(--ux-ease);
+  transition: opacity 220ms var(--lb-ease), transform 220ms var(--lb-ease);
 }
 
 .gf-starup-banner,
 .gf-milestone-banner {
-  border-color: var(--ux-accent);
+  border-color: var(--lb-accent);
 }
 
-.gf-starup-banner .u435-ic,
-.gf-milestone-banner .u435-ic {
-  background: var(--ux-accent-solid);
-  color: var(--ux-accent-ink);
+.gf-starup-banner .lb-dot-ic,
+.gf-milestone-banner .lb-dot-ic {
+  background: var(--lb-accent-solid);
+  color: var(--lb-accent-ink);
 }
 
 .gf-encourage-toast {
   font-size: var(--fs-xs);
   font-weight: 600;
-  border-color: var(--ux-accent);
+  border-color: var(--lb-accent);
 }
 
 .gf-xp-float.is-exiting,

@@ -1153,7 +1153,7 @@
   justify-content: flex-start;
   gap: 6px;
   font-size: 9.5px;
-  color: var(--ux-ink-2);
+  color: var(--lb-ink-2);
 }
 
 .casio-foot-vars {
@@ -1169,9 +1169,9 @@
   font-size: 9.5px;
   padding: 1.5px 6px;
   border-radius: 4px;
-  background: var(--ux-surface-2, rgba(128, 128, 128, 0.14));
-  border: 1px solid var(--ux-line, rgba(128, 128, 128, 0.2));
-  color: var(--ux-ink);
+  background: var(--lb-surface-2, rgba(128, 128, 128, 0.14));
+  border: 1px solid var(--lb-line, rgba(128, 128, 128, 0.2));
+  color: var(--lb-ink);
 }
 
 /* 演示虚拟手指 */

@@ -211,27 +211,27 @@
   }
 }
 
-/* Tab 切换栏（Lucian #039 滑动药丸） */
+/* Tab 切换栏（LeiBox #039 滑动药丸） */
 .ach-tabs {
   display: inline-flex;
   width: 100%;
   margin-bottom: 16px;
 }
 
-.ach-tabs .u039-tab {
+.ach-tabs .lb-pill-tab {
   flex: 1;
   min-width: 0;
   padding: 6px 10px;
 }
 
 @media (max-width: 520px) {
-  .ach-tabs .u039-tab {
+  .ach-tabs .lb-pill-tab {
     padding: 6px 6px;
     font-size: 12px;
     gap: 4px;
   }
 
-  .ach-tabs .u039-tab svg {
+  .ach-tabs .lb-pill-tab svg {
     display: none;
   }
 }

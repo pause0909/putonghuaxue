@@ -4,12 +4,12 @@
  */
 
 /* 避开右下角固定悬浮计算器球：把回到顶部按钮上移到其正上方 */
-.u450-top {
+.lb-back-top {
   bottom: 86px !important;
 }
 
 @media (max-width: 640px) {
-  .u450-top {
+  .lb-back-top {
     bottom: 80px !important;
   }
 }
@@ -30,14 +30,14 @@
   height: 52px;
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: var(--ux-grad);
+  background: var(--lb-grad);
   color: var(--ink-on-accent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
-  transition: transform 200ms var(--ux-spring), opacity 180ms ease;
+  transition: transform 200ms var(--lb-spring), opacity 180ms ease;
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
@@ -52,9 +52,9 @@
 }
 
 .calc-fab.is-open {
-  background: var(--ux-surface-2);
-  border-color: var(--ux-accent);
-  color: var(--ux-ink);
+  background: var(--lb-surface-2);
+  border-color: var(--lb-accent);
+  color: var(--lb-ink);
 }
 
 .calc-fab-kbd {
@@ -67,8 +67,8 @@
   padding: 3px 5px;
   border-radius: 6px;
   background: var(--surface-dropdown);
-  border: 1px solid var(--ux-accent);
-  color: var(--ux-ink);
+  border: 1px solid var(--lb-accent);
+  color: var(--lb-ink);
   pointer-events: none;
   letter-spacing: 0.02em;
 }
@@ -77,7 +77,7 @@
   position: absolute;
   inset: -4px;
   border-radius: 21px;
-  border: 2px solid var(--ux-accent);
+  border: 2px solid var(--lb-accent);
   opacity: 0;
   pointer-events: none;
   transition: opacity 180ms ease;
@@ -85,7 +85,7 @@
 
 .calc-fab.is-pressing .calc-fab-ring {
   opacity: 1;
-  animation: calcFabPulse 520ms var(--ux-ease) infinite;
+  animation: calcFabPulse 520ms var(--lb-ease) infinite;
 }
 
 @keyframes calcFabPulse {

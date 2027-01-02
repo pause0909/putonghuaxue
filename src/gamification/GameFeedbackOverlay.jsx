@@ -1,4 +1,4 @@
-/* Lucian UX/UI Prompt #435 · #070 · #372 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#435 */
+/* LeiBox UI · Source: https://ui.byunie.com */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Award, Crown, Flame, Sparkles, Star, Swords } from 'lucide-react';
 import './gamification.css';
@@ -283,9 +283,9 @@ export default function GameFeedbackOverlay({
         </button>
       )}
 
-      {/* 右上角 Lucian #435 非阻塞经验/成就 Toast 栈（最多 2 条，1.85–2.15s 自动淡出移除，同类合并，永不残留） */}
+      {/* 右上角 LeiBox dot-status 非阻塞经验/成就 Toast 栈（最多 2 条，1.85–2.15s 自动淡出移除，同类合并，永不残留） */}
       {items.length > 0 && (
-        <div className="ux gf-hud-root" id="gameFeedbackHud" aria-live="polite" aria-atomic="false">
+        <div className="lb gf-hud-root" id="gameFeedbackHud" aria-live="polite" aria-atomic="false">
           {items.map((item) => {
             const exitCls = item.exiting ? ' is-exiting' : '';
             const barStyle = { animationDuration: `${item.holdMs || XP_HOLD_MS}ms` };
@@ -296,9 +296,9 @@ export default function GameFeedbackOverlay({
                   key={item.key}
                   id="gameXpFloat"
                   data-gf-item="xp"
-                  className={`u435-item gf-xp-float${item.isRevenge ? ' is-revenge' : ' is-ok'}${exitCls}`}
+                  className={`lb-dot-toast gf-xp-float${item.isRevenge ? ' is-revenge' : ' is-ok'}${exitCls}`}
                 >
-                  <span className="u435-ic" aria-hidden="true">
+                  <span className="lb-dot-ic" aria-hidden="true">
                     {item.isRevenge ? (
                       <Swords size={13} strokeWidth={2.1} />
                     ) : (
@@ -315,7 +315,7 @@ export default function GameFeedbackOverlay({
                         : ''}
                     {item.diminished ? '（递减）' : ''}
                   </span>
-                  <span className="u435-pb" aria-hidden="true">
+                  <span className="lb-dot-pb" aria-hidden="true">
                     <i style={barStyle} />
                   </span>
                 </div>
@@ -328,10 +328,10 @@ export default function GameFeedbackOverlay({
                   key={item.key}
                   id="gameXpDiminished"
                   data-gf-item="diminished"
-                  className={`u435-item gf-diminished-pill${exitCls}`}
+                  className={`lb-dot-toast gf-diminished-pill${exitCls}`}
                 >
                   <span>{item.text}</span>
-                  <span className="u435-pb" aria-hidden="true">
+                  <span className="lb-dot-pb" aria-hidden="true">
                     <i style={barStyle} />
                   </span>
                 </div>
@@ -344,14 +344,14 @@ export default function GameFeedbackOverlay({
                   key={item.key}
                   id="gameStarUpBanner"
                   data-gf-item="starup"
-                  className={`u435-item gf-starup-banner${exitCls}`}
+                  className={`lb-dot-toast gf-starup-banner${exitCls}`}
                   style={{ '--realm-color': item.color, '--realm-accent': item.accent }}
                 >
-                  <span className="u435-ic" aria-hidden="true">
+                  <span className="lb-dot-ic" aria-hidden="true">
                     <Star size={13} strokeWidth={2.1} />
                   </span>
                   <span>{item.text}</span>
-                  <span className="u435-pb" aria-hidden="true">
+                  <span className="lb-dot-pb" aria-hidden="true">
                     <i style={barStyle} />
                   </span>
                 </div>
@@ -364,9 +364,9 @@ export default function GameFeedbackOverlay({
                   key={item.key}
                   id={item.kind === 'milestone' ? 'gameMilestoneBanner' : undefined}
                   data-gf-item={item.kind}
-                  className={`u435-item gf-milestone-banner${exitCls}`}
+                  className={`lb-dot-toast gf-milestone-banner${exitCls}`}
                 >
-                  <span className="u435-ic" aria-hidden="true">
+                  <span className="lb-dot-ic" aria-hidden="true">
                     {item.kind === 'milestone' ? (
                       <Flame size={13} strokeWidth={2.1} />
                     ) : (
@@ -374,7 +374,7 @@ export default function GameFeedbackOverlay({
                     )}
                   </span>
                   <span>{item.text}</span>
-                  <span className="u435-pb" aria-hidden="true">
+                  <span className="lb-dot-pb" aria-hidden="true">
                     <i style={barStyle} />
                   </span>
                 </div>
@@ -385,10 +385,10 @@ export default function GameFeedbackOverlay({
               <div
                 key={item.key}
                 data-gf-item="encourage"
-                className={`u435-item gf-encourage-toast${exitCls}`}
+                className={`lb-dot-toast gf-encourage-toast${exitCls}`}
               >
                 <span>{item.text}</span>
-                <span className="u435-pb" aria-hidden="true">
+                <span className="lb-dot-pb" aria-hidden="true">
                   <i style={barStyle} />
                 </span>
               </div>

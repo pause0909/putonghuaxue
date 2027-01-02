@@ -1,15 +1,15 @@
 /**
  * 化学工具套件样式（附录数据搜索 + 悬浮科学计算器 + Three.js 3D 曲面 + 实时虚拟光标演示）
- * 遵循 Lucian UX/UI --ux-* 双主题色板与微动效曲线
+ * 遵循 LeiBox --lb-* 双主题色板与微动效曲线
  */
 
 /* 避开右下角固定悬浮计算器球：把回到顶部按钮上移到其正上方 */
-.u450-top {
+.lb-back-top {
   bottom: 86px !important;
 }
 
 @media (max-width: 640px) {
-  .u450-top {
+  .lb-back-top {
     bottom: 80px !important;
   }
 }
@@ -31,7 +31,7 @@
   height: 54px;
   border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  background: var(--ux-grad);
+  background: var(--lb-grad);
   color: var(--ink-on-accent);
   display: inline-flex;
   align-items: center;
@@ -39,9 +39,9 @@
   cursor: pointer;
   box-shadow:
     0 12px 30px -6px rgba(2, 6, 23, 0.72),
-    0 0 24px -4px var(--ux-accent),
+    0 0 24px -4px var(--lb-accent),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  transition: transform 240ms var(--ux-spring), box-shadow 220ms var(--ux-ease);
+  transition: transform 240ms var(--lb-spring), box-shadow 220ms var(--lb-ease);
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
@@ -50,7 +50,7 @@
 .calc-fab:hover {
   box-shadow:
     0 16px 36px -6px rgba(2, 6, 23, 0.85),
-    0 0 32px -2px var(--ux-accent),
+    0 0 32px -2px var(--lb-accent),
     inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
@@ -74,8 +74,8 @@
   padding: 3px 5px;
   border-radius: 6px;
   background: var(--surface-dropdown);
-  border: 1px solid var(--ux-accent);
-  color: var(--ux-ink);
+  border: 1px solid var(--lb-accent);
+  color: var(--lb-ink);
   pointer-events: none;
   letter-spacing: 0.02em;
 }
@@ -84,7 +84,7 @@
   position: absolute;
   inset: -4px;
   border-radius: 21px;
-  border: 2px solid var(--ux-accent);
+  border: 2px solid var(--lb-accent);
   opacity: 0;
   pointer-events: none;
   transition: opacity 180ms ease;
@@ -92,7 +92,7 @@
 
 .calc-fab.is-pressing .calc-fab-ring {
   opacity: 1;
-  animation: calcFabPulse 520ms var(--ux-ease) infinite;
+  animation: calcFabPulse 520ms var(--lb-ease) infinite;
 }
 
 @keyframes calcFabPulse {
@@ -112,14 +112,14 @@
   flex-direction: column;
   border-radius: 20px;
   background: var(--calc-panel-bg);
-  border: 1px solid var(--ux-line-2);
+  border: 1px solid var(--lb-line-2);
   box-shadow:
     0 28px 68px -12px rgba(2, 6, 23, 0.88),
     0 0 0 1px rgba(255, 255, 255, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
   overflow: hidden;
   transform-origin: bottom right;
-  animation: calcSpringPop 320ms var(--ux-spring) both;
+  animation: calcSpringPop 320ms var(--lb-spring) both;
 }
 
 
@@ -226,7 +226,7 @@
   gap: 8px;
   padding: 11px 14px;
   background: rgba(255, 255, 255, 0.04);
-  border-bottom: 1px solid var(--ux-line);
+  border-bottom: 1px solid var(--lb-line);
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
@@ -247,13 +247,13 @@
 .calc-header-title {
   font-size: 13.5px;
   font-weight: 700;
-  color: var(--ux-ink);
+  color: var(--lb-ink);
   white-space: nowrap;
 }
 
 .calc-header-hint {
   font-size: 11px;
-  color: var(--ux-ink-3);
+  color: var(--lb-ink-3);
   white-space: nowrap;
 }
 
@@ -267,19 +267,19 @@
   width: 30px;
   height: 30px;
   border-radius: 9px;
-  border: 1px solid var(--ux-line);
+  border: 1px solid var(--lb-line);
   background: rgba(255, 255, 255, 0.05);
-  color: var(--ux-ink);
+  color: var(--lb-ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 160ms var(--ux-spring), background 160ms ease, border-color 160ms ease;
+  transition: transform 160ms var(--lb-spring), background 160ms ease, border-color 160ms ease;
 }
 
 .calc-icon-btn:hover {
   background: rgba(255, 255, 255, 0.12);
-  border-color: var(--ux-line-2);
+  border-color: var(--lb-line-2);
 }
 
 .calc-icon-btn:active {
@@ -292,7 +292,7 @@
   align-items: center;
   gap: 5px;
   padding: 7px 10px;
-  border-bottom: 1px solid var(--ux-line);
+  border-bottom: 1px solid var(--lb-line);
   background: rgba(255, 255, 255, 0.02);
 }
 
@@ -304,14 +304,14 @@
   gap: 4px;
   padding: 6px 5px;
   border-radius: 10px;
-  border: 1px solid var(--ux-line);
+  border: 1px solid var(--lb-line);
   background: rgba(255, 255, 255, 0.04);
-  color: var(--ux-ink-2);
+  color: var(--lb-ink-2);
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: all 180ms var(--ux-spring);
+  transition: all 180ms var(--lb-spring);
 }
 
 .calc-mode-pill svg {
@@ -319,15 +319,15 @@
 }
 
 .calc-mode-pill:hover {
-  color: var(--ux-ink);
-  border-color: var(--ux-line-2);
+  color: var(--lb-ink);
+  border-color: var(--lb-line-2);
 }
 
 .calc-mode-pill.is-active {
-  background: var(--ux-accent-soft);
-  border-color: var(--ux-accent);
-  color: var(--ux-ink);
-  box-shadow: 0 0 14px -4px var(--ux-accent);
+  background: var(--lb-accent-soft);
+  border-color: var(--lb-accent);
+  color: var(--lb-ink);
+  box-shadow: 0 0 14px -4px var(--lb-accent);
 }
 
 .calc-body {
@@ -356,9 +356,9 @@
   gap: 1px;
   padding: 5px 4px;
   border-radius: 9px;
-  border: 1px solid var(--ux-line);
+  border: 1px solid var(--lb-line);
   background: rgba(255, 255, 255, 0.04);
-  color: var(--ux-ink-2);
+  color: var(--lb-ink-2);
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -377,14 +377,14 @@
 }
 
 .chem-ch-pill:hover {
-  color: var(--ux-ink);
-  border-color: var(--ux-line-2);
+  color: var(--lb-ink);
+  border-color: var(--lb-line-2);
 }
 
 .chem-ch-pill.is-active {
-  background: var(--ux-accent-soft);
-  border-color: var(--ux-accent);
-  color: var(--ux-ink);
+  background: var(--lb-accent-soft);
+  border-color: var(--lb-accent);
+  color: var(--lb-ink);
 }
 
 .chem-tpl-list {
@@ -396,9 +396,9 @@
 .chem-tpl-chip {
   padding: 5px 7px;
   border-radius: 9px;
-  border: 1px solid var(--ux-line);
+  border: 1px solid var(--lb-line);
   background: rgba(255, 255, 255, 0.035);
-  color: var(--ux-ink);
+  color: var(--lb-ink);
   font-size: 11.5px;
   font-weight: 600;
   text-align: center;
@@ -416,20 +416,20 @@
 
 .chem-tpl-chip:hover {
   background: rgba(255, 255, 255, 0.08);
-  border-color: var(--ux-line-2);
+  border-color: var(--lb-line-2);
 }
 
 .chem-tpl-chip.is-active {
-  background: var(--ux-accent-soft);
-  border-color: var(--ux-accent);
-  color: var(--ux-ink);
-  box-shadow: inset 0 0 0 1px var(--ux-accent);
+  background: var(--lb-accent-soft);
+  border-color: var(--lb-accent);
+  color: var(--lb-ink);
+  box-shadow: inset 0 0 0 1px var(--lb-accent);
 }
 
 .chem-tpl-formula-title {
   font-size: 11.5px;
   font-weight: 700;
-  color: var(--ux-ink-2);
+  color: var(--lb-ink-2);
   margin-bottom: 3px;
 }
 
@@ -445,7 +445,7 @@
   display: inline-block;
   font-size: 11px;
   font-weight: 700;
-  color: var(--ux-accent);
+  color: var(--lb-accent);
   margin-bottom: 3px;
   letter-spacing: 0.02em;
 }
@@ -483,22 +483,22 @@
 .chem-preset-chip {
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid var(--ux-line-2);
+  border: 1px solid var(--lb-line-2);
   background: rgba(255, 255, 255, 0.045);
-  color: var(--ux-ink);
+  color: var(--lb-ink);
   font-size: 12px;
   cursor: pointer;
   transition: border-color 150ms ease, background 150ms ease;
 }
 
 .chem-preset-chip:hover {
-  border-color: var(--ux-accent);
-  background: var(--ux-accent-soft);
+  border-color: var(--lb-accent);
+  background: var(--lb-accent-soft);
 }
 
 .chem-tpl-card {
   border-radius: 14px;
-  border: 1px solid var(--ux-line-2);
+  border: 1px solid var(--lb-line-2);
   background: rgba(255, 255, 255, 0.03);
   padding: 9px 10px;
   display: flex;
@@ -510,7 +510,7 @@
   padding: 7px 10px;
   border-radius: 11px;
   background: var(--calc-screen-bg);
-  border: 1px solid var(--ux-line);
+  border: 1px solid var(--lb-line);
   text-align: center;
   overflow-x: auto;
   font-size: 14.5px;
@@ -542,7 +542,7 @@
 
 .chem-tpl-field label {
   font-size: 12px;
-  color: var(--ux-ink);
+  color: var(--lb-ink);
   font-weight: 600;
   line-height: 1.3;
 }
@@ -551,9 +551,9 @@
   width: 100%;
   padding: 6px 9px;
   border-radius: 9px;
-  border: 1px solid var(--ux-line-2);
+  border: 1px solid var(--lb-line-2);
   background: var(--calc-input-bg);
-  color: var(--ux-ink);
+  color: var(--lb-ink);
   font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', sans-serif);
   font-variant-numeric: tabular-nums;
   font-size: 14px;
@@ -562,8 +562,8 @@
 }
 
 .chem-tpl-field input:focus {
-  border-color: var(--ux-accent);
-  box-shadow: 0 0 0 2px var(--ux-accent-soft);
+  border-color: var(--lb-accent);
+  box-shadow: 0 0 0 2px var(--lb-accent-soft);
 }
 
 .chem-tpl-result {
@@ -585,14 +585,14 @@
 
 .chem-tpl-result-sub {
   font-size: 13px;
-  color: var(--ux-ink);
+  color: var(--lb-ink);
   line-height: 1.55;
   overflow-x: auto;
 }
 
 .chem-tpl-result-step {
   font-size: 13.5px;
-  color: var(--ux-ink);
+  color: var(--lb-ink);
   padding: 6px 8px;
   border-radius: 9px;
   background: rgba(15, 23, 42, 0.25);
@@ -619,7 +619,7 @@
   height: 290px;
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid var(--ux-line-2);
+  border: 1px solid var(--lb-line-2);
   background: radial-gradient(circle at 30% 20%, rgba(99, 102, 241, 0.16), rgba(4, 8, 22, 0.92));
 }
 
@@ -650,8 +650,8 @@
   padding: 4px 9px;
   border-radius: 8px;
   background: var(--surface-dropdown);
-  border: 1px solid var(--ux-line-2);
-  color: var(--ux-ink);
+  border: 1px solid var(--lb-line-2);
+  color: var(--lb-ink);
 }
 
 .surface3d-expr-row {
@@ -664,9 +664,9 @@
   flex: 1;
   padding: 7px 10px;
   border-radius: 10px;
-  border: 1px solid var(--ux-line-2);
+  border: 1px solid var(--lb-line-2);
   background: var(--calc-input-bg);
-  color: var(--ux-ink);
+  color: var(--lb-ink);
   font-family: ui-monospace, Consolas, monospace;
   font-size: 12.5px;
   outline: none;
@@ -695,13 +695,13 @@
 .demo-lesson-btn {
   padding: 4px 8px;
   border-radius: 8px;
-  border: 1px solid var(--ux-line-2);
+  border: 1px solid var(--lb-line-2);
   background: rgba(255, 255, 255, 0.05);
-  color: var(--ux-ink);
+  color: var(--lb-ink);
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 160ms var(--ux-spring);
+  transition: all 160ms var(--lb-spring);
 }
 
 .demo-lesson-btn.is-active {
@@ -747,7 +747,7 @@
   flex-shrink: 0;
   border-radius: 14px;
   padding: 12px 13px;
-  border: 1px solid var(--ux-accent);
+  border: 1px solid var(--lb-accent);
   background: var(--demo-bar-bg);
   display: flex;
   flex-direction: column;
@@ -764,9 +764,9 @@
   flex: 1;
   padding: 7px 10px;
   border-radius: 10px;
-  border: 1px solid var(--ux-line-2);
+  border: 1px solid var(--lb-line-2);
   background: var(--calc-input-bg);
-  color: var(--ux-ink);
+  color: var(--lb-ink);
   font-size: 13px;
   outline: none;
 }
@@ -793,15 +793,15 @@
   gap: 10px;
   padding: 11px 14px;
   border-radius: 14px;
-  border: 1px solid var(--ux-line-2);
+  border: 1px solid var(--lb-line-2);
   background: var(--calc-input-bg);
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .appendix-search-bar:focus-within,
 .appendix-search-bar.is-demo-target {
-  border-color: var(--ux-accent);
-  box-shadow: 0 0 0 3px var(--ux-accent-soft);
+  border-color: var(--lb-accent);
+  box-shadow: 0 0 0 3px var(--lb-accent-soft);
 }
 
 .appendix-search-bar input {
@@ -809,12 +809,12 @@
   background: transparent;
   border: none;
   outline: none;
-  color: var(--ux-ink);
+  color: var(--lb-ink);
   font-size: 15px;
 }
 
 .appendix-search-bar input::placeholder {
-  color: var(--ux-ink-3);
+  color: var(--lb-ink-3);
 }
 
 .appendix-filter-row {
@@ -831,23 +831,23 @@
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: var(--ux-ink-3);
+  color: var(--lb-ink-3);
 }
 
 .appendix-recent-chip {
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid var(--ux-line);
+  border: 1px solid var(--lb-line);
   background: rgba(255, 255, 255, 0.05);
-  color: var(--ux-ink);
+  color: var(--lb-ink);
   font-size: 12px;
   cursor: pointer;
   transition: all 150ms ease;
 }
 
 .appendix-recent-chip:hover {
-  border-color: var(--ux-accent);
-  background: var(--ux-accent-soft);
+  border-color: var(--lb-accent);
+  background: var(--lb-accent-soft);
 }
 
 .appendix-list {
@@ -858,16 +858,16 @@
 
 .appendix-row-card {
   border-radius: 16px;
-  border: 1px solid var(--ux-line-2);
-  background: var(--ux-surface);
+  border: 1px solid var(--lb-line-2);
+  background: var(--lb-surface);
   overflow: hidden;
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .appendix-row-card.is-open,
 .appendix-row-card.is-demo-target {
-  border-color: var(--ux-accent);
-  box-shadow: 0 10px 28px -10px rgba(2, 6, 23, 0.72), 0 0 0 2px var(--ux-accent-soft);
+  border-color: var(--lb-accent);
+  box-shadow: 0 10px 28px -10px rgba(2, 6, 23, 0.72), 0 0 0 2px var(--lb-accent-soft);
 }
 
 .appendix-row-head {
@@ -899,7 +899,7 @@
   gap: 8px;
   font-size: 15px;
   font-weight: 700;
-  color: var(--ux-ink);
+  color: var(--lb-ink);
 }
 
 .appendix-cat-pill {
@@ -907,20 +907,20 @@
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
-  border: 1px solid var(--ux-accent);
-  background: var(--ux-accent-soft);
-  color: var(--ux-ink);
+  border: 1px solid var(--lb-accent);
+  background: var(--lb-accent-soft);
+  color: var(--lb-ink);
 }
 
 .appendix-row-summary {
   font-size: 13.5px;
-  color: var(--ux-ink-2);
+  color: var(--lb-ink-2);
   overflow-x: auto;
 }
 
 .appendix-row-detail {
   padding: 0 16px 15px;
-  border-top: 1px solid var(--ux-line);
+  border-top: 1px solid var(--lb-line);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -932,7 +932,7 @@
   padding: 8px 12px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--ux-line);
+  border: 1px solid var(--lb-line);
   font-size: 14px;
   overflow-x: auto;
 }
@@ -951,7 +951,7 @@
   gap: 10px;
   padding: 8px 11px;
   border-radius: 10px;
-  border: 1px solid var(--ux-line);
+  border: 1px solid var(--lb-line);
   background: rgba(255, 255, 255, 0.03);
 }
 
@@ -963,7 +963,7 @@
 
 .appendix-val-info small {
   font-size: 11.5px;
-  color: var(--ux-ink-3);
+  color: var(--lb-ink-3);
 }
 
 .appendix-fill-btn {
@@ -972,17 +972,17 @@
   gap: 5px;
   padding: 6px 11px;
   border-radius: 9px;
-  border: 1px solid var(--ux-accent);
-  background: var(--ux-accent-soft);
-  color: var(--ux-ink);
+  border: 1px solid var(--lb-accent);
+  background: var(--lb-accent-soft);
+  color: var(--lb-ink);
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 150ms var(--ux-spring), background 150ms ease;
+  transition: transform 150ms var(--lb-spring), background 150ms ease;
 }
 
 .appendix-fill-btn:hover {
-  background: var(--ux-grad);
+  background: var(--lb-grad);
   border-color: rgba(255, 255, 255, 0.3);
 }
 
@@ -995,7 +995,7 @@
 
 .appendix-note {
   font-size: 12.5px;
-  color: var(--ux-ink-2);
+  color: var(--lb-ink-2);
   line-height: 1.55;
 }
 

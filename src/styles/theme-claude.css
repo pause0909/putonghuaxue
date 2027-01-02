@@ -543,7 +543,7 @@ html[data-theme="light"] .t-h2 {
   font-weight: 700;
 }
 
-html[data-theme="light"] .ux-title-accent {
+html[data-theme="light"] .lb-title-accent {
   background: none;
   color: var(--accent-text);
 }
@@ -785,7 +785,7 @@ html[data-theme="light"] .theme-seg-btn.is-active {
   box-shadow: 0 3px 10px rgba(217, 119, 87, 0.26);
 }
 
-/* ---------- 7. Lucian UX/UI Components inherit --ux-* natively in Light Mode ---------- */
+/* ---------- 7. LeiBox Components inherit --lb-* natively in Light Mode ---------- */
 
 /* ---------- 8. Chapters, Concept Cards & Bilibili Video Block ---------- */
 html[data-theme="light"] .chapter-switch-pill {
@@ -1120,9 +1120,9 @@ html[data-theme="light"] .quiz-chip-count {
   color: var(--ink-2);
 }
 
-html[data-theme="light"] .u019-chip.is-on .quiz-chip-count {
+html[data-theme="light"] .lb-meta-chip.is-on .quiz-chip-count {
   background: rgba(255, 255, 255, 0.22);
-  color: var(--ux-accent-ink);
+  color: var(--lb-accent-ink);
 }
 
 html[data-theme="light"] .quiz-count-pill {

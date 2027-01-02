@@ -9,13 +9,13 @@ import {
 } from '../../utils/mediaCoordinator';
 import { useLabFullscreen } from '../../utils/useLabFullscreen';
 import {
-  LucianAccordion,
-  LucianButton,
-  LucianCard,
-  LucianLoader,
-  LucianSkeleton,
-  LucianSwitch,
-} from '../lucian';
+  LeiBoxAccordion,
+  LeiBoxButton,
+  LeiBoxCard,
+  LeiBoxLoader,
+  LeiBoxSkeleton,
+  LeiBoxSwitch,
+} from '../leibox';
 import { ChemText } from '../../utils/katex';
 import './mol3d.css';
 
@@ -498,7 +498,7 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
 
   return (
     <section id="mol3d-lab" className="mol3d-wrap" aria-label="3D 分子实验室">
-      <LucianAccordion
+      <LeiBoxAccordion
         id="mol3d-details"
         isOpen={isOpen}
         onToggle={() => setIsOpen((v) => !v)}
@@ -659,15 +659,15 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
                     <span>{errorMsg}</span>
                   ) : (
                     <>
-                      <LucianLoader size={64} label="正在按需初始化 Three.js 3D 分子模型…" />
-                      <LucianSkeleton lines={2} />
+                      <LeiBoxLoader size={64} label="正在按需初始化 Three.js 3D 分子模型…" />
+                      <LeiBoxSkeleton lines={2} />
                     </>
                   )}
                 </div>
               )}
             </div>
 
-            <LucianCard className="mol3d-info-card" tiltStrength={4} glareColor={glareColor}>
+            <LeiBoxCard className="mol3d-info-card" tiltStrength={4} glareColor={glareColor}>
               <div>
                 <div className="mol3d-name-row">
                   <div id="mol3d-name" className="mol3d-name">
@@ -718,13 +718,13 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
 
               <div>
                 <div className="mol3d-actions" style={{ alignItems: 'center', justifyContent: 'space-between' }}>
-                  <LucianSwitch
+                  <LeiBoxSwitch
                     checked={autoRotate}
                     onChange={setAutoRotate}
                     label="自动旋转"
                   />
                   <div className="mol3d-action-btns">
-                    <LucianButton
+                    <LeiBoxButton
                       variant="secondary"
                       weight="light"
                       size="sm"
@@ -734,8 +734,8 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
                     >
                       <RotateCcw size={14} strokeWidth={1.75} />
                       <span>重置视角</span>
-                    </LucianButton>
-                    <LucianButton
+                    </LeiBoxButton>
+                    <LeiBoxButton
                       variant="secondary"
                       weight="light"
                       size="sm"
@@ -745,7 +745,7 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
                     >
                       {isFullscreen ? <Minimize2 size={14} strokeWidth={1.75} /> : <Maximize2 size={14} strokeWidth={1.75} />}
                       <span>{isFullscreen ? '退出全屏' : '全屏'}</span>
-                    </LucianButton>
+                    </LeiBoxButton>
                   </div>
                 </div>
                 <ChemText
@@ -754,11 +754,11 @@ export default function Mol3DLab({ glareColor = 'rgba(129, 140, 248, 0.16)' }) {
                   text={'球棍模型采用 CPK 配色（H 白、C 深灰、O 红、N 蓝、F 浅绿、Cl 绿、S 黄、P 橙、B 粉、Be 黄绿、Co 玫红、Xe 天青）；蓝色键代表配位键，金色内环代表苯环离域大 $\\pi$ 键。'}
                 />
               </div>
-            </LucianCard>
+            </LeiBoxCard>
           </div>
         </div>
         </div>
-      </LucianAccordion>
+      </LeiBoxAccordion>
     </section>
   );
 }

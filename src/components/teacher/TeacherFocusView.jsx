@@ -22,13 +22,13 @@ import { chemHtml as html, stripChemToPlain, useKatexReady } from '../../utils/k
 import './teacher.css';
 
 const BAR_GRADIENTS = {
-  indigo: 'var(--ux-accent-solid)',
-  violet: 'var(--ux-accent)',
-  rose: 'var(--ux-accent-solid)',
-  cyan: 'var(--ux-accent)',
-  amber: 'var(--ux-ink-2)',
-  emerald: 'var(--ux-mint)',
-  pink: 'var(--ux-ink-3)',
+  indigo: 'var(--lb-accent-solid)',
+  violet: 'var(--lb-accent)',
+  rose: 'var(--lb-accent-solid)',
+  cyan: 'var(--lb-accent)',
+  amber: 'var(--lb-ink-2)',
+  emerald: 'var(--lb-mint)',
+  pink: 'var(--lb-ink-3)',
 };
 
 export default function TeacherFocusView({

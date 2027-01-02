@@ -383,7 +383,7 @@ export default function Calc3DSurface({
 
       {mode === 'custom' && (
         <div className="surface3d-expr-row">
-          <span style={{ fontSize: 12, color: 'var(--ux-ink-2)', whiteSpace: 'nowrap' }}>z =</span>
+          <span style={{ fontSize: 12, color: 'var(--lb-ink-2)', whiteSpace: 'nowrap' }}>z =</span>
           <input
             type="text"
             value={draftExpr}
@@ -416,7 +416,7 @@ export default function Calc3DSurface({
               padding: 16,
               textAlign: 'center',
               fontSize: 13,
-              color: 'var(--ux-ink-2)',
+              color: 'var(--lb-ink-2)',
             }}
           >
             当前环境暂不支持 WebGL 3D 曲面渲染，科学计算器与化学模板仍可正常使用。

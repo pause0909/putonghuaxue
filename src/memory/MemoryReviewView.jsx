@@ -17,7 +17,7 @@ import {
   Sparkles,
   Target,
 } from 'lucide-react';
-import { LucianButton, LucianCard, LucianOdometer, LucianPillTabs } from '../components/lucian';
+import { LeiBoxButton, LeiBoxCard, LeiBoxOdometer, LeiBoxPillTabs } from '../components/leibox';
 import { buildConceptRecallCards } from '../data/conceptExtras';
 import { courseSummary } from '../data/courseLoader';
 import {
@@ -436,7 +436,7 @@ export default function MemoryReviewView({
               <span>标准答案与记忆口诀已遮盖</span>
               <small>尝试在脑海里口述一遍核心结论或公式</small>
             </div>
-            <LucianButton
+            <LeiBoxButton
               variant="primary"
               weight="light"
               id="btnRevealMemoryAnswer"
@@ -444,7 +444,7 @@ export default function MemoryReviewView({
             >
               <Eye size={16} strokeWidth={1.75} />
               <span>揭晓答案与口诀（空格）</span>
-            </LucianButton>
+            </LeiBoxButton>
           </div>
         ) : (
           <div className="memory-revealed-box" id="memoryRevealedBox">
@@ -538,7 +538,7 @@ export default function MemoryReviewView({
   return (
     <div className="layered-page rb-page-enter memory-page" id="memoryReviewPage">
       {/* 顶部仪表盘 */}
-      <LucianCard
+      <LeiBoxCard
         as="section"
         className="memory-hero-card"
         tiltStrength={2}
@@ -550,12 +550,12 @@ export default function MemoryReviewView({
               <Brain size={14} strokeWidth={1.75} />
               <span>自选范围记忆 + FSRS 间隔重复 · 双轨独立互不影响</span>
             </div>
-            <h1 className="ux-title-accent">主动回忆与记忆调度</h1>
+            <h1 className="lb-title-accent">主动回忆与记忆调度</h1>
             <p className="memory-hero-sub">
               可自由按章节、小节、错题或没记住的卡片定制记忆范围（支持顺序/随机切换并自动留存），也可直接刷今日 FSRS 到期队列。
             </p>
           </div>
-          <LucianPillTabs
+          <LeiBoxPillTabs
             tabs={modeTabs}
             activeId={tab}
             onChange={(next) => {
@@ -580,7 +580,7 @@ export default function MemoryReviewView({
               <span>今日 FSRS 待复习</span>
             </span>
             <strong className="num-tab" id="memoryDueCount">
-              <LucianOdometer value={todayQueue.length} /> 张
+              <LeiBoxOdometer value={todayQueue.length} /> 张
             </strong>
             <small>到期 {summary.dueCount} · 今日新卡 {summary.todayNewCount} · 点击直达队列</small>
           </button>
@@ -591,7 +591,7 @@ export default function MemoryReviewView({
               <span>已掌握卡片</span>
             </span>
             <strong className="num-tab" id="memoryMasteredCount">
-              <LucianOdometer value={summary.masteredCount} /> / {summary.totalCards}
+              <LeiBoxOdometer value={summary.masteredCount} /> / {summary.totalCards}
             </strong>
             <small>学习中 {summary.learningCount} · 没记住 {scopeCounts.unremembered} 张</small>
           </div>
@@ -602,12 +602,12 @@ export default function MemoryReviewView({
               <span>连续学习天数</span>
             </span>
             <strong className="num-tab" id="memoryStreakDays">
-              <LucianOdometer value={summary.streakDays} /> 天
+              <LeiBoxOdometer value={summary.streakDays} /> 天
             </strong>
             <small>今日 FSRS 完成 {summary.reviewedToday} 次 · 错题卡 {summary.wrongQueueCount} 张</small>
           </div>
         </div>
-      </LucianCard>
+      </LeiBoxCard>
 
       {/* 模式 1：自选范围记忆（与今日 FSRS 完全分开） */}
       {tab === 'custom' && (
@@ -772,7 +772,7 @@ export default function MemoryReviewView({
                   当前条件匹配 <strong>{customMatchedPool.length}</strong> 张卡片
                   {customMatchedPool.length > 0 ? `，本次将抽取 ${plannedDrawCount} 张` : '，请放宽筛选条件'}
                 </div>
-                <LucianButton
+                <LeiBoxButton
                   variant="primary"
                   weight="light"
                   id="btnStartCustomMemory"
@@ -781,7 +781,7 @@ export default function MemoryReviewView({
                 >
                   <Play size={16} strokeWidth={1.75} />
                   <span>开始记忆（{plannedDrawCount} 张）</span>
-                </LucianButton>
+                </LeiBoxButton>
               </div>
             </div>
           ) : currentCustomCard ? (
@@ -796,11 +796,11 @@ export default function MemoryReviewView({
                 {customSession.stats[1] || 0} 次。今日 FSRS 队列未受影响。
               </p>
               <div className="memory-done-actions">
-                <LucianButton variant="primary" weight="light" onClick={handleStartCustomSession}>
+                <LeiBoxButton variant="primary" weight="light" onClick={handleStartCustomSession}>
                   <RotateCcw size={16} strokeWidth={1.75} />
                   <span>按相同条件再来一轮</span>
-                </LucianButton>
-                <LucianButton
+                </LeiBoxButton>
+                <LeiBoxButton
                   variant="secondary"
                   weight="light"
                   onClick={() => {
@@ -810,7 +810,7 @@ export default function MemoryReviewView({
                 >
                   <SlidersHorizontal size={16} strokeWidth={1.75} />
                   <span>调整记忆范围</span>
-                </LucianButton>
+                </LeiBoxButton>
               </div>
             </div>
           )}
@@ -832,15 +832,15 @@ export default function MemoryReviewView({
               </p>
               <div className="memory-done-actions">
                 {summary.unseenNewCount > 0 && (
-                  <LucianButton variant="primary" weight="light" onClick={() => onAddNewBatch?.(5)}>
+                  <LeiBoxButton variant="primary" weight="light" onClick={() => onAddNewBatch?.(5)}>
                     <PlusCircle size={16} strokeWidth={1.75} />
                     <span>再加 5 张新概念卡</span>
-                  </LucianButton>
+                  </LeiBoxButton>
                 )}
-                <LucianButton variant="secondary" weight="light" onClick={() => setTab('custom')}>
+                <LeiBoxButton variant="secondary" weight="light" onClick={() => setTab('custom')}>
                   <SlidersHorizontal size={16} strokeWidth={1.75} />
                   <span>去自选章节强化记忆</span>
-                </LucianButton>
+                </LeiBoxButton>
               </div>
             </div>
           )}

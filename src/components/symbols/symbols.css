@@ -291,8 +291,8 @@
   padding: 7px 14px;
   border-radius: 11px;
   border: none;
-  background: var(--ux-accent-solid);
-  color: var(--ux-accent-ink);
+  background: var(--lb-accent-solid);
+  color: var(--lb-accent-ink);
   font-size: 0.84rem;
   font-weight: 700;
   display: inline-flex;
@@ -300,11 +300,11 @@
   justify-content: center;
   gap: 6px;
   cursor: pointer;
-  transition: transform 150ms var(--ux-spring), background-color 150ms var(--ux-ease);
+  transition: transform 150ms var(--lb-spring), background-color 150ms var(--lb-ease);
 }
 
 .sym-pop-jump-btn:hover {
-  background: var(--ux-accent-2);
+  background: var(--lb-accent-2);
   transform: translateY(-1px);
 }
 
